@@ -27,3 +27,4 @@ ops/monitoring/prometheus/secrets/*
 !ops/monitoring/prometheus/secrets/.gitkeep
 ops/nginx/certs/*
 !ops/nginx/certs/.gitkeep
+front/test-results/

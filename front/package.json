@@ -13,6 +13,8 @@
     "smoke:test:forms": "node scripts/form-coherence.mjs",
     "smoke:test:forms:local": "FRONT_URL=http://localhost:3000 API_URL=http://localhost:3003/api node scripts/form-coherence.mjs",
     "smoke:test:release": "npm run smoke:test && npm run smoke:test:forms",
+    "test": "NODE_ENV=test vitest run",
+    "e2e:formateur": "node scripts/formateur-e2e.mjs",
     "architecture:check": "node ../ops/scripts/architecture-check.mjs",
     "large-file:ratchet": "node ../ops/scripts/large-file-ratchet-check.mjs",
     "state:check": "node scripts/state-boundary-check.mjs",
@@ -20,7 +22,7 @@
     "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "type-check": "tsc --noEmit --project tsconfig.app.json",
     "bundle:budget": "node scripts/bundle-budget.mjs",
-    "verify": "npm run architecture:check && npm run large-file:ratchet && npm run state:check && npm run design:check && npm run type-check && npm run lint && npm run build && npm run bundle:budget"
+    "verify": "npm run architecture:check && npm run large-file:ratchet && npm run state:check && npm run design:check && npm run type-check && npm run lint && npm run test && npm run build && npm run bundle:budget"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.104.0",
@@ -37,6 +39,8 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react-swc": "^4.3.3",
@@ -45,6 +49,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
     "jiti": "^2.6.1",
+    "jsdom": "^31.3.0",
     "playwright": "^1.63.0",
     "postcss": "^8.5.28",
     "source-map": "^0.8.0",
@@ -52,7 +57,8 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",
     "unplugin-auto-import": "^19.3.0",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "protobufjs": "8.8.0",

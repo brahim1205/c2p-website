@@ -213,6 +213,10 @@ jobs:
         working-directory: front
         run: npm run type-check
 
+      - name: Frontend unit tests
+        working-directory: front
+        run: npm test
+
       - name: Build frontend
         working-directory: front
         env:
@@ -319,6 +323,10 @@ jobs:
       - name: Frontend form-display coherence test
         working-directory: front
         run: npm run smoke:test:forms
+
+      - name: Formateur end-to-end test
+        working-directory: front
+        run: npm run e2e:formateur
 
       - name: Print service logs on failure
         if: failure()
