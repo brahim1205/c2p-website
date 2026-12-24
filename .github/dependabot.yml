@@ -22,7 +22,7 @@ updates:
           - "minor"
           - "patch"
     ignore:
-      # @types/node follows the Node runtime used by CI and the Docker images (Node 20).
+      # @types/node follows the Node runtime used by CI and the Docker images (Node 24).
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
 

@@ -181,9 +181,8 @@ async function main() {
     checks.push(runNodeJson(
       'upload-storage-r2-minio',
       [
-        '--loader',
-        'ts-node/esm',
-        '--experimental-specifier-resolution=node',
+        '--import',
+        'tsx',
         'src/uploads/upload-storage-check.cli.ts',
         '--env-file',
         backendEnvPath,
