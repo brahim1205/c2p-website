@@ -142,7 +142,7 @@ function resolveFallbackPaymentUiCapabilities(request: PaymentCapabilityRequest)
   if (request.role === 'admin') {
     actions.force_sync_provider = providerBacked && ['initiated', 'pending_provider', 'failed'].includes(request.status);
     actions.retry_transaction = request.status === 'failed';
-    actions.refund_transaction = normalizedType !== 'refund' && request.status === 'confirmed';
+    actions.refund_transaction = !['refund', 'deposit'].includes(normalizedType) && request.status === 'confirmed';
   }
 
   if (request.role === 'support') {

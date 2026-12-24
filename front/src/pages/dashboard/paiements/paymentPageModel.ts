@@ -29,6 +29,12 @@ export interface Transaction {
   settled_to_wallet?: boolean;
 }
 
+/** Top-up waiting for its Wave payment to be confirmed by C2P. */
+export interface RechargeRequest {
+  amount: number;
+  reference: string;
+}
+
 export interface MethodItem {
   id: PaymentMethodId;
   name: string;

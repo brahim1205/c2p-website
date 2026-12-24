@@ -82,6 +82,7 @@ export class WalletService {
         method: params.method ?? 'wallet',
         description: params.description ?? 'Rechargement portefeuille C2P',
         metadata: params.metadata ?? undefined,
+        transactionId: params.settlesTransactionId ?? undefined,
         hooks: params.hooks,
       });
 
@@ -112,26 +113,30 @@ export class WalletService {
           availableBalance: wallet.availableBalance + params.amount,
         });
 
-        const transaction = await tx.walletTransaction.create({
-          data: {
-            id: walletOperationScopedId('txn', operationId),
-            userId: params.userId,
-            type: params.type ?? 'deposit',
-            amount: params.amount,
-            currency: wallet.currency,
-            method: params.method ?? 'wallet',
-            status: 'completed',
-            description: params.description ?? 'Rechargement portefeuille C2P',
-            reference: walletOperationReference('TOP', operationId),
-            occurredAt: new Date(),
-            source: 'native',
-            metadata: walletJson({
-              operation_kind: params.type ?? 'wallet_topup',
-              financial_operation_id: operationId,
-              ...(params.metadata ?? {}),
-            }),
-          },
+        const metadata = walletJson({
+          operation_kind: params.type ?? 'wallet_topup',
+          financial_operation_id: operationId,
+          ...(params.metadata ?? {}),
         });
+        // Confirming a top-up request completes that very request instead of adding a second line.
+        const transaction = params.settlesTransactionId
+          ? await this.completePendingTransaction(tx, params.settlesTransactionId, metadata)
+          : await tx.walletTransaction.create({
+              data: {
+                id: walletOperationScopedId('txn', operationId),
+                userId: params.userId,
+                type: params.type ?? 'deposit',
+                amount: params.amount,
+                currency: wallet.currency,
+                method: params.method ?? 'wallet',
+                status: 'completed',
+                description: params.description ?? 'Rechargement portefeuille C2P',
+                reference: walletOperationReference('TOP', operationId),
+                occurredAt: new Date(),
+                source: 'native',
+                metadata,
+              },
+            });
 
         return {
           wallet: mapWalletRow(updatedWallet),
@@ -716,6 +721,21 @@ export class WalletService {
     });
 
     return this.projectWalletOperation(params.wallet, params.hooks, result);
+  }
+
+  private async completePendingTransaction(
+    tx: Prisma.TransactionClient,
+    transactionId: string,
+    metadata: Prisma.InputJsonValue,
+  ) {
+    const completed = await tx.walletTransaction.updateMany({
+      where: { id: transactionId, status: 'pending' },
+      data: { status: 'completed', source: 'native', metadata },
+    });
+    if (completed.count !== 1) {
+      throw new ConflictException('Cette demande a deja ete traitee.');
+    }
+    return tx.walletTransaction.findUniqueOrThrow({ where: { id: transactionId } });
   }
 
   private async runPrismaFirstOperation(args: {

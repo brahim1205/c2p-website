@@ -59,6 +59,7 @@ export function operationRequiresLedger(amount: number | null) {
 
 export function mapTransaction(row: WalletTransaction) {
   const metadata = readFinanceMetadata(row.metadata);
+  const details = readFinanceMetadata(metadata.metadata);
   const lifecycleStatus = resolvePaymentLifecycleStatus({
     type: row.type,
     status: row.status,
@@ -77,6 +78,9 @@ export function mapTransaction(row: WalletTransaction) {
     description: row.description ?? metadata.description ?? '',
     date: metadata.date ?? row.occurredAt.toISOString(),
     reference: row.reference ?? metadata.reference ?? row.id,
+    operation_kind: metadata.operation_kind ?? details.operation_kind ?? null,
+    target_type: metadata.target_type ?? details.target_type ?? null,
+    target_id: metadata.target_id ?? details.target_id ?? null,
     lifecycle_status: lifecycleStatus,
     created_at: metadata.created_at ?? row.createdAt.toISOString(),
   };

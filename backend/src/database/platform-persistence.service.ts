@@ -461,6 +461,14 @@ export class PlatformPersistenceService {
         data,
         skipDuplicates: true,
       });
+      // Existing rows are skipped above: carry over their new status (payment confirmed or refused),
+      // otherwise the user keeps seeing it as pending. A completed transaction stays completed.
+      for (const row of data) {
+        await tx.walletTransaction.updateMany({
+          where: { id: row.id, status: { notIn: [row.status, 'completed'] } },
+          data: { status: row.status, metadata: row.metadata },
+        });
+      }
     }
   }
 

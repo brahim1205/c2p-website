@@ -20,6 +20,7 @@ export interface DebitInput {
 
 export interface CreditInput {
   wallet: Row;
+  transactionId?: string;
   userId: string;
   amount: number;
   method?: string;
@@ -129,6 +130,8 @@ export interface CompletePayoutInput extends PrismaFirstBaseInput {
 
 export interface WalletTopupInput extends PrismaFirstBaseInput {
   amount: number;
+  /** Pending top-up request completed by this credit (no second transaction is created). */
+  settlesTransactionId?: string | null;
   method?: string | null;
   description?: string | null;
   type?: string | null;

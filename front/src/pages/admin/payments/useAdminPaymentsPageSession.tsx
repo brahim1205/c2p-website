@@ -10,6 +10,7 @@ import {
   updateAdminTransactionStatusCommand,
 } from '@/lib/adminApi';
 import { downloadCsvFile } from '@/lib/downloads';
+import { getRequestErrorMessage } from '@/lib/requestErrors';
 import type { AdminPaymentsTab } from './components/AdminTransactionsTable';
 import {
   useAdminPaymentsData,
@@ -154,6 +155,10 @@ export function useAdminPaymentsPageSession() {
   });
 
   const handleChangeStatus = async (transaction: TransactionRow, status: TransactionRow['status']) => {
+    const amount = `${transaction.amount.toLocaleString('fr-FR')} FCFA`;
+    const reference = transaction.reference || transaction.id;
+    if (status === 'completed' && !window.confirm(`Avez-vous bien reçu ${amount} de ${transaction.user} sur Wave (référence ${reference}) ? Cette validation est définitive.`)) return;
+    if (status === 'failed' && !window.confirm(`Refuser le paiement de ${amount} de ${transaction.user} (référence ${reference}) ?`)) return;
     try {
       const { transaction: updated } = await updateAdminTransactionStatusCommand(transaction.id, status);
       updatePaymentsCache((snapshot) => ({
@@ -163,7 +168,7 @@ export function useAdminPaymentsPageSession() {
       success('Statut mis à jour', transaction.id);
     } catch (err) {
       console.error(err);
-      error('Erreur', 'Mise à jour impossible.');
+      error('Erreur', getRequestErrorMessage(err, 'Mise à jour impossible.'));
     }
   };
 

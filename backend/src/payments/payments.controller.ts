@@ -370,12 +370,12 @@ export class PaymentsController {
   @Post('wallet/topup')
   @UseGuards(PermissionGuard)
   @RequirePermission('finance.self_service')
-  async topupWallet(
+  async requestWalletTopup(
     @Req() request: AuthenticatedRequest,
     @Body(new ZodValidationPipe(walletTopupSchema)) payload: WalletTopupDto,
   ) {
     const actor = this.getActor(request);
-    return this.paymentCommandsService.topupWallet(actor, payload, request.requestId ?? `req-${Date.now()}`);
+    return this.paymentCommandsService.requestWalletTopup(actor, payload, request.requestId ?? `req-${Date.now()}`);
   }
 
   @Post('wallet/withdraw')

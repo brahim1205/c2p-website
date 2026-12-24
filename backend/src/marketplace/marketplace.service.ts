@@ -20,6 +20,7 @@ import { ensureConstraints, prepareInsert, recomputeDerivedData } from '../data/
 import { hydrateRow, hydrateRows } from '../data/data-row-hydration.js';
 import type { Row } from '../data/mock-store.js';
 import { createAppNotificationRow } from '../notifications/notification-payloads.js';
+import { consumeExternalPayment } from '../payments/payment-command-helpers.js';
 import { MarketplacePrismaReadService } from './marketplace-prisma-read.service.js';
 import { assertBookingCancellable, assertBookingReviewable, assertClientOrderTransition, normalizeReviewRating, withReviewFlags } from './client-marketplace-rules.js';
 
@@ -267,12 +268,23 @@ export class MarketplaceService {
     }
     const price = this.numberOrNull(input.price);
     const paymentMethod = this.readString(input.payment_method ?? input.paymentMethod) ?? 'wallet';
-    const paymentTransactionId = this.readString(input.payment_transaction_id ?? input.paymentTransactionId) ?? null;
+    const claimedTransactionId = this.readString(input.payment_transaction_id ?? input.paymentTransactionId) ?? null;
+    const paymentTransactionId = price !== null && price > 0 ? claimedTransactionId : null;
     if (price !== null && price > 0 && paymentMethod === 'wallet' && !paymentTransactionId) {
       const balance = Number(getWalletAccountRow(actor.id)?.balance ?? 0);
       if (balance < price) {
         throw new HttpException('Solde du portefeuille insuffisant pour cette demande.', HttpStatus.PAYMENT_REQUIRED);
       }
+    }
+    const paymentRows: Record<string, Row[]> = {};
+    if (paymentTransactionId) {
+      consumeExternalPayment({
+        transactionId: paymentTransactionId,
+        userId: actor.id,
+        amount: Number(price),
+        targetType: 'prestation',
+        targetId: String(requestedProviderId ?? ''),
+      }, paymentRows);
     }
     const booking = this.insertRow('bookings', {
       client_id: actor.id,
@@ -314,6 +326,7 @@ export class MarketplaceService {
     // and an invoice is issued, exactly like bookings created from the admin side.
     const rowsToPersist: Record<string, Row[]> = {
       bookings: [booking],
+      ...paymentRows,
       ...(providerNotifications.length ? { notifications: providerNotifications } : {}),
     };
     const outboxEvents: OutboxEventInput[] = [];

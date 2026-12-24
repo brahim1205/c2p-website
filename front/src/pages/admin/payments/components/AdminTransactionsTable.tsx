@@ -25,10 +25,16 @@ interface AdminTransactionsTableProps<TRow extends AdminTransactionTableRow> {
   renderStatusBadge: (status: TRow['status']) => ReactNode;
   onOpenDetails: (transaction: TRow) => void;
   onMarkCompleted: (transaction: TRow) => void;
+  onReject: (transaction: TRow) => void;
   onRetry: (transaction: TRow) => void;
   onRefund: (transaction: TRow) => void;
   canRetry: (transaction: TRow) => boolean;
   canRefund: (transaction: TRow) => boolean;
+}
+
+function getTransactionKindLabel(transaction: AdminTransactionTableRow) {
+  if (transaction.operation_kind === 'wallet_topup_request') return 'Recharge portefeuille';
+  return transaction.target_type || transaction.type;
 }
 
 export default function AdminTransactionsTable<TRow extends AdminTransactionTableRow>({
@@ -39,6 +45,7 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
   renderStatusBadge,
   onOpenDetails,
   onMarkCompleted,
+  onReject,
   onRetry,
   onRefund,
   canRetry,
@@ -47,7 +54,7 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
   const wavePendingTransactions = transactions.filter((transaction) => (
     transaction.method === 'wave'
     && transaction.status === 'pending'
-    && String(transaction.operation_kind ?? '').includes('wave')
+    && ['wave_checkout', 'wallet_topup_request'].includes(String(transaction.operation_kind ?? ''))
   ));
 
   return (
@@ -75,12 +82,12 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
               <article key={transaction.id} className="rounded-2xl bg-white p-4 shadow-xs">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{transaction.target_type || transaction.type}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{getTransactionKindLabel(transaction)}</p>
                     <h3 className="mt-1 text-base font-black text-accent">{transaction.amount.toLocaleString('fr-FR')} FCFA</h3>
                   </div>
                   <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-yellow-800">En attente</span>
                 </div>
-                <p className="mt-3 line-clamp-2 text-sm text-slate-600">{transaction.description || transaction.user}</p>
+                <p className="mt-3 line-clamp-2 text-sm text-slate-600">{transaction.user} · {transaction.description}</p>
                 <p className="mt-2 text-xs font-semibold text-slate-500">Réf. {transaction.reference || transaction.id}</p>
                 <button
                   type="button"
@@ -88,6 +95,13 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
                   className="mt-4 w-full rounded-2xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-700"
                 >
                   Confirmer Wave
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onReject(transaction)}
+                  className="mt-2 w-full rounded-2xl border border-red-200 px-4 py-2.5 text-sm font-bold text-red-700 hover:bg-red-50"
+                >
+                  Paiement introuvable
                 </button>
               </article>
             ))}
@@ -131,7 +145,7 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
                   {transaction.reference ? <div className="mt-1 text-xs font-normal text-gray-400">{transaction.id}</div> : null}
                 </td>
                 <td className="px-6 py-4 text-sm text-gray-900">{transaction.user}</td>
-                <td className="px-6 py-4 text-sm text-gray-600">{transaction.target_type || transaction.type}</td>
+                <td className="px-6 py-4 text-sm text-gray-600">{getTransactionKindLabel(transaction)}</td>
                 <td className="px-6 py-4 text-sm font-medium text-gray-900">{transaction.amount.toLocaleString('fr-FR')} FCFA</td>
                 <td className="px-6 py-4 text-sm text-gray-600">{transaction.method}</td>
                 <td className="px-6 py-4">{renderStatusBadge(transaction.status)}</td>
@@ -139,7 +153,7 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
                 <td className="px-6 py-4 text-right">
                   <div className="flex items-center justify-end gap-2">
                     <button onClick={() => onOpenDetails(transaction)} className="px-3 py-1.5 text-[#5fa6f3] hover:text-[#27346b] text-sm font-medium whitespace-nowrap hover:bg-[#5fa6f3]/10 rounded-lg transition-colors">Details</button>
-                    {transaction.status !== 'completed' && (
+                    {transaction.status === 'pending' && (
                       <button
                         onClick={() => onMarkCompleted(transaction)}
                         className="rounded-lg bg-green-50 px-3 py-1.5 text-xs font-bold text-green-700 transition-colors hover:bg-green-100"

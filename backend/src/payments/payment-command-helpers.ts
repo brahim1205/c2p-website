@@ -11,6 +11,11 @@ import {
   withId,
 } from '../data/data-app-store.js';
 import { prepareInsert } from '../data/data-runtime.js';
+import {
+  buildConsumedPaymentPatch,
+  requireUsableExternalPayment,
+  type ExternalPaymentClaim,
+} from './external-payment-proof.js';
 
 export function cloneValue<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
@@ -75,6 +80,18 @@ export function createProviderVisibilityContext() {
     mergeRowsToPersist,
     collectRowsByIds,
   };
+}
+
+/**
+ * Uses a confirmed external payment for one purchase and queues it for saving with that purchase.
+ * No await sits between the check and the mark, so two purchases cannot share the same payment.
+ */
+export function consumeExternalPayment(claim: ExternalPaymentClaim, rowsToPersist: Record<string, Row[]>): Row {
+  requireUsableExternalPayment(listAppRows, claim);
+  patchAppRows('payment_transactions', (row) => String(row.id) === claim.transactionId, buildConsumedPaymentPatch(claim));
+  const rows = collectRowsByIds('payment_transactions', [claim.transactionId]);
+  mergeRowsToPersist(rowsToPersist, 'payment_transactions', rows);
+  return rows[0]!;
 }
 
 export function appendDirectPaymentTransaction(rowsToPersist: Record<string, Row[]>, input: {

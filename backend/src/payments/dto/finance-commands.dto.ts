@@ -14,10 +14,10 @@ const paymentMethodSchema = z.enum([
   'mtn_money',
 ]);
 
+// Wave is the only channel with a C2P account to pay into; DexPay has its own checkout.
 export const walletTopupSchema = z.object({
   amount: z.number().int().positive().max(1_000_000_000),
-  method: paymentMethodSchema.optional(),
-  description: z.string().trim().max(180).optional(),
+  method: z.enum(['wave'], { message: 'Seule la recharge par Wave est disponible.' }).default('wave'),
 });
 
 export const walletWithdrawSchema = z.object({

@@ -184,7 +184,7 @@ export class FinanceStateMachineService {
       ...(providerBacked && ['initiated', 'pending_provider', 'failed'].includes(state) && actorScope === 'self' ? ['sync_provider'] : []),
       ...(providerBacked && ['initiated', 'pending_provider', 'failed'].includes(state) && actorScope === 'admin' ? ['force_sync_provider'] : []),
       ...(actorScope === 'admin' && state === 'failed' ? ['retry_transaction'] : []),
-      ...(actorScope === 'admin' && state === 'confirmed' && String(transaction.type || '').toLowerCase() !== 'refund' ? ['refund_transaction'] : []),
+      ...(actorScope === 'admin' && state === 'confirmed' && !['refund', 'deposit'].includes(String(transaction.type || '').toLowerCase()) ? ['refund_transaction'] : []),
     ];
 
     return this.buildSnapshot({

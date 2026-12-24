@@ -127,9 +127,9 @@ export default function PaiementsPage() {
       {actions.showRechargeModal ? (
         <RechargeWalletModal
           amount={actions.rechargeAmount}
-          paymentMethod={actions.rechargePaymentMethod}
+          request={actions.rechargeRequest}
+          submitting={actions.rechargeSubmitting}
           onAmountChange={actions.setRechargeAmount}
-          onPaymentMethodChange={actions.setRechargePaymentMethod}
           onClose={actions.closeRechargeModal}
           onSubmit={actions.handleRecharge}
         />

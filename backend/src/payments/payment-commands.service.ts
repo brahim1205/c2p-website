@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable } from '@nestjs/common';
 import type { AuthUser } from '../auth/auth.store.js';
 import { PrismaService } from '../database/prisma.service.js';
 import { PlatformPersistenceService } from '../database/platform-persistence.service.js';
@@ -23,6 +23,7 @@ import {
   ensureWalletAccount,
 } from '../data/data-finance-runtime.js';
 import { prepareInsert } from '../data/data-runtime.js';
+import { isEscrowFunded } from '../data/data-escrow-funding.js';
 import {
   sanitizePayoutAccountRecord,
   sanitizePayoutRequestRecord,
@@ -46,6 +47,12 @@ import {
 } from './finance-domain-guards.js';
 import type { OutboxEventInput } from '../outbox/outbox.types.js';
 import {
+  assertTransactionRefundable,
+  isWalletTopupRequest,
+  WALLET_TOPUP_REQUEST_KIND,
+  WAVE_CHECKOUT_KIND,
+} from './external-payment-proof.js';
+import {
   issueProviderVisibilityPassForProduct,
   issueProviderVisibilityPass,
   syncProviderStateFromVisibilityProduct,
@@ -57,12 +64,15 @@ import {
   assertPrestataireRole,
   cloneValue,
   commandScopedId,
+  consumeExternalPayment,
   createProviderVisibilityContext,
   getLatestSubscription,
   getWalletRow,
   trimPayoutMethod,
   trimSubscriptionStatus,
 } from './payment-command-helpers.js';
+
+const C2P_WAVE_PAYMENT_URL = 'https://pay.wave.com/m/M_sn_kUcGiCor22EL/c/sn/';
 
 @Injectable()
 export class PaymentCommandsService {
@@ -72,32 +82,122 @@ export class PaymentCommandsService {
     private readonly walletService: WalletService,
   ) {}
 
-  async topupWallet(actor: AuthUser, payload: WalletTopupDto, requestId: string) {
+  /** Opens a top-up request. The wallet is credited only when an operator confirms the payment. */
+  async requestWalletTopup(actor: AuthUser, payload: WalletTopupDto, requestId: string) {
     await syncAppStoreFromDatabase(this.prisma);
+    const topupId = commandScopedId('topup', actor.id, requestId);
+    const existing = listAppRows('payment_transactions').find((row) => String(row.id) === topupId);
+    if (existing) {
+      return {
+        wallet: getWalletRow(actor.id),
+        transaction: existing,
+        reference: String(existing.reference ?? topupId),
+        paymentUrl: C2P_WAVE_PAYMENT_URL,
+      };
+    }
+
     const rowsToPersist: Record<string, Row[]> = {};
-    const wallet = ensureWalletAccount(actor.id, rowsToPersist);
-    const operation = await this.walletService.topupWallet({
-      wallet,
-      userId: actor.id,
+    ensureWalletAccount(actor.id, rowsToPersist);
+    const reference = `C2P-${topupId.slice(-10).toUpperCase()}`;
+    const transaction = withId(prepareInsert('payment_transactions', {
+      id: topupId,
+      user_id: actor.id,
+      type: 'deposit',
       amount: payload.amount,
-      method: payload.method ?? 'wallet',
-      description: payload.description ?? 'Rechargement portefeuille C2P',
-      idempotencyKey: `wallet_topup:${actor.id}:${requestId}`,
-      actorId: actor.id,
-      reason: 'wallet_topup_command',
-      hooks: createWalletMutationHooks(rowsToPersist),
-    });
+      currency: 'XAF',
+      method: payload.method,
+      status: 'pending',
+      description: 'Rechargement du portefeuille C2P via Wave',
+      date: new Date().toISOString(),
+      reference,
+      metadata: { operation_kind: WALLET_TOPUP_REQUEST_KIND },
+    }));
+    appendAppRows('payment_transactions', [transaction]);
+    mergeRowsToPersist(rowsToPersist, 'payment_transactions', collectRowsByIds('payment_transactions', [topupId]));
 
     await this.platformPersistenceService.persistRows(rowsToPersist, {
       actorId: actor.id,
-      reason: 'wallet_topup_command',
+      reason: 'wallet_topup_request_command',
+      outboxEvents: [buildNotificationDispatchOutboxEvent({
+        eventType: 'communications.notification.dispatch',
+        aggregateId: topupId,
+        actorId: actor.id,
+        idempotencyKey: `wallet.topup.requested:${topupId}`,
+        notifications: [createAppNotificationRow({
+          id: `notif-${topupId}-admin`,
+          userId: 'usr-admin',
+          title: 'Recharge de portefeuille à vérifier',
+          message: `${`${actor.firstName} ${actor.lastName}`.trim()} : ${payload.amount.toLocaleString('fr-FR')} FCFA par Wave, référence ${reference}.`,
+          type: 'finance',
+          link: '/admin/payments',
+          metadata: { transaction_id: topupId },
+        })],
+        metadata: { transaction_id: topupId },
+      })],
     });
 
     return {
       wallet: getWalletRow(actor.id),
-      transaction: operation.transaction,
-      financialOperationId: operation.financialOperationId,
+      transaction: listAppRows('payment_transactions').find((row) => String(row.id) === topupId) ?? transaction,
+      reference,
+      paymentUrl: C2P_WAVE_PAYMENT_URL,
     };
+  }
+
+  private buildTopupDecisionEvent(actor: AuthUser, request: Row, confirmed: boolean) {
+    const amount = Number(request.amount ?? 0).toLocaleString('fr-FR');
+    const decision = confirmed ? 'confirmed' : 'refused';
+    return buildNotificationDispatchOutboxEvent({
+      eventType: 'communications.notification.dispatch',
+      aggregateId: String(request.id),
+      actorId: actor.id,
+      idempotencyKey: `wallet.topup.${decision}:${String(request.id)}`,
+      notifications: [createAppNotificationRow({
+        id: `notif-${String(request.id)}-${decision}`,
+        userId: String(request.user_id),
+        title: confirmed ? 'Portefeuille rechargé' : 'Recharge non validée',
+        message: confirmed
+          ? `${amount} FCFA ont été ajoutés à votre portefeuille C2P.`
+          : `C2P n’a pas retrouvé le paiement de ${amount} FCFA (référence ${String(request.reference ?? request.id)}).`,
+        type: 'finance',
+        link: '/dashboard/paiements',
+        metadata: { transaction_id: request.id },
+      })],
+      metadata: { transaction_id: request.id },
+    });
+  }
+
+  /** The balance and the request change together in one database transaction, at most once. */
+  private async confirmWalletTopup(actor: AuthUser, request: Row) {
+    const previous = cloneValue(request);
+    const userId = String(request.user_id);
+    const rowsToPersist: Record<string, Row[]> = {};
+    const operation = await this.walletService.topupWallet({
+      wallet: ensureWalletAccount(userId, rowsToPersist),
+      userId,
+      amount: Number(request.amount ?? 0),
+      method: String(request.method ?? 'wave'),
+      description: String(request.description ?? ''),
+      settlesTransactionId: String(request.id),
+      metadata: {
+        operation_kind: WALLET_TOPUP_REQUEST_KIND,
+        settled_to_wallet: true,
+        settled_at: new Date().toISOString(),
+        confirmed_by: actor.id,
+      },
+      idempotencyKey: `wallet_topup_confirm:${String(request.id)}`,
+      actorId: actor.id,
+      reason: 'wallet_topup_confirmed',
+      hooks: createWalletMutationHooks(rowsToPersist),
+    });
+    await this.platformPersistenceService.persistRows(rowsToPersist, {
+      actorId: actor.id,
+      reason: 'admin_wallet_topup_confirm_command',
+      beforeRowsByTable: { payment_transactions: [previous] },
+      afterRowsByTable: rowsToPersist,
+      outboxEvents: [this.buildTopupDecisionEvent(actor, request, true)],
+    });
+    return { transaction: operation.transaction };
   }
 
   async withdrawWallet(actor: AuthUser, payload: WalletWithdrawDto, requestId: string) {
@@ -138,7 +238,7 @@ export class PaymentCommandsService {
       return {
         transaction: existing,
         reference: String(existing.reference ?? intentId),
-        paymentUrl: 'https://pay.wave.com/m/M_sn_kUcGiCor22EL/c/sn/',
+        paymentUrl: C2P_WAVE_PAYMENT_URL,
       };
     }
 
@@ -159,7 +259,7 @@ export class PaymentCommandsService {
       provider_order_id: reference,
       financial_operation_id: financialOperationId,
       metadata: {
-        operation_kind: 'wave_checkout',
+        operation_kind: WAVE_CHECKOUT_KIND,
         target_type: payload.target_type,
         target_id: payload.target_id,
         return_to: payload.return_to ?? null,
@@ -179,7 +279,7 @@ export class PaymentCommandsService {
     return {
       transaction: listAppRows('payment_transactions').find((row) => String(row.id) === String(transaction.id)) ?? transaction,
       reference,
-      paymentUrl: 'https://pay.wave.com/m/M_sn_kUcGiCor22EL/c/sn/',
+      paymentUrl: C2P_WAVE_PAYMENT_URL,
     };
   }
 
@@ -344,6 +444,18 @@ export class PaymentCommandsService {
       trial_days: payload.trial_days ?? 14,
     })), actor);
 
+    // Checked before anything is activated.
+    const paidByWallet = paymentMethod === 'wallet' || ['trialing', 'cancelled'].includes(String(candidate.status));
+    const confirmedTransaction = !paidByWallet && payload.confirmed_transaction_id
+      ? consumeExternalPayment({
+          transactionId: payload.confirmed_transaction_id,
+          userId: actor.id,
+          amount: Number(candidate.amount ?? 0),
+          targetType: 'abonnement',
+          targetId: String(candidate.plan_id),
+        }, rowsToPersist)
+      : null;
+
     if (previous) {
       patchAppRows(
         'user_subscriptions',
@@ -356,7 +468,7 @@ export class PaymentCommandsService {
 
     mergeRowsToPersist(rowsToPersist, 'user_subscriptions', collectRowsByIds('user_subscriptions', [String(candidate.id)]));
 
-    if (paymentMethod === 'wallet' || String(candidate.status) === 'trialing' || String(candidate.status) === 'cancelled') {
+    if (paidByWallet) {
       await applySubscriptionMutationSideEffects(
         previous ? [cloneValue(previous)] : [],
         [cloneValue(candidate)],
@@ -365,16 +477,7 @@ export class PaymentCommandsService {
         this.walletService,
         actor.id,
       );
-    } else if (payload.confirmed_transaction_id) {
-      const confirmedTransaction = listAppRows('payment_transactions').find((row) => (
-        String(row.id) === String(payload.confirmed_transaction_id)
-        && String(row.user_id) === String(actor.id)
-        && String(row.status) === 'completed'
-        && Number(row.amount ?? 0) >= Number(candidate.amount ?? 0)
-      ));
-      if (!confirmedTransaction) {
-        throw new BadRequestException('Paiement Wave non confirme pour cet abonnement.');
-      }
+    } else if (confirmedTransaction) {
       patchAppRows('user_subscriptions', (row) => String(row.id) === String(candidate.id), {
         financial_operation_id: confirmedTransaction.financial_operation_id ?? null,
         payment_transaction_id: confirmedTransaction.id,
@@ -586,6 +689,11 @@ export class PaymentCommandsService {
       throw new BadRequestException('Séquestre introuvable.');
     }
     assertFinanceTransition('escrow', current.status, status);
+    if (status === 'released' && !isEscrowFunded(current, (id) => (
+      listAppRows('payment_transactions').find((row) => String(row.id) === String(id))
+    ))) {
+      throw new ConflictException('Le client n’a pas encore payé cette mission : aucun montant à libérer.');
+    }
 
     const previous = cloneValue(current);
     patchAppRows('escrow_cases', (row) => String(row.id) === String(escrowId), {
@@ -674,6 +782,10 @@ export class PaymentCommandsService {
       settledToWallet: Boolean(current.settled_to_wallet) && status === 'completed',
     });
     assertFinanceTransition('transaction', currentLifecycle, targetLifecycle);
+    const topupRequest = isWalletTopupRequest(current);
+    if (topupRequest && status === 'completed' && String(current.status) !== 'completed') {
+      return this.confirmWalletTopup(actor, current);
+    }
 
     const previous = cloneValue(current);
     patchAppRows('payment_transactions', (row) => String(row.id) === String(transactionId), {
@@ -693,6 +805,7 @@ export class PaymentCommandsService {
       reason: `admin_transaction_${status}_command`,
       beforeRowsByTable: { payment_transactions: [previous] },
       afterRowsByTable: rowsToPersist,
+      outboxEvents: topupRequest && status === 'failed' ? [this.buildTopupDecisionEvent(actor, updated, false)] : [],
     });
 
     return {
@@ -735,6 +848,7 @@ export class PaymentCommandsService {
       }
       throw new BadRequestException('Un remboursement existe déjà pour cette transaction.');
     }
+    assertTransactionRefundable(original);
     assertRefundAmountInvariant({
       requestedAmount: Number(original.amount ?? 0),
       settledAmount: Number(original.amount ?? 0),

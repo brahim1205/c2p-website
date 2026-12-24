@@ -138,14 +138,17 @@ export async function syncDexPayOrder(orderId: string, transactionId?: string) {
   });
 }
 
-export async function topupWallet(payload: WalletCommandPayload) {
-  return apiRequest<{
-    wallet: Record<string, unknown> | null;
-    transaction: Record<string, unknown>;
-    financialOperationId: string;
-  }>('/payments/wallet/topup', {
+export interface WalletTopupRequest {
+  transaction: Record<string, unknown>;
+  reference: string;
+  paymentUrl: string;
+}
+
+/** Opens a pending top-up: the wallet is credited once C2P has confirmed the Wave payment. */
+export async function requestWalletTopup(amount: number) {
+  return apiRequest<WalletTopupRequest>('/payments/wallet/topup', {
     method: 'POST',
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ amount, method: 'wave' }),
   });
 }
 

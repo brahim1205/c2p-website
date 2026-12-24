@@ -93,6 +93,7 @@ export default function AdminPaymentsPageShell({ session }: { session: AdminPaym
           session.setShowDetailModal(true);
         }}
         onMarkCompleted={(transaction) => void session.handleChangeStatus(transaction, 'completed')}
+        onReject={(transaction) => void session.handleChangeStatus(transaction, 'failed')}
         onRetry={(transaction) => void session.handleChangeStatus(transaction, 'pending')}
         onRefund={(transaction) => {
           session.setSelectedTransaction(transaction);

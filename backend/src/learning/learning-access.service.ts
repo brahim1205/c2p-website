@@ -51,6 +51,7 @@ import {
 import { LearningProgressReadService } from './learning-progress-read.service.js';
 import { LearningPublicFallbackService } from './learning-public-fallback.service.js';
 import { LearningPublicReadService } from './learning-public-read.service.js';
+import { consumeExternalPayment } from '../payments/payment-command-helpers.js';
 import { PaymentCommandsService } from '../payments/payment-commands.service.js';
 
 @Injectable()
@@ -428,20 +429,18 @@ export class LearningAccessService {
     if (price <= 0) {
       return this.createEnrollment(course, actor);
     }
-    const transaction = listAppRows('payment_transactions').find((row) => (
-      String(row.id) === String(transactionId)
-      && String(row.user_id) === String(actor.id)
-      && String(row.status) === 'completed'
-      && Number(row.amount ?? 0) >= price
-    ));
-    if (!transaction) {
-      throw new HttpException('Paiement Wave non confirmé.', HttpStatus.PAYMENT_REQUIRED);
-    }
-
     const existing = getAccessibleEnrollment(courseId, actor);
     if (existing?.payment_transaction_id) {
       return existing;
     }
+    const paymentRows: Record<string, Row[]> = {};
+    const transaction = consumeExternalPayment({
+      transactionId,
+      userId: actor.id,
+      amount: price,
+      targetType: 'formation',
+      targetId: String(course.id),
+    }, paymentRows);
     if (existing) {
       const previous = clone(existing);
       const updated = patchAppRows('course_enrollments', (row) => String(row.id) === String(existing.id), {
@@ -452,7 +451,7 @@ export class LearningAccessService {
         payment_method: String(transaction.method ?? 'wave'),
         paid_at: new Date().toISOString(),
       });
-      await this.platformPersistenceService.persistRows({ course_enrollments: updated }, {
+      await this.platformPersistenceService.persistRows({ course_enrollments: updated, ...paymentRows }, {
         actorId: actor.id,
         reason: 'learning:apprenant:course:purchase-external-existing',
         beforeRowsByTable: { course_enrollments: [previous] },
@@ -466,7 +465,7 @@ export class LearningAccessService {
       financialOperationId: String(transaction.financial_operation_id ?? ''),
       amount: price,
       method: String(transaction.method ?? 'wave'),
-    });
+    }, { extraRows: paymentRows });
   }
 
   private getCoursePrice(course: Row) {
@@ -518,7 +517,7 @@ export class LearningAccessService {
     course: Row,
     actor: AuthUser,
     payment?: { transactionId: string; financialOperationId: string; amount: number; method?: string },
-    options: { enrolledBy?: AuthUser } = {},
+    options: { enrolledBy?: AuthUser; extraRows?: Record<string, Row[]> } = {},
   ) {
     const existing = getAccessibleEnrollment(String(course.id), actor);
     if (existing) return existing;
@@ -547,7 +546,7 @@ export class LearningAccessService {
       enrolled_by: options.enrolledBy?.id ?? null,
     }));
     const createdRows = appendAppRows('course_enrollments', [enrollment]);
-    const rowsToPersist: Record<string, Row[]> = { course_enrollments: [enrollment] };
+    const rowsToPersist: Record<string, Row[]> = { course_enrollments: [enrollment], ...options.extraRows };
     // Certifying course: the learner's certificate exists from day one ("en cours").
     Object.assign(rowsToPersist, this.learningCertificationService.collect([{ courseId: course.id, studentId: actor.id }]).rowsByTable);
     if (course.instructor_id) {

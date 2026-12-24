@@ -59,6 +59,7 @@ export function creditProjection(input: CreditInput) {
   input.hooks.syncWalletRow(input.wallet);
 
   const transaction = input.hooks.appendPaymentTransaction({
+    ...(input.transactionId ? { id: input.transactionId, status: 'completed' } : {}),
     user_id: input.userId,
     type: input.type ?? 'deposit',
     amount: input.amount,

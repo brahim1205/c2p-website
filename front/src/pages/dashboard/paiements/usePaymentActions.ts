@@ -7,7 +7,7 @@ import {
   createPayoutRequest,
   purchaseProviderVisibility,
   syncDexPayOrder,
-  topupWallet,
+  requestWalletTopup,
   withdrawWallet,
 } from '@/lib/paymentsApi';
 import { openC2PWavePayment } from '@/lib/wavePayment';
@@ -22,7 +22,7 @@ import type {
   UserSubscription,
 } from '@/lib/saasApi';
 import type { DexPayCheckoutForm } from './DexPayCheckoutModal';
-import type { PaymentMethodId, Transaction } from './paymentPageModel';
+import type { PaymentMethodId, RechargeRequest, Transaction } from './paymentPageModel';
 type ToastFn = (title: string, message?: string) => void;
 interface UsePaymentActionsParams {
   user: AuthUser | null;
@@ -58,7 +58,8 @@ export function usePaymentActions({
   const [showRechargeModal, setShowRechargeModal] = useState(false);
   const [showWithdrawModal, setShowWithdrawModal] = useState(false);
   const [rechargeAmount, setRechargeAmount] = useState('');
-  const [rechargePaymentMethod, setRechargePaymentMethod] = useState<PaymentMethodId>('wave');
+  const [rechargeRequest, setRechargeRequest] = useState<RechargeRequest | null>(null);
+  const [rechargeSubmitting, setRechargeSubmitting] = useState(false);
   const [withdrawAmount, setWithdrawAmount] = useState('');
   const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null);
   const [showDexPayModal, setShowDexPayModal] = useState(false);
@@ -80,7 +81,7 @@ export function usePaymentActions({
   const closeRechargeModal = () => {
     setShowRechargeModal(false);
     setRechargeAmount('');
-    setRechargePaymentMethod('wave');
+    setRechargeRequest(null);
   };
   const closeWithdrawModal = () => { setShowWithdrawModal(false); setWithdrawAmount(''); };
   const updateDexPayForm = (patch: Partial<DexPayCheckoutForm>) => setDexPayForm((current) => ({ ...current, ...patch }));
@@ -96,21 +97,16 @@ export function usePaymentActions({
       return;
     }
 
+    setRechargeSubmitting(true);
     void (async () => {
       try {
-        if (rechargePaymentMethod === 'wave') {
-          openC2PWavePayment();
-        }
-        await topupWallet({
-          amount,
-          method: rechargePaymentMethod,
-          description: `Rechargement portefeuille C2P via ${rechargePaymentMethod === 'wave' ? 'Wave' : rechargePaymentMethod === 'orange_money' ? 'Orange Money' : 'carte bancaire'}`,
-        });
+        const { reference } = await requestWalletTopup(amount);
+        setRechargeRequest({ amount, reference });
         await refreshPayments();
-        success('Rechargement effectué', `${amount.toLocaleString('fr-FR')} XAF ont été ajoutés à votre portefeuille.`);
-        closeRechargeModal();
       } catch (requestError) {
-        error('Erreur', getRequestErrorMessage(requestError, 'Le rechargement n’a pas pu être enregistré.'));
+        error('Erreur', getRequestErrorMessage(requestError, 'La demande de recharge n’a pas pu être enregistrée.'));
+      } finally {
+        setRechargeSubmitting(false);
       }
     })();
   };
@@ -287,10 +283,10 @@ export function usePaymentActions({
     handleWithdraw,
     purchasingVisibilityProductId,
     rechargeAmount,
-    rechargePaymentMethod,
+    rechargeRequest,
+    rechargeSubmitting,
     selectedTransaction,
     setRechargeAmount,
-    setRechargePaymentMethod,
     setSelectedTransaction,
     setShowDexPayModal,
     setShowRechargeModal,

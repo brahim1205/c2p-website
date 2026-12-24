@@ -1,3 +1,4 @@
+import { isEscrowFunded } from './data-escrow-funding.js';
 import { BadRequestException } from '@nestjs/common';
 import { findUserById } from '../auth/auth.store.js';
 import { WalletService } from '../database/wallet.service.js';
@@ -375,7 +376,7 @@ export async function applyBookingUpdateSideEffects(
     } else if (String(booking.status) === 'cancelled' || String(booking.status) === 'declined') {
       if (
         !new Set(['released', 'refunded']).has(String(escrow.status))
-        && (Boolean(escrow.funded_at) || new Set(['funded', 'assigned', 'in_progress', 'delivery_review']).has(String(escrow.status)))
+        && isEscrowFunded(escrow, (id) => ctx.findRow('payment_transactions', id))
       ) {
         const wallet = ctx.ensureWalletAccount(String(booking.client_id), rowsToPersist);
         const operation = await walletService.refund({
@@ -463,7 +464,7 @@ export async function applyEscrowUpdateSideEffects(
     }
 
     if (nextStatus === 'refunded' && prevStatus !== 'refunded') {
-      if (Boolean(previous.funded_at) || new Set(['funded', 'assigned', 'in_progress', 'delivery_review']).has(prevStatus)) {
+      if (isEscrowFunded(previous, (id) => ctx.findRow('payment_transactions', id))) {
         const clientWallet = ctx.ensureWalletAccount(String(escrow.client_id), rowsToPersist);
         const operation = await walletService.refund({
           wallet: clientWallet,
@@ -477,10 +478,10 @@ export async function applyEscrowUpdateSideEffects(
           hooks: createWalletMutationHooks(ctx, rowsToPersist),
         });
         escrow.financial_operation_id = operation.financialOperationId;
+        appendFinanceNotificationRows(ctx, outboxEvents, [
+          buildNotificationRow(ctx, String(escrow.client_id), 'Remboursement effectue', 'Le sequestre a ete rembourse dans votre wallet C2P.', '/dashboard/paiements', 'finance'),
+        ], 'escrow.refunded', String(escrow.id), operation.financialOperationId, actorId ?? null);
       }
-      appendFinanceNotificationRows(ctx, outboxEvents, [
-        buildNotificationRow(ctx, String(escrow.client_id), 'Remboursement effectue', 'Le sequestre a ete rembourse dans votre wallet C2P.', '/dashboard/paiements', 'finance'),
-      ], 'escrow.refunded', String(escrow.id), escrow.financial_operation_id ? String(escrow.financial_operation_id) : null, actorId ?? null);
     }
     const syncedEscrow = await walletService.syncEscrowCase({
       ...escrow,
