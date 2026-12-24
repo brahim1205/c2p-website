@@ -52,6 +52,7 @@ import {
   WALLET_TOPUP_REQUEST_KIND,
   WAVE_CHECKOUT_KIND,
 } from './external-payment-proof.js';
+import { buildTopupDecisionEvent, buildTopupRequestedEvent, buildTopupRequestRow } from './wallet-topup-request.js';
 import {
   issueProviderVisibilityPassForProduct,
   issueProviderVisibilityPass,
@@ -98,73 +99,22 @@ export class PaymentCommandsService {
 
     const rowsToPersist: Record<string, Row[]> = {};
     ensureWalletAccount(actor.id, rowsToPersist);
-    const reference = `C2P-${topupId.slice(-10).toUpperCase()}`;
-    const transaction = withId(prepareInsert('payment_transactions', {
-      id: topupId,
-      user_id: actor.id,
-      type: 'deposit',
-      amount: payload.amount,
-      currency: 'XAF',
-      method: payload.method,
-      status: 'pending',
-      description: 'Rechargement du portefeuille C2P via Wave',
-      date: new Date().toISOString(),
-      reference,
-      metadata: { operation_kind: WALLET_TOPUP_REQUEST_KIND },
-    }));
+    const transaction = buildTopupRequestRow(topupId, actor.id, payload.amount);
     appendAppRows('payment_transactions', [transaction]);
     mergeRowsToPersist(rowsToPersist, 'payment_transactions', collectRowsByIds('payment_transactions', [topupId]));
 
     await this.platformPersistenceService.persistRows(rowsToPersist, {
       actorId: actor.id,
       reason: 'wallet_topup_request_command',
-      outboxEvents: [buildNotificationDispatchOutboxEvent({
-        eventType: 'communications.notification.dispatch',
-        aggregateId: topupId,
-        actorId: actor.id,
-        idempotencyKey: `wallet.topup.requested:${topupId}`,
-        notifications: [createAppNotificationRow({
-          id: `notif-${topupId}-admin`,
-          userId: 'usr-admin',
-          title: 'Recharge de portefeuille à vérifier',
-          message: `${`${actor.firstName} ${actor.lastName}`.trim()} : ${payload.amount.toLocaleString('fr-FR')} FCFA par Wave, référence ${reference}.`,
-          type: 'finance',
-          link: '/admin/payments',
-          metadata: { transaction_id: topupId },
-        })],
-        metadata: { transaction_id: topupId },
-      })],
+      outboxEvents: [buildTopupRequestedEvent(actor, transaction)],
     });
 
     return {
       wallet: getWalletRow(actor.id),
       transaction: listAppRows('payment_transactions').find((row) => String(row.id) === topupId) ?? transaction,
-      reference,
+      reference: String(transaction.reference),
       paymentUrl: C2P_WAVE_PAYMENT_URL,
     };
-  }
-
-  private buildTopupDecisionEvent(actor: AuthUser, request: Row, confirmed: boolean) {
-    const amount = Number(request.amount ?? 0).toLocaleString('fr-FR');
-    const decision = confirmed ? 'confirmed' : 'refused';
-    return buildNotificationDispatchOutboxEvent({
-      eventType: 'communications.notification.dispatch',
-      aggregateId: String(request.id),
-      actorId: actor.id,
-      idempotencyKey: `wallet.topup.${decision}:${String(request.id)}`,
-      notifications: [createAppNotificationRow({
-        id: `notif-${String(request.id)}-${decision}`,
-        userId: String(request.user_id),
-        title: confirmed ? 'Portefeuille rechargé' : 'Recharge non validée',
-        message: confirmed
-          ? `${amount} FCFA ont été ajoutés à votre portefeuille C2P.`
-          : `C2P n’a pas retrouvé le paiement de ${amount} FCFA (référence ${String(request.reference ?? request.id)}).`,
-        type: 'finance',
-        link: '/dashboard/paiements',
-        metadata: { transaction_id: request.id },
-      })],
-      metadata: { transaction_id: request.id },
-    });
   }
 
   /** The balance and the request change together in one database transaction, at most once. */
@@ -195,7 +145,7 @@ export class PaymentCommandsService {
       reason: 'admin_wallet_topup_confirm_command',
       beforeRowsByTable: { payment_transactions: [previous] },
       afterRowsByTable: rowsToPersist,
-      outboxEvents: [this.buildTopupDecisionEvent(actor, request, true)],
+      outboxEvents: [buildTopupDecisionEvent(actor, request, true)],
     });
     return { transaction: operation.transaction };
   }
@@ -805,7 +755,7 @@ export class PaymentCommandsService {
       reason: `admin_transaction_${status}_command`,
       beforeRowsByTable: { payment_transactions: [previous] },
       afterRowsByTable: rowsToPersist,
-      outboxEvents: topupRequest && status === 'failed' ? [this.buildTopupDecisionEvent(actor, updated, false)] : [],
+      outboxEvents: topupRequest && status === 'failed' ? [buildTopupDecisionEvent(actor, updated, false)] : [],
     });
 
     return {
