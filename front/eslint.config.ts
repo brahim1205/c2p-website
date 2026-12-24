@@ -71,7 +71,10 @@ export default [
       'react-refresh': reactRefresh,
     },
     rules: {
-      ...reactHooks.configs.recommended.rules,
+      // Regles historiques de react-hooks (preset v5). Les regles "React Compiler" ajoutees par le
+      // preset recommande v7 (set-state-in-effect, refs, purity...) demandent un refactor a part.
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
       'react-refresh/only-export-components': [
         'warn',
         {
