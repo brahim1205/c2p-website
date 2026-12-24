@@ -4,6 +4,7 @@ import {
   type ApprenantEnrollment as Enrollment,
   type ApprenantSubmission as Submission,
 } from '@/lib/apprenantDashboardApi';
+import { parseDurationSeconds } from '../../formateur/course-studio/studioModel';
 
 export type ProgressionSnapshot = Awaited<ReturnType<typeof fetchApprenantProgressionSnapshot>>;
 
@@ -80,28 +81,6 @@ export function formatLearningTime(totalSeconds: number) {
   return `${minutes} min`;
 }
 
-function parseDurationToMinutes(duration: string | null | undefined) {
-  if (!duration) return 0;
-  let total = readDurationUnit(duration, 'h') * 60;
-  total += readDurationUnit(duration, 'min');
-  if (total === 0) {
-    const numeric = Number(Array.from(duration).filter((char) => char >= '0' && char <= '9').join(''));
-    if (Number.isFinite(numeric)) total = numeric;
-  }
-  return total;
-}
-
-function readDurationUnit(duration: string, unit: string) {
-  const unitIndex = duration.indexOf(unit);
-  if (unitIndex <= 0) return 0;
-  let cursor = unitIndex - 1;
-  while (cursor >= 0 && duration[cursor] === ' ') cursor -= 1;
-  let start = cursor;
-  while (start >= 0 && duration[start] >= '0' && duration[start] <= '9') start -= 1;
-  const value = Number(duration.slice(start + 1, cursor + 1));
-  return Number.isFinite(value) ? value : 0;
-}
-
 function getCategoryPresentation(category: string) {
   const normalized = category.toLowerCase();
   if (normalized.includes('marketing') || normalized.includes('communication')) {
@@ -163,9 +142,10 @@ export function buildLearningCourses(enrollments: (Enrollment & { courses?: Cour
       enrollment.courses?.modules ?? 0,
       1,
     );
-    const completedLessons = Math.max(
-      enrollment.completed_lessons_estimate ?? Math.round((enrollment.progress / 100) * totalLessons),
-    );
+    const completedLessons = Math.max(0, Math.min(
+      totalLessons,
+      enrollment.completed_lessons_estimate ?? Math.round((Number(enrollment.progress || 0) / 100) * totalLessons),
+    ));
 
     return {
       courseId: enrollment.course_id,
@@ -224,9 +204,9 @@ export function buildProgressionSummary(courses: LearningCourse[]) {
   const totalLessons = courses.reduce((sum, course) => sum + course.totalLessons, 0);
   const totalCompletedLessons = courses.reduce((sum, course) => sum + course.completedLessons, 0);
   const fallbackEstimatedTimeSeconds = courses.reduce((sum, course) => {
-    const durationMinutes = parseDurationToMinutes(course.duration);
-    if (durationMinutes <= 0 || course.totalLessons <= 0) return sum;
-    return sum + Math.round((durationMinutes / course.totalLessons) * course.completedLessons * 60);
+    const durationSeconds = parseDurationSeconds(course.duration);
+    if (durationSeconds <= 0 || course.totalLessons <= 0) return sum;
+    return sum + Math.round((durationSeconds / course.totalLessons) * course.completedLessons);
   }, 0);
   const persistedLearningTimeSeconds = courses.reduce((sum, course) => sum + course.learningTimeSeconds, 0);
   const effectiveLearningTimeSeconds = persistedLearningTimeSeconds > 0 ? persistedLearningTimeSeconds : fallbackEstimatedTimeSeconds;

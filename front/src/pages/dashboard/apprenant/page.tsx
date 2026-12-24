@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query';
 import DashboardLayout from '../components/DashboardLayout';
 import Breadcrumb from '@/components/base/Breadcrumb';
 import { useAuth } from '@/hooks/useAuth';
-import { useToast } from '@/hooks/useToast';
 import { SkeletonCard, SkeletonList } from '@/components/base/Skeleton';
 import ResumeCourseBanner from '@/components/feature/ResumeCourseBanner';
 import {
@@ -15,9 +14,9 @@ import {
 import { queryKeys } from '@/lib/queryKeys';
 
 import { plural } from '@/lib/formatters';
+import { activeEnrollments, computeHomeStats, issuedCertificates } from './homeModel';
 export default function ApprenantDashboardPage() {
   const { user } = useAuth();
-  const { success } = useToast();
   const { data: enrollments = [], isLoading: enrollmentsLoading } = useQuery<Enrollment[]>({
     queryKey: queryKeys.apprenant.enrollments(user?.id),
     queryFn: () => fetchApprenantEnrollments(user?.id ?? ''),
@@ -29,16 +28,9 @@ export default function ApprenantDashboardPage() {
     enabled: Boolean(user?.id),
   });
   const loading = enrollmentsLoading || certificatesLoading;
-  const totalEnrolled = enrollments.length;
-  const inProgressCount = enrollments.filter((e) => e.progress > 0 && e.progress < 100).length;
-  const completedCount = enrollments.filter((e) => e.progress >= 100).length;
-  const averageProgress = enrollments.length
-    ? Math.round(enrollments.reduce((sum, enrollment) => sum + Number(enrollment.progress || 0), 0) / enrollments.length)
-    : 0;
-  const totalHours = enrollments.reduce((sum, e) => {
-    const hours = parseInt(e.courses?.duration?.replace(/\D/g, '') || '0');
-    return sum + hours;
-  }, 0);
+  const { totalEnrolled, activeCount, completedCount, averageProgress, issuedCount, totalHours } = computeHomeStats(enrollments, certificates);
+  const toResume = activeEnrollments(enrollments);
+  const issued = issuedCertificates(certificates);
 
   const quickLinks = [
     { label: 'Mes formations', icon: 'ri-book-open-line', path: '/dashboard/apprenant/mes-cours', tone: 'bg-teal-50 text-teal-700' },
@@ -46,10 +38,6 @@ export default function ApprenantDashboardPage() {
     { label: 'Mes certificats', icon: 'ri-award-line', path: '/dashboard/apprenant/certificats', tone: 'bg-amber-50 text-amber-700' },
     { label: 'Catalogue', icon: 'ri-compass-line', path: '/espace-numerique', tone: 'bg-violet-50 text-violet-700' },
   ];
-
-  const handleContinue = (id: number) => {
-    success('Cours repris', 'Bonne continuation dans votre apprentissage !');
-  };
 
   return (
     <DashboardLayout>
@@ -77,9 +65,9 @@ export default function ApprenantDashboardPage() {
         ) : (
           <section className="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
             {[
-              { label: 'Formations en cours', value: String(inProgressCount), detail: `${plural(totalEnrolled, 'inscription(s)')}`, icon: 'ri-book-open-line', surface: 'bg-teal-50 text-teal-700' },
+              { label: 'Formations en cours', value: String(activeCount), detail: `${plural(totalEnrolled, 'inscription(s)')}`, icon: 'ri-book-open-line', surface: 'bg-teal-50 text-teal-700' },
               { label: 'Formations terminées', value: String(completedCount), detail: `${averageProgress}% de progression moyenne`, icon: 'ri-checkbox-circle-line', surface: 'bg-emerald-50 text-emerald-700' },
-              { label: 'Certificats obtenus', value: String(certificates.length), detail: 'disponibles au téléchargement', icon: 'ri-award-line', surface: 'bg-amber-50 text-amber-700' },
+              { label: 'Certificats obtenus', value: String(issuedCount), detail: 'disponibles au téléchargement', icon: 'ri-award-line', surface: 'bg-amber-50 text-amber-700' },
               { label: "Heures d'apprentissage", value: String(totalHours), detail: 'estimées sur vos cours', icon: 'ri-time-line', surface: 'bg-sky-50 text-sky-700' },
             ].map((stat, index) => (
               <div key={index} className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
@@ -90,7 +78,7 @@ export default function ApprenantDashboardPage() {
                     <p className="mt-2 text-sm text-gray-500">{stat.detail}</p>
                   </div>
                   <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${stat.surface}`}>
-                    <i className={`${stat.icon} text-xl`}></i>
+                    <i className={`${stat.icon} text-xl`} aria-hidden="true"></i>
                   </div>
                 </div>
               </div>
@@ -113,7 +101,7 @@ export default function ApprenantDashboardPage() {
                 className={`rounded-2xl border border-transparent px-4 py-4 transition-all hover:border-gray-200 hover:bg-white ${link.tone}`}
               >
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white">
-                  <i className={`${link.icon} text-lg`}></i>
+                  <i className={`${link.icon} text-lg`} aria-hidden="true"></i>
                 </div>
                 <p className="text-sm font-medium">{link.label}</p>
               </Link>
@@ -137,7 +125,7 @@ export default function ApprenantDashboardPage() {
               <SkeletonList count={3} />
             ) : (
               <div className="space-y-4">
-                {enrollments.filter(e => e.progress > 0 && e.progress < 100).slice(0, 3).map((enrollment) => (
+                {toResume.slice(0, 3).map((enrollment) => (
                   <div key={enrollment.id} className="p-4 border border-gray-200 rounded-lg hover:border-teal-300 transition-colors">
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
                       <div>
@@ -154,14 +142,13 @@ export default function ApprenantDashboardPage() {
                     </div>
                     <Link
                       to={`/dashboard/apprenant/cours/${enrollment.course_id}`}
-                      onClick={() => handleContinue(enrollment.course_id)}
                       className="px-4 py-2 bg-teal-600 text-white rounded-lg text-sm font-medium hover:bg-teal-700 transition-colors whitespace-nowrap text-center"
                     >
-                      Continuer
+                      {Number(enrollment.progress || 0) > 0 ? 'Continuer' : 'Commencer'}
                     </Link>
                   </div>
                 ))}
-                {enrollments.filter(e => e.progress > 0 && e.progress < 100).length === 0 && (
+                {toResume.length === 0 && (
                   <div className="text-center py-8 text-gray-500">
                     <p>Aucune formation en cours</p>
                     <Link to="/espace-numerique" className="text-teal-600 text-sm mt-2 inline-block">Explorer le catalogue</Link>
@@ -175,19 +162,19 @@ export default function ApprenantDashboardPage() {
             <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold text-gray-900">Mes certificats</h2>
-              <span className="text-sm text-gray-500">{certificates.length} certificats</span>
+              <span className="text-sm text-gray-500">{plural(issued.length, 'certificat(s)')}</span>
             </div>
 
             {loading ? (
               <SkeletonList count={3} />
             ) : (
               <div className="space-y-4">
-                {certificates.slice(0, 3).map((cert) => (
+                {issued.slice(0, 3).map((cert) => (
                   <div key={cert.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:border-yellow-300 transition-colors">
                     <div className="flex items-center space-x-4">
                       <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
                         <div className="w-6 h-6 flex items-center justify-center">
-                          <i className="ri-award-line text-xl text-yellow-600"></i>
+                          <i className="ri-award-line text-xl text-yellow-600" aria-hidden="true"></i>
                         </div>
                       </div>
                       <div>
@@ -195,12 +182,15 @@ export default function ApprenantDashboardPage() {
                         <p className="text-sm text-gray-600">C2P Academy · {cert.grade ? `Note: ${cert.grade}/20` : 'Terminé'}</p>
                       </div>
                     </div>
-                    <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors whitespace-nowrap">
+                    <Link
+                      to="/dashboard/apprenant/certificats"
+                      className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors whitespace-nowrap"
+                    >
                       Télécharger
-                    </button>
+                    </Link>
                   </div>
                 ))}
-                {certificates.length === 0 && (
+                {issued.length === 0 && (
                   <div className="text-center py-8 text-gray-500">
                     <p>Aucun certificat obtenu</p>
                     <Link to="/dashboard/apprenant/mes-cours" className="text-teal-600 text-sm mt-2 inline-block">Voir mes formations</Link>

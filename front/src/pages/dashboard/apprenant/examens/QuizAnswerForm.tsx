@@ -80,6 +80,7 @@ export function QuizAnswerForm({
                 rows={5}
                 maxLength={5000}
                 placeholder="Écrivez votre réponse..."
+                aria-label={`Réponse à la question ${index + 1}`}
                 className="w-full mt-3 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-hidden text-sm resize-none"
               />
             ) : (

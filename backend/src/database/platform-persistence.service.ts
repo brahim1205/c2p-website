@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { PrismaService } from './prisma.service.js';
 import { AuditLogService } from './audit-log.service.js';
 import type { Row } from '../data/mock-store.js';
+import { inLockOrder, retryOnWriteConflict } from './transaction-retry.js';
 import { normalizeOutboxEventInput } from '../outbox/outbox-contract.js';
 import type { OutboxEventInput } from '../outbox/outbox.types.js';
 import { deleteLearningProjection, persistLearningProjection } from './platform-learning-projection.js';
@@ -52,15 +53,18 @@ export class PlatformPersistenceService {
       return;
     }
 
-    const normalizedEntries = Object.entries(rowsByTable)
-      .map(([table, rows]) => [table, this.dedupeRows(rows)] as const)
-      .filter(([, rows]) => rows.length > 0);
+    const normalizedEntries = inLockOrder(
+      Object.entries(rowsByTable)
+        .map(([table, rows]) => [table, this.dedupeRows(rows)] as const)
+        .filter(([, rows]) => rows.length > 0),
+      (row) => this.toString(row.id),
+    );
 
     if (normalizedEntries.length === 0) {
       return;
     }
 
-    await this.prisma.$transaction(async (tx) => {
+    await retryOnWriteConflict(() => this.prisma.$transaction(async (tx) => {
       for (const [table, rows] of normalizedEntries) {
         await this.upsertAppRows(tx, table, rows);
       }
@@ -73,7 +77,7 @@ export class PlatformPersistenceService {
     }, {
       maxWait: 10_000,
       timeout: 30_000,
-    });
+    }));
 
     const changedTables = normalizedEntries.map(([table]) => table);
     if (changedTables.some((table) => FINANCIAL_PROJECTION_TABLES.has(table))) {
@@ -120,15 +124,18 @@ export class PlatformPersistenceService {
       return;
     }
 
-    const normalizedEntries = Object.entries(removalsByTable)
-      .map(([table, ids]) => [table, Array.from(new Set(ids.map(String)))] as const)
-      .filter(([, ids]) => ids.length > 0);
+    const normalizedEntries = inLockOrder(
+      Object.entries(removalsByTable)
+        .map(([table, ids]) => [table, Array.from(new Set(ids.map(String)))] as const)
+        .filter(([, ids]) => ids.length > 0),
+      (id) => id,
+    );
 
     if (normalizedEntries.length === 0) {
       return;
     }
 
-    await this.prisma.$transaction(async (tx) => {
+    await retryOnWriteConflict(() => this.prisma.$transaction(async (tx) => {
       for (const [table, ids] of normalizedEntries) {
         await tx.appRow.deleteMany({
           where: {
@@ -142,7 +149,7 @@ export class PlatformPersistenceService {
     }, {
       maxWait: 10_000,
       timeout: 30_000,
-    });
+    }));
 
     const changedTables = normalizedEntries.map(([table]) => table);
     if (changedTables.some((table) => FINANCIAL_PROJECTION_TABLES.has(table))) {

@@ -63,11 +63,11 @@ export function ExamSubmitModal({
 }: ExamSubmitModalProps) {
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div role="dialog" aria-modal="true" aria-labelledby="exam-submit-title" className="bg-white rounded-xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-lg font-bold text-gray-900">Soumettre : {exam.title}</h3>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors">
-            <i className="ri-close-line text-xl"></i>
+          <h3 id="exam-submit-title" className="text-lg font-bold text-gray-900">Soumettre : {exam.title}</h3>
+          <button type="button" onClick={onClose} aria-label="Fermer" className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors">
+            <i className="ri-close-line text-xl" aria-hidden="true"></i>
           </button>
         </div>
         {deadline ? <QuizCountdown deadline={deadline} onTimeUp={onTimeUp} /> : null}
@@ -95,7 +95,7 @@ export function ExamSubmitModal({
                   className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 hover:border-teal-300 hover:text-teal-700"
                 >
                   <span className="min-w-0 flex items-center gap-2">
-                    <i className="ri-attachment-2"></i>
+                    <i className="ri-attachment-2" aria-hidden="true"></i>
                     <span className="truncate">{attachment.name}</span>
                   </span>
                   <span className="shrink-0 text-xs text-gray-500">{formatFileSize(attachment.size)}</span>
@@ -181,8 +181,9 @@ function AssignmentAnswerForm({
   return (
     <div className="mb-4 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">Votre réponse</label>
+        <label htmlFor="exam-answer-text" className="block text-sm font-medium text-gray-700 mb-2">Votre réponse</label>
         <textarea
+          id="exam-answer-text"
           value={answerText}
           onChange={(event) => onAnswerTextChange(event.target.value)}
           placeholder="Expliquez votre démarche, ajoutez un commentaire ou collez votre réponse..."
@@ -193,7 +194,7 @@ function AssignmentAnswerForm({
         <p className="text-xs text-gray-500 mt-1">{answerText.length}/5000 caractères</p>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">Fichier à déposer</label>
+        <p className="block text-sm font-medium text-gray-700 mb-2">Fichier à déposer</p>
         <button
           type="button"
           onClick={() => answerFileInputRef.current?.click()}

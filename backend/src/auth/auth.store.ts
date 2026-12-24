@@ -133,6 +133,8 @@ const users: StoredUser[] = [
     avatar: avatar('learn-ibrahim'),
     bio: 'Apprenant en marketing et front-end.',
     location: 'Dakar, Senegal',
+    publicTitle: 'Apprenant en marketing digital et developpement web',
+    skills: ['Marketing digital', 'React'],
     is2FAEnabled: false,
     backupCodes: [],
     passwordHistory: [DEFAULT_TEST_PASSWORD_HASH],

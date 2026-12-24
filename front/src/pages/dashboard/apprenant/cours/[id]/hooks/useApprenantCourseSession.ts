@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/useToast';
@@ -22,12 +21,12 @@ import {
   getInitialVideoTime,
   getLessonCompletionReward,
   getLessonNotes,
+  pickActiveLesson,
 } from './courseSessionHelpers';
 import { useCourseNotesControls } from './useCourseNotesControls';
 import { useCourseSessionTimer } from './useCourseSessionTimer';
 
 export function useApprenantCourseSession(courseIdParam?: string) {
-  const [searchParams] = useSearchParams();
   const { success, info } = useToast();
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -81,7 +80,10 @@ export function useApprenantCourseSession(courseIdParam?: string) {
       return updateApprenantCourseActivity(user.id, course.id, input);
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: apprenantQueryKey });
+      // Learning time only feeds the lists and the progression page: refetching the course itself
+      // would rebuild the player state for nothing.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.apprenant.enrollments(user?.id) });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.apprenant.progression(user?.id) });
     },
   });
 
@@ -97,7 +99,6 @@ export function useApprenantCourseSession(courseIdParam?: string) {
   });
 
   const courseId = course?.id ?? null;
-  const resumeRequested = searchParams.get('resume') === '1';
 
   const {
     handleCloseNotes,
@@ -117,9 +118,10 @@ export function useApprenantCourseSession(courseIdParam?: string) {
     success,
   });
 
+  const { mutate: mutateActivity } = activityMutation;
   const syncLearningActivity = useCallback((learningTimeSecondsDelta: number, onError: (error: unknown) => void) => {
-    activityMutation.mutate({ learningTimeSecondsDelta }, { onError });
-  }, [activityMutation]);
+    mutateActivity({ learningTimeSecondsDelta }, { onError });
+  }, [mutateActivity]);
 
   const { sessionTimer, showSessionTimer } = useCourseSessionTimer({
     enabled: Boolean(courseId && user?.id),
@@ -145,11 +147,10 @@ export function useApprenantCourseSession(courseIdParam?: string) {
     setBookmarkedLessons(getBookmarkedLessonIds(course));
     setNotes(getLessonNotes(course));
 
-    const resumeLesson = findResumeLesson(course, defaultCompleted);
-    if (resumeLesson) {
-      setActiveLesson(resumeLesson);
-    }
-  }, [course, resumeRequested, setNotes]);
+    // A refetch (after a completion, a quiz...) must not move the learner away from the lesson
+    // they are on: only pick the resume lesson when nothing is open yet.
+    setActiveLesson((current) => pickActiveLesson(course, current, defaultCompleted));
+  }, [course, setNotes]);
 
   const handleCompleteLesson = (lessonId: EntityId) => {
     if (!course) return;

@@ -57,3 +57,12 @@ export function getCourseProgress(course: Course | null, completedLessons: Set<E
   if (!course || course.totalLessons <= 0) return 0;
   return Math.round((completedLessons.size / course.totalLessons) * 100);
 }
+
+/** Keeps the open lesson (refreshed from the new course data) or falls back to the resume lesson. */
+export function pickActiveLesson(course: Course, current: Lesson | null, completedLessons: Set<EntityId>) {
+  if (current) {
+    const refreshed = getCourseLessons(course).find((lesson) => String(lesson.id) === String(current.id));
+    if (refreshed) return refreshed;
+  }
+  return findResumeLesson(course, completedLessons);
+}

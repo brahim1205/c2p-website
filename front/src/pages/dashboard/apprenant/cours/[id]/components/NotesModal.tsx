@@ -20,27 +20,30 @@ export default function NotesModal({ isOpen, lesson, initialNote, onClose, onSav
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-      <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6">
+      <div role="dialog" aria-modal="true" aria-labelledby="lesson-notes-title" className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
-              <i className="ri-sticky-note-line text-amber-600 text-lg"></i>
+              <i className="ri-sticky-note-line text-amber-600 text-lg" aria-hidden="true"></i>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900">Mes notes</h3>
+              <h3 id="lesson-notes-title" className="text-lg font-semibold text-gray-900">Mes notes</h3>
               <p className="text-xs text-gray-500 truncate max-w-[280px]">{lesson.title}</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Fermer les notes"
             className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
           >
-            <i className="ri-close-line text-gray-500"></i>
+            <i className="ri-close-line text-gray-500" aria-hidden="true"></i>
           </button>
         </div>
         <textarea
           value={note}
           onChange={(e) => setNote(e.target.value)}
+          aria-label={`Notes sur ${lesson.title}`}
           placeholder="Écrivez vos annotations personnelles sur cette leçon..."
           maxLength={1000}
           className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500 text-sm resize-none bg-white"
