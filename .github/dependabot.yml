@@ -25,6 +25,9 @@ updates:
       # @types/node follows the Node runtime used by CI and the Docker images (Node 24).
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # La CLI Nest (nest start --watch) n'accepte pas TypeScript 7 (plus d'API JS de compilation).
+      - dependency-name: "typescript"
+        versions: [">= 6.1.0"]
 
   - package-ecosystem: "npm"
     directory: "/front"

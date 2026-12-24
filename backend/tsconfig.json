@@ -12,7 +12,6 @@
     "forceConsistentCasingInFileNames": true,
     "outDir": "dist",
     "rootDir": "src",
-    "baseUrl": ".",
     "incremental": true,
     "resolveJsonModule": true,
     "types": ["node"]
