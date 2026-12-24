@@ -40,7 +40,7 @@ export default function FormateurCreateVirtualClassPage() {
         />
         <SubscriptionRequiredBanner gate={session.subscriptionGate} />
 
-        <section className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xs">
           <header className="border-b border-gray-100 px-6 py-6">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-600">Live formateur</p>
             <h1 className="mt-1 text-2xl font-bold text-gray-900">Programmer une classe virtuelle</h1>

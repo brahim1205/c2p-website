@@ -50,7 +50,7 @@ export default function AdminProviderPaymentSignalsPanel<TProviderTransaction ex
 }: AdminProviderPaymentSignalsPanelProps<TProviderTransaction, TPaymentIntent>) {
   return (
     <section className="mb-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
-      <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+      <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h2 className="text-lg font-bold text-gray-900">Provider transactions</h2>
@@ -94,7 +94,7 @@ export default function AdminProviderPaymentSignalsPanel<TProviderTransaction ex
         </div>
       </div>
 
-      <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+      <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h2 className="text-lg font-bold text-gray-900">Payment intents</h2>

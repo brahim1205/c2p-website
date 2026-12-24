@@ -6,8 +6,8 @@ export function ChatMessageList({ currentUserId, session }: { currentUserId?: st
   return (
     <div className="flex min-h-full w-full min-w-0 flex-col gap-4 overflow-x-hidden">
       {session.visibleMessages.length === 0 && (
-        <div className="flex min-h-[22rem] items-center justify-center py-8 text-center">
-          <div className="max-w-md rounded-3xl border border-slate-200 bg-white px-8 py-10 shadow-sm">
+        <div className="flex min-h-88 items-center justify-center py-8 text-center">
+          <div className="max-w-md rounded-3xl border border-slate-200 bg-white px-8 py-10 shadow-xs">
             <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-teal-50">
               <i className="ri-message-3-line text-3xl text-teal-600"></i>
             </div>
@@ -27,7 +27,7 @@ export function ChatMessageList({ currentUserId, session }: { currentUserId?: st
             <div className={`max-w-[min(34rem,calc(100%-1rem))] min-w-0 ${isMe ? 'order-2' : 'order-1'}`}>
               {!isMe && message.senderName && <p className="text-xs text-gray-500 mb-1 ml-1">{message.senderName}</p>}
               <div className={`min-w-0 overflow-hidden rounded-2xl px-4 py-3 ${isMe ? 'bg-[#5fa6f3] text-white' : 'bg-gray-100 text-gray-900'}`}>
-                {message.content && <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{message.content}</p>}
+                {message.content && <p className="whitespace-pre-wrap wrap-break-word text-sm leading-relaxed">{message.content}</p>}
                 {message.attachments && message.attachments.length > 0 ? (
                   <div className="mt-2 max-w-full space-y-2">
                     {message.attachments.map((attachment, index) => (
@@ -96,7 +96,7 @@ function AttachmentPreview({
           )}
           <p className={`text-xs ${isMe ? 'text-white/70' : 'text-gray-500'}`}>{attachment.size}</p>
         </div>
-        <button type="button" aria-label={`Télécharger ${attachment.name}`} onClick={onDownload} className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-white/10">
+        <button type="button" aria-label={`Télécharger ${attachment.name}`} onClick={onDownload} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-white/10">
           <div className="flex h-4 w-4 items-center justify-center">
             <i className={`ri-download-line ${isMe ? 'text-white' : 'text-gray-600'} text-sm`}></i>
           </div>

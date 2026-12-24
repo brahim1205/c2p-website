@@ -48,11 +48,11 @@ export function EspaceNumeriqueHero({ branchCopy, searchQuery, onSearchChange }:
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 rounded-[28px] bg-[#f6f4ff] lg:grid-cols-[0.95fr_1.05fr]">
           <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#6f63d8] shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#6f63d8] shadow-xs">
               <i className="ri-sparkling-2-line" />
               {branchCopy.eyebrow}
             </span>
-            <h1 className="mt-6 text-4xl font-black leading-tight tracking-tight text-[#10183f] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-4xl font-black leading-tight tracking-tight text-[#10183f] sm:text-5xl lg:text-6xl sm:leading-none">
               {branchCopy.title}
             </h1>
             <p className="mt-5 max-w-lg text-base leading-8 text-[#68718b]">{branchCopy.description}</p>
@@ -64,7 +64,7 @@ export function EspaceNumeriqueHero({ branchCopy, searchQuery, onSearchChange }:
                 placeholder="Rechercher un cours..."
                 value={searchQuery}
                 onChange={(event) => onSearchChange(event.target.value)}
-                className="min-w-0 flex-1 border-0 bg-transparent text-sm font-semibold text-[#10183f] outline-none placeholder:text-[#9aa2b8]"
+                className="min-w-0 flex-1 border-0 bg-transparent text-sm font-semibold text-[#10183f] outline-hidden placeholder:text-[#9aa2b8]"
               />
             </div>
           </div>
@@ -75,7 +75,7 @@ export function EspaceNumeriqueHero({ branchCopy, searchQuery, onSearchChange }:
               alt="Espace numérique C2P"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/35 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-r from-white/85 via-white/35 to-transparent" />
             <div className="absolute left-6 top-6 rounded-3xl bg-white/95 p-4 shadow-[0_20px_45px_rgba(16,24,63,0.12)]">
               <p className="text-3xl font-black text-[#6f63d8]">100k+</p>
               <p className="text-xs font-bold text-[#68718b]">apprenants accompagnés</p>
@@ -143,7 +143,7 @@ export function EspaceNumeriqueFilters({
             aria-label="Filtrer les formations par branche"
             value={branchFilter}
             onChange={(event) => onBranchFilterChange(event.target.value as 'all' | CourseBranch)}
-            className="rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-semibold text-[#10183f] outline-none focus:border-[#6f63d8]"
+            className="rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-semibold text-[#10183f] outline-hidden focus:border-[#6f63d8]"
           >
             <option value="all">Tous les parcours</option>
             <option value="form_actions">Formation continue</option>
@@ -153,7 +153,7 @@ export function EspaceNumeriqueFilters({
             aria-label="Filtrer les formations par format"
             value={deliveryFilter}
             onChange={(event) => onDeliveryFilterChange(event.target.value as DeliveryFilter)}
-            className="rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-semibold text-[#10183f] outline-none focus:border-[#6f63d8]"
+            className="rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-semibold text-[#10183f] outline-hidden focus:border-[#6f63d8]"
           >
             <option value="all">Tous formats</option>
             <option value="online">En ligne</option>
@@ -266,9 +266,9 @@ function EspaceNumeriqueSkeletonGrid() {
         <div key={index} className="animate-pulse overflow-hidden rounded-2xl border border-[#edf0f7] bg-white">
           <div className="h-40 bg-[#eef0f7]"></div>
           <div className="space-y-3 p-4">
-            <div className="h-4 w-2/3 rounded bg-[#eef0f7]"></div>
-            <div className="h-3 w-1/2 rounded bg-[#eef0f7]"></div>
-            <div className="h-3 w-1/3 rounded bg-[#eef0f7]"></div>
+            <div className="h-4 w-2/3 rounded-sm bg-[#eef0f7]"></div>
+            <div className="h-3 w-1/2 rounded-sm bg-[#eef0f7]"></div>
+            <div className="h-3 w-1/3 rounded-sm bg-[#eef0f7]"></div>
           </div>
         </div>
       ))}
@@ -278,7 +278,7 @@ function EspaceNumeriqueSkeletonGrid() {
 
 function EspaceNumeriqueEmptyState({ onResetFilters }: { onResetFilters: () => void }) {
   return (
-    <div className="rounded-[24px] border border-[#edf0f7] bg-white p-10 text-center shadow-sm">
+    <div className="rounded-[24px] border border-[#edf0f7] bg-white p-10 text-center shadow-xs">
       <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#f3efff] text-[#6f63d8]">
         <i className="ri-book-open-line text-2xl"></i>
       </div>

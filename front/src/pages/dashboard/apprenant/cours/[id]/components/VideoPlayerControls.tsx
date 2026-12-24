@@ -14,7 +14,7 @@ interface VideoPlayerControlsProps {
 export default function VideoPlayerControls({ session, chapters, isCompleted, onComplete }: VideoPlayerControlsProps) {
   return (
     <div
-      className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-2 pt-6 transition-opacity duration-300 md:px-4 md:pb-3 md:pt-8 ${
+      className={`absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/70 to-transparent px-2 pb-2 pt-6 transition-opacity duration-300 md:px-4 md:pb-3 md:pt-8 ${
         session.showControls ? 'opacity-100' : 'opacity-0'
       }`}
     >
@@ -125,7 +125,7 @@ function ChapterMarkers({
             title={chapter.label}
           >
             <div className="h-3 w-1 rounded-full bg-white/60 transition-colors group-hover/marker:bg-teal-400"></div>
-            <div className="pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-black/80 px-2 py-1 text-[10px] text-white opacity-0 transition-opacity group-hover/marker:opacity-100">
+            <div className="pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded-sm bg-black/80 px-2 py-1 text-[10px] text-white opacity-0 transition-opacity group-hover/marker:opacity-100">
               {chapter.label}
             </div>
           </button>
@@ -161,7 +161,7 @@ function SpeedControl({ session }: { session: VideoPlayerSession }) {
         {session.playbackSpeed}x
       </button>
       {session.showSpeedMenu ? (
-        <div className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 overflow-hidden rounded-lg border border-white/10 bg-black/90 shadow-xl backdrop-blur-sm">
+        <div className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 overflow-hidden rounded-lg border border-white/10 bg-black/90 shadow-xl backdrop-blur-xs">
           {VIDEO_SPEED_OPTIONS.map((speed) => (
             <button
               key={speed}

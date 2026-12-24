@@ -42,7 +42,7 @@ export const DEFAULT_CLASS_FORM = {
 };
 
 export function getFieldClass(hasError?: boolean) {
-  return `w-full px-3 py-2 border rounded-lg focus:outline-none text-sm ${
+  return `w-full px-3 py-2 border rounded-lg focus:outline-hidden text-sm ${
     hasError ? 'border-red-300 focus:border-red-500' : 'border-gray-300 focus:border-teal-500'
   }`;
 }

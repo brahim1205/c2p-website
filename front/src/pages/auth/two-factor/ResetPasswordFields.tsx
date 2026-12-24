@@ -69,7 +69,7 @@ function ResetPasswordInput({
           type={visible ? 'text' : 'password'}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="w-full rounded-lg border-2 border-gray-300 px-4 py-3 pr-12 transition-colors focus:border-teal-500 focus:outline-none"
+          className="w-full rounded-lg border-2 border-gray-300 px-4 py-3 pr-12 transition-colors focus:border-teal-500 focus:outline-hidden"
           placeholder={placeholder}
         />
         <button

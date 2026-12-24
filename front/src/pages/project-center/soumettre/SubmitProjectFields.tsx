@@ -44,7 +44,7 @@ export function StepNavigation({
         <button
           type="submit"
           disabled={isSubmitting || !subscriptionAllowed}
-          className="w-full rounded-lg bg-gradient-to-r from-teal-500 to-blue-600 px-6 py-3 font-semibold leading-tight text-white transition-colors hover:from-teal-600 hover:to-blue-700 disabled:opacity-60 sm:w-auto sm:px-8"
+          className="w-full rounded-lg bg-linear-to-r from-teal-500 to-blue-600 px-6 py-3 font-semibold leading-tight text-white transition-colors hover:from-teal-600 hover:to-blue-700 disabled:opacity-60 sm:w-auto sm:px-8"
         >
           <i className="ri-send-plane-line mr-2"></i>
           {isSubmitting ? 'Soumission...' : 'Soumettre mon projet'}
@@ -82,7 +82,7 @@ export function TextInputField({
         min={min}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500"
+        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500"
         placeholder={placeholder}
       />
     </div>
@@ -117,7 +117,7 @@ export function TextAreaField({
         maxLength={maxLength}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500 resize-none"
+        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500 resize-none"
         placeholder={placeholder}
       ></textarea>
       <p className="text-xs text-gray-500 mt-1">Maximum {maxLength} caractères</p>

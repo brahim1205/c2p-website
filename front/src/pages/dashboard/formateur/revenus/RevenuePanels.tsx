@@ -154,18 +154,18 @@ export function AccountFormPanel({
     <section className="rounded-xl border border-gray-200 bg-white p-6">
       <h2 className="mb-4 text-lg font-semibold text-gray-900">Ajouter un compte</h2>
       <div className="space-y-4">
-        <select value={accountForm.method} onChange={(event) => onFormChange({ method: event.target.value as SupportedPayoutMethod })} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none">
+        <select value={accountForm.method} onChange={(event) => onFormChange({ method: event.target.value as SupportedPayoutMethod })} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden">
           {Object.entries(methodLabels).map(([value, label]) => (
             <option key={value} value={value}>
               {label}
             </option>
           ))}
         </select>
-        <input value={accountForm.account_name} onChange={(event) => onFormChange({ account_name: event.target.value })} placeholder="Nom du bénéficiaire" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none" />
-        <input value={accountForm.account_identifier} onChange={(event) => onFormChange({ account_identifier: event.target.value })} placeholder="IBAN, numéro ou identifiant" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none" />
-        <input value={accountForm.label} onChange={(event) => onFormChange({ label: event.target.value })} placeholder="Libellé interne" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none" />
+        <input value={accountForm.account_name} onChange={(event) => onFormChange({ account_name: event.target.value })} placeholder="Nom du bénéficiaire" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden" />
+        <input value={accountForm.account_identifier} onChange={(event) => onFormChange({ account_identifier: event.target.value })} placeholder="IBAN, numéro ou identifiant" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden" />
+        <input value={accountForm.label} onChange={(event) => onFormChange({ label: event.target.value })} placeholder="Libellé interne" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden" />
         <label className="flex items-center gap-3 rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-700">
-          <input type="checkbox" checked={accountForm.is_default} onChange={(event) => onFormChange({ is_default: event.target.checked })} className="rounded border-gray-300 text-teal-600 focus:ring-teal-500" />
+          <input type="checkbox" checked={accountForm.is_default} onChange={(event) => onFormChange({ is_default: event.target.checked })} className="rounded-sm border-gray-300 text-teal-600 focus:ring-teal-500" />
           Compte principal
         </label>
         <button onClick={onCreateAccount} disabled={savingAccount} className="w-full rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50">
@@ -201,7 +201,7 @@ export function PayoutRequestFormPanel({
     <section className="rounded-xl border border-gray-200 bg-white p-6">
       <h2 className="mb-4 text-lg font-semibold text-gray-900">Demander un retrait</h2>
       <div className="space-y-4">
-        <select value={selectedAccountId} onChange={(event) => onSelectedAccountChange(event.target.value)} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none">
+        <select value={selectedAccountId} onChange={(event) => onSelectedAccountChange(event.target.value)} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden">
           <option value="">Sélectionner un compte</option>
           {accounts.map((account) => (
             <option key={account.id} value={account.id}>
@@ -209,8 +209,8 @@ export function PayoutRequestFormPanel({
             </option>
           ))}
         </select>
-        <input type="number" min={1000} value={payoutAmount} onChange={(event) => onAmountChange(event.target.value)} placeholder="Montant à retirer (FCFA)" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none" />
-        <textarea value={payoutNote} onChange={(event) => onNoteChange(event.target.value)} rows={3} placeholder="Note interne ou contexte du retrait" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none" />
+        <input type="number" min={1000} value={payoutAmount} onChange={(event) => onAmountChange(event.target.value)} placeholder="Montant à retirer (FCFA)" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden" />
+        <textarea value={payoutNote} onChange={(event) => onNoteChange(event.target.value)} rows={3} placeholder="Note interne ou contexte du retrait" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden" />
         <button onClick={onRequestPayout} disabled={requestingPayout || !accounts.length} className="w-full rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-50">
           {requestingPayout ? 'Envoi...' : 'Envoyer la demande'}
         </button>

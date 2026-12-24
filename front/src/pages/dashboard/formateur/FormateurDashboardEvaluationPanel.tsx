@@ -20,7 +20,7 @@ export function EvaluationsPanel({
   pendingCorrectionsCount: number;
 }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Quiz & évaluations</h2>

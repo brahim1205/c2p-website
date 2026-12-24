@@ -99,7 +99,7 @@ export default function ProfileHeader({
               onChange={(event) => onSkillInputChange(event.target.value)}
               onKeyDown={(event) => event.key === 'Enter' && onAddSkill()}
               placeholder="Ajouter..."
-              className="px-3 py-1 border border-gray-300 rounded-full text-xs w-28 outline-none focus:border-teal-500"
+              className="px-3 py-1 border border-gray-300 rounded-full text-xs w-28 outline-hidden focus:border-teal-500"
             />
             <button onClick={onAddSkill} className="w-6 h-6 flex items-center justify-center bg-teal-500 text-white rounded-full hover:bg-teal-600 cursor-pointer">
               <i className="ri-add-line text-xs"></i>
@@ -130,7 +130,7 @@ export default function ProfileHeader({
               onChange={(event) => onLangInputChange(event.target.value)}
               onKeyDown={(event) => event.key === 'Enter' && onAddLanguage()}
               placeholder="Ajouter..."
-              className="px-2 py-0.5 border border-gray-300 rounded-full text-xs w-24 outline-none focus:border-teal-500"
+              className="px-2 py-0.5 border border-gray-300 rounded-full text-xs w-24 outline-hidden focus:border-teal-500"
             />
             <button onClick={onAddLanguage} className="w-5 h-5 flex items-center justify-center bg-blue-500 text-white rounded-full hover:bg-blue-600 cursor-pointer">
               <i className="ri-add-line text-[10px]"></i>

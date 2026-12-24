@@ -56,9 +56,9 @@ export function PrestataireDemandStatsCards({ stats }: { stats: ReturnType<typeo
         { label: 'Terminées', value: stats.completed, icon: 'ri-checkbox-circle-line', color: 'bg-green-500' },
         { label: 'Refusées', value: stats.declined, icon: 'ri-close-circle-line', color: 'bg-red-500' },
       ].map((stat) => (
-        <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+        <div key={stat.label} className="bg-white rounded-xl shadow-xs border border-gray-200 p-4">
           <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
+            <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center shrink-0`}>
               <div className="w-5 h-5 flex items-center justify-center">
                 <i className={`${stat.icon} text-white text-sm`}></i>
               </div>
@@ -211,7 +211,7 @@ export function PrestataireRequestsList(props: {
               <tr key={request.id} className="hover:bg-gray-50 transition-colors">
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 bg-[#5fa6f3]/10 rounded-full flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 bg-[#5fa6f3]/10 rounded-full flex items-center justify-center shrink-0">
                       <span className="text-[#5fa6f3] font-medium text-sm">{request.client_name.substring(0, 2).toUpperCase()}</span>
                     </div>
                     <div>

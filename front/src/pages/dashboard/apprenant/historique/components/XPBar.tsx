@@ -65,7 +65,7 @@ export default function XPBar() {
       </div>
       <div className="w-full bg-gray-200 rounded-full h-2.5">
         <div
-          className="bg-gradient-to-r from-amber-400 to-orange-500 h-2.5 rounded-full transition-all duration-500"
+          className="bg-linear-to-r from-amber-400 to-orange-500 h-2.5 rounded-full transition-all duration-500"
           style={{ width: `${Math.min(progressInLevel, 100)}%` }}
         ></div>
       </div>

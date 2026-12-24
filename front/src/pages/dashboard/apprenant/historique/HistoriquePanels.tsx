@@ -209,7 +209,7 @@ function CourseHistoryRow({ entry }: { entry: LearningHistoryEntry }) {
   return (
     <div className="p-5 transition-colors hover:bg-gray-50">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <img src={entry.thumbnail} alt={entry.title} className="h-20 w-full flex-shrink-0 rounded-lg object-cover sm:w-32" />
+        <img src={entry.thumbnail} alt={entry.title} className="h-20 w-full shrink-0 rounded-lg object-cover sm:w-32" />
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex items-center gap-2">
             <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">{entry.category}</span>
@@ -243,7 +243,7 @@ function CourseHistoryRow({ entry }: { entry: LearningHistoryEntry }) {
         </div>
         <Link
           to={`/dashboard/apprenant/cours/${entry.courseId}`}
-          className={`flex-shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+          className={`shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
             completed ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-teal-600 text-white hover:bg-teal-700'
           }`}
         >

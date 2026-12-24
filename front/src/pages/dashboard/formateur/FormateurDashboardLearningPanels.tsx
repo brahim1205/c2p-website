@@ -18,7 +18,7 @@ import {
 import { plural } from '@/lib/formatters';
 export function PublicationPipelinePanel({ loading, courses }: { loading: boolean; courses: CourseInsight[] }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Pipeline de publication</h2>
@@ -113,7 +113,7 @@ export function StudentFollowUpPanel({
   const displayedStudents = (atRiskEnrollments.length > 0 ? atRiskEnrollments : watchEnrollments).slice(0, 5);
 
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Apprenants à relancer</h2>
@@ -199,7 +199,7 @@ export function ProgramContentPanel({
   inactiveCourseCount: number;
 }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Programme & contenus</h2>

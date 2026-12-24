@@ -15,7 +15,7 @@ export default function WavePaymentQr({ compact = false }: WavePaymentQrProps) {
         <img
           src="/images/wave-payment-qr.svg"
           alt="QR code de paiement Wave C2P"
-          className={`${compact ? 'h-32 w-32' : 'h-44 w-44'} rounded-xl bg-white p-2 shadow-sm`}
+          className={`${compact ? 'h-32 w-32' : 'h-44 w-44'} rounded-xl bg-white p-2 shadow-xs`}
         />
       </div>
       <a

@@ -49,7 +49,7 @@ export function ClientReservationsHeader({ statusFilter, onStatusFilterChange }:
     <>
       <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Client', path: '/dashboard/client' }, { label: 'Mes réservations' }]} />
 
-      <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+      <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
         <div className="min-w-0">
           <p className="text-sm font-medium text-teal-600">Suivi client</p>
           <h1 className="mt-1 text-2xl font-bold text-gray-900 md:text-3xl">Mes réservations</h1>
@@ -59,7 +59,7 @@ export function ClientReservationsHeader({ statusFilter, onStatusFilterChange }:
         </div>
       </section>
 
-      <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+      <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
         <div className="mb-4">
           <h2 className="text-lg font-bold text-gray-900">Filtres de suivi</h2>
           <p className="text-sm text-gray-500">Choisissez un statut pour réduire la liste sans perdre la lecture globale.</p>
@@ -192,7 +192,7 @@ export function ProblemReportModal({
               value={reportForm.reason}
               onChange={(event) => setReportForm((current) => ({ ...current, reason: event.target.value }))}
               placeholder="Retard, qualité, comportement..."
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </label>
           <label className="block space-y-2 text-sm text-gray-600">
@@ -200,7 +200,7 @@ export function ProblemReportModal({
             <select
               value={reportForm.priority}
               onChange={(event) => setReportForm((current) => ({ ...current, priority: event.target.value as ReportForm['priority'] }))}
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             >
               <option value="low">Basse</option>
               <option value="medium">Moyenne</option>
@@ -214,7 +214,7 @@ export function ProblemReportModal({
               value={reportForm.description}
               onChange={(event) => setReportForm((current) => ({ ...current, description: event.target.value }))}
               placeholder="Expliquez précisément le problème rencontré..."
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </label>
         </div>

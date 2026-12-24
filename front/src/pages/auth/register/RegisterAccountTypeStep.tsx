@@ -28,7 +28,7 @@ export default function RegisterAccountTypeStep({
   onSelectUserType,
 }: RegisterAccountTypeStepProps) {
   return (
-    <section className="rounded-[18px] border border-[#eadfce] bg-[#fbf7f1]/45 p-3 shadow-sm backdrop-blur sm:rounded-[22px] sm:p-4">
+    <section className="rounded-[18px] border border-[#eadfce] bg-[#fbf7f1]/45 p-3 shadow-xs backdrop-blur-sm sm:rounded-[22px] sm:p-4">
       <div className="mb-3 text-center">
         <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#d5b46f]">Votre acces</p>
         <h2 className="text-lg font-semibold text-[#172033] sm:text-xl">Choisissez votre type de compte</h2>
@@ -49,9 +49,9 @@ export default function RegisterAccountTypeStep({
             aria-pressed={userType === type.id}
             onClick={() => onSelectUserType(type.id)}
             disabled={isLoading}
-            className={`group rounded-[16px] border p-3 text-left transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d5b46f] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:p-3.5 ${
+            className={`group rounded-[16px] border p-3 text-left transition-all hover:-translate-y-0.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#d5b46f] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:p-3.5 ${
               userType === type.id
-                ? 'border-[#d5b46f] bg-[#d5b46f]/[0.12] shadow-[0_22px_60px_rgba(213,180,111,0.14)]'
+                ? 'border-[#d5b46f] bg-[#d5b46f]/12 shadow-[0_22px_60px_rgba(213,180,111,0.14)]'
                 : 'border-[#eadfce] bg-[#fbf7f1] hover:border-[#d5b46f]/45'
             }`}
           >

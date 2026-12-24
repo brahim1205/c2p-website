@@ -83,7 +83,7 @@ export default function ApprenantCertificatsPage() {
             {issued.length ? (
               <div className="grid gap-4 lg:grid-cols-2">
                 {issued.map((certificate) => (
-                  <article key={String(certificate.id)} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                  <article key={String(certificate.id)} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs">
                     <div className="flex items-start gap-4">
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
                         <i className="ri-award-fill text-2xl" aria-hidden="true" />
@@ -133,7 +133,7 @@ export default function ApprenantCertificatsPage() {
             <h2 className="mb-4 text-lg font-bold text-gray-900">En cours <span className="text-gray-400">({inProgress.length})</span></h2>
             <div className="grid gap-4 lg:grid-cols-2">
               {inProgress.map((certificate) => (
-                <article key={String(certificate.id)} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <article key={String(certificate.id)} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs">
                   <div className="mb-4 flex items-start justify-between gap-3">
                     <p className="font-semibold text-gray-900">{certificate.course_name || certificate.title}</p>
                     <span className="shrink-0 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">En cours</span>

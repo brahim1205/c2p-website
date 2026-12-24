@@ -54,7 +54,7 @@ export default function BadgeShowcase() {
         </div>
         <div className="w-32 bg-gray-200 rounded-full h-2">
           <div
-            className="bg-gradient-to-r from-amber-400 to-orange-500 h-2 rounded-full transition-all duration-700"
+            className="bg-linear-to-r from-amber-400 to-orange-500 h-2 rounded-full transition-all duration-700"
             style={{ width: `${(unlockedBadges.length / totalBadges) * 100}%` }}
           ></div>
         </div>
@@ -69,10 +69,10 @@ export default function BadgeShowcase() {
             return (
               <div
                 key={badge.id}
-                className={`relative flex items-start gap-3 p-3 rounded-xl border ${config.border} ${config.bg} ${config.glow} shadow-sm hover:shadow-md transition-all animate-fadeInUp`}
+                className={`relative flex items-start gap-3 p-3 rounded-xl border ${config.border} ${config.bg} ${config.glow} shadow-xs hover:shadow-md transition-all animate-fade-in-up`}
                 style={{ animationDelay: `${idx * 80}ms`, animationFillMode: 'both' }}
               >
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 bg-${badge.color}-100`}>
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-${badge.color}-100`}>
                   <i className={`${badge.icon} text-${badge.color}-600 text-lg`}></i>
                 </div>
                 <div className="flex-1 min-w-0">
@@ -116,7 +116,7 @@ export default function BadgeShowcase() {
                   key={badge.id}
                   className="flex items-start gap-3 p-3 rounded-xl border border-gray-200 bg-gray-50"
                 >
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 bg-gray-100">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-gray-100">
                     <i className={`${badge.icon} text-gray-400 text-lg`}></i>
                   </div>
                   <div className="flex-1 min-w-0">

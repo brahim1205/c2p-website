@@ -8,7 +8,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
   primary: 'c2p-btn-primary',
   accent: 'c2p-btn-accent',
   secondary: 'c2p-btn-secondary',
-  danger: 'c2p-btn-primary !bg-c2p-danger hover:!bg-[#a83434]',
+  danger: 'c2p-btn-primary bg-c2p-danger! hover:bg-[#a83434]!',
   ghost: 'inline-flex items-center justify-center rounded-full font-semibold text-c2p-muted transition-colors hover:bg-c2p-surface-muted hover:text-c2p-text disabled:cursor-not-allowed disabled:opacity-50',
 };
 

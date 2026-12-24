@@ -55,7 +55,7 @@ function BasicInfoStep({ formData, setFormData }: FormStepProps) {
           required
           value={formData.projectName}
           onChange={(event) => setFormData({ ...formData, projectName: event.target.value })}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500"
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500"
           placeholder="Ex: AgriConnect"
         />
       </div>
@@ -67,7 +67,7 @@ function BasicInfoStep({ formData, setFormData }: FormStepProps) {
             required
             value={formData.category}
             onChange={(event) => setFormData({ ...formData, category: event.target.value })}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500"
           >
             <option value="">Sélectionnez une catégorie</option>
             {PROJECT_CATEGORIES.map((category) => (
@@ -82,7 +82,7 @@ function BasicInfoStep({ formData, setFormData }: FormStepProps) {
             required
             value={formData.stage}
             onChange={(event) => setFormData({ ...formData, stage: event.target.value })}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500"
           >
             <option value="">Sélectionnez un stade</option>
             <option value="idee">Idée</option>
@@ -101,7 +101,7 @@ function BasicInfoStep({ formData, setFormData }: FormStepProps) {
           required
           value={formData.location}
           onChange={(event) => setFormData({ ...formData, location: event.target.value })}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500"
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500"
           placeholder="Ex: Dakar, Sénégal"
         />
       </div>
@@ -217,7 +217,7 @@ function TeamStep({ formData, setFormData }: FormStepProps) {
             required
             value={formData.teamSize}
             onChange={(event) => setFormData({ ...formData, teamSize: event.target.value })}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500"
           >
             <option value="">Sélectionnez</option>
             <option value="1">1 personne (solo)</option>
@@ -241,7 +241,7 @@ function TeamStep({ formData, setFormData }: FormStepProps) {
 
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
         <div className="flex items-start space-x-3">
-          <i className="ri-information-line text-blue-600 text-xl flex-shrink-0 mt-0.5"></i>
+          <i className="ri-information-line text-blue-600 text-xl shrink-0 mt-0.5"></i>
           <p className="text-sm text-blue-800">
             Si vous avez une équipe, vous pourrez ajouter les autres membres après la soumission initiale.
           </p>

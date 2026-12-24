@@ -125,7 +125,7 @@ export default function PartenairePublicProfileView({
                   onChange={(event) => onFormDataChange({ ...formData, bio: event.target.value })}
                   rows={4}
                   maxLength={500}
-                  className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+                  className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 text-sm outline-hidden focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
                 />
                 <p className="mt-1 text-xs text-gray-500">{formData.bio.length}/500 caracteres</p>
               </div>
@@ -215,7 +215,7 @@ function PublicField({
         value={value}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+        className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-hidden focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
       />
     </div>
   );

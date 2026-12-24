@@ -107,7 +107,7 @@ export default function LandingPagePanel({ studio, course }: { studio: CourseStu
 
       <div className="rounded-2xl border border-c2p-border bg-c2p-surface p-4">
         <label className="flex items-start gap-3">
-          <input type="checkbox" className="mt-1 h-4 w-4 accent-[var(--c2p-primary)]" checked={studio.autoDuration}
+          <input type="checkbox" className="mt-1 h-4 w-4 accent-(--c2p-primary)" checked={studio.autoDuration}
             onChange={(event) => save(event.target.checked
               ? { duration_auto: true, duration: studio.computedDuration || course.duration || '' }
               : { duration_auto: false })} />

@@ -40,11 +40,11 @@ export default function AlloPrestaProviderReviews({
   return (
     <div className="bg-white rounded-xl p-4 sm:p-6 md:p-8">
       <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
-        <h3 className="text-[#0f1c35] font-bold text-2xl">
+        <h3 className="text-accent font-bold text-2xl">
           Avis Clients ({reviews.length})
         </h3>
         {profileUnlocked ? (
-          <button type="button" onClick={onStartReview} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#147f7b] transition-colors hover:text-[#0f6f6b] cursor-pointer">
+          <button type="button" onClick={onStartReview} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-dark transition-colors hover:text-[#0f6f6b] cursor-pointer">
             <i className="ri-star-line"></i>
             Ajouter un retour client
           </button>
@@ -52,7 +52,7 @@ export default function AlloPrestaProviderReviews({
       </div>
 
       {!profileUnlocked ? (
-        <div className="rounded-xl border border-dashed border-[#d6dbe1] bg-[#f7fbfb] p-5 text-sm leading-7 text-[#64748b]">
+        <div className="rounded-xl border border-dashed border-[#d6dbe1] bg-[#f7fbfb] p-5 text-sm leading-7 text-accent-light">
           Les avis détaillés deviennent visibles une fois le niveau d’accès requis atteint. En attendant, C2P peut recevoir votre besoin et piloter la mise en relation.
         </div>
       ) : null}
@@ -81,12 +81,12 @@ export default function AlloPrestaProviderReviews({
             onChange={(event) => onChangeComment(event.target.value)}
             placeholder="Décrivez votre expérience..."
             maxLength={500}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#1a9a96] text-sm resize-none"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:border-primary text-sm resize-none"
             rows={3}
           />
           <p className="text-xs text-gray-400 mt-1 text-right">{reviewComment.length}/500</p>
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-            <button type="button" onClick={onSubmitReview} className="px-4 py-2 bg-[#1a9a96] text-white rounded-lg text-sm font-medium hover:bg-[#147f7b] transition-colors whitespace-nowrap cursor-pointer">
+            <button type="button" onClick={onSubmitReview} className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-dark transition-colors whitespace-nowrap cursor-pointer">
               Publier l&apos;avis
             </button>
             <button type="button" onClick={onCancelReview} className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors whitespace-nowrap cursor-pointer">
@@ -110,7 +110,7 @@ export default function AlloPrestaProviderReviews({
                     </div>
                   )}
                   <div>
-                    <div className="font-semibold text-[#0f1c35]">{review.client_name}</div>
+                    <div className="font-semibold text-accent">{review.client_name}</div>
                     <ReviewStars rating={review.rating} />
                   </div>
                 </div>

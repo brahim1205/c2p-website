@@ -34,7 +34,7 @@ export default function VideoPlayer(props: VideoPlayerProps) {
   return (
     <div className="flex aspect-video items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
       <div className="max-w-md px-6 text-center">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-2xl text-slate-400 shadow-sm">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-2xl text-slate-400 shadow-xs">
           <i className="ri-video-off-line"></i>
         </div>
         <h3 className="text-base font-bold text-slate-900">Aucune vidéo publiée pour cette leçon</h3>

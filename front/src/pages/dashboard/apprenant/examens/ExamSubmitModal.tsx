@@ -188,7 +188,7 @@ function AssignmentAnswerForm({
           placeholder="Expliquez votre démarche, ajoutez un commentaire ou collez votre réponse..."
           rows={8}
           maxLength={5000}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none text-sm resize-none"
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-hidden text-sm resize-none"
         />
         <p className="text-xs text-gray-500 mt-1">{answerText.length}/5000 caractères</p>
       </div>

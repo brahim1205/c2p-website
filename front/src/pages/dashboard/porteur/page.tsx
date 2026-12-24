@@ -108,7 +108,7 @@ export default function PorteurDashboardPage() {
       <div className="mx-auto max-w-7xl">
         <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Porteur de projet' }]} />
 
-        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
           <div className="min-w-0">
             <p className="text-sm font-medium text-emerald-600">Espace porteur</p>
             <h1 className="mt-1 text-2xl font-bold text-gray-900 md:text-3xl">
@@ -124,7 +124,7 @@ export default function PorteurDashboardPage() {
 
         <section className="mb-6 grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+            <div key={stat.label} className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-sm text-gray-500">{stat.label}</p>
@@ -140,26 +140,26 @@ export default function PorteurDashboardPage() {
         </section>
 
         <section className="mb-6 grid grid-cols-1 gap-4 xl:grid-cols-3">
-          <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+          <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
             <p className="text-sm text-gray-500">Abonnement incubation</p>
             <p className="mt-2 text-xl font-bold text-gray-900">{activeSubscription?.plan_name || 'Aucun plan actif'}</p>
             <p className="mt-2 text-sm text-gray-500">
               {activeSubscription ? `Renouvellement ${new Date(activeSubscription.renews_at).toLocaleDateString('fr-FR')}` : 'Choisissez un plan pour accéder au coaching, au suivi et aux services premium C2P.'}
             </p>
           </div>
-          <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+          <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
             <p className="text-sm text-gray-500">Retraits en attente</p>
             <p className="mt-2 text-xl font-bold text-gray-900">{formatCurrency(Number(finance?.wallet?.pending_payout_amount ?? 0))}</p>
             <p className="mt-2 text-sm text-gray-500">Solde portefeuille visible en haut du tableau de bord.</p>
           </div>
-          <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+          <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
             <p className="text-sm text-gray-500">Frais et services C2P</p>
             <p className="mt-2 text-xl font-bold text-gray-900">{formatCurrency((finance?.commissionEntries || []).reduce((sum, entry) => sum + Number(entry.amount || 0), 0))}</p>
             <p className="mt-2 text-sm text-gray-500">Dossiers, abonnement et services premium déjà facturés.</p>
           </div>
         </section>
 
-        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-bold text-gray-900">Accès rapide</h2>
             <Link to="/dashboard/porteur/mes-projets" className="text-sm font-medium text-emerald-600 hover:text-emerald-700">
@@ -182,8 +182,8 @@ export default function PorteurDashboardPage() {
           </div>
         </section>
 
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.6fr,1fr]">
-          <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.6fr_1fr]">
+          <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-lg font-bold text-gray-900">Mes projets</h2>
@@ -221,7 +221,7 @@ export default function PorteurDashboardPage() {
           </section>
 
           <div className="space-y-6">
-            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-bold text-gray-900">Mentors et partenaires</h2>
                 <span className="text-sm text-gray-500">{plural(partnerships.length, 'relation(s)')}</span>
@@ -248,7 +248,7 @@ export default function PorteurDashboardPage() {
               </div>
             </section>
 
-            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-bold text-gray-900">Levées de fonds en cours</h2>
                 <Link to="/dashboard/porteur/financements" className="text-sm font-medium text-teal-600 hover:text-teal-700">Voir tout</Link>

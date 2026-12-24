@@ -34,7 +34,7 @@ export function CommunityToolbar({
       <select
         value={courseFilter}
         onChange={(event) => onCourseFilterChange(event.target.value)}
-        className="rounded-lg border border-gray-300 px-4 py-2 text-sm focus:border-teal-500 focus:outline-none"
+        className="rounded-lg border border-gray-300 px-4 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
       >
         <option value="all">Tous les cours</option>
         {courses.map((course, index) => (
@@ -122,7 +122,7 @@ export function CommunityFaqPanel({
                 value={faq.status}
                 onChange={(event) => onStatusChange(faq, event.target.value as CommunityFaq['status'])}
                 disabled={!canManage}
-                className="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                className="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
               >
                 <option value="draft">Brouillon</option>
                 <option value="published">Publié</option>
@@ -142,7 +142,7 @@ export function CommunityFaqPanel({
       <div className="h-fit rounded-xl border border-gray-200 bg-white p-5">
         <h2 className="mb-4 text-lg font-semibold text-gray-900">Nouvelle FAQ</h2>
         <div className="space-y-4">
-          <select value={faqForm.course_id} onChange={(event) => onFaqFormChange({ course_id: event.target.value })} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none">
+          <select value={faqForm.course_id} onChange={(event) => onFaqFormChange({ course_id: event.target.value })} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden">
             <option value="">Sélectionner un cours</option>
             {courses.map((course, index) => (
               <option key={`${String(course.id)}-${index}`} value={String(course.id)}>
@@ -150,9 +150,9 @@ export function CommunityFaqPanel({
               </option>
             ))}
           </select>
-          <input value={faqForm.question} onChange={(event) => onFaqFormChange({ question: event.target.value })} placeholder="Question fréquente" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none" />
-          <textarea value={faqForm.answer} onChange={(event) => onFaqFormChange({ answer: event.target.value })} rows={5} placeholder="Réponse formateur" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none" />
-          <select value={faqForm.status} onChange={(event) => onFaqFormChange({ status: event.target.value as CommunityFaq['status'] })} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none">
+          <input value={faqForm.question} onChange={(event) => onFaqFormChange({ question: event.target.value })} placeholder="Question fréquente" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden" />
+          <textarea value={faqForm.answer} onChange={(event) => onFaqFormChange({ answer: event.target.value })} rows={5} placeholder="Réponse formateur" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden" />
+          <select value={faqForm.status} onChange={(event) => onFaqFormChange({ status: event.target.value as CommunityFaq['status'] })} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden">
             <option value="published">Publier immédiatement</option>
             <option value="draft">Garder en brouillon</option>
           </select>
@@ -235,7 +235,7 @@ function CommentCard({
           value={replyDraft}
           onChange={(event) => onDraftChange(comment.id, event.target.value)}
           placeholder="Répondre au commentaire..."
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
         />
         <div className="flex justify-end">
           <button onClick={() => onReply(comment)} disabled={!canManage} className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60">

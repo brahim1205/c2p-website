@@ -53,11 +53,11 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
   return (
     <div className="space-y-5">
       {wavePendingTransactions.length > 0 ? (
-        <section className="rounded-3xl border border-sky-200 bg-sky-50 p-5 shadow-sm">
+        <section className="rounded-3xl border border-sky-200 bg-sky-50 p-5 shadow-xs">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-sky-700">Wave à confirmer</p>
-              <h2 className="mt-1 text-xl font-black text-[#0f1c35]">{plural(wavePendingTransactions.length, 'paiement(s)')} en attente</h2>
+              <h2 className="mt-1 text-xl font-black text-accent">{plural(wavePendingTransactions.length, 'paiement(s)')} en attente</h2>
               <p className="mt-1 text-sm text-slate-600">
                 Confirmez uniquement après vérification du paiement sur le compte Wave C2P.
               </p>
@@ -65,18 +65,18 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
             <button
               type="button"
               onClick={() => onTabChange('pending')}
-              className="rounded-2xl bg-[#0f1c35] px-4 py-2 text-sm font-bold text-white"
+              className="rounded-2xl bg-accent px-4 py-2 text-sm font-bold text-white"
             >
               Voir les attentes
             </button>
           </div>
           <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {wavePendingTransactions.slice(0, 6).map((transaction) => (
-              <article key={transaction.id} className="rounded-2xl bg-white p-4 shadow-sm">
+              <article key={transaction.id} className="rounded-2xl bg-white p-4 shadow-xs">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{transaction.target_type || transaction.type}</p>
-                    <h3 className="mt-1 text-base font-black text-[#0f1c35]">{transaction.amount.toLocaleString('fr-FR')} FCFA</h3>
+                    <h3 className="mt-1 text-base font-black text-accent">{transaction.amount.toLocaleString('fr-FR')} FCFA</h3>
                   </div>
                   <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-yellow-800">En attente</span>
                 </div>
@@ -95,7 +95,7 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
         </section>
       ) : null}
 
-      <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xs">
       <div className="border-b border-gray-200">
         <div className="flex space-x-8 px-6 overflow-x-auto">
           {(['all', 'completed', 'pending', 'failed'] as const).map((tab) => (

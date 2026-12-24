@@ -23,7 +23,7 @@ export default function AdminMessagesExternalPanel({ session }: { session: Admin
 
   return (
     <div className="space-y-4" role="tabpanel" id="admin-messages-panel-external" aria-labelledby="admin-messages-tab-external">
-      <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+      <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-base font-bold text-gray-900">Demandes du formulaire public</h2>
@@ -49,7 +49,7 @@ export default function AdminMessagesExternalPanel({ session }: { session: Admin
       </section>
 
       {filteredRequests.length === 0 ? (
-        <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center text-sm text-gray-500 shadow-sm">
+        <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center text-sm text-gray-500 shadow-xs">
           Aucune demande dans ce filtre.
         </div>
       ) : (
@@ -63,7 +63,7 @@ export default function AdminMessagesExternalPanel({ session }: { session: Admin
 
 function PublicSubmissionCard({ submission, session }: { submission: PublicContactSubmission; session: AdminMessagesSession }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex flex-wrap items-center gap-2">

@@ -28,7 +28,7 @@ export function DashboardHeader({
   onExport: () => void;
 }) {
   return (
-    <section className="mb-4 overflow-hidden rounded-3xl border border-teal-100 bg-[linear-gradient(135deg,#ffffff_0%,#f0fdfa_52%,#ecfccb_100%)] px-4 py-4 shadow-sm sm:px-5">
+    <section className="mb-4 overflow-hidden rounded-3xl border border-teal-100 bg-[linear-gradient(135deg,#ffffff_0%,#f0fdfa_52%,#ecfccb_100%)] px-4 py-4 shadow-xs sm:px-5">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div className="min-w-0">
           <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-teal-700">Administration</p>
@@ -53,7 +53,7 @@ export function DashboardHeader({
                 onClick={() => onTimeRangeChange(item.key as TimeRange)}
                 aria-pressed={timeRange === item.key}
                 className={`whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                  timeRange === item.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                  timeRange === item.key ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500 hover:text-gray-700'
                 }`}
               >
                 {item.label}
@@ -89,7 +89,7 @@ export function CommandCenterPanel({
   const statusTone = totalPending > 0 ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200';
 
   return (
-    <section className="mb-4 rounded-3xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+    <section className="mb-4 rounded-3xl border border-gray-200 bg-white p-4 shadow-xs sm:p-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700">À traiter maintenant</p>
@@ -136,7 +136,7 @@ export function KpiGrid({ kpis }: { kpis: KpiCard[] }) {
   return (
     <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
       {kpis.map((item) => (
-        <div key={item.label} className="rounded-2xl border border-gray-200 bg-white px-4 py-4 shadow-sm">
+        <div key={item.label} className="rounded-2xl border border-gray-200 bg-white px-4 py-4 shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate text-xs font-medium text-gray-500 sm:text-sm">{item.label}</p>
@@ -156,7 +156,7 @@ export function KpiGrid({ kpis }: { kpis: KpiCard[] }) {
 
 export function QuickAccessGrid({ quickAccess }: { quickAccess: QuickAccessItem[] }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-4 py-4 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-4 py-4 shadow-xs">
       <div className="mb-3">
         <h2 className="text-lg font-black text-gray-900">Accès rapide</h2>
       </div>
@@ -190,7 +190,7 @@ export function DashboardSectionDisclosure({
   title: string;
 }) {
   return (
-    <details className="group rounded-3xl border border-gray-200 bg-white shadow-sm">
+    <details className="group rounded-3xl border border-gray-200 bg-white shadow-xs">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 [&::-webkit-details-marker]:hidden">
         <div>
           <h2 className="text-base font-black text-gray-900">{title}</h2>
@@ -239,7 +239,7 @@ export function PendingActionsPanel({ pendingActions }: { pendingActions: Pendin
   const sortedActions = [...pendingActions].sort((left, right) => right.count - left.count);
 
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-4 py-4 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-4 py-4 shadow-xs">
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h2 className="text-lg font-black text-gray-900">Toutes les priorités</h2>
@@ -284,7 +284,7 @@ export function MonetizationPanel({
   commissionTotal: number;
 }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-4 py-4 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-4 py-4 shadow-xs">
       <div className="mb-4">
         <h2 className="text-lg font-black text-gray-900">Monétisation C2P</h2>
       </div>

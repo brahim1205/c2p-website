@@ -34,7 +34,7 @@ export default function CertificateBrandingPanel() {
   };
 
   return (
-    <section id="admin-settings-panel-certificates" role="tabpanel" className="space-y-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <section id="admin-settings-panel-certificates" role="tabpanel" className="space-y-6 rounded-xl border border-gray-200 bg-white p-6 shadow-xs">
       <div>
         <h2 className="text-lg font-semibold text-gray-900">Cachet et signature des certificats</h2>
         <p className="mt-1 text-sm text-gray-600">

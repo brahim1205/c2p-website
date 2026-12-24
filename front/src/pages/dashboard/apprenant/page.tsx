@@ -56,7 +56,7 @@ export default function ApprenantDashboardPage() {
       <div className="mx-auto max-w-7xl">
         <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Apprenant' }]} />
 
-        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
           <div className="min-w-0">
             <p className="text-sm font-medium text-teal-600">Espace apprenant</p>
             <h1 className="mt-1 text-2xl font-bold text-gray-900 md:text-3xl">
@@ -82,7 +82,7 @@ export default function ApprenantDashboardPage() {
               { label: 'Certificats obtenus', value: String(certificates.length), detail: 'disponibles au téléchargement', icon: 'ri-award-line', surface: 'bg-amber-50 text-amber-700' },
               { label: "Heures d'apprentissage", value: String(totalHours), detail: 'estimées sur vos cours', icon: 'ri-time-line', surface: 'bg-sky-50 text-sky-700' },
             ].map((stat, index) => (
-              <div key={index} className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+              <div key={index} className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="text-sm text-gray-500">{stat.label}</p>
@@ -98,7 +98,7 @@ export default function ApprenantDashboardPage() {
           </section>
         )}
 
-        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-bold text-gray-900">Accès rapide</h2>
             <Link to="/espace-numerique" className="text-sm font-medium text-teal-600 hover:text-teal-700">
@@ -121,8 +121,8 @@ export default function ApprenantDashboardPage() {
           </div>
         </section>
 
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr,1fr]">
-          <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr_1fr]">
+          <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-lg font-bold text-gray-900">À reprendre</h2>
@@ -172,7 +172,7 @@ export default function ApprenantDashboardPage() {
           </section>
 
           <div className="space-y-6">
-            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold text-gray-900">Mes certificats</h2>
               <span className="text-sm text-gray-500">{certificates.length} certificats</span>
@@ -210,7 +210,7 @@ export default function ApprenantDashboardPage() {
             )}
             </section>
 
-            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-lg font-bold text-gray-900">Repères</h2>
                 <Link to="/dashboard/apprenant/progression" className="text-sm font-medium text-teal-600 hover:text-teal-700">

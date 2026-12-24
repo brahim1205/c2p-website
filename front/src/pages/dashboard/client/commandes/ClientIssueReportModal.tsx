@@ -40,7 +40,7 @@ export function ClientIssueReportModal({
               value={reportForm.reason}
               onChange={(event) => setReportForm((current) => ({ ...current, reason: event.target.value }))}
               placeholder="Livraison, article, paiement..."
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </label>
           <label className="block space-y-2 text-sm text-gray-600">
@@ -48,7 +48,7 @@ export function ClientIssueReportModal({
             <select
               value={reportForm.priority}
               onChange={(event) => setReportForm((current) => ({ ...current, priority: event.target.value as ReportForm['priority'] }))}
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             >
               <option value="low">Basse</option>
               <option value="medium">Moyenne</option>
@@ -62,7 +62,7 @@ export function ClientIssueReportModal({
               value={reportForm.description}
               onChange={(event) => setReportForm((current) => ({ ...current, description: event.target.value }))}
               placeholder="Décrivez précisément le problème..."
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </label>
         </div>

@@ -5,7 +5,7 @@ export default function LearnerIdentity({ student, size }: { student: Enrollment
   return (
     <div className="flex items-center gap-3">
       {student.student_avatar ? (
-        <img src={student.student_avatar} alt={student.student_name} className={`${imageClass} flex-shrink-0 rounded-full object-cover`} />
+        <img src={student.student_avatar} alt={student.student_name} className={`${imageClass} shrink-0 rounded-full object-cover`} />
       ) : (
         <div className={`${imageClass} flex items-center justify-center rounded-full bg-teal-100 font-bold text-teal-700`}>
           {student.student_name.charAt(0)}

@@ -36,7 +36,7 @@ export function TwoFactorAuthForm({
   const verificationCode = code.join('');
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-teal-50 via-blue-50 to-purple-50 p-6">
+    <div className="flex min-h-screen items-center justify-center bg-linear-to-br from-teal-50 via-blue-50 to-purple-50 p-6">
       <div className="w-full max-w-md">
         <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-xl">
           <TwoFactorHeader resetEmail={resetEmail} resetMode={resetMode} pendingDevCodePreview={pendingDevCodePreview} />
@@ -136,7 +136,7 @@ function CodeInputs({
             value={digit}
             onChange={(event) => onCodeChange(index, event.target.value)}
             onKeyDown={(event) => onKeyDown(index, event)}
-            className="h-14 w-12 rounded-lg border-2 border-gray-300 text-center text-2xl font-bold transition-colors focus:border-teal-500 focus:outline-none"
+            className="h-14 w-12 rounded-lg border-2 border-gray-300 text-center text-2xl font-bold transition-colors focus:border-teal-500 focus:outline-hidden"
             disabled={disabled}
           />
         ))}
@@ -165,7 +165,7 @@ function VerifyButton({
       className={`w-full whitespace-nowrap rounded-lg px-6 py-4 font-semibold transition-all ${
         disabled
           ? 'cursor-not-allowed bg-gray-300 text-gray-500'
-          : 'bg-gradient-to-r from-teal-500 to-blue-600 text-white hover:from-teal-600 hover:to-blue-700'
+          : 'bg-linear-to-r from-teal-500 to-blue-600 text-white hover:from-teal-600 hover:to-blue-700'
       }`}
     >
       {isLoading ? (
@@ -216,7 +216,7 @@ function SecurityNotice({ resetMode }: Pick<TwoFactorAuthFormProps, 'resetMode'>
   return (
     <div className="mt-6 rounded-lg border border-teal-200 bg-teal-50 p-4">
       <div className="flex items-start space-x-3">
-        <i className="ri-information-line mt-0.5 flex-shrink-0 text-xl text-teal-600"></i>
+        <i className="ri-information-line mt-0.5 shrink-0 text-xl text-teal-600"></i>
         <div>
           <p className="mb-1 text-sm font-medium text-teal-900">Sécurité renforcée</p>
           <p className="text-xs text-teal-800">

@@ -111,7 +111,7 @@ export function AccountSettingsPanel({
             onChange={(event) => updateField('bio', event.target.value)}
             rows={4}
             maxLength={500}
-            className="mt-2 block w-full resize-none rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+            className="mt-2 block w-full resize-none rounded-xl border border-gray-300 px-4 py-3 text-sm outline-hidden focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
           />
           <span className="mt-1 block text-xs text-gray-500">{accountForm.bio.length}/500 caractères</span>
         </label>
@@ -151,7 +151,7 @@ function AccountInput({
         type={type}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-2 block w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+        className="mt-2 block w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-hidden focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
       />
     </label>
   );
@@ -182,7 +182,7 @@ export function PreferencesPanel({
           <select
             value={preferences.language}
             onChange={(event) => onUpdatePreference('language', event.target.value)}
-            className="mt-2 block w-full max-w-sm rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+            className="mt-2 block w-full max-w-sm rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-hidden focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
           >
             <option value="fr">Français</option>
             <option value="en">Anglais</option>
@@ -199,7 +199,7 @@ export function PreferencesPanel({
               type="checkbox"
               checked={preferences[toggle.key]}
               onChange={(event) => onUpdatePreference(toggle.key, event.target.checked)}
-              className="mt-1 h-5 w-5 rounded border-gray-300 text-teal-600 focus:ring-teal-500"
+              className="mt-1 h-5 w-5 rounded-sm border-gray-300 text-teal-600 focus:ring-teal-500"
             />
           </label>
         ))}
@@ -264,7 +264,7 @@ function PasswordInput({ label, value, onChange }: { label: string; value: strin
         type="password"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-2 block w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+        className="mt-2 block w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-hidden focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
       />
     </label>
   );

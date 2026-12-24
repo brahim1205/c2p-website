@@ -28,7 +28,7 @@ export function ProjectFundingPanel({
           </div>
         </div>
         <div className="mt-5 h-3 overflow-hidden rounded-full bg-white">
-          <div className="h-full rounded-full bg-gradient-to-r from-[#27346b] to-[#dbad29]" style={{ width: `${fundingPercent}%` }} />
+          <div className="h-full rounded-full bg-linear-to-r from-[#27346b] to-[#dbad29]" style={{ width: `${fundingPercent}%` }} />
         </div>
       </div>
 
@@ -74,7 +74,7 @@ function ProjectFundingRoundCard({ investors, project, round }: { investors: Fun
       </div>
 
       <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#ffffff]">
-        <div className="h-full rounded-full bg-gradient-to-r from-[#27346b] to-[#dbad29]" style={{ width: `${Math.min(100, round.progress_percent ?? 0)}%` }} />
+        <div className="h-full rounded-full bg-linear-to-r from-[#27346b] to-[#dbad29]" style={{ width: `${Math.min(100, round.progress_percent ?? 0)}%` }} />
       </div>
 
       <div className="mt-6">

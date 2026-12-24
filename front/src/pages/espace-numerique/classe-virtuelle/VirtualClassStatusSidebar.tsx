@@ -26,7 +26,7 @@ export default function VirtualClassStatusSidebar({
   onSubmitComment,
 }: VirtualClassStatusSidebarProps) {
   return (
-    <div className="w-80 bg-gray-800 border-l border-gray-700 flex flex-col flex-shrink-0 hidden md:flex">
+    <div className="w-80 bg-gray-800 border-l border-gray-700 flex flex-col shrink-0 hidden md:flex">
       <div className="p-4 border-b border-gray-700 flex items-center justify-between">
         <h3 className="text-base font-bold text-white">Statut du direct</h3>
         <span className={`flex items-center gap-1 px-2 py-0.5 text-xs rounded-full ${
@@ -68,7 +68,7 @@ export default function VirtualClassStatusSidebar({
                 onChange={(event) => onChangeComment(event.target.value)}
                 rows={3}
                 placeholder="Poser une question ou laisser un retour au formateur..."
-                className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white outline-none placeholder:text-gray-500 focus:border-teal-500"
+                className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white outline-hidden placeholder:text-gray-500 focus:border-teal-500"
               />
               <button
                 onClick={onSubmitComment}

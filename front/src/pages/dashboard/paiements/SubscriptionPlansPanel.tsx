@@ -71,7 +71,7 @@ export default function SubscriptionPlansPanel({
               </ul>
               <Link
                 to={`/paiement?type=abonnement&plan=${encodeURIComponent(plan.id)}&planName=${encodeURIComponent(plan.name)}&planRole=${encodeURIComponent(plan.role)}&returnTo=${encodeURIComponent('/dashboard/paiements')}`}
-                className="mt-5 inline-flex w-full justify-center rounded-lg bg-[#0f1c35] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#17233f]"
+                className="mt-5 inline-flex w-full justify-center rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#17233f]"
               >
                 Continuer vers le paiement
               </Link>

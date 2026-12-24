@@ -9,7 +9,7 @@ export function AdminSettingsTabs({
   onTabChange: (tab: AdminSettingsTab) => void;
 }) {
   return (
-    <div className="mb-6 rounded-xl border border-gray-200 bg-white shadow-sm">
+    <div className="mb-6 rounded-xl border border-gray-200 bg-white shadow-xs">
       <div className="flex overflow-x-auto border-b border-gray-200" role="tablist" aria-label="Sections du parametrage plateforme">
         {adminSettingsTabs.map((tab) => (
           <button
@@ -124,7 +124,7 @@ export function IntegrationsPanel({
       {integrations.map((integration) => (
         <div key={integration.id} className="flex flex-col justify-between gap-4 rounded-xl border border-gray-200 bg-white p-5 sm:flex-row sm:items-center">
           <div className="flex items-start gap-4">
-            <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl ${integration.status === 'connected' ? 'bg-teal-100' : 'bg-gray-100'}`}>
+            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${integration.status === 'connected' ? 'bg-teal-100' : 'bg-gray-100'}`}>
               <i className={`${integration.icon} text-xl ${integration.status === 'connected' ? 'text-teal-600' : 'text-gray-400'}`}></i>
             </div>
             <div>
@@ -183,11 +183,11 @@ export function AddCategoryModal({
         <div className="space-y-4">
           <div>
             <label htmlFor="admin-category-name" className="mb-1 block text-sm font-medium text-gray-700">Nom de la categorie</label>
-            <input id="admin-category-name" type="text" value={category.name} onChange={(event) => onCategoryChange({ ...category, name: event.target.value })} placeholder="Ex: Menuiserie" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="admin-category-name" type="text" value={category.name} onChange={(event) => onCategoryChange({ ...category, name: event.target.value })} placeholder="Ex: Menuiserie" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500" />
           </div>
           <div>
             <label htmlFor="admin-category-type" className="mb-1 block text-sm font-medium text-gray-700">Type de categorie</label>
-            <select id="admin-category-type" value={category.type} onChange={(event) => onCategoryChange({ ...category, type: event.target.value as AdminCategory['type'] })} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <select id="admin-category-type" value={category.type} onChange={(event) => onCategoryChange({ ...category, type: event.target.value as AdminCategory['type'] })} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500">
               <option value="service">Service (AlloPresta)</option>
               <option value="formation">Formation (Espace Numérique)</option>
               <option value="projet">Projet (ProjectCenter)</option>
@@ -211,7 +211,7 @@ function CategoryCard({ category, onDelete, onToggle }: { category: AdminCategor
         <span className={`rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${typeInfo.className}`}>{typeInfo.label}</span>
         <button type="button" onClick={() => onToggle(category.id)} aria-pressed={category.active} aria-label={`${category.active ? 'Desactiver' : 'Activer'} la categorie ${category.name}`} className="relative inline-flex cursor-pointer items-center">
           <div className={`h-5 w-9 rounded-full transition-colors ${category.active ? 'bg-teal-500' : 'bg-gray-300'}`}>
-            <div className={`ml-0.5 mt-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${category.active ? 'translate-x-4' : ''}`} />
+            <div className={`ml-0.5 mt-0.5 h-4 w-4 rounded-full bg-white shadow-xs transition-transform ${category.active ? 'translate-x-4' : ''}`} />
           </div>
         </button>
       </div>
@@ -253,7 +253,7 @@ function RuleRow({
           rule.type === 'toggle' ? (
             <input aria-label={`Activer ou desactiver ${rule.label}`} type="checkbox" checked={editValues[rule.id] !== undefined ? Boolean(editValues[rule.id]) : Boolean(rule.value)} onChange={(event) => onEditValuesChange({ ...editValues, [rule.id]: event.target.checked })} />
           ) : (
-            <input aria-label={`Valeur pour ${rule.label}`} type={rule.type === 'text' ? 'text' : 'number'} value={editValues[rule.id] !== undefined ? String(editValues[rule.id]) : String(rule.value)} onChange={(event) => onEditValuesChange({ ...editValues, [rule.id]: event.target.value })} className="w-28 rounded-lg border border-gray-200 px-2 py-1.5 text-right text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input aria-label={`Valeur pour ${rule.label}`} type={rule.type === 'text' ? 'text' : 'number'} value={editValues[rule.id] !== undefined ? String(editValues[rule.id]) : String(rule.value)} onChange={(event) => onEditValuesChange({ ...editValues, [rule.id]: event.target.value })} className="w-28 rounded-lg border border-gray-200 px-2 py-1.5 text-right text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500" />
           )
         ) : (
           <span className="text-sm font-bold text-gray-900">{rule.type === 'toggle' ? (rule.value ? 'Active' : 'Desactive') : `${rule.value}${rule.type === 'percent' ? '%' : ''}`}</span>

@@ -57,7 +57,7 @@ export function AlloPrestaCategoriesBar({ selectedCategory, onSelectCategory }: 
               onClick={() => onSelectCategory(category.id)}
               className={`flex min-h-[92px] cursor-pointer flex-col items-start gap-3 rounded-2xl border px-4 py-3 text-left text-sm font-black transition-all sm:min-h-0 sm:flex-row sm:items-center ${
                 selectedCategory === category.id
-                  ? 'border-[#ffb41f] bg-[#fff4e3] text-[#08084f] shadow-sm'
+                  ? 'border-[#ffb41f] bg-[#fff4e3] text-[#08084f] shadow-xs'
                   : 'border-[#f0e2ca] bg-[#fffaf2] text-[#626b7a] hover:border-[#ffb41f]/70 hover:bg-white'
               }`}
             >
@@ -132,7 +132,7 @@ export function AlloPrestaHowItWorks() {
 
         <div className="grid grid-cols-2 gap-5 lg:grid-cols-3">
           {steps.map((step, index) => (
-            <div key={step.number} className={`relative rounded-[28px] border border-[#eef2f7] bg-white p-4 text-center shadow-sm ${index === steps.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`}>
+            <div key={step.number} className={`relative rounded-[28px] border border-[#eef2f7] bg-white p-4 text-center shadow-xs ${index === steps.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`}>
               {index < steps.length - 1 ? (
                 <div className="pointer-events-none absolute left-[62%] top-16 hidden h-px w-[76%] border-t-2 border-dashed border-[#9ca3af] lg:block" />
               ) : null}
@@ -171,7 +171,7 @@ export function AlloPrestaFiltersSidebar({
   onResetFilters,
 }: AlloPrestaFiltersSidebarProps) {
   return (
-    <aside className="w-full lg:w-72 flex-shrink-0">
+    <aside className="w-full lg:w-72 shrink-0">
       <div className="rounded-[22px] border border-[#f0e2ca] bg-[#fffaf2] p-5 shadow-[0_18px_44px_rgba(15,28,53,0.05)] lg:sticky lg:top-24">
         <div className="mb-5 flex items-center justify-between">
           <h3 className="text-base font-black text-[#08084f]">Affiner</h3>
@@ -237,9 +237,9 @@ export function AlloPrestaFiltersSidebar({
               value={maxPrice}
               onChange={(event) => onMaxPriceChange(event.target.value)}
               placeholder="Ex: 15000"
-              className="w-full rounded-xl border border-[#f0d4a2] bg-white px-3 py-2 text-sm text-[#08084f] outline-none focus:border-[#ffb41f]"
+              className="w-full rounded-xl border border-[#f0d4a2] bg-white px-3 py-2 text-sm text-[#08084f] outline-hidden focus:border-[#ffb41f]"
             />
-            <p className="mt-1 text-xs text-[#64748b]">Filtre sur le prix horaire ou indicatif.</p>
+            <p className="mt-1 text-xs text-accent-light">Filtre sur le prix horaire ou indicatif.</p>
           </div>
 
           <div>
@@ -250,7 +250,7 @@ export function AlloPrestaFiltersSidebar({
               value={locationFilter}
               onChange={(event) => onLocationFilterChange(event.target.value)}
               placeholder="Dakar, Thiès, Keur Massar..."
-              className="w-full rounded-xl border border-[#f0d4a2] bg-white px-3 py-2 text-sm text-[#08084f] outline-none focus:border-[#ffb41f]"
+              className="w-full rounded-xl border border-[#f0d4a2] bg-white px-3 py-2 text-sm text-[#08084f] outline-hidden focus:border-[#ffb41f]"
             />
           </div>
 
@@ -260,7 +260,7 @@ export function AlloPrestaFiltersSidebar({
               id="allopresta-min-rating"
               value={minRating}
               onChange={(event) => onMinRatingChange(event.target.value)}
-              className="w-full rounded-xl border border-[#f0d4a2] bg-white px-3 py-2 text-sm text-[#08084f] outline-none focus:border-[#ffb41f]"
+              className="w-full rounded-xl border border-[#f0d4a2] bg-white px-3 py-2 text-sm text-[#08084f] outline-hidden focus:border-[#ffb41f]"
             >
               <option value="">Toutes les notes</option>
               <option value="4">4 étoiles et plus</option>

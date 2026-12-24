@@ -31,7 +31,7 @@ export default function MessagesPageShell({ session }: MessagesPageShellProps) {
         />
       ) : null}
 
-      <div className="flex h-[calc(100dvh-5rem)] min-h-[34rem] flex-col overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm lg:h-[calc(100dvh-6rem)] lg:flex-row">
+      <div className="flex h-[calc(100dvh-5rem)] min-h-136 flex-col overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-xs lg:h-[calc(100dvh-6rem)] lg:flex-row">
         <div className={`${isMobileConversationOpen ? 'hidden lg:flex' : 'flex'} min-h-0 w-full flex-none overflow-hidden lg:w-[424px]`}>
           <ConversationListPanel
             conversations={session.filteredConversations}
@@ -90,7 +90,7 @@ export default function MessagesPageShell({ session }: MessagesPageShellProps) {
 function EmptyConversationState({ userRole }: { userRole?: string }) {
   return (
     <div className="flex flex-1 items-center justify-center bg-slate-50 p-6">
-      <div className="max-w-md rounded-3xl border border-slate-200 bg-white px-8 py-10 text-center shadow-sm">
+      <div className="max-w-md rounded-3xl border border-slate-200 bg-white px-8 py-10 text-center shadow-xs">
         <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-teal-50">
           <i className="ri-message-3-line text-3xl text-teal-600"></i>
         </div>

@@ -58,7 +58,7 @@ export function ClientProviderRequestModal({
             <select
               value={requestForm.service}
               onChange={(event) => setRequestForm((current) => ({ ...current, service: event.target.value }))}
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             >
               {selectedPrestataire.services.map((service) => <option key={service} value={service}>{service}</option>)}
             </select>
@@ -68,7 +68,7 @@ export function ClientProviderRequestModal({
             <select
               value={requestForm.paymentMethod}
               onChange={(event) => setRequestForm((current) => ({ ...current, paymentMethod: event.target.value }))}
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             >
               {selectedPrestataire.paymentMethods.map((method) => <option key={method} value={method}>{getPaymentMethodLabel(method)}</option>)}
             </select>
@@ -79,7 +79,7 @@ export function ClientProviderRequestModal({
               type="date"
               value={requestForm.date}
               onChange={(event) => setRequestForm((current) => ({ ...current, date: event.target.value }))}
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </label>
           <label className="space-y-2 text-sm text-gray-600">
@@ -88,7 +88,7 @@ export function ClientProviderRequestModal({
               type="time"
               value={requestForm.time}
               onChange={(event) => setRequestForm((current) => ({ ...current, time: event.target.value }))}
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </label>
           <label className="space-y-2 text-sm text-gray-600 md:col-span-2">
@@ -98,7 +98,7 @@ export function ClientProviderRequestModal({
               value={requestForm.address}
               onChange={(event) => setRequestForm((current) => ({ ...current, address: event.target.value }))}
               placeholder="Quartier, immeuble, repère..."
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </label>
           <label className="space-y-2 text-sm text-gray-600">
@@ -109,7 +109,7 @@ export function ClientProviderRequestModal({
               value={requestForm.budget}
               onChange={(event) => setRequestForm((current) => ({ ...current, budget: event.target.value }))}
               placeholder={selectedPrestataire.pricePerHour ? String(selectedPrestataire.pricePerHour) : 'À discuter'}
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </label>
           <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-600">
@@ -125,7 +125,7 @@ export function ClientProviderRequestModal({
               onChange={(event) => setRequestForm((current) => ({ ...current, description: event.target.value }))}
               placeholder="Contexte, urgence, contraintes d’accès, livrables attendus..."
               rows={5}
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </label>
         </div>

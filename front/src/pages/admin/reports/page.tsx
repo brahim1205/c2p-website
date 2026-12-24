@@ -101,7 +101,7 @@ export default function AdminReportsPage() {
           <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">Gestion des signalements</h1>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+        <div className="bg-white rounded-xl shadow-xs border border-gray-200">
           <div className="border-b border-gray-200">
             <div className="flex space-x-8 px-6 overflow-x-auto">
               {(['pending', 'resolved', 'dismissed'] as const).map((tab) => (
@@ -176,7 +176,7 @@ export default function AdminReportsPage() {
                 </button>
               </div>
               <p className="text-sm text-gray-600 mb-4">Vous allez suspendre <strong>{pendingSuspend.reported}</strong>.</p>
-              <textarea rows={3} value={suspendReason} onChange={(e) => setSuspendReason(e.target.value)} placeholder="Motif de suspension..." className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#5fa6f3]"></textarea>
+              <textarea rows={3} value={suspendReason} onChange={(e) => setSuspendReason(e.target.value)} placeholder="Motif de suspension..." className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-[#5fa6f3]"></textarea>
               <div className="flex gap-3 mt-6">
                 <button onClick={() => { setShowSuspendModal(false); setPendingSuspend(null); setSuspendReason(''); }} className="flex-1 px-4 py-2.5 border border-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors">Annuler</button>
                 <button onClick={() => void confirmSuspend()} disabled={!suspendReason.trim()} className={`flex-1 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${suspendReason.trim() ? 'bg-red-600 text-white hover:bg-red-700' : 'bg-gray-300 text-gray-500 cursor-not-allowed'}`}>Confirmer</button>

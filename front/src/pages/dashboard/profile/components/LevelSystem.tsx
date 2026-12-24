@@ -130,7 +130,7 @@ export default function LevelSystem() {
                 }`}
               >
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
+                  className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
                     isCurrent ? '' : isPast ? 'bg-gray-200' : 'bg-gray-100'
                   }`}
                   style={isCurrent ? { backgroundColor: level.color + '20' } : {}}

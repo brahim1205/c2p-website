@@ -26,7 +26,7 @@ export default function CertificateSurface({ data }: { data: CertificateData }) 
     <div
       ref={hostRef}
       data-testid="certificate-surface"
-      className="relative mx-auto w-full max-w-[1120px] overflow-hidden rounded-2xl border border-gray-200 shadow-sm"
+      className="relative mx-auto w-full max-w-[1120px] overflow-hidden rounded-2xl border border-gray-200 shadow-xs"
       style={{ aspectRatio: `${PAGE_WIDTH} / ${PAGE_HEIGHT}` }}
     >
       <iframe

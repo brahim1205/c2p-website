@@ -131,7 +131,7 @@ export default function GlobalSearch({
     <>
       {/* Search trigger bar */}
       {variant === 'block' ? (
-        <div className="mb-6 rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
+        <div className="mb-6 rounded-xl border border-gray-200 bg-white p-3 shadow-xs">
           <button
             onClick={() => { setIsOpen(true); setTimeout(() => inputRef.current?.focus(), 50); }}
             className="w-full flex items-center gap-3 rounded-lg bg-gray-50 px-3 py-2 text-left transition-colors hover:bg-gray-100 cursor-pointer"
@@ -140,7 +140,7 @@ export default function GlobalSearch({
               <i className="ri-search-line text-gray-400"></i>
             </div>
             <span className="flex-1 text-sm text-gray-400">{placeholder}</span>
-            <span className="hidden items-center gap-1 rounded border border-gray-200 bg-white px-2 py-1 text-xs text-gray-500 sm:flex">
+            <span className="hidden items-center gap-1 rounded-sm border border-gray-200 bg-white px-2 py-1 text-xs text-gray-500 sm:flex">
               <kbd className="font-sans">Ctrl</kbd>
               <span>+</span>
               <kbd className="font-sans">K</kbd>
@@ -186,11 +186,11 @@ export default function GlobalSearch({
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Tapez pour rechercher..."
-                className="flex-1 text-sm text-gray-900 placeholder-gray-400 outline-none bg-transparent"
+                className="flex-1 text-sm text-gray-900 placeholder-gray-400 outline-hidden bg-transparent"
               />
               <button
                 onClick={() => { setIsOpen(false); setQuery(''); }}
-                className="px-2 py-1 bg-gray-100 rounded text-xs text-gray-500 hover:bg-gray-200"
+                className="px-2 py-1 bg-gray-100 rounded-sm text-xs text-gray-500 hover:bg-gray-200"
               >
                 ESC
               </button>
@@ -216,7 +216,7 @@ export default function GlobalSearch({
                         idx === selectedIndex ? 'bg-teal-50' : 'hover:bg-gray-50'
                       }`}
                     >
-                      <div className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-lg flex-shrink-0">
+                      <div className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-lg shrink-0">
                         <i className={`${item.icon} text-gray-600 text-sm`}></i>
                       </div>
                       <div className="flex-1 min-w-0">

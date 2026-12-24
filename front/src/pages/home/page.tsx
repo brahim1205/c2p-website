@@ -125,11 +125,11 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl overflow-hidden px-4 pb-10 pt-24 sm:px-8 lg:px-14 lg:py-16">
           <div className="grid items-center gap-7 lg:min-h-[620px] lg:grid-cols-[0.95fr_1.05fr]">
             <div className="relative z-10 max-w-xl">
-              <div className="mb-7 inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-xs font-semibold text-[#147f7b] shadow-sm">
+              <div className="mb-7 inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-xs font-semibold text-primary-dark shadow-xs">
                 <i className="ri-leaf-line text-base" />
                 Construisez vos opportunités avec C2P
               </div>
-              <h1 className="text-4xl font-black leading-[1.02] tracking-tight text-[#102033] sm:text-5xl lg:text-6xl">
+              <h1 className="text-4xl font-black leading-[1.02] tracking-tight text-[#102033] sm:text-5xl lg:text-6xl sm:leading-none">
                 Oser rêver et devenir autonome.
               </h1>
               <p className="mt-5 max-w-lg text-base leading-8 text-[#526275]">
@@ -138,13 +138,13 @@ export default function HomePage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   to="/auth/register"
-                  className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#147f7b] px-6 py-3 text-sm font-bold text-white shadow-[0_18px_34px_rgba(20,127,123,0.22)] transition hover:bg-[#0f6b68]"
+                  className="inline-flex min-h-12 items-center justify-center rounded-xl bg-primary-dark px-6 py-3 text-sm font-bold text-white shadow-[0_18px_34px_rgba(20,127,123,0.22)] transition hover:bg-[#0f6b68]"
                 >
                   Démarrer mon parcours
                 </Link>
                 <Link
                   to="/allopresta"
-                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cfe3dd] bg-white px-6 py-3 text-sm font-bold text-[#102033] transition hover:border-[#147f7b]"
+                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#cfe3dd] bg-white px-6 py-3 text-sm font-bold text-[#102033] transition hover:border-primary-dark"
                 >
                   Nous rejoindre
                 </Link>
@@ -153,13 +153,13 @@ export default function HomePage() {
 
             <div className="relative min-h-[270px] sm:min-h-[360px] lg:min-h-[540px]">
               <div className="absolute right-0 top-2 z-10 rounded-2xl bg-white px-4 py-3 shadow-[0_18px_44px_rgba(15,28,53,0.12)]">
-                <div className="flex items-center gap-1 text-sm font-black text-[#147f7b]">
+                <div className="flex items-center gap-1 text-sm font-black text-primary-dark">
                   <i className="ri-shield-check-line" /> Badge vérifié
                 </div>
                 <p className="text-[11px] font-medium text-[#6b7a8d]">Sur les profils contrôlés par C2P</p>
               </div>
 
-              <div className="absolute left-2 top-16 z-10 rounded-full bg-[#147f7b] px-5 py-4 text-center text-white shadow-[0_18px_40px_rgba(20,127,123,0.28)] sm:left-8">
+              <div className="absolute left-2 top-16 z-10 rounded-full bg-primary-dark px-5 py-4 text-center text-white shadow-[0_18px_40px_rgba(20,127,123,0.28)] sm:left-8">
                 <i className="ri-book-open-line text-xl" />
                 <p className="mt-1 text-xl font-black leading-none">3</p>
                 <p className="text-[11px] font-semibold">espaces réunis</p>
@@ -190,7 +190,7 @@ export default function HomePage() {
             </div>
             <label className="flex h-12 items-center gap-3 rounded-xl border border-[#e0ece6] px-4 md:w-80">
               <i className="ri-search-line text-[#15945f]" />
-              <input aria-label="Rechercher" placeholder="Rechercher sur C2P" className="w-full bg-transparent text-sm outline-none" />
+              <input aria-label="Rechercher" placeholder="Rechercher sur C2P" className="w-full bg-transparent text-sm outline-hidden" />
             </label>
           </div>
 
@@ -199,7 +199,7 @@ export default function HomePage() {
               <Link
                 key={category}
                 to={index === 0 ? '/allopresta' : index === 1 ? '/espace-numerique' : index === 2 ? '/project-center' : '/tarifs'}
-                className={`whitespace-nowrap rounded-xl px-6 py-3 text-sm font-black transition ${index === 0 ? 'bg-white text-[#15945f] shadow-sm' : 'text-[#486254] hover:bg-white'}`}
+                className={`whitespace-nowrap rounded-xl px-6 py-3 text-sm font-black transition ${index === 0 ? 'bg-white text-[#15945f] shadow-xs' : 'text-[#486254] hover:bg-white'}`}
               >
                 {category}
               </Link>
@@ -240,7 +240,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-6 rounded-[28px] bg-[#eaf8f1] p-7 md:grid-cols-[1fr_auto] md:p-10">
           <div>
             <p className="text-sm font-black text-[#15945f]">Devenir acteur C2P</p>
-            <h2 className="mt-2 max-w-xl text-2xl font-black leading-tight text-[#112238] sm:text-3xl">
+            <h2 className="mt-2 max-w-xl text-2xl font-black leading-tight text-[#112238] sm:text-3xl sm:leading-9">
               Vous pouvez rejoindre C2P comme prestataire, formateur, porteur de projet ou partenaire.
             </h2>
           </div>
@@ -269,17 +269,17 @@ export default function HomePage() {
       </section>
 
       <section className="px-5 py-0 sm:px-8 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-none bg-gradient-to-r from-[#178750] via-[#239a5f] to-[#2fad71] px-6 py-10 text-white shadow-[0_24px_70px_rgba(23,135,80,0.18)] sm:rounded-[26px] sm:px-12 lg:px-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-none bg-linear-to-r from-[#178750] via-[#239a5f] to-[#2fad71] px-6 py-10 text-white shadow-[0_24px_70px_rgba(23,135,80,0.18)] sm:rounded-[26px] sm:px-12 lg:px-16">
           <div className="pointer-events-none absolute inset-0 opacity-20">
             <div className="absolute left-[40%] top-[-40px] h-52 w-52 rounded-full border border-white/50" />
             <div className="absolute right-[8%] top-[-80px] h-80 w-80 rounded-full border border-white/40" />
             <div className="absolute bottom-[-120px] left-[55%] h-72 w-72 rounded-full border border-white/30" />
           </div>
-          <div className="pointer-events-none absolute -left-10 bottom-[-60px] h-44 w-44 rounded-full bg-white/10 blur-sm" />
+          <div className="pointer-events-none absolute -left-10 bottom-[-60px] h-44 w-44 rounded-full bg-white/10 blur-xs" />
           <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-sm font-bold text-white/75">Ready to start?</p>
-              <h2 className="mt-2 max-w-md text-2xl font-black leading-tight sm:text-3xl">
+              <h2 className="mt-2 max-w-md text-2xl font-black leading-tight sm:text-3xl sm:leading-9">
                 Download our mobile app. <br />
                 for easy to start your course.
               </h2>
@@ -294,7 +294,7 @@ export default function HomePage() {
                   <i className="ri-google-play-fill text-2xl" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-[10px] font-bold uppercase tracking-wide text-[#64748b]">Get it on</span>
+                  <span className="block text-[10px] font-bold uppercase tracking-wide text-accent-light">Get it on</span>
                   <span className="block text-sm font-black">Google Play</span>
                 </span>
               </a>
@@ -303,7 +303,7 @@ export default function HomePage() {
                   <i className="ri-app-store-fill text-2xl" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-[10px] font-bold uppercase tracking-wide text-[#64748b]">Download on</span>
+                  <span className="block text-[10px] font-bold uppercase tracking-wide text-accent-light">Download on</span>
                   <span className="block text-sm font-black">App Store</span>
                 </span>
               </a>
@@ -339,7 +339,7 @@ export default function HomePage() {
           <h2 className="text-2xl font-black text-[#112238]">Les acteurs qui font vivre C2P</h2>
           <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-5">
             {['Prestataires', 'Formateurs', 'Porteurs', 'Partenaires', 'Apprenants'].map((item) => (
-              <div key={item} className="rounded-2xl bg-white px-4 py-5 text-sm font-black text-[#15945f] shadow-sm">
+              <div key={item} className="rounded-2xl bg-white px-4 py-5 text-sm font-black text-[#15945f] shadow-xs">
                 {item}
               </div>
             ))}

@@ -92,7 +92,7 @@ export default function AdminDashboardContent({
         <RecentRegistrationsPanel recentRegistrations={recentRegistrations} />
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr),340px]">
+      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <RecentActivityPanel history={history} loading={loading} onRefreshActivity={onRefreshActivity} />
         <MonetizationPanel
           activeEscrowCount={activeEscrowCount}
@@ -104,7 +104,7 @@ export default function AdminDashboardContent({
       <div className="mt-4">
         <DashboardSectionDisclosure title="Pilotage avancé" summary="Analytique, répartition et supervision technique">
           <div className="space-y-4">
-            <div className="grid gap-4 xl:grid-cols-[1fr,340px]">
+            <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
               <RevenueBarsPanel revenueBars={revenueBars} />
               <BreakdownPanel breakdown={breakdown} />
             </div>

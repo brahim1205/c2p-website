@@ -130,7 +130,7 @@ export default function LearningStats() {
               return (
                 <div key={i} className="flex-1 flex flex-col items-center gap-1.5">
                   <div
-                    className="w-full bg-gradient-to-t from-teal-500 to-teal-400 rounded-t-md transition-all duration-700"
+                    className="w-full bg-linear-to-t from-teal-500 to-teal-400 rounded-t-md transition-all duration-700"
                     style={{
                       height: mounted ? `${Math.max(pct, 8)}%` : '0%',
                       transitionDelay: `${i * 60}ms`,

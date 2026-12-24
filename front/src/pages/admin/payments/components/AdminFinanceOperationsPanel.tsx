@@ -55,7 +55,7 @@ export default function AdminFinanceOperationsPanel<TEscrow extends AdminEscrowO
 }: AdminFinanceOperationsPanelProps<TEscrow, TPayout, TSubscription>) {
   return (
     <section className="mb-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
-      <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+      <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
         <div className="mb-5 flex items-center justify-between">
           <div>
             <h2 className="text-lg font-bold text-gray-900">Séquestres C2P</h2>
@@ -95,7 +95,7 @@ export default function AdminFinanceOperationsPanel<TEscrow extends AdminEscrowO
         </div>
       </div>
 
-      <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+      <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
         <div className="mb-5 flex items-center justify-between">
           <div>
             <h2 className="text-lg font-bold text-gray-900">Retraits et abonnements</h2>

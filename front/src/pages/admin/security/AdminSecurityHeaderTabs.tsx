@@ -26,7 +26,7 @@ export function AdminSecurityHeaderTabs({ activeTab, onChange }: AdminSecurityHe
         </div>
       </div>
 
-      <div className="mb-6 rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="mb-6 rounded-xl border border-gray-200 bg-white shadow-xs">
         <div className="flex overflow-x-auto border-b border-gray-200" role="tablist" aria-label="Navigation securite admin">
           {securityTabs.map(([id, label]) => (
             <button

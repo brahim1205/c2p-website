@@ -64,7 +64,7 @@ export default function ClientDashboardPage() {
         <ClientDashboardHero firstName={user?.firstName} period={period} onPeriodChange={setPeriod} />
         <ClientQuickAccessPanel />
 
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.7fr,1fr]">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.7fr_1fr]">
           <div className="space-y-6">
             <ClientActionsPanel
               loading={loading}

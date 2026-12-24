@@ -134,9 +134,9 @@ export default function NotificationBell() {
                     >
                       <div className="flex items-start gap-3">
                         {n.avatar ? (
-                          <img src={n.avatar} alt="" className="w-9 h-9 rounded-full object-cover flex-shrink-0" />
+                          <img src={n.avatar} alt="" className="w-9 h-9 rounded-full object-cover shrink-0" />
                         ) : (
-                          <div className={`h-9 w-9 flex-shrink-0 rounded-full flex items-center justify-center ${getColorByType(n.type)}`}>
+                          <div className={`h-9 w-9 shrink-0 rounded-full flex items-center justify-center ${getColorByType(n.type)}`}>
                             <div className="w-5 h-5 flex items-center justify-center">
                               <i className={`${getIconByType(n.type)} text-sm`}></i>
                             </div>
@@ -145,7 +145,7 @@ export default function NotificationBell() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2">
                             <p className="pr-1 text-sm font-semibold leading-snug text-gray-900">{n.title}</p>
-                            {!n.read && <div className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-teal-500"></div>}
+                            {!n.read && <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-teal-500"></div>}
                           </div>
                           <p className="text-xs text-gray-600 mt-0.5 line-clamp-2">{n.message}</p>
                           <div className="mt-2 flex items-center justify-between gap-3">

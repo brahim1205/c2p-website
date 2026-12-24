@@ -197,9 +197,9 @@ export default function AdminCommunicationsPage() {
             { label: 'Planifiees', value: campaigns.filter((campaign) => campaign.status === 'scheduled').length, icon: 'ri-calendar-schedule-line', color: 'bg-amber-500' },
             { label: 'Taux moyen d’ouverture', value: averageOpenRate, icon: 'ri-eye-line', color: 'bg-teal-500' },
           ].map((stat) => (
-            <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+            <div key={stat.label} className="bg-white rounded-xl shadow-xs border border-gray-200 p-5">
               <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
+                <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center shrink-0`}>
                   <i className={`${stat.icon} text-white text-sm`}></i>
                 </div>
                 <div>
@@ -211,7 +211,7 @@ export default function AdminCommunicationsPage() {
           ))}
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+        <div className="bg-white rounded-xl shadow-xs border border-gray-200">
           <div className="border-b border-gray-200">
             <div className="flex space-x-8 px-6 overflow-x-auto" role="tablist" aria-label="Filtres des campagnes">
               {(['all', 'draft', 'scheduled', 'sent'] as const).map((tab) => (

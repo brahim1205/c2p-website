@@ -15,7 +15,7 @@ export function GovernanceStatsGrid({ stats }: { stats: Record<string, number> }
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
       {items.map(([label, value]) => (
-        <div key={label} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div key={label} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
           <p className="text-xs text-gray-500">{label}</p>
           <p className="mt-2 text-2xl font-bold text-gray-900">{value}</p>
         </div>
@@ -44,7 +44,7 @@ export function GovernanceAccessPanel({
   users: ManagedUser[];
 }) {
   return (
-    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
       <div className="mb-5 flex items-center justify-between">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Gouvernance des accès</h2>
@@ -139,7 +139,7 @@ function GovernanceAccessCard({
 
 export function FeatureFlagsPanel({ busy, flags, onToggle }: { busy: string | null; flags: AdminFeatureFlag[]; onToggle: (flag: AdminFeatureFlag) => void }) {
   return (
-    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
       <h2 className="text-lg font-bold text-gray-900">Feature flags sensibles</h2>
       <div className="mt-4 space-y-3">
         {flags.map((flag) => (
@@ -150,7 +150,7 @@ export function FeatureFlagsPanel({ busy, flags, onToggle }: { busy: string | nu
                 <p className="mt-1 text-sm text-gray-500">{flag.description}</p>
               </div>
               <button type="button" disabled={busy !== null} onClick={() => onToggle(flag)} className={`relative h-6 w-11 rounded-full transition-colors disabled:opacity-50 ${flag.enabled ? 'bg-teal-500' : 'bg-gray-300'}`} aria-pressed={flag.enabled}>
-                <span className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${flag.enabled ? 'left-6' : 'left-1'}`} />
+                <span className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${flag.enabled ? 'left-6' : 'left-1'}`} />
               </button>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -166,7 +166,7 @@ export function FeatureFlagsPanel({ busy, flags, onToggle }: { busy: string | nu
 
 export function IntegrationsPanel({ busy, integrations, onToggle }: { busy: string | null; integrations: AdminIntegration[]; onToggle: (integration: AdminIntegration) => void }) {
   return (
-    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
       <h2 className="text-lg font-bold text-gray-900">Providers et intégrations</h2>
       <div className="mt-4 space-y-3">
         {integrations.map((integration) => (
@@ -187,7 +187,7 @@ export function IntegrationsPanel({ busy, integrations, onToggle }: { busy: stri
 
 export function SecurityAlertsPanel({ alerts, onReviewed }: { alerts: AdminSecurityAlert[]; onReviewed: (alertId: number) => void }) {
   return (
-    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
       <h2 className="text-lg font-bold text-gray-900">Alertes sécurité</h2>
       <div className="mt-4 space-y-3">
         {alerts.slice(0, 5).map((alert) => (
@@ -211,7 +211,7 @@ export function SecurityAlertsPanel({ alerts, onReviewed }: { alerts: AdminSecur
 
 export function BackupsPanel({ backups, busy, onCreateBackup }: { backups: AdminBackup[]; busy: string | null; onCreateBackup: () => void }) {
   return (
-    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-bold text-gray-900">Sauvegardes</h2>
         <button type="button" disabled={busy !== null} onClick={onCreateBackup} className="rounded-xl border border-teal-200 px-3 py-2 text-xs font-medium text-teal-700 hover:bg-teal-50 disabled:opacity-50">
@@ -232,7 +232,7 @@ export function BackupsPanel({ backups, busy, onCreateBackup }: { backups: Admin
 
 export function AuditLogPanel({ logs }: { logs: (AuditLogEntry & { admin?: string; target?: string })[] }) {
   return (
-    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
       <h2 className="text-lg font-bold text-gray-900">Audit récent</h2>
       <div className="mt-4 space-y-3">
         {logs.slice(0, 6).map((log) => (

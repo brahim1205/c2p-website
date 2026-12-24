@@ -77,7 +77,7 @@ function OutboxRuntimePanel({
   onRequeueOutboxEvent,
 }: Pick<AdminSupervisionRuntimePanelsProps, 'deadLetterRows' | 'operatorBusyKey' | 'outboxMetrics' | 'processingOutbox' | 'renderProviderStatusBadge' | 'onIgnoreOutboxEvent' | 'onProcessOutbox' | 'onRequeueOutboxEvent'>) {
   return (
-    <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Supervision outbox</h2>
@@ -139,7 +139,7 @@ function ProviderRuntimePanel({
   onReprocessWebhookReceipt,
 }: Pick<AdminSupervisionRuntimePanelsProps, 'dexPayStatus' | 'operatorBusyKey' | 'providerHealth' | 'providerRuntimeBadge' | 'providerWebhookReceipts' | 'reconcilingProvider' | 'renderProviderStatusBadge' | 'onReconcileProvider' | 'onReprocessWebhookReceipt'>) {
   return (
-    <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Supervision provider</h2>
@@ -219,7 +219,7 @@ function RuntimeMetric({ label, tone = 'text-gray-900', value }: { label: string
 
 function ProviderRuntimeState({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-white px-4 py-3 shadow-sm">
+    <div className="rounded-2xl bg-white px-4 py-3 shadow-xs">
       <p className="text-xs text-gray-500">{label}</p>
       <p className="mt-1 text-sm font-semibold text-gray-900">{value}</p>
     </div>

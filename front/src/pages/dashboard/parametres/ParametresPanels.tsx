@@ -28,7 +28,7 @@ export function AccountSummary({
   onAvatarChange: (url: string) => void | Promise<void>;
 }) {
   return (
-    <div className="mb-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div className="mb-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-xs">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
           <AvatarUpload
@@ -65,7 +65,7 @@ export function SettingsSidebar({
   tabs?: typeof settingsTabs;
 }) {
   return (
-    <aside className="rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">
+    <aside className="rounded-2xl border border-gray-200 bg-white p-3 shadow-xs">
       {tabs.map((tab) => (
         <button
           key={tab.id}

@@ -42,7 +42,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={cx('c2p-input h-11 px-4 text-sm', error && '!border-c2p-danger', className)}
+          className={cx('c2p-input h-11 px-4 text-sm', error && 'border-c2p-danger!', className)}
           style={icon ? { paddingLeft: '2.5rem', ...style } : style}
           {...props}
         />

@@ -91,7 +91,7 @@ export default function PrestataireDemandesPage() {
           onStatusFilterChange={setStatusFilter}
         />
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden">
           {loading ? (
             <SkeletonList count={6} />
           ) : (

@@ -36,7 +36,7 @@ export default function VirtualClassCourseSidebar({
   onToggleModule,
 }: VirtualClassCourseSidebarProps) {
   return (
-    <div className="w-80 bg-gray-800 border-r border-gray-700 overflow-y-auto flex-shrink-0 hidden lg:block">
+    <div className="w-80 bg-gray-800 border-r border-gray-700 overflow-y-auto shrink-0 hidden lg:block">
       <div className="p-4 border-b border-gray-700">
         <h2 className="text-base font-bold text-white mb-3">Contenu de la formation</h2>
         <div className="bg-gray-700 rounded-lg p-3">
@@ -70,7 +70,7 @@ export default function VirtualClassCourseSidebar({
                       currentLesson?.id === lesson.id ? 'bg-teal-600 text-white' : 'text-gray-300 hover:bg-gray-600'
                     }`}
                   >
-                    <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
+                    <div className="w-5 h-5 flex items-center justify-center shrink-0">
                       {lesson.completed ? (
                         <i className="ri-checkbox-circle-fill text-base text-green-400"></i>
                       ) : (

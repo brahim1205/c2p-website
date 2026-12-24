@@ -38,7 +38,7 @@ export default function ConversationListPanel({
   onSelectConversation,
 }: ConversationListPanelProps) {
   return (
-    <aside className="max-h-none w-full border-b border-slate-200 bg-white lg:flex lg:h-full lg:w-[380px] lg:flex-shrink-0 lg:flex-col lg:border-b-0 lg:border-r xl:w-[424px]">
+    <aside className="max-h-none w-full border-b border-slate-200 bg-white lg:flex lg:h-full lg:w-[380px] lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r xl:w-[424px]">
       <div className="border-b border-slate-100 p-4 sm:p-5">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-bold text-slate-950 sm:text-xl">Messages</h2>
@@ -54,7 +54,7 @@ export default function ConversationListPanel({
             onChange={(event) => onSearchQueryChange(event.target.value)}
             aria-label="Rechercher une conversation"
             placeholder="Rechercher une conversation"
-            className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-12 pr-4 text-sm text-slate-700 outline-none transition focus:border-teal-400 focus:bg-white sm:h-14 sm:text-base"
+            className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-12 pr-4 text-sm text-slate-700 outline-hidden transition focus:border-teal-400 focus:bg-white sm:h-14 sm:text-base"
           />
         </div>
         <button type="button" onClick={onOpenCompose} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-800">
@@ -70,8 +70,8 @@ export default function ConversationListPanel({
               <div key={item} className="flex animate-pulse items-center gap-3 p-3">
                 <div className="h-12 w-12 rounded-full bg-gray-200" />
                 <div className="flex-1 space-y-2">
-                  <div className="h-3 w-3/4 rounded bg-gray-200" />
-                  <div className="h-2 w-1/2 rounded bg-gray-200" />
+                  <div className="h-3 w-3/4 rounded-sm bg-gray-200" />
+                  <div className="h-2 w-1/2 rounded-sm bg-gray-200" />
                 </div>
               </div>
             ))}
@@ -86,7 +86,7 @@ export default function ConversationListPanel({
               aria-label={`Ouvrir la conversation avec ${conversation.name}`}
               className={`mx-3 my-2 flex w-[calc(100%-1.5rem)] items-start gap-3 rounded-2xl border p-3 text-left transition-colors sm:gap-4 sm:p-4 ${activeConversationId === conversation.id ? 'border-teal-400 bg-teal-50/70' : 'border-transparent hover:bg-slate-50'}`}
             >
-              <div className="relative flex-shrink-0">
+              <div className="relative shrink-0">
                 {conversation.avatar ? (
                   <img src={conversation.avatar} alt={conversation.name} className="h-12 w-12 rounded-full object-cover sm:h-14 sm:w-14" />
                 ) : (
@@ -108,7 +108,7 @@ export default function ConversationListPanel({
                 <p className="truncate text-sm text-slate-700">{conversation.lastMessage}</p>
                 <p className="mt-1 text-xs text-slate-400">{formatConversationTimestamp(conversation.lastMessageAt)}</p>
               </div>
-              {conversation.unreadCount > 0 && <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">{conversation.unreadCount}</div>}
+              {conversation.unreadCount > 0 && <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">{conversation.unreadCount}</div>}
             </button>
           ))
         )}

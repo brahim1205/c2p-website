@@ -18,7 +18,7 @@ export function AdminAccreditationCard({
   onPreviewDocument,
 }: AdminAccreditationCardProps) {
   return (
-    <article className="rounded-2xl border border-gray-200 bg-white p-5 transition-shadow hover:shadow-sm">
+    <article className="rounded-2xl border border-gray-200 bg-white p-5 transition-shadow hover:shadow-xs">
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-start">
         <div className="flex min-w-0 gap-4">
           {item.avatar ? (

@@ -84,7 +84,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   return (
     <div className="admin-layout h-screen overflow-hidden bg-gray-50">
       {/* Top Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-40 h-16 border-b border-gray-200 bg-white/95 backdrop-blur">
+      <nav className="fixed top-0 left-0 right-0 z-40 h-16 border-b border-gray-200 bg-white/95 backdrop-blur-sm">
         <div className="flex h-full items-center justify-between gap-4 px-4 lg:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
@@ -218,7 +218,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
         {/* Main Content */}
         <main
-          className="h-full min-w-0 overflow-y-auto overscroll-contain [scrollbar-gutter:stable] lg:ml-64"
+          className="h-full min-w-0 overflow-y-auto overscroll-contain scrollbar-gutter-stable lg:ml-64"
         >
           <div className="min-h-full p-4 lg:p-8">
             {children}

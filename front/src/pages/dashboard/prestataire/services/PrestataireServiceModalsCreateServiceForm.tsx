@@ -28,7 +28,7 @@ export function CreateServiceForm({
               value={newService.title || ''}
               onChange={(event) => onNewServiceChange((prev) => ({ ...prev, title: event.target.value }))}
               placeholder="Ex: Plomberie résidentielle"
-              className="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-hidden"
             />
           </div>
           <div>
@@ -45,7 +45,7 @@ export function CreateServiceForm({
               placeholder="Décrivez votre service..."
               rows={2}
               maxLength={500}
-              className="w-full resize-none rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-none"
+              className="w-full resize-none rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-hidden"
             />
             <p className="text-xs text-gray-500 mt-1">
               {(newService.description || '').length}/500 caractères
@@ -65,7 +65,7 @@ export function CreateServiceForm({
               id="prestataire-service-create-category"
               value={newService.category || 'Bâtiment'}
               onChange={(event) => onNewServiceChange((prev) => ({ ...prev, category: event.target.value }))}
-              className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-hidden"
             >
               <option>Bâtiment</option>
               <option>Électricité</option>
@@ -86,7 +86,7 @@ export function CreateServiceForm({
               type="text"
               value={newService.location || 'Dakar'}
               onChange={(event) => onNewServiceChange((prev) => ({ ...prev, location: event.target.value }))}
-              className="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-hidden"
             />
           </div>
         </div>
@@ -105,7 +105,7 @@ export function CreateServiceForm({
               value={newService.price || ''}
               onChange={(event) => onNewServiceChange((prev) => ({ ...prev, price: event.target.value }))}
               placeholder="Ex: 25 000 FCFA"
-              className="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-hidden"
             />
           </div>
           <div>
@@ -119,7 +119,7 @@ export function CreateServiceForm({
               id="prestataire-service-create-price-type"
               value={newService.price_type || 'fixe'}
               onChange={(event) => onNewServiceChange((prev) => ({ ...prev, price_type: event.target.value }))}
-              className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-none"
+              className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-hidden"
             >
               <option value="fixe">Prix fixe</option>
               <option value="devis">Sur devis</option>

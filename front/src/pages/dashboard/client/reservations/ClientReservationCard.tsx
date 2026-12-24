@@ -45,13 +45,13 @@ export function ReservationCard({
   const provider = getAssignedProvider(booking, providers);
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-md">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-1 items-start gap-4">
           <img
             src={getBookingProviderImage(booking, providers) || '/images/brand/image1.webp'}
             alt={getBookingProviderLabel(booking, providers)}
-            className="h-14 w-14 flex-shrink-0 rounded-full object-cover"
+            className="h-14 w-14 shrink-0 rounded-full object-cover"
           />
           <div className="min-w-0 flex-1">
             <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -200,7 +200,7 @@ function ReservationReviewForm({
         onChange={(event) => setReviewComment(event.target.value)}
         placeholder="Décrivez votre expérience..."
         maxLength={500}
-        className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-yellow-500 focus:outline-none"
+        className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-yellow-500 focus:outline-hidden"
         rows={3}
       />
       <p className="mt-1 text-right text-xs text-gray-400">{reviewComment.length}/500</p>

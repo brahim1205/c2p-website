@@ -38,7 +38,7 @@ export function RechargeWalletModal({
               value={amount}
               onChange={(event) => onAmountChange(event.target.value)}
               placeholder="Ex: 25000"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </div>
           <div>
@@ -46,7 +46,7 @@ export function RechargeWalletModal({
             <select
               value={paymentMethod}
               onChange={(event) => onPaymentMethodChange(event.target.value as PaymentMethodId)}
-              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
             >
               <option value="wave">Wave</option>
               <option value="orange_money">Orange Money</option>
@@ -105,12 +105,12 @@ export function WithdrawWalletModal({
               value={amount}
               onChange={(event) => onAmountChange(event.target.value)}
               placeholder="Ex: 10000"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-700">Moyen de retrait</label>
-            <select className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-none">
+            <select className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden">
               <option>Orange Money</option>
               <option>Wave</option>
               <option>Carte Bancaire</option>

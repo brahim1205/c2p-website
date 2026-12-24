@@ -105,19 +105,19 @@ export default function AboutPage() {
   return (
     <main className="public-premium-page min-h-screen bg-[#fbfdf7] text-c2p-text">
       <section className="relative overflow-hidden bg-[#e8f5d8] px-4 pb-10 pt-[92px] sm:px-6 lg:px-20 lg:pb-16 lg:pt-28">
-        <div className="absolute left-[-8rem] top-[-8rem] h-72 w-72 rounded-full bg-white/45 blur-3xl" />
-        <div className="absolute bottom-[-10rem] right-[-8rem] h-80 w-80 rounded-full bg-[#f5c542]/25 blur-3xl" />
+        <div className="absolute -left-32 -top-32 h-72 w-72 rounded-full bg-white/45 blur-3xl" />
+        <div className="absolute -bottom-40 -right-32 h-80 w-80 rounded-full bg-[#f5c542]/25 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
-            <p className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-[#147f7b] shadow-sm">
+            <p className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-primary-dark shadow-xs">
               <i className="ri-community-line text-lg" />
               À propos de C2P
             </p>
-            <h1 className="max-w-3xl text-4xl font-black leading-[1.02] text-[#0f1c35] sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-3xl text-4xl font-black leading-[1.02] text-accent sm:text-5xl lg:text-6xl sm:leading-none">
               Un écosystème pour apprendre, travailler et devenir autonome.
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-8 text-[#506176] sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-8 text-[#506176] sm:text-lg sm:leading-7">
               C2P rassemble AlloPresta, l’Espace Numérique et ProjectCenter dans une plateforme unique pour transformer les ambitions en actions mesurables.
             </p>
 
@@ -127,9 +127,9 @@ export default function AboutPage() {
                 ['Des parcours réels', 'services, cours, projets et partenariats'],
                 ['Une logique progressive', 'de découverte vers l’autonomie'],
               ].map(([title, label]) => (
-                <div key={title} className="rounded-3xl border border-white/70 bg-white/[0.82] p-5 text-center shadow-sm backdrop-blur">
-                  <div className="text-lg font-black text-[#147f7b]">{title}</div>
-                  <div className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-[#64748b]">{label}</div>
+                <div key={title} className="rounded-3xl border border-white/70 bg-white/82 p-5 text-center shadow-xs backdrop-blur-sm">
+                  <div className="text-lg font-black text-primary-dark">{title}</div>
+                  <div className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-accent-light">{label}</div>
                 </div>
               ))}
             </div>
@@ -141,30 +141,30 @@ export default function AboutPage() {
               alt="C2P écosystème professionnel"
               className="h-[320px] w-full rounded-[32px] object-cover object-center shadow-[0_28px_80px_rgba(15,28,53,0.16)] sm:h-[430px] lg:h-[520px]"
             />
-            <div className="absolute bottom-5 left-5 right-5 rounded-3xl bg-white/[0.92] p-5 shadow-[0_18px_45px_rgba(15,28,53,0.12)] backdrop-blur">
-              <p className="text-sm font-black text-[#0f1c35]">AlloPresta • Espace Numérique • ProjectCenter</p>
-              <p className="mt-1 text-xs leading-5 text-[#64748b]">Un seul compte pour évoluer selon votre parcours.</p>
+            <div className="absolute bottom-5 left-5 right-5 rounded-3xl bg-white/92 p-5 shadow-[0_18px_45px_rgba(15,28,53,0.12)] backdrop-blur-sm">
+              <p className="text-sm font-black text-accent">AlloPresta • Espace Numérique • ProjectCenter</p>
+              <p className="mt-1 text-xs leading-5 text-accent-light">Un seul compte pour évoluer selon votre parcours.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-white px-4 py-14 sm:px-6 lg:px-20 lg:py-18">
+      <section className="bg-white px-4 py-14 sm:px-6 lg:px-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 max-w-2xl">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.34em] text-[#1a9a96]">Repères utiles</p>
-            <h2 className="text-3xl font-semibold text-[#0f1c35] sm:text-4xl">Tout ce qu’un utilisateur doit savoir avant de démarrer.</h2>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.34em] text-primary">Repères utiles</p>
+            <h2 className="text-3xl font-semibold text-accent sm:text-4xl">Tout ce qu’un utilisateur doit savoir avant de démarrer.</h2>
           </div>
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {quickLinks.map((item) => (
               <Link
                 key={item.id}
                 to={item.to}
-                className="rounded-[24px] border border-[#d6dbe1] bg-[#fbfdf7] p-6 transition hover:-translate-y-1 hover:border-[#1a9a96]/35 hover:shadow-[0_24px_60px_rgba(15,28,53,0.08)]"
+                className="rounded-[24px] border border-[#d6dbe1] bg-[#fbfdf7] p-6 transition hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_24px_60px_rgba(15,28,53,0.08)]"
               >
-                <h3 className="text-lg font-semibold text-[#0f1c35]">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#64748b]">{item.text}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#1a9a96]">
+                <h3 className="text-lg font-semibold text-accent">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-accent-light">{item.text}</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
                   Ouvrir la page
                   <i className="ri-arrow-right-line"></i>
                 </span>
@@ -178,27 +178,27 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
           <div className="relative overflow-hidden rounded-[30px] border border-[#d6dbe1]">
             <img src="/images/brand/image7.jpeg" alt="Mission C2P" className="h-[520px] w-full object-cover object-center" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0f1c35]/[0.42] to-transparent"></div>
-            <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-[#d6dbe1] bg-white/[0.86] p-5 backdrop-blur-sm">
-              <div className="text-3xl font-semibold text-[#0f1c35]">98%</div>
-              <p className="mt-1 text-sm leading-6 text-[#64748b]">des apprenants recommandent l’accompagnement C2P.</p>
+            <div className="absolute inset-0 bg-linear-to-t from-accent/42 to-transparent"></div>
+            <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-[#d6dbe1] bg-white/86 p-5 backdrop-blur-xs">
+              <div className="text-3xl font-semibold text-accent">98%</div>
+              <p className="mt-1 text-sm leading-6 text-accent-light">des apprenants recommandent l’accompagnement C2P.</p>
             </div>
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.34em] text-[#1a9a96]">Notre mission</p>
-            <h2 className="max-w-3xl text-3xl font-semibold leading-tight text-[#0f1c35] sm:text-4xl lg:text-5xl">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.34em] text-primary">Notre mission</p>
+            <h2 className="max-w-3xl text-3xl font-semibold leading-tight text-accent sm:text-4xl lg:text-5xl sm:leading-10 lg:leading-none">
               Donner à chaque acteur les moyens d’apprendre, produire et entreprendre.
             </h2>
-            <p className="mt-6 text-base leading-8 text-[#64748b]">
+            <p className="mt-6 text-base leading-8 text-accent-light">
               C2P part d’une conviction simple : les talents ont besoin d’un cadre fiable, de bons outils, de réseaux solides et d’un accompagnement concret. La plateforme organise ces besoins autour de parcours clairs pour les apprenants, prestataires, formateurs, porteurs de projet et partenaires.
             </p>
             <div className="mt-8 rounded-[24px] border border-[#d6dbe1] bg-[#fbfdf7] p-6">
-              <h3 className="text-lg font-semibold text-[#0f1c35]">Ce que vous trouverez sur cette page</h3>
-              <ul className="mt-4 space-y-3 text-sm leading-7 text-[#64748b]">
-                <li className="flex gap-3"><i className="ri-check-line text-[#1a9a96]"></i><span>Le rôle de chaque espace : AlloPresta, Espace Numérique et ProjectCenter.</span></li>
-                <li className="flex gap-3"><i className="ri-check-line text-[#1a9a96]"></i><span>La logique d’autonomisation C2P et les parcours possibles selon votre rôle.</span></li>
-                <li className="flex gap-3"><i className="ri-check-line text-[#1a9a96]"></i><span>Des redirections simples vers les pages où agir : s’inscrire, publier, suivre ou financer.</span></li>
+              <h3 className="text-lg font-semibold text-accent">Ce que vous trouverez sur cette page</h3>
+              <ul className="mt-4 space-y-3 text-sm leading-7 text-accent-light">
+                <li className="flex gap-3"><i className="ri-check-line text-primary"></i><span>Le rôle de chaque espace : AlloPresta, Espace Numérique et ProjectCenter.</span></li>
+                <li className="flex gap-3"><i className="ri-check-line text-primary"></i><span>La logique d’autonomisation C2P et les parcours possibles selon votre rôle.</span></li>
+                <li className="flex gap-3"><i className="ri-check-line text-primary"></i><span>Des redirections simples vers les pages où agir : s’inscrire, publier, suivre ou financer.</span></li>
               </ul>
             </div>
             <div className="mt-8 grid gap-4">
@@ -208,9 +208,9 @@ export default function AboutPage() {
                     <span className="c2p-icon-badge h-10 w-10">
                       <i className={`${pillar.icon} text-lg`}></i>
                     </span>
-                    <h3 className="font-semibold text-[#0f1c35]">{pillar.title}</h3>
+                    <h3 className="font-semibold text-accent">{pillar.title}</h3>
                   </div>
-                  <p className="text-sm leading-7 text-[#64748b]">{pillar.text}</p>
+                  <p className="text-sm leading-7 text-accent-light">{pillar.text}</p>
                 </div>
               ))}
             </div>
@@ -221,14 +221,14 @@ export default function AboutPage() {
       <section className="border-y border-[#e3eadb] bg-[#f7fbef] px-4 py-16 sm:px-6 lg:px-20 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 max-w-2xl">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.34em] text-[#1a9a96]">Nos valeurs</p>
-            <h2 className="text-3xl font-semibold text-[#0f1c35] sm:text-4xl">Une culture orientée qualité, impact et confiance.</h2>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.34em] text-primary">Nos valeurs</p>
+            <h2 className="text-3xl font-semibold text-accent sm:text-4xl">Une culture orientée qualité, impact et confiance.</h2>
           </div>
           <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[26px] border border-[#d6dbe1] bg-[#d6dbe1] sm:grid-cols-2 lg:grid-cols-3">
             {values.map((value) => (
               <div key={value} className="bg-white p-6">
-                <div className="mb-5 h-px w-12 bg-[#1a9a96]"></div>
-                <h3 className="text-lg font-semibold text-[#0f1c35]">{value}</h3>
+                <div className="mb-5 h-px w-12 bg-primary"></div>
+                <h3 className="text-lg font-semibold text-accent">{value}</h3>
               </div>
             ))}
           </div>
@@ -236,15 +236,15 @@ export default function AboutPage() {
       </section>
 
       <section className="relative overflow-hidden bg-white px-4 py-16 sm:px-6 lg:px-20 lg:py-24">
-        <div className="absolute left-1/2 top-56 hidden h-[calc(100%-18rem)] w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#d6dbe1] to-transparent lg:block"></div>
+        <div className="absolute left-1/2 top-56 hidden h-[calc(100%-18rem)] w-px -translate-x-1/2 bg-linear-to-b from-transparent via-[#d6dbe1] to-transparent lg:block"></div>
 
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto mb-16 max-w-2xl text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.34em] text-[#1a9a96]">Notre Parcours</p>
-            <h2 className="text-3xl font-semibold text-[#0f1c35] sm:text-4xl lg:text-5xl">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.34em] text-primary">Notre Parcours</p>
+            <h2 className="text-3xl font-semibold text-accent sm:text-4xl lg:text-5xl">
               Une Histoire de Croissance
             </h2>
-            <p className="mt-4 text-sm leading-7 text-[#64748b] sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-accent-light sm:text-base sm:leading-6">
               De la fondation à la vision 2030, découvrez les étapes clés qui ont façonné C2P.
             </p>
           </div>
@@ -259,14 +259,14 @@ export default function AboutPage() {
                   className="relative grid items-center gap-6 lg:grid-cols-[1fr_90px_1fr] lg:gap-0"
                 >
                   <div className={`${isLeft ? 'lg:pr-10' : 'lg:col-start-3 lg:pl-10'} ${isLeft ? '' : 'lg:row-start-1'}`}>
-                    <div className={`c2p-card group rounded-[24px] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#1a9a96]/35 hover:shadow-[0_24px_60px_rgba(15,28,53,0.08)] ${isLeft ? 'lg:text-right' : ''}`}>
-                      <span className="inline-flex rounded-full border border-[#d6dbe1] bg-[#1a9a96]/10 px-3 py-1 text-sm font-semibold text-[#1a9a96]">
+                    <div className={`c2p-card group rounded-[24px] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_24px_60px_rgba(15,28,53,0.08)] ${isLeft ? 'lg:text-right' : ''}`}>
+                      <span className="inline-flex rounded-full border border-[#d6dbe1] bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">
                         {milestone.year}
                       </span>
-                      <h3 className="mt-4 text-xl font-semibold text-[#0f1c35] transition-colors group-hover:text-[#1a9a96]">
+                      <h3 className="mt-4 text-xl font-semibold text-accent transition-colors group-hover:text-primary">
                         {milestone.title}
                       </h3>
-                      <p className="mt-3 text-sm leading-7 text-[#64748b]">
+                      <p className="mt-3 text-sm leading-7 text-accent-light">
                         {milestone.desc}
                       </p>
                     </div>
@@ -293,8 +293,8 @@ export default function AboutPage() {
               ['ProjectCenter', 'Projets accompagnés'],
             ].map(([name, label]) => (
               <div key={name} className="bg-white p-6 text-center">
-                <div className="text-lg font-semibold text-[#0f1c35]">{name}</div>
-                <div className="mt-1 text-xs uppercase tracking-[0.22em] text-[#1a9a96]">{label}</div>
+                <div className="text-lg font-semibold text-accent">{name}</div>
+                <div className="mt-1 text-xs uppercase tracking-[0.22em] text-primary">{label}</div>
               </div>
             ))}
           </div>

@@ -53,7 +53,7 @@ export default function RegisterDetailsStep({
   onTogglePassword,
 }: RegisterDetailsStepProps) {
   return (
-    <section className="mx-auto max-w-lg rounded-[18px] border border-[#eadfce] bg-[#fbf7f1]/45 p-3 shadow-sm backdrop-blur sm:rounded-[22px] sm:p-4">
+    <section className="mx-auto max-w-lg rounded-[18px] border border-[#eadfce] bg-[#fbf7f1]/45 p-3 shadow-xs backdrop-blur-sm sm:rounded-[22px] sm:p-4">
       <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <button onClick={onBack} disabled={isLoading} className="text-sm text-[#5b6778] transition-colors hover:text-[#b68b3f] disabled:opacity-50">
           <i className="ri-arrow-left-line mr-1"></i>
@@ -112,7 +112,7 @@ export default function RegisterDetailsStep({
         </div>
 
         <label className="flex cursor-pointer items-start">
-          <input type="checkbox" checked={formData.acceptTerms} onChange={(event) => onFormDataChange({ ...formData, acceptTerms: event.target.checked })} className="mt-1 h-4 w-4 cursor-pointer rounded border-[#d8c8af] bg-white text-[#d5b46f] focus:ring-[#d5b46f]" disabled={isLoading} />
+          <input type="checkbox" checked={formData.acceptTerms} onChange={(event) => onFormDataChange({ ...formData, acceptTerms: event.target.checked })} className="mt-1 h-4 w-4 cursor-pointer rounded-sm border-[#d8c8af] bg-white text-[#d5b46f] focus:ring-[#d5b46f]" disabled={isLoading} />
           <span className="ml-2 text-xs leading-5 text-[#5b6778] sm:text-sm">
             J&apos;accepte les <Link to="/cgu" className="c2p-link font-medium">conditions d&apos;utilisation</Link> et la <Link to="/confidentialite" className="c2p-link font-medium">politique de confidentialite</Link>
           </span>

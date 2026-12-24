@@ -25,7 +25,7 @@ export function EditServiceForm({
           onChange={(event) =>
             onEditServiceChange((prev) => ({ ...prev, title: event.target.value }))
           }
-          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5fa6f3] text-sm"
+          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:border-[#5fa6f3] text-sm"
         />
       </div>
 
@@ -39,7 +39,7 @@ export function EditServiceForm({
           onChange={(event) =>
             onEditServiceChange((prev) => ({ ...prev, category: event.target.value }))
           }
-          className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-[#5fa6f3] text-sm"
+          className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:outline-hidden focus:border-[#5fa6f3] text-sm"
         >
           <option>Bâtiment</option>
           <option>Électricité</option>
@@ -61,7 +61,7 @@ export function EditServiceForm({
           }
           rows={3}
           maxLength={500}
-          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5fa6f3] text-sm resize-none"
+          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:border-[#5fa6f3] text-sm resize-none"
         />
       </div>
 
@@ -87,7 +87,7 @@ export function EditServiceForm({
             onChange={(event) =>
               onEditServiceChange((prev) => ({ ...prev, price: event.target.value }))
             }
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5fa6f3] text-sm"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:border-[#5fa6f3] text-sm"
           />
         </div>
 
@@ -101,7 +101,7 @@ export function EditServiceForm({
             onChange={(event) =>
               onEditServiceChange((prev) => ({ ...prev, price_type: event.target.value }))
             }
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-[#5fa6f3] text-sm"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:outline-hidden focus:border-[#5fa6f3] text-sm"
           >
             <option value="fixe">Prix fixe</option>
             <option value="devis">Sur devis</option>
@@ -119,7 +119,7 @@ export function EditServiceForm({
             onChange={(event) =>
               onEditServiceChange((prev) => ({ ...prev, location: event.target.value }))
             }
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5fa6f3] text-sm"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:border-[#5fa6f3] text-sm"
           />
         </div>
       </div>

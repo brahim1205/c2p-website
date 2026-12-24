@@ -18,7 +18,7 @@ export default function PrestataireServiceFilters({
   onStatusFilterChange,
 }: PrestataireServiceFiltersProps) {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
+    <div className="bg-white rounded-xl shadow-xs border border-gray-200 p-4 mb-6">
       <div className="flex flex-col sm:flex-row gap-4">
         <div className="relative flex-1">
           <div className="w-5 h-5 flex items-center justify-center absolute left-3 top-1/2 -translate-y-1/2">
@@ -30,7 +30,7 @@ export default function PrestataireServiceFilters({
             onChange={(event) => onSearchQueryChange(event.target.value)}
             aria-label="Rechercher un service"
             placeholder="Rechercher un service..."
-            className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5fa6f3] text-sm"
+            className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-hidden focus:border-[#5fa6f3] text-sm"
           />
         </div>
         <div className="flex gap-2 overflow-x-auto" role="group" aria-label="Filtrer les services par statut">

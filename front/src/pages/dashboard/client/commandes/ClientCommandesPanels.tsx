@@ -8,7 +8,7 @@ export { ClientIssueReportModal } from './ClientIssueReportModal';
 
 export function ClientCommandesHero() {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="min-w-0">
         <p className="text-sm font-medium text-teal-600">Suivi client</p>
         <h1 className="mt-1 text-2xl font-bold text-gray-900 md:text-3xl">Mes commandes</h1>
@@ -38,23 +38,23 @@ export function ClientCommandesFilters({
   statusFilter: 'all' | OrderStatus;
 }) {
   return (
-    <section className="mb-6 space-y-4 rounded-3xl border border-gray-200 bg-white p-4 shadow-sm md:p-5">
+    <section className="mb-6 space-y-4 rounded-3xl border border-gray-200 bg-white p-4 shadow-xs md:p-5">
       <div>
         <h2 className="text-lg font-bold text-gray-900">Filtres de commandes</h2>
         <p className="text-sm text-gray-500">Réduisez la liste par article, paiement ou statut sans surcharger l’écran.</p>
       </div>
-      <div className="grid gap-3 lg:grid-cols-[2fr,1fr,1fr]">
+      <div className="grid gap-3 lg:grid-cols-[2fr_1fr_1fr]">
         <input
           type="text"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Rechercher une commande ou un article..."
-          className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+          className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
         />
         <select
           value={paymentFilter}
           onChange={(event) => setPaymentFilter(event.target.value)}
-          className="rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+          className="rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
         >
           <option value="all">Tous les paiements</option>
           {paymentMethods.map((method) => <option key={method} value={method}>{getPaymentMethodLabel(method)}</option>)}
@@ -62,7 +62,7 @@ export function ClientCommandesFilters({
         <select
           value={statusFilter}
           onChange={(event) => setStatusFilter(event.target.value as 'all' | OrderStatus)}
-          className="rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-none"
+          className="rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-teal-500 focus:outline-hidden"
         >
           <option value="all">Tous les statuts</option>
           {(Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((status) => <option key={status} value={status}>{ORDER_STATUS_META[status].label}</option>)}

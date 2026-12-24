@@ -13,9 +13,9 @@ export default function PrestataireServiceStats({ stats }: PrestataireServiceSta
         { label: 'Note moyenne', value: stats.avgRating, icon: 'ri-star-line', color: 'bg-yellow-500' },
         { label: 'Revenus estimés', value: `${(stats.revenue / 1000000).toFixed(1)}M FCFA`, icon: 'ri-coins-line', color: 'bg-green-500' },
       ].map((stat) => (
-        <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+        <div key={stat.label} className="bg-white rounded-xl shadow-xs border border-gray-200 p-4">
           <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
+            <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center shrink-0`}>
               <div className="w-5 h-5 flex items-center justify-center">
                 <i className={`${stat.icon} text-white text-sm`}></i>
               </div>

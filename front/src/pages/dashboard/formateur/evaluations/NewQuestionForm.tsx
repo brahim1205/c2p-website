@@ -24,7 +24,7 @@ export function NewQuestionForm({ draft, onDraftChange, onCreateQuestion }: NewQ
             onChange={(event) => onDraftChange((current) => ({ ...current, prompt: event.target.value }))}
             rows={3}
             placeholder="Ex: Quel indicateur permet de mesurer le coût d’acquisition ?"
-            className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+            className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
           />
         </div>
         <div className="grid gap-4 md:grid-cols-4">
@@ -33,7 +33,7 @@ export function NewQuestionForm({ draft, onDraftChange, onCreateQuestion }: NewQ
             <select
               value={draft.type}
               onChange={(event) => onDraftChange((current) => ({ ...current, type: event.target.value as QuestionType }))}
-              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
             >
               <option value="single_choice">Choix unique</option>
               <option value="multiple_choice">Choix multiples</option>
@@ -49,7 +49,7 @@ export function NewQuestionForm({ draft, onDraftChange, onCreateQuestion }: NewQ
               max={100}
               value={draft.points}
               onChange={(event) => onDraftChange((current) => ({ ...current, points: parseInt(event.target.value, 10) || 1 }))}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </div>
           <label className="flex items-center gap-3 pt-7 text-sm text-gray-700 md:col-span-2">
@@ -57,7 +57,7 @@ export function NewQuestionForm({ draft, onDraftChange, onCreateQuestion }: NewQ
               type="checkbox"
               checked={draft.required}
               onChange={(event) => onDraftChange((current) => ({ ...current, required: event.target.checked }))}
-              className="h-4 w-4 rounded border-gray-300 text-teal-600 focus:ring-teal-500"
+              className="h-4 w-4 rounded-sm border-gray-300 text-teal-600 focus:ring-teal-500"
             />
             Réponse obligatoire
           </label>
@@ -69,7 +69,7 @@ export function NewQuestionForm({ draft, onDraftChange, onCreateQuestion }: NewQ
             onChange={(event) => onDraftChange((current) => ({ ...current, explanation: event.target.value }))}
             rows={2}
             placeholder="Contexte ou explication attendue pour cette question..."
-            className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+            className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
           />
         </div>
         <div className="flex justify-end">

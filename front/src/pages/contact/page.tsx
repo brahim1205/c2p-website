@@ -118,19 +118,19 @@ export default function ContactPage() {
   return (
     <main className="public-premium-page min-h-screen bg-[#fbfdf7] text-c2p-text">
       <section className="relative overflow-hidden bg-[#e8f5d8] px-4 pb-10 pt-[92px] sm:px-6 lg:px-20 lg:pb-16 lg:pt-28">
-        <div className="absolute left-[-8rem] top-[-8rem] h-72 w-72 rounded-full bg-white/45 blur-3xl" />
-        <div className="absolute bottom-[-10rem] right-[-8rem] h-80 w-80 rounded-full bg-[#f5c542]/25 blur-3xl" />
+        <div className="absolute -left-32 -top-32 h-72 w-72 rounded-full bg-white/45 blur-3xl" />
+        <div className="absolute -bottom-40 -right-32 h-80 w-80 rounded-full bg-[#f5c542]/25 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
-            <p className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-[#147f7b] shadow-sm">
+            <p className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-primary-dark shadow-xs">
               <i className="ri-customer-service-2-line text-lg" />
               Contact C2P
             </p>
-            <h1 className="max-w-3xl text-4xl font-black leading-[1.02] text-[#0f1c35] sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-3xl text-4xl font-black leading-[1.02] text-accent sm:text-5xl lg:text-6xl sm:leading-none">
               Parlons de votre prochain mouvement professionnel.
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-8 text-[#506176] sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-8 text-[#506176] sm:text-lg sm:leading-7">
               Que vous soyez apprenant, prestataire, formateur, porteur de projet ou partenaire, notre équipe vous oriente vers le bon parcours.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -145,13 +145,13 @@ export default function ContactPage() {
               alt="Contact C2P"
               className="h-[320px] w-full rounded-[32px] object-cover object-center shadow-[0_28px_80px_rgba(15,28,53,0.16)] sm:h-[430px] lg:h-[520px]"
             />
-            <div className="absolute right-4 top-4 rounded-3xl bg-white/[0.92] px-5 py-4 shadow-[0_18px_45px_rgba(15,28,53,0.12)]">
-              <p className="text-2xl font-black text-[#147f7b]">24h</p>
-              <p className="text-xs font-semibold text-[#64748b]">réponse ouvrée</p>
+            <div className="absolute right-4 top-4 rounded-3xl bg-white/92 px-5 py-4 shadow-[0_18px_45px_rgba(15,28,53,0.12)]">
+              <p className="text-2xl font-black text-primary-dark">24h</p>
+              <p className="text-xs font-semibold text-accent-light">réponse ouvrée</p>
             </div>
-            <div className="absolute bottom-5 left-5 right-5 rounded-3xl bg-white/[0.92] p-5 shadow-[0_18px_45px_rgba(15,28,53,0.12)] backdrop-blur">
-              <p className="text-sm font-black text-[#0f1c35]">Une demande, le bon parcours</p>
-              <p className="mt-1 text-xs leading-5 text-[#64748b]">Formation, service, projet, partenariat ou support.</p>
+            <div className="absolute bottom-5 left-5 right-5 rounded-3xl bg-white/92 p-5 shadow-[0_18px_45px_rgba(15,28,53,0.12)] backdrop-blur-sm">
+              <p className="text-sm font-black text-accent">Une demande, le bon parcours</p>
+              <p className="mt-1 text-xs leading-5 text-accent-light">Formation, service, projet, partenariat ou support.</p>
             </div>
           </div>
         </div>
@@ -161,28 +161,28 @@ export default function ContactPage() {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="c2p-panel p-6 sm:p-8 lg:p-10">
             <p className="c2p-eyebrow mb-3">Message</p>
-            <h2 className="mb-2 text-2xl font-semibold text-[#0f1c35] sm:text-3xl">Envoyez-nous un message</h2>
-            <p className="mb-8 text-sm leading-7 text-[#64748b]">Nous vous répondons sous 24h ouvrées avec une orientation claire.</p>
+            <h2 className="mb-2 text-2xl font-semibold text-accent sm:text-3xl">Envoyez-nous un message</h2>
+            <p className="mb-8 text-sm leading-7 text-accent-light">Nous vous répondons sous 24h ouvrées avec une orientation claire.</p>
 
             <form id="contact-form" data-readdy-form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="prenom" className="mb-1.5 block text-sm font-medium text-[#64748b]">Prénom *</label>
+                  <label htmlFor="prenom" className="mb-1.5 block text-sm font-medium text-accent-light">Prénom *</label>
                   <input type="text" id="prenom" name="prenom" required placeholder="Jean" className={inputClass} value={formValues.prenom} onChange={(e) => setFormValues((prev) => ({ ...prev, prenom: e.target.value }))} />
                 </div>
                 <div>
-                  <label htmlFor="nom" className="mb-1.5 block text-sm font-medium text-[#64748b]">Nom *</label>
+                  <label htmlFor="nom" className="mb-1.5 block text-sm font-medium text-accent-light">Nom *</label>
                   <input type="text" id="nom" name="nom" required placeholder="Dupont" className={inputClass} value={formValues.nom} onChange={(e) => setFormValues((prev) => ({ ...prev, nom: e.target.value }))} />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[#64748b]">Email *</label>
+                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-accent-light">Email *</label>
                 <input type="email" id="email" name="email" required placeholder="jean.dupont@email.com" className={inputClass} value={formValues.email} onChange={(e) => setFormValues((prev) => ({ ...prev, email: e.target.value }))} />
               </div>
 
               <div>
-                <label htmlFor="sujet" className="mb-1.5 block text-sm font-medium text-[#64748b]">Sujet *</label>
+                <label htmlFor="sujet" className="mb-1.5 block text-sm font-medium text-accent-light">Sujet *</label>
                 <select id="sujet" name="sujet" required value={formValues.sujet} onChange={(e) => setFormValues((prev) => ({ ...prev, sujet: e.target.value }))} className={`${inputClass} cursor-pointer appearance-none`}>
                   <option value="" disabled>Choisissez un sujet</option>
                   {sujets.map((s) => (
@@ -192,7 +192,7 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-[#64748b]">Message *</label>
+                <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-accent-light">Message *</label>
                 <textarea
                   id="message"
                   name="message"
@@ -238,17 +238,17 @@ export default function ContactPage() {
                   <div className="c2p-icon-badge mb-4 h-11 w-11">
                     <i className={`${info.icon} text-xl`}></i>
                   </div>
-                  <h3 className="mb-2 font-semibold text-[#0f1c35]">{info.title}</h3>
+                  <h3 className="mb-2 font-semibold text-accent">{info.title}</h3>
                   {info.lines.map((line) => (
-                    <p key={line} className="text-sm leading-6 text-[#64748b]">{line}</p>
+                    <p key={line} className="text-sm leading-6 text-accent-light">{line}</p>
                   ))}
                 </div>
               ))}
             </div>
 
             <div className="c2p-soft-highlight p-6">
-              <h3 className="mb-2 text-xl font-semibold text-[#0f1c35]">Vous avez un projet ?</h3>
-              <p className="mb-5 text-sm leading-7 text-[#64748b]">
+              <h3 className="mb-2 text-xl font-semibold text-accent">Vous avez un projet ?</h3>
+              <p className="mb-5 text-sm leading-7 text-accent-light">
                 ProjectCenter peut vous aider à structurer votre idée et préparer votre accompagnement.
               </p>
               <Link to="/project-center" className="c2p-link inline-flex items-center gap-2 text-sm font-semibold">
@@ -263,9 +263,9 @@ export default function ContactPage() {
       <section className="border-y border-[#e3eadb] bg-[#f7fbef] px-4 py-16 sm:px-6 lg:px-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 max-w-2xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.34em] text-[#1a9a96]">Localisation</p>
-            <h2 className="text-3xl font-semibold text-[#0f1c35]">Où nous trouver</h2>
-            <p className="mt-3 text-sm leading-7 text-[#64748b]">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.34em] text-primary">Localisation</p>
+            <h2 className="text-3xl font-semibold text-accent">Où nous trouver</h2>
+            <p className="mt-3 text-sm leading-7 text-accent-light">
               Groupe C2P Consulting L&M, Almadies 2 - Villa n° 39, Route des Émetteurs, Keur Massar, Dakar, Sénégal.
             </p>
           </div>

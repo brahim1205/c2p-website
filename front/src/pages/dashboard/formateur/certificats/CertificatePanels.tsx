@@ -19,9 +19,9 @@ export function CertificateStatsGrid({ certs }: { certs: Certificate[] }) {
   return (
     <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
       {getCertificateStats(certs).map((stat) => (
-        <div key={stat.label} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div key={stat.label} className="rounded-xl border border-gray-200 bg-white p-4 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg ${stat.color}`}>
+            <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${stat.color}`}>
               <i className={`${stat.icon} text-sm text-white`}></i>
             </div>
             <div>
@@ -68,7 +68,7 @@ export function CertificatesTable({
 }) {
   return (
     <>
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs">
         {loading ? (
           <SkeletonList count={5} />
         ) : (

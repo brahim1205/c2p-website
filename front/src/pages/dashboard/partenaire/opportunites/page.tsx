@@ -106,7 +106,7 @@ export default function PartenaireOpportunitesPage() {
 
         <div className="bg-white rounded-xl border border-gray-200 p-4 mb-6">
           <div className="flex flex-col sm:flex-row gap-3">
-            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Rechercher un projet..." className="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-none focus:ring-2 focus:ring-[#5fa6f3]/20" />
+            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Rechercher un projet..." className="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-hidden focus:ring-2 focus:ring-[#5fa6f3]/20" />
             <div className="flex gap-2 flex-wrap">
               {sectors.map((sector) => (
                 <button key={sector} onClick={() => setSectorFilter(sector)} className={`px-3 py-2 rounded-lg text-sm font-medium ${sectorFilter === sector ? 'bg-[#5fa6f3] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>

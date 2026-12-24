@@ -206,7 +206,7 @@ export default function OnboardingProfilePage() {
   };
 
   return (
-    <main className="min-h-dvh bg-[#e8f5d8] px-3 py-3 text-[#0f1c35] sm:px-6">
+    <main className="min-h-dvh bg-[#e8f5d8] px-3 py-3 text-accent sm:px-6">
       <style>{onboardingScrollbarStyles}</style>
       <div className="mx-auto flex h-[calc(100dvh-1.5rem)] max-w-[1080px] items-center justify-center">
         <div className="grid h-full w-full overflow-hidden rounded-[10px] bg-white shadow-[0_24px_70px_rgba(15,28,53,0.10)] lg:grid-cols-2">
@@ -219,14 +219,14 @@ export default function OnboardingProfilePage() {
                   <span key={item} className={`h-1.5 flex-1 rounded-full ${item < stepMeta.current ? 'bg-c2p-primary' : 'bg-[#e2e8f0]'}`} />
                 ))}
               </div>
-              <div className="mt-3 flex items-center gap-2 text-xs font-bold text-[#64748b]">
+              <div className="mt-3 flex items-center gap-2 text-xs font-bold text-accent-light">
                 <span className="rounded-full bg-c2p-success-soft px-2.5 py-1 text-c2p-primary-hover">Étape {stepMeta.current}/{stepMeta.total}</span>
                 <span>Profil {selectedUserTypeTitle?.toLowerCase()}</span>
               </div>
             </div>
 
             <div className="mt-7">
-              <p className="text-sm font-medium text-[#64748b]">Faisons connaissance</p>
+              <p className="text-sm font-medium text-accent-light">Faisons connaissance</p>
               <h1 className="mt-4 max-w-md text-3xl font-black leading-tight text-[#172033] sm:text-[34px]">
                 {isClientOnboarding
                   ? 'Où souhaitez-vous être accompagné ?'
@@ -238,7 +238,7 @@ export default function OnboardingProfilePage() {
                     ? `Complétez votre profil ${selectedUserTypeTitle?.toLowerCase()}`
                     : `Préparez votre espace ${selectedUserTypeTitle?.toLowerCase()}`}
               </h1>
-              <p className="mt-3 max-w-md text-sm leading-6 text-[#64748b]">
+              <p className="mt-3 max-w-md text-sm leading-6 text-accent-light">
                 {isClientOnboarding
                   ? 'Cette information permet de proposer les services proches de vous.'
                   : isProviderDetailsStep
@@ -468,7 +468,7 @@ function OnboardingSelect({
         required={required}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="block w-full rounded-md border border-[#d9dee8] bg-white px-4 py-3 text-sm text-[#172033] outline-none transition focus:border-c2p-primary focus:ring-4 focus:ring-[#1a9a96]/10 disabled:cursor-not-allowed disabled:bg-slate-100"
+        className="block w-full rounded-md border border-[#d9dee8] bg-white px-4 py-3 text-sm text-[#172033] outline-hidden transition focus:border-c2p-primary focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:bg-slate-100"
         disabled={disabled}
       >
         <option value="">{placeholder}</option>
@@ -502,7 +502,7 @@ function OnboardingTextarea({
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="block min-h-[92px] w-full resize-none rounded-md border border-[#d9dee8] bg-white px-4 py-3 text-sm text-[#172033] outline-none transition focus:border-c2p-primary focus:ring-4 focus:ring-[#1a9a96]/10 disabled:cursor-not-allowed disabled:bg-slate-100"
+        className="block min-h-[92px] w-full resize-none rounded-md border border-[#d9dee8] bg-white px-4 py-3 text-sm text-[#172033] outline-hidden transition focus:border-c2p-primary focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:bg-slate-100"
         placeholder={placeholder}
         disabled={disabled}
       />
@@ -533,7 +533,7 @@ function OnboardingInput({
         type="text"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="block w-full rounded-md border border-[#d9dee8] bg-white px-4 py-3 text-sm text-[#172033] outline-none transition focus:border-c2p-primary focus:ring-4 focus:ring-[#1a9a96]/10 disabled:cursor-not-allowed disabled:bg-slate-100"
+        className="block w-full rounded-md border border-[#d9dee8] bg-white px-4 py-3 text-sm text-[#172033] outline-hidden transition focus:border-c2p-primary focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:bg-slate-100"
         placeholder={placeholder}
         disabled={disabled}
       />

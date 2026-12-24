@@ -72,7 +72,7 @@ export default function Toast({ toast, onRemove }: ToastProps) {
       </div>
       <button
         onClick={() => onRemove(toast.id)}
-        className="pointer-events-auto w-6 h-6 flex items-center justify-center rounded hover:bg-gray-100 shrink-0 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+        className="pointer-events-auto w-6 h-6 flex items-center justify-center rounded-sm hover:bg-gray-100 shrink-0 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
       >
         <i className="ri-close-line text-sm"></i>
       </button>

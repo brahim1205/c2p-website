@@ -59,7 +59,7 @@ export default function MaintenanceGate({ children }: { children: React.ReactNod
   if (shouldBlock) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-        <section className="w-full max-w-xl rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-sm">
+        <section className="w-full max-w-xl rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-xs">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
             <i className="ri-tools-line text-2xl" aria-hidden="true"></i>
           </div>

@@ -134,7 +134,7 @@ export default function AvatarUpload({
             <button
               onClick={triggerFileInput}
               disabled={isUploading}
-              className="absolute -bottom-1 -right-1 w-7 h-7 bg-teal-600 text-white rounded-full flex items-center justify-center hover:bg-teal-700 transition-colors shadow-sm disabled:bg-gray-400"
+              className="absolute -bottom-1 -right-1 w-7 h-7 bg-teal-600 text-white rounded-full flex items-center justify-center hover:bg-teal-700 transition-colors shadow-xs disabled:bg-gray-400"
               title="Changer l'avatar"
             >
               <div className="w-4 h-4 flex items-center justify-center">

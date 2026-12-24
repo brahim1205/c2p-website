@@ -51,7 +51,7 @@ export default function TransactionsPanel({
           <select
             value={filterType}
             onChange={(event) => onFilterTypeChange(event.target.value as TransactionType | 'all')}
-            className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-teal-500"
+            className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-hidden focus:border-transparent focus:ring-2 focus:ring-teal-500"
           >
             <option value="all">Tous les types</option>
             <option value="payment">Paiements</option>
@@ -65,7 +65,7 @@ export default function TransactionsPanel({
           <select
             value={filterStatus}
             onChange={(event) => onFilterStatusChange(event.target.value as TransactionStatus | 'all')}
-            className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-teal-500"
+            className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-hidden focus:border-transparent focus:ring-2 focus:ring-teal-500"
           >
             <option value="all">Tous les statuts</option>
             <option value="completed">Complétés</option>
@@ -118,7 +118,7 @@ export default function TransactionsPanel({
               <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div className="flex min-w-0 flex-1 items-start gap-4">
                   <div
-                    className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl ${
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
                       transaction.type === 'payment'
                         ? 'bg-red-100'
                         : transaction.type === 'refund'

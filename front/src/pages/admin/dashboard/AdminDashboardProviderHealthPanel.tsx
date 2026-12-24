@@ -16,7 +16,7 @@ export function ProviderHealthPanel({
   providerRuntimeBadge: ProviderRuntimeBadge;
 }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="mb-5 flex items-center justify-between">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Santé finance / provider</h2>
@@ -78,7 +78,7 @@ export function ProviderHealthPanel({
 
 function ProviderRuntimeMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-white px-4 py-3 shadow-sm">
+    <div className="rounded-2xl bg-white px-4 py-3 shadow-xs">
       <p className="text-xs text-gray-500">{label}</p>
       <p className="mt-1 text-sm font-semibold text-gray-900">{value}</p>
     </div>

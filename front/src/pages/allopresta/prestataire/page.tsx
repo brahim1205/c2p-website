@@ -280,7 +280,7 @@ export default function PrestataireDetailPage() {
   }
 
   return (
-    <div className="public-premium-page min-h-screen bg-[#f7f6f4] pt-24">
+    <div className="public-premium-page min-h-screen bg-beige-light pt-24">
         {formSuccess && (
           <ProviderSuccessToast message={formSuccess} onClose={() => setFormSuccess(null)} />
         )}

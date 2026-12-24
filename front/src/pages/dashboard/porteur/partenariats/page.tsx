@@ -88,7 +88,7 @@ export default function PorteurPartenariatsPage() {
               placeholder="Rechercher un partenaire..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+              className="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-green-500 focus:outline-hidden focus:ring-2 focus:ring-green-500/20"
             />
             <div className="flex gap-2 flex-wrap">
               {['tous', 'mentor', 'technique', 'financier'].map((type) => (
@@ -115,7 +115,7 @@ export default function PorteurPartenariatsPage() {
                   setPreviewPartner(partner);
                 }
               }}
-              className="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-5 text-left transition-colors hover:border-green-300 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+              className="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-5 text-left transition-colors hover:border-green-300 focus:outline-hidden focus:ring-2 focus:ring-green-500/20"
             >
               <div className="flex items-start gap-4 mb-4">
                 <img src={partner.avatar} alt={partner.name} className="w-14 h-14 rounded-full object-cover" />
@@ -263,7 +263,7 @@ export default function PorteurPartenariatsPage() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Précisez votre besoin ou la prochaine étape souhaitée..."
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-green-500 focus:outline-hidden focus:ring-2 focus:ring-green-500/20"
             />
             <div className="mt-5 flex justify-end gap-3">
               <button onClick={() => setShowContactModal(false)} className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Annuler</button>

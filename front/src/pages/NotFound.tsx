@@ -9,7 +9,7 @@ export default function NotFound() {
       </div>
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(246,241,232,0.97)_0%,rgba(246,241,232,0.88)_48%,rgba(246,241,232,0.76)_100%)]"></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(213,180,111,0.18),transparent_28%),radial-gradient(circle_at_82%_58%,rgba(255,255,255,0.32),transparent_28%)]"></div>
-      <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#f6f1e8] to-transparent"></div>
+      <div className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-t from-[#f6f1e8] to-transparent"></div>
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-12rem)] max-w-5xl items-center justify-center text-center">
         <section>
@@ -23,7 +23,7 @@ export default function NotFound() {
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#7c8698]">Page introuvable</p>
             <div className="h-px w-16 bg-[#d5b46f]"></div>
           </div>
-          <h1 className="mt-7 text-[8rem] font-black leading-none text-[#d5b46f]/[0.18] sm:text-[12rem] lg:text-[16rem]">
+          <h1 className="mt-7 text-[8rem] font-black leading-none text-[#d5b46f]/18 sm:text-[12rem] lg:text-[16rem]">
             404
           </h1>
 

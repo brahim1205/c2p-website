@@ -43,7 +43,7 @@ export default function NotesModal({ isOpen, lesson, initialNote, onClose, onSav
           onChange={(e) => setNote(e.target.value)}
           placeholder="Écrivez vos annotations personnelles sur cette leçon..."
           maxLength={1000}
-          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500 text-sm resize-none bg-white"
+          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500 text-sm resize-none bg-white"
           rows={6}
         />
         <div className="flex items-center justify-between mt-3">

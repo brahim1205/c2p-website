@@ -17,7 +17,7 @@ export default function AdminMessagesInternalPanel({ session }: { session: Admin
 
 function ConversationList({ session }: { session: AdminMessagesSession }) {
   return (
-    <aside className="overflow-hidden rounded-[22px] border border-gray-200 bg-white shadow-sm">
+    <aside className="overflow-hidden rounded-[22px] border border-gray-200 bg-white shadow-xs">
       <div className="border-b border-gray-200 p-3">
         <div className="relative">
           <i className="ri-search-line pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
@@ -26,7 +26,7 @@ function ConversationList({ session }: { session: AdminMessagesSession }) {
             value={session.searchQuery}
             onChange={(event) => session.setSearchQuery(event.target.value)}
             placeholder="Rechercher une conversation"
-            className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-10 pr-3 text-sm text-gray-900 outline-none focus:border-teal-500"
+            className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-10 pr-3 text-sm text-gray-900 outline-hidden focus:border-teal-500"
           />
         </div>
       </div>
@@ -88,7 +88,7 @@ function ConversationButton({ conversation, session }: { conversation: Conversat
 function ConversationThread({ session }: { session: AdminMessagesSession }) {
   if (!session.currentConversation) {
     return (
-      <section className="flex min-h-[620px] flex-col overflow-hidden rounded-[22px] border border-gray-200 bg-white shadow-sm">
+      <section className="flex min-h-[620px] flex-col overflow-hidden rounded-[22px] border border-gray-200 bg-white shadow-xs">
         <div className="flex h-full min-h-[420px] items-center justify-center text-sm text-gray-500">
           Sélectionnez une conversation.
         </div>
@@ -99,7 +99,7 @@ function ConversationThread({ session }: { session: AdminMessagesSession }) {
   const display = session.conversationDisplay(session.currentConversation);
 
   return (
-    <section className="flex min-h-[620px] flex-col overflow-hidden rounded-[22px] border border-gray-200 bg-white shadow-sm">
+    <section className="flex min-h-[620px] flex-col overflow-hidden rounded-[22px] border border-gray-200 bg-white shadow-xs">
       <div className="border-b border-gray-200 bg-white px-3.5 py-3">
         <div className="flex items-center justify-between gap-3">
           <button
@@ -151,7 +151,7 @@ function ConversationThread({ session }: { session: AdminMessagesSession }) {
 function EmptyThread() {
   return (
     <div className="flex h-full min-h-[360px] items-center justify-center">
-      <div className="max-w-sm rounded-3xl border border-gray-200 bg-white px-6 py-5 text-center shadow-sm">
+      <div className="max-w-sm rounded-3xl border border-gray-200 bg-white px-6 py-5 text-center shadow-xs">
         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-600">
           <i className="ri-chat-3-line text-xl"></i>
         </div>
@@ -169,7 +169,7 @@ function MessageBubble({ message, session }: { message: Message; session: AdminM
 
   return (
     <div className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
-      <div className={`max-w-[74%] rounded-[20px] px-3 py-2.5 shadow-sm ${isMine ? 'rounded-br-md bg-teal-600 text-white' : 'rounded-bl-md border border-gray-200 bg-white text-gray-900'}`}>
+      <div className={`max-w-[74%] rounded-[20px] px-3 py-2.5 shadow-xs ${isMine ? 'rounded-br-md bg-teal-600 text-white' : 'rounded-bl-md border border-gray-200 bg-white text-gray-900'}`}>
         <div className={`mb-1 text-xs font-semibold ${isMine ? 'text-teal-50' : 'text-gray-500'}`}>
           {isMine ? 'Vous' : message.senderName}
         </div>
@@ -247,7 +247,7 @@ function ReplyBox({ session, displayName }: { session: AdminMessagesSession; dis
           }}
           rows={2}
           placeholder="Tapez votre message..."
-          className="min-h-[52px] flex-1 resize-none rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm text-gray-900 outline-none transition-colors focus:border-teal-500"
+          className="min-h-[52px] flex-1 resize-none rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm text-gray-900 outline-hidden transition-colors focus:border-teal-500"
         />
         <button
           type="button"
@@ -267,7 +267,7 @@ function ConversationSidebar({ session }: { session: AdminMessagesSession }) {
   const conversation = session.currentConversation;
   if (!conversation) {
     return (
-      <aside className="rounded-[22px] border border-gray-200 bg-white p-3.5 shadow-sm">
+      <aside className="rounded-[22px] border border-gray-200 bg-white p-3.5 shadow-xs">
         <p className="text-sm text-gray-500">Sélectionnez une conversation pour afficher les informations.</p>
       </aside>
     );
@@ -279,7 +279,7 @@ function ConversationSidebar({ session }: { session: AdminMessagesSession }) {
   const fileAttachments = attachments.filter((attachment) => !String(attachment.type || attachment.mimeType || '').startsWith('image')).slice(0, 6);
 
   return (
-    <aside className="rounded-[22px] border border-gray-200 bg-white p-3.5 shadow-sm">
+    <aside className="rounded-[22px] border border-gray-200 bg-white p-3.5 shadow-xs">
       <div className="text-center">
         {display.avatar ? (
           <img src={display.avatar} alt="" className="mx-auto h-16 w-16 rounded-full object-cover" />

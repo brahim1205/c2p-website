@@ -57,9 +57,9 @@ export default function ResumeCourseBanner() {
   if (!visible || !entry) return null;
 
   return (
-    <div className="bg-teal-600 text-white rounded-xl p-4 mb-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 shadow-sm animate-[slideDown_0.4s_ease-out]">
+    <div className="bg-teal-600 text-white rounded-xl p-4 mb-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 shadow-xs animate-[slideDown_0.4s_ease-out]">
       <div className="flex items-center gap-3 flex-1 min-w-0">
-        <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+        <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center shrink-0">
           <i className="ri-play-circle-line text-lg text-white"></i>
         </div>
         <div className="min-w-0">
@@ -71,7 +71,7 @@ export default function ResumeCourseBanner() {
           </p>
         </div>
       </div>
-      <div className="flex items-center gap-2 flex-shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         <Link
           to={`/dashboard/apprenant/cours/${entry.courseId}`}
           className="px-4 py-2 bg-white text-teal-700 rounded-lg text-sm font-semibold hover:bg-teal-50 transition-colors whitespace-nowrap"

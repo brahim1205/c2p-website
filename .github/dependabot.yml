@@ -55,10 +55,6 @@ updates:
       # typescript-eslint n'accepte pas TypeScript >= 6.1 (TypeScript 7 est le compilateur natif, sans API JS).
       - dependency-name: "typescript"
         versions: [">= 6.1.0"]
-      # Tailwind 4 est une migration du design system (classes renommees, valeurs par defaut,
-      # configuration en CSS) a mener avec une revue visuelle, pas une mise a jour de dependance.
-      - dependency-name: "tailwindcss"
-        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"

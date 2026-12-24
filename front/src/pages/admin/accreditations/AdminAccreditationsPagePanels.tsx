@@ -48,7 +48,7 @@ const accreditationStatuses: AccreditationStatus[] = ['pending', 'approved', 're
 
 export function AdminAccreditationsHero({ activeTab, counts, onSelectTab }: AdminAccreditationsHeroProps) {
   return (
-    <section className="mb-6 rounded-2xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="mb-6 rounded-2xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <p className="text-sm font-semibold text-teal-600">Vérification prestataires</p>
@@ -65,7 +65,7 @@ export function AdminAccreditationsHero({ activeTab, counts, onSelectTab }: Admi
               type="button"
               onClick={() => onSelectTab(status)}
               className={`rounded-xl px-4 py-3 text-sm transition-colors ${
-                activeTab === status ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'
+                activeTab === status ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500 hover:text-gray-900'
               }`}
             >
               <span className="block text-lg font-bold">{counts[status]}</span>
@@ -85,7 +85,7 @@ export function AdminAccreditationsSearch({
   onSearchChange,
 }: AdminAccreditationsSearchProps) {
   return (
-    <section className="mb-6 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+    <section className="mb-6 rounded-2xl border border-gray-200 bg-white p-5 shadow-xs">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative max-w-xl flex-1">
           <i className="ri-search-line pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
@@ -94,7 +94,7 @@ export function AdminAccreditationsSearch({
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Rechercher par nom, métier, expérience ou motif..."
-            className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-sm text-gray-900 outline-none transition focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/10"
+            className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-sm text-gray-900 outline-hidden transition focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/10"
           />
         </div>
         <p className="text-sm text-gray-500">
@@ -117,7 +117,7 @@ export function AdminAccreditationsList({
   onSelectTab,
 }: AdminAccreditationsListProps) {
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white shadow-sm">
+    <section className="rounded-2xl border border-gray-200 bg-white shadow-xs">
       <div className="border-b border-gray-200 px-5 py-4">
         <div className="flex flex-wrap gap-2">
           {accreditationStatuses.map((status) => (
@@ -244,7 +244,7 @@ export function AdminAccreditationRejectModal({
           value={rejectReason}
           onChange={(event) => onChangeRejectReason(event.target.value)}
           placeholder="Expliquez le motif du rejet..."
-          className="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/10"
+          className="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm outline-hidden focus:border-red-500 focus:ring-2 focus:ring-red-500/10"
         />
         <div className="mt-6 flex gap-3">
           <button

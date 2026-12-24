@@ -68,7 +68,7 @@ export function AdminIdentitySection({
             value={formData.bio}
             onChange={(event) => onFormChange((prev) => ({ ...prev, bio: event.target.value }))}
             disabled={!isEditing}
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm disabled:bg-gray-50 focus:border-[#5fa6f3] focus:outline-none focus:ring-2 focus:ring-[#5fa6f3]/20"
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm disabled:bg-gray-50 focus:border-[#5fa6f3] focus:outline-hidden focus:ring-2 focus:ring-[#5fa6f3]/20"
           />
         </div>
       </div>
@@ -137,7 +137,7 @@ function AdminTextField({ className = '', disabled, id, label, onChange, type = 
   return (
     <div className={className}>
       <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
-      <input id={id} type={type} value={value} onChange={(event) => onChange(event.target.value)} disabled={disabled} className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm disabled:bg-gray-50 focus:border-[#5fa6f3] focus:outline-none focus:ring-2 focus:ring-[#5fa6f3]/20" />
+      <input id={id} type={type} value={value} onChange={(event) => onChange(event.target.value)} disabled={disabled} className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm disabled:bg-gray-50 focus:border-[#5fa6f3] focus:outline-hidden focus:ring-2 focus:ring-[#5fa6f3]/20" />
     </div>
   );
 }
@@ -146,7 +146,7 @@ function AdminPasswordField({ id, label, onChange, value }: { id: string; label:
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
-      <input id={id} type="password" value={value} onChange={(event) => onChange(event.target.value)} className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-[#5fa6f3] focus:outline-none focus:ring-2 focus:ring-[#5fa6f3]/20" />
+      <input id={id} type="password" value={value} onChange={(event) => onChange(event.target.value)} className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-[#5fa6f3] focus:outline-hidden focus:ring-2 focus:ring-[#5fa6f3]/20" />
     </div>
   );
 }

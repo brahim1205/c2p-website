@@ -52,7 +52,7 @@ export default function SubmitProjectForm({
         )}
 
         {isAuthenticated ? (
-          <form onSubmit={onSubmit} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-8">
+          <form onSubmit={onSubmit} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs sm:p-8">
             <StepFields
               currentStep={currentStep}
               formData={formData}

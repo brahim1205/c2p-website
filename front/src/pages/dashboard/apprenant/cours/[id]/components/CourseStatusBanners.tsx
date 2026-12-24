@@ -36,7 +36,7 @@ export default function CourseStatusBanners({
 
       {showSessionTimer && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
-          <div className="bg-gray-900/90 backdrop-blur-sm text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-xs">
+          <div className="bg-gray-900/90 backdrop-blur-xs text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-xs">
             <i className="ri-timer-line text-teal-400"></i>
             <span className="font-mono">{formatSessionTime(sessionTimer)}</span>
             <span className="text-white/60">de session</span>
@@ -47,7 +47,7 @@ export default function CourseStatusBanners({
       {currentProgress === 100 && (
         <div className="mx-4 lg:mx-6 mb-4 bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center shrink-0">
               <i className="ri-award-line text-amber-600 text-lg"></i>
             </div>
             <div>

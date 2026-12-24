@@ -80,7 +80,7 @@ export function QuizAnswerForm({
                 rows={5}
                 maxLength={5000}
                 placeholder="Écrivez votre réponse..."
-                className="w-full mt-3 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none text-sm resize-none"
+                className="w-full mt-3 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-hidden text-sm resize-none"
               />
             ) : (
               <div className="mt-3 space-y-2">

@@ -177,8 +177,8 @@ export default function PaiementsPage() {
 
 function PaymentsSkeleton() {
   return (
-    <div className="mb-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-      <div className="h-5 w-48 animate-pulse rounded bg-gray-100" />
+    <div className="mb-6 rounded-xl border border-gray-200 bg-white p-6 shadow-xs">
+      <div className="h-5 w-48 animate-pulse rounded-sm bg-gray-100" />
       <div className="mt-4 space-y-3">
         <div className="h-16 animate-pulse rounded-xl bg-gray-100" />
         <div className="h-16 animate-pulse rounded-xl bg-gray-100" />

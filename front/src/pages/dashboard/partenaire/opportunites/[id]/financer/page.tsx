@@ -92,7 +92,7 @@ export default function PartenaireFinancerProjetPage() {
         </div>
 
         <div className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
-          <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+          <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-xs">
             <h2 className="text-xl font-bold text-gray-900">Paramètres de la simulation</h2>
             <div className="mt-5 space-y-5">
               <label className="block">
@@ -120,7 +120,7 @@ export default function PartenaireFinancerProjetPage() {
             </div>
           </section>
 
-          <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+          <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-xs">
             {!simulation ? (
               <div className="flex min-h-80 flex-col items-center justify-center text-center text-gray-500">
                 <i className="ri-line-chart-line text-5xl text-emerald-500"></i>

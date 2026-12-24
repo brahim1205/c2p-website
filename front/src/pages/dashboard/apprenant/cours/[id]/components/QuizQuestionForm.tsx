@@ -28,12 +28,12 @@ export default function QuizQuestionForm({
     <div className="mx-auto w-full max-w-5xl min-w-0">
       <div className="mb-8">
         <p className="text-xs font-bold uppercase tracking-[0.28em] text-teal-700">Quiz de chapitre</p>
-        <h2 className="mt-3 max-w-4xl text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">
+        <h2 className="mt-3 max-w-4xl text-3xl font-bold leading-tight text-slate-950 sm:text-4xl sm:leading-10">
           Tester vos connaissances sur {title}
         </h2>
       </div>
 
-      <div className="w-full min-w-0 overflow-hidden rounded-sm border border-slate-200 bg-white">
+      <div className="w-full min-w-0 overflow-hidden rounded-xs border border-slate-200 bg-white">
         <section className="border-b border-slate-200 px-5 py-7 sm:px-8">
           <h3 className="text-2xl font-bold text-slate-950">Compétences évaluées</h3>
           <div className="mt-3 border-t border-slate-200 pt-6">
@@ -81,13 +81,13 @@ export default function QuizQuestionForm({
                         className="flex w-full min-w-0 cursor-pointer items-start gap-4 text-left text-base leading-7 text-slate-900 sm:text-lg"
                       >
                         <span
-                          className={`mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border-2 ${
+                          className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
                             checked ? 'border-slate-950 bg-slate-950' : 'border-slate-500 bg-white'
                           }`}
                         >
                           {checked ? <span className="h-2.5 w-2.5 rounded-full bg-white"></span> : null}
                         </span>
-                        <span className="min-w-0 break-words">{option}</span>
+                        <span className="min-w-0 wrap-break-word">{option}</span>
                       </button>
                     );
                   })}

@@ -61,7 +61,7 @@ export default function PartenaireFinancementsPage() {
             ))}
           </section>
 
-          <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+          <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-xs">
             {!selected ? (
               <div className="flex min-h-80 items-center justify-center text-center text-gray-500">Sélectionnez une souscription pour afficher son tableau d’amortissement.</div>
             ) : (

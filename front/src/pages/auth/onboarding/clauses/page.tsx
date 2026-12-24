@@ -44,23 +44,23 @@ export default function OnboardingClausesPage() {
   };
 
   return (
-    <main className="min-h-dvh bg-[#e8f5d8] px-3 py-3 text-[#0f1c35] sm:px-6">
+    <main className="min-h-dvh bg-[#e8f5d8] px-3 py-3 text-accent sm:px-6">
       <div className="mx-auto flex min-h-[calc(100dvh-1.5rem)] max-w-[900px] items-center justify-center">
         <section className="w-full rounded-[18px] border border-[#d6dbe1] bg-white px-6 py-5 shadow-[0_24px_70px_rgba(15,28,53,0.10)] sm:px-8 sm:py-6">
           <div className="mb-6">
             <div className="flex max-w-[270px] gap-1.5" aria-hidden="true">
               {Array.from({ length: 4 }, (_, item) => (
-                <span key={item} className={`h-1.5 flex-1 rounded-full ${item < 3 ? 'bg-[#1a9a96]' : 'bg-[#e2e8f0]'}`} />
+                <span key={item} className={`h-1.5 flex-1 rounded-full ${item < 3 ? 'bg-primary' : 'bg-[#e2e8f0]'}`} />
               ))}
             </div>
-            <div className="mt-3 flex items-center gap-2 text-xs font-bold text-[#64748b]">
-              <span className="rounded-full bg-[#e8f5d8] px-2.5 py-1 text-[#1a9a96]">Étape 3/4</span>
+            <div className="mt-3 flex items-center gap-2 text-xs font-bold text-accent-light">
+              <span className="rounded-full bg-[#e8f5d8] px-2.5 py-1 text-primary">Étape 3/4</span>
               <span>Clauses {content.shortLabel.toLowerCase()}</span>
             </div>
           </div>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#1a9a96]">Avant l abonnement</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">Avant l abonnement</p>
           <h1 className="mt-3 text-3xl font-black leading-tight sm:text-[34px]">Clauses de confidentialité et d usage</h1>
-          <p className="mt-3 max-w-3xl text-sm leading-6 text-[#64748b]">
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-accent-light">
             Votre compte {content.shortLabel.toLowerCase()} utilise des fonctions professionnelles. Lisez et acceptez ces clauses avant de choisir un plan ou un essai gratuit.
           </p>
 
@@ -69,7 +69,7 @@ export default function OnboardingClausesPage() {
             <ul className="mt-4 space-y-2.5 text-sm leading-6 text-[#475569]">
               {clauses.map((clause) => (
                 <li key={clause} className="flex gap-3">
-                  <i className="ri-check-line mt-0.5 text-[#1a9a96]" />
+                  <i className="ri-check-line mt-0.5 text-primary" />
                   <span>{clause}</span>
                 </li>
               ))}
@@ -81,7 +81,7 @@ export default function OnboardingClausesPage() {
               type="checkbox"
               checked={accepted}
               onChange={(event) => setAccepted(event.target.checked)}
-              className="mt-1 h-4 w-4 rounded border-[#d6dbe1] text-[#1a9a96] focus:ring-[#1a9a96]"
+              className="mt-1 h-4 w-4 rounded-sm border-[#d6dbe1] text-primary focus:ring-primary"
             />
             <span className="text-sm leading-6 text-[#475569]">
               J accepte les clauses de confidentialité, les conditions d utilisation et les limites de l essai gratuit applicables à mon rôle.
@@ -96,7 +96,7 @@ export default function OnboardingClausesPage() {
               type="button"
               onClick={() => void handleContinue()}
               disabled={!accepted || submitting}
-              className="rounded-xl bg-[#0f1c35] px-6 py-3 text-sm font-semibold text-white hover:bg-[#17233f] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-[#17233f] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? 'Validation...' : 'Continuer vers les abonnements'}
             </button>

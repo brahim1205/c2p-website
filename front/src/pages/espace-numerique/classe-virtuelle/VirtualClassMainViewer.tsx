@@ -111,7 +111,7 @@ export default function VirtualClassMainViewer({
               value={notes}
               onChange={(event) => onChangeNotes(event.target.value)}
               placeholder="Prenez des notes pendant la leçon..."
-              className="w-full h-32 px-4 py-3 bg-gray-700 text-white text-sm border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none resize-none"
+              className="w-full h-32 px-4 py-3 bg-gray-700 text-white text-sm border border-gray-600 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-hidden resize-none"
               maxLength={500}
             />
             <div className="flex items-center justify-between mt-2">

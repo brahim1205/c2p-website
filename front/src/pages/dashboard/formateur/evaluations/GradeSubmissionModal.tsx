@@ -207,7 +207,7 @@ export default function GradeSubmissionModal({
               )}
             </div>
 
-            <aside className="h-fit rounded-xl border border-gray-200 bg-white p-4 shadow-sm lg:sticky lg:top-0">
+            <aside className="h-fit rounded-xl border border-gray-200 bg-white p-4 shadow-xs lg:sticky lg:top-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">Étape 2</p>
               <h4 className="mb-4 mt-1 text-sm font-semibold text-gray-900">Corriger et publier la note</h4>
               {suggestedGrade != null ? (

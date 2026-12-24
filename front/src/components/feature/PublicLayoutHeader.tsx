@@ -35,7 +35,7 @@ function AccountAvatar({ accountInitials, user, size = 'sm' }: {
   }
 
   return (
-    <span className={`flex ${className} items-center justify-center rounded-full bg-[#0f1c35] font-bold text-white`}>
+    <span className={`flex ${className} items-center justify-center rounded-full bg-accent font-bold text-white`}>
       {accountInitials}
     </span>
   );
@@ -64,7 +64,7 @@ export default function PublicLayoutHeader({
           <Link
             to={isAuthenticated ? accountPath : '/auth/login'}
             onClick={onInternalLinkClick(isAuthenticated ? accountPath : '/auth/login')}
-            className="ml-auto inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#1a9a96] px-4 text-sm font-bold text-white md:hidden"
+            className="ml-auto inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-bold text-white md:hidden"
           >
             <i className={`${isAuthenticated ? 'ri-user-3-line' : 'ri-login-box-line'} text-base`} aria-hidden="true"></i>
             {isAuthenticated ? 'Mon espace' : 'Connexion'}
@@ -79,20 +79,20 @@ export default function PublicLayoutHeader({
 
             {isAuthenticated && user ? (
               <details className="group relative">
-                <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full bg-[#f7f8fc] px-3 py-2 text-sm font-medium text-[#0f1c35] transition-colors hover:bg-[#edf2f7] [&::-webkit-details-marker]:hidden">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full bg-[#f7f8fc] px-3 py-2 text-sm font-medium text-accent transition-colors hover:bg-[#edf2f7] [&::-webkit-details-marker]:hidden">
                   <AccountAvatar accountInitials={accountInitials} user={user} />
                   <span className="max-w-36 truncate">{accountLabel}</span>
-                  <i className="ri-arrow-down-s-line text-base text-[#64748b] transition-transform group-open:rotate-180"></i>
+                  <i className="ri-arrow-down-s-line text-base text-accent-light transition-transform group-open:rotate-180"></i>
                 </summary>
 
-                <div role="menu" className="absolute right-0 top-[calc(100%+14px)] w-80 rounded-2xl border border-[#d6dbe1] bg-white p-4 text-[#0f1c35] shadow-[0_24px_70px_rgba(15,28,53,0.16)]">
+                <div role="menu" className="absolute right-0 top-[calc(100%+14px)] w-80 rounded-2xl border border-[#d6dbe1] bg-white p-4 text-accent shadow-[0_24px_70px_rgba(15,28,53,0.16)]">
                   <div className="absolute -top-2 right-7 h-4 w-4 rotate-45 border-l border-t border-[#d6dbe1] bg-white"></div>
                   <div className="relative">
                     <div className="flex items-center gap-3 pb-4">
                       <AccountAvatar accountInitials={accountInitials} user={user} size="md" />
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold">Bonjour, {user.firstName || accountLabel}</p>
-                        <p className="truncate text-xs text-[#64748b]">{user.email}</p>
+                        <p className="truncate text-xs text-accent-light">{user.email}</p>
                       </div>
                     </div>
                     <div className="border-t border-[#e5e7eb] py-2">
@@ -123,47 +123,47 @@ export default function PublicLayoutHeader({
             aria-expanded={mobileMenuOpen}
             aria-controls="public-mobile-menu"
             aria-label={mobileMenuOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-[#f7f6f4] md:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-beige-light md:hidden"
             onClick={onToggleMobileMenu}
           >
             <div className="flex h-4 w-4 items-center justify-center">
-              <i className={`ri-${mobileMenuOpen ? 'close' : 'menu'}-line text-lg text-[#0f1c35]`}></i>
+              <i className={`ri-${mobileMenuOpen ? 'close' : 'menu'}-line text-lg text-accent`}></i>
             </div>
           </button>
         </div>
       </div>
 
       {mobileMenuOpen && (
-        <div id="public-mobile-menu" className="md:hidden max-h-[calc(100svh-80px)] overflow-y-auto border-t border-[#d6dbe1] bg-[#ffffff]/[0.96] shadow-[0_24px_80px_rgba(15,28,53,0.08)] backdrop-blur-md">
+        <div id="public-mobile-menu" className="md:hidden max-h-[calc(100svh-80px)] overflow-y-auto border-t border-[#d6dbe1] bg-[#ffffff]/96 shadow-[0_24px_80px_rgba(15,28,53,0.08)] backdrop-blur-md">
           <div className="space-y-3 px-4 py-4">
             <div className="grid gap-2">
-              <Link to="/auth/register" onClick={onInternalLinkClick('/auth/register', true)} className="flex min-h-12 items-center justify-center rounded-xl bg-[#0f1c35] px-4 py-3 text-sm font-bold text-white">
+              <Link to="/auth/register" onClick={onInternalLinkClick('/auth/register', true)} className="flex min-h-12 items-center justify-center rounded-xl bg-accent px-4 py-3 text-sm font-bold text-white">
                 Créer mon compte
               </Link>
               <div className="grid grid-cols-2 gap-2">
-                <Link to="/allopresta" onClick={onInternalLinkClick('/allopresta', true)} className="flex min-h-11 items-center justify-center rounded-xl border border-[#d6dbe1] bg-white px-3 py-2 text-center text-xs font-bold text-[#0f1c35]">
+                <Link to="/allopresta" onClick={onInternalLinkClick('/allopresta', true)} className="flex min-h-11 items-center justify-center rounded-xl border border-[#d6dbe1] bg-white px-3 py-2 text-center text-xs font-bold text-accent">
                   Prestataire
                 </Link>
-                <Link to="/espace-numerique" onClick={onInternalLinkClick('/espace-numerique', true)} className="flex min-h-11 items-center justify-center rounded-xl border border-[#d6dbe1] bg-white px-3 py-2 text-center text-xs font-bold text-[#0f1c35]">
+                <Link to="/espace-numerique" onClick={onInternalLinkClick('/espace-numerique', true)} className="flex min-h-11 items-center justify-center rounded-xl border border-[#d6dbe1] bg-white px-3 py-2 text-center text-xs font-bold text-accent">
                   Formation
                 </Link>
               </div>
             </div>
             <div className="border-t border-[#d6dbe1] pt-2">
             {PUBLIC_NAV_ITEMS.map((item) => (
-              <Link key={item.href} to={item.href} onClick={onInternalLinkClick(item.href, true)} className="block rounded-lg px-4 py-3 text-sm font-medium text-[#64748b] hover:bg-[#ffffff] hover:text-[#0f1c35]">
+              <Link key={item.href} to={item.href} onClick={onInternalLinkClick(item.href, true)} className="block rounded-lg px-4 py-3 text-sm font-medium text-accent-light hover:bg-[#ffffff] hover:text-accent">
                 {item.label}
               </Link>
             ))}
             </div>
             <div className="my-2 border-t border-[#d6dbe1]"></div>
             {isAuthenticated && user ? (
-              <Link to={accountPath} onClick={onInternalLinkClick(accountPath, true)} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[#0f1c35] hover:bg-[#ffffff]">
+              <Link to={accountPath} onClick={onInternalLinkClick(accountPath, true)} className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-accent hover:bg-[#ffffff]">
                 <AccountAvatar accountInitials={accountInitials} user={user} size="md" />
                 <span>{accountLabel}</span>
               </Link>
             ) : (
-              <Link to="/auth/login" onClick={onInternalLinkClick('/auth/login', true)} className="block rounded-lg px-4 py-3 text-sm font-medium text-[#64748b] hover:bg-[#ffffff] hover:text-[#0f1c35]">
+              <Link to="/auth/login" onClick={onInternalLinkClick('/auth/login', true)} className="block rounded-lg px-4 py-3 text-sm font-medium text-accent-light hover:bg-[#ffffff] hover:text-accent">
                 Connexion
               </Link>
             )}

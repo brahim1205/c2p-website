@@ -105,7 +105,7 @@ export default function PrestataireAgendaPage() {
                   type="datetime-local"
                   value={startsAt}
                   onChange={(event) => setStartsAt(event.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-hidden focus:border-teal-600"
                 />
               </div>
               <div>
@@ -115,7 +115,7 @@ export default function PrestataireAgendaPage() {
                   type="datetime-local"
                   value={endsAt}
                   onChange={(event) => setEndsAt(event.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-hidden focus:border-teal-600"
                 />
               </div>
               <div>
@@ -126,7 +126,7 @@ export default function PrestataireAgendaPage() {
                   value={reason}
                   onChange={(event) => setReason(event.target.value)}
                   placeholder="Ex: chantier, rendez-vous, indisponible"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-hidden focus:border-teal-600"
                 />
               </div>
               <button

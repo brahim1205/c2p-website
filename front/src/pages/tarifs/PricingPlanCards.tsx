@@ -40,19 +40,19 @@ export function FreePlanCard({ role }: { role: MonetizedRole }) {
   return (
     <article className="relative flex min-h-[440px] flex-col justify-between rounded-[28px] border border-[#dce8cf] bg-white px-6 py-7 shadow-[0_18px_50px_rgba(15,28,53,0.06)] sm:px-8">
       <div>
-        <p className="text-xl font-black text-[#0f1c35]">Essentiel</p>
+        <p className="text-xl font-black text-accent">Essentiel</p>
         <div className="mt-3">
-          <span className="block text-5xl font-semibold tracking-tight text-[#0f1c35]">Gratuit</span>
+          <span className="block text-5xl font-semibold tracking-tight text-accent">Gratuit</span>
         </div>
         <p className="mt-4 max-w-xs text-base leading-7 text-[#475569]">Démarrez votre parcours sur C2P sans frais.</p>
-        <ul className="mt-7 space-y-4 text-sm leading-6 text-[#0f1c35]">
-          <li className="flex items-start gap-3"><i className="ri-checkbox-circle-line mt-0.5 text-xl text-[#147f7b]"></i><span>Accès au compte de base</span></li>
-          <li className="flex items-start gap-3"><i className="ri-checkbox-circle-line mt-0.5 text-xl text-[#147f7b]"></i><span>Préparer votre profil public</span></li>
-          <li className="flex items-start gap-3"><i className="ri-checkbox-circle-line mt-0.5 text-xl text-[#147f7b]"></i><span>Explorer les services et formations</span></li>
-          <li className="flex items-start gap-3"><i className="ri-checkbox-circle-line mt-0.5 text-xl text-[#147f7b]"></i><span>Passer au premium quand vous êtes prêt</span></li>
+        <ul className="mt-7 space-y-4 text-sm leading-6 text-accent">
+          <li className="flex items-start gap-3"><i className="ri-checkbox-circle-line mt-0.5 text-xl text-primary-dark"></i><span>Accès au compte de base</span></li>
+          <li className="flex items-start gap-3"><i className="ri-checkbox-circle-line mt-0.5 text-xl text-primary-dark"></i><span>Préparer votre profil public</span></li>
+          <li className="flex items-start gap-3"><i className="ri-checkbox-circle-line mt-0.5 text-xl text-primary-dark"></i><span>Explorer les services et formations</span></li>
+          <li className="flex items-start gap-3"><i className="ri-checkbox-circle-line mt-0.5 text-xl text-primary-dark"></i><span>Passer au premium quand vous êtes prêt</span></li>
         </ul>
       </div>
-      <Link to={`/auth/register?role=${role}`} className="mt-8 inline-flex w-full items-center justify-center rounded-2xl border border-[#dce8cf] bg-[#f7fbef] px-5 py-4 text-base font-black text-[#0f1c35] transition-colors hover:border-[#147f7b]">
+      <Link to={`/auth/register?role=${role}`} className="mt-8 inline-flex w-full items-center justify-center rounded-2xl border border-[#dce8cf] bg-[#f7fbef] px-5 py-4 text-base font-black text-accent transition-colors hover:border-primary-dark">
         Créer un compte
       </Link>
     </article>
@@ -73,29 +73,29 @@ export function PaidPlanCard({ plan, contentSummary, index, isAuthenticated, cur
   const cta = getPlanCta(plan, isAuthenticated, currentRole);
 
   return (
-    <article className={`relative flex min-h-[440px] flex-col justify-between rounded-[28px] border bg-white px-6 py-7 shadow-[0_18px_50px_rgba(15,28,53,0.06)] sm:px-8 ${isPopular ? 'border-[#147f7b]' : isBestValue ? 'border-[#f5bb00]' : 'border-[#dce8cf]'}`}>
+    <article className={`relative flex min-h-[440px] flex-col justify-between rounded-[28px] border bg-white px-6 py-7 shadow-[0_18px_50px_rgba(15,28,53,0.06)] sm:px-8 ${isPopular ? 'border-primary-dark' : isBestValue ? 'border-[#f5bb00]' : 'border-[#dce8cf]'}`}>
       {isPopular || isBestValue ? (
-        <span className={`absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full px-6 py-2 text-sm font-semibold text-white ${isBestValue ? 'bg-[#f5bb00] text-[#0f1c35]' : 'bg-[#08a846]'}`}>
+        <span className={`absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full px-6 py-2 text-sm font-semibold text-white ${isBestValue ? 'bg-[#f5bb00] text-accent' : 'bg-[#08a846]'}`}>
           {isBestValue ? 'Meilleure valeur' : 'Le plus populaire'}
         </span>
       ) : null}
       <div>
-        <h4 className="text-xl font-black text-[#0f1c35]">{plan.name}</h4>
+        <h4 className="text-xl font-black text-accent">{plan.name}</h4>
         <div className="mt-3 flex flex-wrap items-end gap-2">
-          <span className="text-5xl font-semibold tracking-tight text-[#0f1c35]">{formatAmountOnly(plan.price_monthly)}</span>
-          <span className="pb-2 text-base text-[#64748b]">{formatCurrencyLabel(plan.currency)}</span>
+          <span className="text-5xl font-semibold tracking-tight text-accent">{formatAmountOnly(plan.price_monthly)}</span>
+          <span className="pb-2 text-base text-accent-light">{formatCurrencyLabel(plan.currency)}</span>
         </div>
         <p className="mt-4 max-w-xs text-base leading-7 text-[#475569]">{plan.description || contentSummary}</p>
-        <ul className="mt-7 space-y-4 text-sm leading-6 text-[#0f1c35]">
+        <ul className="mt-7 space-y-4 text-sm leading-6 text-accent">
           {plan.features.map((feature) => (
             <li key={feature} className="flex items-start gap-3">
-              <i className="ri-checkbox-circle-line mt-0.5 text-xl text-[#147f7b]"></i>
+              <i className="ri-checkbox-circle-line mt-0.5 text-xl text-primary-dark"></i>
               <span>{feature}</span>
             </li>
           ))}
         </ul>
       </div>
-      <Link to={cta.to} className={`mt-8 inline-flex w-full items-center justify-center rounded-2xl px-5 py-4 text-base font-black transition-colors ${isBestValue ? 'bg-[#ffc400] text-[#0f1c35] hover:bg-[#f2b800]' : isPopular ? 'bg-[#147f7b] text-white hover:bg-[#0f6b68]' : cta.variant === 'featured_orange' ? 'bg-[#0f1c35] text-white hover:bg-[#1b2d4a]' : 'border border-[#dce8cf] bg-[#f7fbef] text-[#0f1c35] hover:border-[#147f7b]'}`}>
+      <Link to={cta.to} className={`mt-8 inline-flex w-full items-center justify-center rounded-2xl px-5 py-4 text-base font-black transition-colors ${isBestValue ? 'bg-[#ffc400] text-accent hover:bg-[#f2b800]' : isPopular ? 'bg-primary-dark text-white hover:bg-[#0f6b68]' : cta.variant === 'featured_orange' ? 'bg-accent text-white hover:bg-[#1b2d4a]' : 'border border-[#dce8cf] bg-[#f7fbef] text-accent hover:border-primary-dark'}`}>
         {isBestValue ? "Contacter l'équipe" : isPopular ? 'Commencer maintenant' : cta.label}
       </Link>
     </article>

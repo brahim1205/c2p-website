@@ -26,7 +26,7 @@ export function TextInputField({
         min={min}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500"
+        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500"
         placeholder={placeholder}
       />
     </div>
@@ -61,7 +61,7 @@ export function TextAreaField({
         maxLength={maxLength}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500 resize-none"
+        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500 resize-none"
         placeholder={placeholder}
       ></textarea>
       <p className="text-xs text-gray-500 mt-1">Maximum {maxLength} caractères</p>

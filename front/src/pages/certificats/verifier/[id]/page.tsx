@@ -25,7 +25,7 @@ export default function CertificateVerificationPage() {
 
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-12">
-      <section className="mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <section className="mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-8 shadow-xs">
         <div className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl ${
           certificate?.valid ? 'bg-teal-50 text-teal-700' : 'bg-red-50 text-red-600'
         }`}>

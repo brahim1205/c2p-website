@@ -36,13 +36,13 @@ function FooterContactLinks({ onInternalLinkClick }: PublicLayoutFooterProps) {
     <div className="flex gap-3">
       {FOOTER_CONTACT_LINKS.map((item) => (
         item.internal ? (
-          <Link key={item.label} to={item.href} onClick={onInternalLinkClick(item.href)} aria-label={item.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6dbe1] bg-white text-[#64748b] transition-all duration-300 hover:border-[#1a9a96] hover:text-[#1a9a96]">
+          <Link key={item.label} to={item.href} onClick={onInternalLinkClick(item.href)} aria-label={item.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6dbe1] bg-white text-accent-light transition-all duration-300 hover:border-primary hover:text-primary">
             <div className="w-5 h-5 flex items-center justify-center">
               <i className={`${item.icon} text-lg`}></i>
             </div>
           </Link>
         ) : (
-          <a key={item.label} href={item.href} rel="noreferrer" target={item.href.startsWith('http') ? '_blank' : undefined} aria-label={item.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6dbe1] bg-white text-[#64748b] transition-all duration-300 hover:border-[#1a9a96] hover:text-[#1a9a96]">
+          <a key={item.label} href={item.href} rel="noreferrer" target={item.href.startsWith('http') ? '_blank' : undefined} aria-label={item.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6dbe1] bg-white text-accent-light transition-all duration-300 hover:border-primary hover:text-primary">
             <div className="w-5 h-5 flex items-center justify-center">
               <i className={`${item.icon} text-lg`}></i>
             </div>
@@ -55,16 +55,16 @@ function FooterContactLinks({ onInternalLinkClick }: PublicLayoutFooterProps) {
 
 export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayoutFooterProps) {
   return (
-    <footer className="border-t border-[#d6dbe1] bg-[#ffffff] text-[#0f1c35]">
+    <footer className="border-t border-[#d6dbe1] bg-[#ffffff] text-accent">
       <div className="border-b border-[#d6dbe1] bg-[radial-gradient(circle_at_15%_0%,rgba(15,28,53,0.08),transparent_34%),radial-gradient(circle_at_85%_100%,rgba(26,154,150,0.10),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.92),rgba(247,246,244,0.96))]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-18">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <div className="c2p-panel grid items-center gap-6 p-4 sm:gap-10 sm:p-8 lg:grid-cols-[1.05fr_0.95fr] lg:p-10">
             <div>
               <p className="c2p-eyebrow mb-3">C2P updates</p>
-              <h3 className="max-w-xl text-2xl font-semibold leading-tight text-[#0f1c35] sm:text-3xl lg:text-4xl">
+              <h3 className="max-w-xl text-2xl font-semibold leading-tight text-accent sm:text-3xl lg:text-4xl sm:leading-9 lg:leading-10">
                 Restez connecté au hub C2P
               </h3>
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#64748b]">
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-accent-light">
                 Abonnements, missions attribuées, formations supervisées et projets suivis : recevez les signaux utiles pour avancer avec l&apos;équipe C2P.
               </p>
             </div>
@@ -88,13 +88,13 @@ export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayout
                   <i className="ri-arrow-right-line"></i>
                 </div>
               </button>
-              <div role="status" aria-live="polite" className="newsletter-success hidden w-full sm:w-auto flex items-center gap-2 rounded-full bg-[#ffffff] px-4 py-3 text-sm text-[#64748b]">
+              <div role="status" aria-live="polite" className="newsletter-success hidden w-full sm:w-auto flex items-center gap-2 rounded-full bg-[#ffffff] px-4 py-3 text-sm text-accent-light">
                 <div className="w-5 h-5 flex items-center justify-center">
                   <i className="ri-check-line"></i>
                 </div>
                 <span>Inscription confirmée !</span>
               </div>
-              <div role="alert" className="newsletter-error hidden w-full sm:w-auto flex items-center gap-2 rounded-full bg-[#f7f6f4] px-4 py-3 text-sm text-[#64748b]">
+              <div role="alert" className="newsletter-error hidden w-full sm:w-auto flex items-center gap-2 rounded-full bg-beige-light px-4 py-3 text-sm text-accent-light">
                 <div className="w-5 h-5 flex items-center justify-center">
                   <i className="ri-error-warning-line"></i>
                 </div>
@@ -112,7 +112,7 @@ export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayout
               <p className="c2p-eyebrow mb-3">Premium professional hub</p>
               <BrandLogo to="/" className="inline-flex items-center" imageClassName="h-12 w-auto object-contain" />
             </div>
-            <p className="mb-7 max-w-sm text-[14px] leading-relaxed text-[#64748b]">
+            <p className="mb-7 max-w-sm text-[14px] leading-relaxed text-accent-light">
               C2P opere une plateforme SaaS qui centralise les demandes, attribue les missions, supervise les parcours de formation et structure l&apos;accompagnement projet.
             </p>
             <FooterContactLinks onInternalLinkClick={onInternalLinkClick} />
@@ -121,24 +121,24 @@ export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayout
           <div>
             <h4 className="c2p-eyebrow mb-6 tracking-[0.28em]">Modules</h4>
             <ul className="space-y-3">
-              <li><Link to="/allopresta" onClick={onInternalLinkClick('/allopresta')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">AlloPresta</Link></li>
-              <li><Link to="/espace-numerique" onClick={onInternalLinkClick('/espace-numerique')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">Espace Numerique</Link></li>
-              <li><Link to="/project-center" onClick={onInternalLinkClick('/project-center')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">ProjectCenter</Link></li>
-              <li><Link to="/tarifs" onClick={onInternalLinkClick('/tarifs')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">Tarifs</Link></li>
-              <li><Link to="/auth/login" onClick={onInternalLinkClick('/auth/login')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">Mon espace</Link></li>
+              <li><Link to="/allopresta" onClick={onInternalLinkClick('/allopresta')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">AlloPresta</Link></li>
+              <li><Link to="/espace-numerique" onClick={onInternalLinkClick('/espace-numerique')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Espace Numerique</Link></li>
+              <li><Link to="/project-center" onClick={onInternalLinkClick('/project-center')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">ProjectCenter</Link></li>
+              <li><Link to="/tarifs" onClick={onInternalLinkClick('/tarifs')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Tarifs</Link></li>
+              <li><Link to="/auth/login" onClick={onInternalLinkClick('/auth/login')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Mon espace</Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="c2p-eyebrow mb-6 tracking-[0.28em]">Acces</h4>
             <ul className="space-y-3">
-              <li><Link to="/a-propos" onClick={onInternalLinkClick('/a-propos')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">A propos</Link></li>
-              <li><Link to="/contact" onClick={onInternalLinkClick('/contact')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">Contact</Link></li>
-              <li><Link to="/auth/register" onClick={onInternalLinkClick('/auth/register')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">Creer un compte</Link></li>
-              <li><Link to="/auth/login" onClick={onInternalLinkClick('/auth/login')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">Espace C2P</Link></li>
-              <li><Link to="/contact" onClick={onInternalLinkClick('/contact')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">Parler a C2P</Link></li>
-              <li><Link to="/mentions-legales" onClick={onInternalLinkClick('/mentions-legales')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">Mentions legales</Link></li>
-              <li><Link to="/confidentialite" onClick={onInternalLinkClick('/confidentialite')} className="text-[14px] text-[#64748b] transition-colors duration-200 hover:text-[#0f1c35]">Confidentialite</Link></li>
+              <li><Link to="/a-propos" onClick={onInternalLinkClick('/a-propos')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">A propos</Link></li>
+              <li><Link to="/contact" onClick={onInternalLinkClick('/contact')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Contact</Link></li>
+              <li><Link to="/auth/register" onClick={onInternalLinkClick('/auth/register')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Creer un compte</Link></li>
+              <li><Link to="/auth/login" onClick={onInternalLinkClick('/auth/login')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Espace C2P</Link></li>
+              <li><Link to="/contact" onClick={onInternalLinkClick('/contact')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Parler a C2P</Link></li>
+              <li><Link to="/mentions-legales" onClick={onInternalLinkClick('/mentions-legales')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Mentions legales</Link></li>
+              <li><Link to="/confidentialite" onClick={onInternalLinkClick('/confidentialite')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Confidentialite</Link></li>
             </ul>
           </div>
 
@@ -146,16 +146,16 @@ export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayout
             <h4 className="c2p-eyebrow mb-6 tracking-[0.28em]">Contact</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <div className="w-5 h-5 flex items-center justify-center mt-0.5 flex-shrink-0"><i className="ri-map-pin-line text-[#64748b] text-sm"></i></div>
-                <span className="text-[14px] leading-relaxed text-[#64748b]">Almadies 2 - Villa n° 39<br />Route des Emetteurs, Keur Massar</span>
+                <div className="w-5 h-5 flex items-center justify-center mt-0.5 shrink-0"><i className="ri-map-pin-line text-accent-light text-sm"></i></div>
+                <span className="text-[14px] leading-relaxed text-accent-light">Almadies 2 - Villa n° 39<br />Route des Emetteurs, Keur Massar</span>
               </li>
               <li className="flex items-start gap-3">
-                <div className="w-5 h-5 flex items-center justify-center mt-0.5 flex-shrink-0"><i className="ri-phone-line text-[#64748b] text-sm"></i></div>
-                <span className="text-[14px] leading-relaxed text-[#64748b]">+221 78 444 43 46<br />+221 76 744 44 24</span>
+                <div className="w-5 h-5 flex items-center justify-center mt-0.5 shrink-0"><i className="ri-phone-line text-accent-light text-sm"></i></div>
+                <span className="text-[14px] leading-relaxed text-accent-light">+221 78 444 43 46<br />+221 76 744 44 24</span>
               </li>
               <li className="flex items-start gap-3">
-                <div className="w-5 h-5 flex items-center justify-center mt-0.5 flex-shrink-0"><i className="ri-mail-line text-[#64748b] text-sm"></i></div>
-                <span className="text-[14px] leading-relaxed text-[#64748b]">c2psenegal@gmail.com<br />senc2p@gmail.com</span>
+                <div className="w-5 h-5 flex items-center justify-center mt-0.5 shrink-0"><i className="ri-mail-line text-accent-light text-sm"></i></div>
+                <span className="text-[14px] leading-relaxed text-accent-light">c2psenegal@gmail.com<br />senc2p@gmail.com</span>
               </li>
             </ul>
           </div>
@@ -164,13 +164,13 @@ export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayout
 
       <div className="border-t border-[#d6dbe1]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row sm:px-6 lg:px-8">
-          <div className="text-sm text-[#1a9a96]">© 2026 Groupe C2P Consulting L&amp;M. Tous droits reserves.</div>
-          <a href="https://techdeeg.com/" target="_blank" rel="noreferrer" aria-label="Voir le site de techdeeg" className="text-[11px] text-[#64748b] transition-colors hover:text-[#0f1c35]">
+          <div className="text-sm text-primary">© 2026 Groupe C2P Consulting L&amp;M. Tous droits reserves.</div>
+          <a href="https://techdeeg.com/" target="_blank" rel="noreferrer" aria-label="Voir le site de techdeeg" className="text-[11px] text-accent-light transition-colors hover:text-accent">
             Développé par techdeeg
           </a>
           <div className="flex gap-6">
-            <Link to="/cgu" onClick={onInternalLinkClick('/cgu')} className="text-sm text-[#1a9a96] transition-colors hover:text-[#0f1c35]">CGU</Link>
-            <Link to="/cookies" onClick={onInternalLinkClick('/cookies')} className="text-sm text-[#1a9a96] transition-colors hover:text-[#0f1c35]">Cookies</Link>
+            <Link to="/cgu" onClick={onInternalLinkClick('/cgu')} className="text-sm text-primary transition-colors hover:text-accent">CGU</Link>
+            <Link to="/cookies" onClick={onInternalLinkClick('/cookies')} className="text-sm text-primary transition-colors hover:text-accent">Cookies</Link>
           </div>
         </div>
       </div>

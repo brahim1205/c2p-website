@@ -127,7 +127,7 @@ export default function LessonsTab({
       <div className="bg-white rounded-2xl border border-gray-200">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div className="flex items-center gap-4 px-6 pt-6">
-            <div className="w-11 h-11 bg-teal-600 rounded-xl flex items-center justify-center flex-shrink-0">
+            <div className="w-11 h-11 bg-teal-600 rounded-xl flex items-center justify-center shrink-0">
               <i className={`${typeIcons[activeLesson.type]} text-white text-lg`}></i>
             </div>
             <div>
@@ -143,7 +143,7 @@ export default function LessonsTab({
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-1 flex-shrink-0 px-6 pt-6">
+          <div className="flex items-center gap-1 shrink-0 px-6 pt-6">
             {hasNote && (
               <div className="w-8 h-8 flex items-center justify-center rounded-lg text-amber-500" title="Note enregistrée">
                 <i className="ri-sticky-note-fill text-sm"></i>

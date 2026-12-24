@@ -10,7 +10,7 @@ import {
 
 export function AdminUsersHero({ onExport }: { onExport: () => void }) {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div>
           <p className="text-sm font-medium text-teal-600">Administration</p>
@@ -43,7 +43,7 @@ export function AdminUsersFilters({
   onStatusChange: (status: AdminUsersStatusFilter) => void;
 }) {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
       <div className="mb-4">
         <h2 className="text-lg font-bold text-gray-900">Filtres utilisateurs</h2>
         <p className="text-sm text-gray-500">Gardez la liste lisible en filtrant par rôle, statut ou recherche directe.</p>
@@ -54,12 +54,12 @@ export function AdminUsersFilters({
           placeholder="Rechercher un utilisateur..."
           value={searchQuery}
           onChange={(event) => onSearchChange(event.target.value)}
-          className="w-full rounded-2xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm focus:border-[#5fa6f3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5fa6f3]/20"
+          className="w-full rounded-2xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm focus:border-[#5fa6f3] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#5fa6f3]/20"
         />
         <select
           value={roleFilter}
           onChange={(event) => onRoleFilterChange(event.target.value as AdminUsersRoleFilter)}
-          className="rounded-2xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm focus:border-[#5fa6f3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5fa6f3]/20"
+          className="rounded-2xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm focus:border-[#5fa6f3] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#5fa6f3]/20"
         >
           <option value="all">Tous les rôles</option>
           {Object.entries(ROLE_LABELS)
@@ -73,7 +73,7 @@ export function AdminUsersFilters({
         <select
           value={activeTab}
           onChange={(event) => onStatusChange(event.target.value as AdminUsersStatusFilter)}
-          className="rounded-2xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm focus:border-[#5fa6f3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5fa6f3]/20"
+          className="rounded-2xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm focus:border-[#5fa6f3] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#5fa6f3]/20"
         >
           <option value="all">Tous les statuts</option>
           <option value="pending">En attente</option>
@@ -113,7 +113,7 @@ export function AdminUsersTable({
   onUserStatusChange: (id: string, status: ManagedUser['status']) => void;
 }) {
   return (
-    <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xs">
       <StatusTabs activeTab={activeTab} counts={counts} onStatusChange={onStatusChange} />
 
       {selectedUsers.length > 0 ? (
@@ -129,7 +129,7 @@ export function AdminUsersTable({
                   type="checkbox"
                   checked={filteredUsers.length > 0 && selectedUsers.length === filteredUsers.length}
                   onChange={onSelectAll}
-                  className="h-4 w-4 rounded border-gray-300 text-[#5fa6f3] focus:ring-[#5fa6f3]"
+                  className="h-4 w-4 rounded-sm border-gray-300 text-[#5fa6f3] focus:ring-[#5fa6f3]"
                 />
               </th>
               {['Utilisateur', 'Role', 'Statut', 'Inscription', 'Actions'].map((head) => (
@@ -238,7 +238,7 @@ function UserRow({
           type="checkbox"
           checked={selected}
           onChange={() => onToggleUser(user.id)}
-          className="h-4 w-4 rounded border-gray-300 text-[#5fa6f3] focus:ring-[#5fa6f3]"
+          className="h-4 w-4 rounded-sm border-gray-300 text-[#5fa6f3] focus:ring-[#5fa6f3]"
         />
       </td>
       <td className="px-6 py-4">

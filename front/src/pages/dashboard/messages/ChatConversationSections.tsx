@@ -14,7 +14,7 @@ interface ChatHeaderProps {
 
 export function ChatConversationHeader({ conversation, onCall, session, onBack }: ChatHeaderProps) {
   return (
-    <div className="flex min-w-0 flex-shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 py-3 sm:px-5 sm:py-4">
+    <div className="flex min-w-0 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 py-3 sm:px-5 sm:py-4">
       <div className="flex min-w-0 items-center gap-3">
         {onBack ? (
           <button
@@ -26,7 +26,7 @@ export function ChatConversationHeader({ conversation, onCall, session, onBack }
             <i className="ri-arrow-left-line text-lg" />
           </button>
         ) : null}
-        <div className="relative flex-shrink-0">
+        <div className="relative shrink-0">
           {conversation.avatar ? (
             <img src={conversation.avatar} alt={conversation.name} className="h-11 w-11 rounded-full object-cover sm:h-14 sm:w-14" />
           ) : (
@@ -46,7 +46,7 @@ export function ChatConversationHeader({ conversation, onCall, session, onBack }
           <p className="truncate text-sm text-slate-500 sm:text-base">{conversation.online ? 'En ligne' : conversation.role}</p>
         </div>
       </div>
-      <div className="flex flex-shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center gap-1">
         <button type="button" onClick={() => onCall('audio')} aria-label={`Lancer un appel audio avec ${conversation.name}`} className="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors" title="Appel audio">
           <div className="w-5 h-5 flex items-center justify-center"><i className="ri-phone-line text-gray-600 text-lg"></i></div>
         </button>
@@ -158,7 +158,7 @@ function ConversationSearchPanel({ session }: { session: ChatConversationSession
         onChange={(event) => session.setMessageSearchQuery(event.target.value)}
         aria-label="Rechercher dans la conversation"
         placeholder="Rechercher un mot, un auteur ou une phrase..."
-        className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-none"
+        className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-hidden"
       />
       <p className="text-xs text-gray-500">{plural(session.visibleMessages.length, 'message(s) correspondant(s)')}.</p>
     </div>
@@ -167,7 +167,7 @@ function ConversationSearchPanel({ session }: { session: ChatConversationSession
 
 export function ChatComposer({ session }: { session: ChatConversationSession }) {
   return (
-    <div className="flex-shrink-0 border-t border-slate-200 bg-white p-3 sm:p-5">
+    <div className="shrink-0 border-t border-slate-200 bg-white p-3 sm:p-5">
       <input
         ref={session.fileInputRef}
         type="file"
@@ -197,7 +197,7 @@ export function ChatComposer({ session }: { session: ChatConversationSession }) 
             aria-label="Écrire un message"
             placeholder="Écrire un message..."
             rows={1}
-            className="w-full resize-none rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-400 sm:px-5 sm:py-4 sm:text-base"
+            className="w-full resize-none rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm outline-hidden transition focus:border-teal-400 sm:px-5 sm:py-4 sm:text-base"
             style={{ minHeight: '52px', maxHeight: '140px' }}
           />
         </div>
@@ -207,7 +207,7 @@ export function ChatComposer({ session }: { session: ChatConversationSession }) 
           onClick={session.handleSendMessage}
           aria-label="Envoyer le message"
           disabled={!session.canSendMessage || session.uploadingAttachment}
-          className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full transition-colors sm:h-14 sm:w-14 ${session.canSendMessage && !session.uploadingAttachment ? 'bg-teal-600 text-white hover:bg-teal-700' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors sm:h-14 sm:w-14 ${session.canSendMessage && !session.uploadingAttachment ? 'bg-teal-600 text-white hover:bg-teal-700' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}
         >
           <div className="w-5 h-5 flex items-center justify-center"><i className="ri-send-plane-fill text-lg"></i></div>
         </button>
@@ -288,7 +288,7 @@ function EmojiPicker({ session }: { session: ChatConversationSession }) {
           </div>
           <div className="px-3 py-2 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
             <span className="text-xs text-gray-400">Cliquez pour insérer</span>
-            <button type="button" onClick={() => session.setShowEmojiPicker(false)} className="text-xs text-gray-500 hover:text-gray-700 px-2 py-1 rounded hover:bg-gray-200 transition-colors">
+            <button type="button" onClick={() => session.setShowEmojiPicker(false)} className="text-xs text-gray-500 hover:text-gray-700 px-2 py-1 rounded-sm hover:bg-gray-200 transition-colors">
               Fermer
             </button>
           </div>

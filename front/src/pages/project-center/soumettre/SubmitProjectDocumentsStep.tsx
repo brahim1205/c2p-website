@@ -24,7 +24,7 @@ export function DocumentsStep({
 
       <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
         <div className="flex items-start space-x-3">
-          <i className="ri-information-line text-yellow-600 text-xl flex-shrink-0 mt-0.5"></i>
+          <i className="ri-information-line text-yellow-600 text-xl shrink-0 mt-0.5"></i>
           <div>
             <p className="text-sm font-medium text-yellow-900 mb-1">Note importante</p>
             <p className="text-sm text-yellow-800">
@@ -34,7 +34,7 @@ export function DocumentsStep({
         </div>
       </div>
 
-      <div className="rounded-xl bg-gradient-to-r from-teal-50 to-blue-50 p-4 sm:p-6">
+      <div className="rounded-xl bg-linear-to-r from-teal-50 to-blue-50 p-4 sm:p-6">
         <h3 className="font-bold text-gray-900 mb-3">Prochaines étapes</h3>
         <ul className="space-y-2 text-sm text-gray-700">
           {['Examen de votre dossier par notre comité (48h)', 'Entretien avec notre équipe si votre projet est présélectionné', "Décision finale et intégration au programme d'incubation"].map((item) => (

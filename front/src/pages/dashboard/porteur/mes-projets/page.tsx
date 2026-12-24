@@ -116,7 +116,7 @@ export default function PorteurMesProjetsPage() {
           </div>
           <Link
             to="/dashboard/porteur/mes-projets/soumettre"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-green-700"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-green-700"
           >
             <i className="ri-add-circle-line text-base"></i>
             Soumettre un projet
@@ -137,7 +137,7 @@ export default function PorteurMesProjetsPage() {
               placeholder="Rechercher un projet..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-none focus:ring-2 focus:ring-[#5fa6f3]/20"
+              className="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-hidden focus:ring-2 focus:ring-[#5fa6f3]/20"
             />
             <div className="flex gap-2 flex-wrap">
               {['tous', 'pre-incubation', 'incubation', 'acceleration', 'termine'].map((status) => (
@@ -234,7 +234,7 @@ export default function PorteurMesProjetsPage() {
                     type="text"
                     value={editForm.title}
                     onChange={(e) => setEditForm((prev) => ({ ...prev, title: e.target.value }))}
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-green-500 focus:outline-hidden focus:ring-2 focus:ring-green-500/20"
                   />
                 </div>
                 <div>
@@ -244,7 +244,7 @@ export default function PorteurMesProjetsPage() {
                     rows={4}
                     value={editForm.description}
                     onChange={(e) => setEditForm((prev) => ({ ...prev, description: e.target.value }))}
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-green-500 focus:outline-hidden focus:ring-2 focus:ring-green-500/20"
                   />
                 </div>
                 <div>
@@ -253,7 +253,7 @@ export default function PorteurMesProjetsPage() {
                     id="porteur-project-status"
                     value={editForm.status}
                     onChange={(e) => setEditForm((prev) => ({ ...prev, status: e.target.value }))}
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-green-500 focus:outline-hidden focus:ring-2 focus:ring-green-500/20"
                   >
                     <option value="pre-incubation">Pre-incubation</option>
                     <option value="incubation">Incubation</option>

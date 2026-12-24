@@ -73,7 +73,7 @@ export default function PricingPanel({ studio, course }: { studio: CourseStudio;
 
       <section className="space-y-4 rounded-2xl border border-c2p-border bg-c2p-surface p-5">
         <label className="flex items-start gap-3">
-          <input type="checkbox" className="mt-1 h-4 w-4 accent-[var(--c2p-primary)]" checked={course.certificate_enabled !== false}
+          <input type="checkbox" className="mt-1 h-4 w-4 accent-(--c2p-primary)" checked={course.certificate_enabled !== false}
             onChange={(event) => void studio.patchCourse({ certificate_enabled: event.target.checked })} />
           <span>
             <span className="block text-base font-bold text-c2p-text">Formation certifiante</span>
@@ -111,7 +111,7 @@ function SignatureField({ course, onSave }: { course: StudioCourse; onSave: (url
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
       <div className="flex h-20 w-56 shrink-0 items-center justify-center rounded-xl border border-dashed border-c2p-border-strong bg-white">
         {course.instructor_signature_url
-          ? <img src={course.instructor_signature_url} alt="Votre signature" className="max-h-16 max-w-[13rem] object-contain" />
+          ? <img src={course.instructor_signature_url} alt="Votre signature" className="max-h-16 max-w-52 object-contain" />
           : <span className="text-xs text-c2p-soft">Signature écrite générée</span>}
       </div>
       <div className="space-y-2 text-sm">

@@ -35,7 +35,7 @@ export function ExamStatsCards({ stats }: ExamStatsCardsProps) {
   return (
     <div className="grid gap-4 md:grid-cols-4 mb-6">
       {cards.map((item) => (
-        <div key={item.label} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div key={item.label} className="rounded-xl border border-gray-200 bg-white p-4 shadow-xs">
           <div className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl ${item.className}`}>
             <i className={`${item.icon} text-lg`}></i>
           </div>
@@ -54,7 +54,7 @@ export function LatestSubmissionsPanel({
   onSelectResult,
 }: LatestSubmissionsPanelProps) {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div className="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden">
       <div className="px-6 py-4 border-b border-gray-200">
         <h2 className="text-lg font-bold text-gray-900">Dernières soumissions</h2>
       </div>

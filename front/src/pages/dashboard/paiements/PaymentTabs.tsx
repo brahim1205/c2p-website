@@ -15,9 +15,9 @@ const paymentTabs: Array<{ id: PaymentTab; label: string; icon: string }> = [
 
 export default function PaymentTabs({ activeTab, onTabChange, children }: PaymentTabsProps) {
   return (
-    <div className="mb-6 rounded-2xl border border-gray-200 bg-white shadow-sm">
+    <div className="mb-6 rounded-2xl border border-gray-200 bg-white shadow-xs">
       <div className="border-b border-gray-200">
-        <div className="flex gap-2 overflow-x-auto px-3 py-3 sm:px-6 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
+        <div className="flex gap-2 overflow-x-auto px-3 py-3 sm:px-6 [&::-webkit-scrollbar]:hidden scrollbar-none">
           {paymentTabs.map((tab) => (
             <button
               key={tab.id}

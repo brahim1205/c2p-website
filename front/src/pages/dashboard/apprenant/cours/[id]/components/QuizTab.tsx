@@ -83,7 +83,7 @@ export default function QuizTab({ course, completedLessons, bookmarkedLessons, n
 
   if (course.quiz.length === 0) {
     return (
-      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
           <i className="ri-question-line text-xl"></i>
         </div>

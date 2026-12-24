@@ -124,9 +124,9 @@ export default function ApprenantCoursPage() {
             { label: 'Non commencées', value: String(notStartedCount), icon: 'ri-time-line', color: 'bg-gray-500' },
             { label: 'Total', value: String(totalEnrolled), icon: 'ri-award-line', color: 'bg-yellow-500' },
           ].map((stat, i) => (
-            <div key={i} className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+            <div key={i} className="bg-white rounded-xl shadow-xs border border-gray-200 p-4">
               <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
+                <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center shrink-0`}>
                   <div className="w-5 h-5 flex items-center justify-center">
                     <i className={`${stat.icon} text-white text-sm`}></i>
                   </div>
@@ -141,7 +141,7 @@ export default function ApprenantCoursPage() {
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
+        <div className="bg-white rounded-xl shadow-xs border border-gray-200 p-4 mb-6">
           <div className="flex flex-col sm:flex-row gap-4">
             <SearchInput
               containerClassName="flex-1"
@@ -190,7 +190,7 @@ export default function ApprenantCoursPage() {
                   aria-label={`Ouvrir la formation ${course.title}`}
                   onClick={() => openCourse(enrollment)}
                   onKeyDown={(event) => handleCourseCardKeyDown(event, enrollment)}
-                  className="flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
+                  className="flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs transition-shadow hover:shadow-md focus:outline-hidden focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
                 >
                   <div className="relative h-40 overflow-hidden">
                     <img src={getCourseImage(course)} alt={course.title} className="w-full h-full object-cover object-top" />

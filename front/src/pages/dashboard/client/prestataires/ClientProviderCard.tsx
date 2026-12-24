@@ -15,7 +15,7 @@ export function ClientProviderCard({
   toggleFavorite: (provider: Prestataire) => void | Promise<void>;
 }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xs transition-shadow hover:shadow-md">
       <div className="relative">
         <img src={provider.avatar} alt={provider.name} className="h-28 w-full object-cover object-top sm:h-44" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">

@@ -18,9 +18,9 @@ export default function ProjectDetailHero({ documents, fundingPercent, partnersh
         <img src={project.image || '/images/brand/image8.webp'} alt={project.title} className="h-full w-full object-cover object-center opacity-[0.22]" />
       </div>
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.82)_50%,rgba(255,255,255,0.56)_100%)]"></div>
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white to-transparent"></div>
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-white to-transparent"></div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 sm:pb-14 sm:pt-28 lg:px-20 lg:pb-18">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 sm:pb-14 sm:pt-28 lg:px-20">
         <div className="max-w-4xl">
           <div className="flex flex-wrap items-center gap-3">
             <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] ${statusMeta.className}`}>
@@ -34,10 +34,10 @@ export default function ProjectDetailHero({ documents, fundingPercent, partnersh
             </span>
           </div>
 
-          <h1 className="mt-5 text-3xl font-semibold leading-tight text-[#06053a] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-3xl font-semibold leading-tight text-[#06053a] sm:text-5xl lg:text-6xl sm:leading-none">
             {project.title}
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-[#27346b] sm:text-lg">
+          <p className="mt-5 max-w-3xl text-base leading-8 text-[#27346b] sm:text-lg sm:leading-7">
             {project.description || 'Description non renseignée.'}
           </p>
 

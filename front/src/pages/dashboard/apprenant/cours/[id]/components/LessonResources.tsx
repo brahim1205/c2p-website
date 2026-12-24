@@ -24,7 +24,7 @@ export default function LessonResources({ resources }: LessonResourcesProps) {
             const content = (
               <>
                 <span className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
                     <i className={`${resource.icon} text-lg`}></i>
                   </span>
                   <span className="min-w-0">
@@ -32,7 +32,7 @@ export default function LessonResources({ resources }: LessonResourcesProps) {
                     <span className="text-xs text-slate-500">{resource.type} · {resource.size}</span>
                   </span>
                 </span>
-                <i className="ri-download-line flex-shrink-0 text-slate-400"></i>
+                <i className="ri-download-line shrink-0 text-slate-400"></i>
               </>
             );
             const className = 'flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left hover:border-teal-200 hover:bg-teal-50/40';

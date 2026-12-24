@@ -49,7 +49,7 @@ export default function AdminSupervisionPanels<TProviderTransaction extends Prov
       />
 
       <section className="mb-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
-        <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm xl:col-span-1">
+        <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs xl:col-span-1">
           <h2 className="text-lg font-bold text-gray-900">Delivery logs</h2>
           <p className="mt-1 text-sm text-gray-500">Email, SMS et notifications in-app.</p>
           <div className="mt-4 space-y-3">
@@ -70,7 +70,7 @@ export default function AdminSupervisionPanels<TProviderTransaction extends Prov
           </div>
         </div>
 
-        <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm xl:col-span-1">
+        <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs xl:col-span-1">
           <h2 className="text-lg font-bold text-gray-900">Dispatch webhooks</h2>
           <p className="mt-1 text-sm text-gray-500">Historique de livraison vers les cibles externes.</p>
           <div className="mt-4 space-y-3">
@@ -102,7 +102,7 @@ export default function AdminSupervisionPanels<TProviderTransaction extends Prov
           </div>
         </div>
 
-        <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm xl:col-span-1">
+        <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs xl:col-span-1">
           <h2 className="text-lg font-bold text-gray-900">Réconciliation provider</h2>
           <p className="mt-1 text-sm text-gray-500">Jobs récents et état de convergence.</p>
           <div className="mt-4 space-y-3">

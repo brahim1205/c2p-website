@@ -42,7 +42,7 @@ export default function DashboardNotificationsPage() {
   return (
     <DashboardLayout>
       <div className="mx-auto max-w-6xl space-y-6">
-        <div className="rounded-3xl bg-gradient-to-br from-teal-600 to-[#27346b] p-5 text-white shadow-lg md:p-7">
+        <div className="rounded-3xl bg-linear-to-br from-teal-600 to-[#27346b] p-5 text-white shadow-lg md:p-7">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/70">Centre d'alertes</p>
@@ -58,7 +58,7 @@ export default function DashboardNotificationsPage() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-lg font-bold text-gray-900">Boîte de notifications</h2>
             <p className="text-sm text-gray-500">
@@ -152,13 +152,13 @@ function NotificationCard({
   const meta = notificationMeta[notification.type] ?? notificationMeta.system;
 
   return (
-    <article className={`rounded-2xl border bg-white p-4 shadow-sm transition hover:border-teal-200 hover:shadow-md ${notification.read ? 'border-gray-200' : 'border-teal-200 ring-1 ring-teal-100'}`}>
+    <article className={`rounded-2xl border bg-white p-4 shadow-xs transition hover:border-teal-200 hover:shadow-md ${notification.read ? 'border-gray-200' : 'border-teal-200 ring-1 ring-teal-100'}`}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <button type="button" onClick={() => void onOpen(notification)} className="flex flex-1 gap-4 text-left">
           {notification.avatar ? (
-            <img src={notification.avatar} alt="" className="h-12 w-12 flex-shrink-0 rounded-2xl object-cover" />
+            <img src={notification.avatar} alt="" className="h-12 w-12 shrink-0 rounded-2xl object-cover" />
           ) : (
-            <span className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl ${meta.tone}`}>
+            <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${meta.tone}`}>
               <i className={`${meta.icon} text-xl`}></i>
             </span>
           )}

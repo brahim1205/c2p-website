@@ -49,7 +49,7 @@ export default function DexPayCheckoutModal({
             <select
               value={form.direction}
               onChange={(event) => onFormChange({ direction: event.target.value as 'onramp' | 'offramp' })}
-              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
             >
               <option value="onramp">On-ramp fiat vers stablecoin</option>
               <option value="offramp">Off-ramp stablecoin vers fiat</option>
@@ -61,7 +61,7 @@ export default function DexPayCheckoutModal({
               type="number"
               value={form.fiatAmount}
               onChange={(event) => onFormChange({ fiatAmount: event.target.value })}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
               placeholder="Ex: 25000"
             />
           </div>
@@ -71,7 +71,7 @@ export default function DexPayCheckoutModal({
               type="text"
               value={form.asset}
               onChange={(event) => onFormChange({ asset: event.target.value.toUpperCase() })}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </div>
           <div>
@@ -80,7 +80,7 @@ export default function DexPayCheckoutModal({
               type="text"
               value={form.chain}
               onChange={(event) => onFormChange({ chain: event.target.value.toUpperCase() })}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </div>
           {form.direction === 'onramp' ? (
@@ -90,7 +90,7 @@ export default function DexPayCheckoutModal({
                 type="text"
                 value={form.recipientWallet}
                 onChange={(event) => onFormChange({ recipientWallet: event.target.value })}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
                 placeholder="0x..."
               />
             </div>
@@ -101,7 +101,7 @@ export default function DexPayCheckoutModal({
                 <select
                   value={form.bankCode}
                   onChange={(event) => onFormChange({ bankCode: event.target.value })}
-                  className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
                 >
                   <option value="">Sélectionner une banque</option>
                   {banks.map((bank) => (
@@ -117,7 +117,7 @@ export default function DexPayCheckoutModal({
                   type="text"
                   value={form.accountName}
                   onChange={(event) => onFormChange({ accountName: event.target.value })}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
                 />
               </div>
               <div className="md:col-span-2">
@@ -126,7 +126,7 @@ export default function DexPayCheckoutModal({
                   type="text"
                   value={form.accountNumber}
                   onChange={(event) => onFormChange({ accountNumber: event.target.value })}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
                 />
               </div>
             </>

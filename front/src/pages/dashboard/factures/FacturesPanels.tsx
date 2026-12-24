@@ -70,7 +70,7 @@ export function InvoiceStatsGrid({ stats }: { stats: InvoiceStats }) {
   return (
     <div className="mb-8 grid grid-cols-2 gap-3 md:gap-6 lg:grid-cols-4">
       {cards.map((card) => (
-        <div key={card.label} className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div key={card.label} className="rounded-xl border border-gray-200 bg-white p-6 shadow-xs">
           <div className="mb-2 flex items-center justify-between">
             <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${toneClasses[card.tone].wrap}`}>
               <div className="flex h-5 w-5 items-center justify-center">
@@ -96,11 +96,11 @@ interface InvoiceFiltersPanelProps {
 
 export function InvoiceFiltersPanel({ status, type, onExport, onStatusChange, onTypeChange }: InvoiceFiltersPanelProps) {
   return (
-    <div className="mb-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div className="mb-6 rounded-xl border border-gray-200 bg-white p-6 shadow-xs">
       <div className="flex flex-wrap items-center gap-4">
         <div>
           <label className="mb-2 block text-sm font-medium text-gray-700">Statut</label>
-          <select value={status} onChange={(event) => onStatusChange(event.target.value as InvoiceStatusFilter)} className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-teal-500">
+          <select value={status} onChange={(event) => onStatusChange(event.target.value as InvoiceStatusFilter)} className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-hidden focus:border-transparent focus:ring-2 focus:ring-teal-500">
             <option value="all">Tous les statuts</option>
             <option value="paid">Payées</option>
             <option value="pending">En attente</option>
@@ -110,7 +110,7 @@ export function InvoiceFiltersPanel({ status, type, onExport, onStatusChange, on
         </div>
         <div>
           <label className="mb-2 block text-sm font-medium text-gray-700">Type</label>
-          <select value={type} onChange={(event) => onTypeChange(event.target.value as InvoiceTypeFilter)} className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-teal-500">
+          <select value={type} onChange={(event) => onTypeChange(event.target.value as InvoiceTypeFilter)} className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-hidden focus:border-transparent focus:ring-2 focus:ring-teal-500">
             <option value="all">Tous les types</option>
             <option value="formation">Formations</option>
             <option value="prestation">Prestations</option>
@@ -140,7 +140,7 @@ interface InvoicesTableProps {
 
 export function InvoicesTable({ invoices, getInvoiceContext, getInvoiceState, onDownload, onPrint, onSelect }: InvoicesTableProps) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
+    <div className="rounded-xl border border-gray-200 bg-white shadow-xs">
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead className="border-b border-gray-200 bg-gray-50">

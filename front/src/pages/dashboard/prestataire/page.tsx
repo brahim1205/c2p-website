@@ -163,7 +163,7 @@ export default function PrestataireDashboardPage() {
 
         <PrestataireQuickLinksPanel quickLinks={quickLinks} />
 
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.6fr,1fr]">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.6fr_1fr]">
           <PrestataireMissionsPanel
             loading={loading}
             requests={requests}

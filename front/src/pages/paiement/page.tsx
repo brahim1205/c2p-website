@@ -300,9 +300,9 @@ export default function PaymentCheckoutPage() {
   if (!summary || (kind === 'formation' && enrollment)) {
     return (
       <div className="public-premium-page flex min-h-screen items-center justify-center bg-[#f6fbf6] px-4">
-        <div className="max-w-md rounded-3xl bg-white p-8 text-center shadow-sm">
-          <h1 className="text-2xl font-black text-[#0f1c35]">{enrollment ? 'Accès déjà actif' : 'Paiement introuvable'}</h1>
-          <Link to={enrollment ? '/espace-numerique/mon-apprentissage' : '/'} className="mt-5 inline-flex rounded-2xl bg-[#0f1c35] px-5 py-3 font-bold text-white">
+        <div className="max-w-md rounded-3xl bg-white p-8 text-center shadow-xs">
+          <h1 className="text-2xl font-black text-accent">{enrollment ? 'Accès déjà actif' : 'Paiement introuvable'}</h1>
+          <Link to={enrollment ? '/espace-numerique/mon-apprentissage' : '/'} className="mt-5 inline-flex rounded-2xl bg-accent px-5 py-3 font-bold text-white">
             Continuer
           </Link>
         </div>
@@ -317,14 +317,14 @@ export default function PaymentCheckoutPage() {
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
             <section>
               <p className="text-xs font-bold uppercase tracking-[0.32em] text-teal-700">{summary.eyebrow}</p>
-              <h1 className="mt-3 text-3xl font-black leading-tight text-[#0f1c35] sm:text-4xl">Finaliser le paiement C2P</h1>
-              <p className="mt-3 max-w-2xl text-base leading-7 text-[#64748b]">
+              <h1 className="mt-3 text-3xl font-black leading-tight text-accent sm:text-4xl sm:leading-10">Finaliser le paiement C2P</h1>
+              <p className="mt-3 max-w-2xl text-base leading-7 text-accent-light">
                 Tous les paiements passent par cette page. Choisissez Wave ou votre portefeuille C2P, puis finalisez l’action.
               </p>
 
               <div className="mt-7 rounded-3xl border border-gray-200 bg-gray-50 p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#64748b]">Résumé</p>
-                <h2 className="mt-2 text-2xl font-bold text-[#0f1c35]">{summary.title}</h2>
+                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-accent-light">Résumé</p>
+                <h2 className="mt-2 text-2xl font-bold text-accent">{summary.title}</h2>
                 <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
                   {summary.lines.map(([label, value]) => (
                     <PaymentInfo key={label} label={label} value={value} />
@@ -339,8 +339,8 @@ export default function PaymentCheckoutPage() {
               {waveIntent ? (
                 <div className="rounded-3xl border border-sky-200 bg-sky-50 p-5">
                   <p className="text-xs font-bold uppercase tracking-[0.24em] text-sky-700">Référence Wave</p>
-                  <p className="mt-2 text-2xl font-black text-[#0f1c35]">{waveIntent.reference}</p>
-                  <p className="mt-2 text-sm leading-6 text-[#64748b]">
+                  <p className="mt-2 text-2xl font-black text-accent">{waveIntent.reference}</p>
+                  <p className="mt-2 text-sm leading-6 text-accent-light">
                     Après paiement, cliquez sur vérifier. L’accès ne s’active que si la transaction est confirmée.
                   </p>
                   <a
@@ -375,13 +375,13 @@ export default function PaymentCheckoutPage() {
               </button>
 
               <div className="rounded-3xl border border-teal-100 bg-teal-50 p-5">
-                <h2 className="text-xl font-bold text-[#0f1c35]">Portefeuille C2P</h2>
-                <p className="mt-2 text-sm leading-6 text-[#64748b]">Débit immédiat si votre solde C2P est suffisant.</p>
+                <h2 className="text-xl font-bold text-accent">Portefeuille C2P</h2>
+                <p className="mt-2 text-sm leading-6 text-accent-light">Débit immédiat si votre solde C2P est suffisant.</p>
                 <button
                   type="button"
                   onClick={() => void finalizePayment('wallet')}
                   disabled={submitting}
-                  className="mt-5 w-full rounded-2xl bg-[#0f1c35] px-5 py-3 font-bold text-white transition hover:bg-[#172947] disabled:opacity-60"
+                  className="mt-5 w-full rounded-2xl bg-accent px-5 py-3 font-bold text-white transition hover:bg-[#172947] disabled:opacity-60"
                 >
                   {submitting ? 'Paiement en cours...' : 'Payer avec mon portefeuille C2P'}
                 </button>
@@ -400,8 +400,8 @@ export default function PaymentCheckoutPage() {
 function PaymentInfo({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="rounded-2xl bg-white px-4 py-3">
-      <p className="text-xs text-[#64748b]">{label}</p>
-      <p className={`mt-1 ${strong ? 'font-black text-teal-700' : 'font-semibold text-[#0f1c35]'}`}>{value}</p>
+      <p className="text-xs text-accent-light">{label}</p>
+      <p className={`mt-1 ${strong ? 'font-black text-teal-700' : 'font-semibold text-accent'}`}>{value}</p>
     </div>
   );
 }

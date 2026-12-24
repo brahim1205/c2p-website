@@ -58,7 +58,7 @@ export function CourseFilters({
   onStatusChange,
 }: CourseFiltersProps) {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
+    <div className="bg-white rounded-xl shadow-xs border border-gray-200 p-4 mb-6">
       <div className="flex flex-col sm:flex-row gap-4">
         <SearchInput
           containerClassName="flex-1"
@@ -108,7 +108,7 @@ export function CoursesGrid({
         return (
           <div
             key={`${String(course.id)}-${index}`}
-            className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
+            className="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
           >
             <Link to={studioPath(course.id)} className="relative block h-40 overflow-hidden" aria-label={`Gérer « ${course.title} »`}>
               {course.thumbnail ? (

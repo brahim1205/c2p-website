@@ -42,7 +42,7 @@ export function getPublicLinkClass(currentPath: string, path: string) {
   return [
     'rounded-full px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap',
     isActive
-      ? 'bg-[#0f1c35] text-white shadow-[0_10px_24px_rgba(15,28,53,0.18)]'
-      : 'text-[#0f1c35] hover:text-[#1a9a96]',
+      ? 'bg-accent text-white shadow-[0_10px_24px_rgba(15,28,53,0.18)]'
+      : 'text-accent hover:text-primary',
   ].join(' ');
 }

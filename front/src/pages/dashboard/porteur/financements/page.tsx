@@ -165,7 +165,7 @@ export default function PorteurFinancementsPage() {
               placeholder="Rechercher une levée..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+              className="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-green-500 focus:outline-hidden focus:ring-2 focus:ring-green-500/20"
             />
             <div className="flex gap-2 flex-wrap">
               {['tous', 'en_cours', 'termine'].map((status) => (

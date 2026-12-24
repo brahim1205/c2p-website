@@ -46,7 +46,7 @@ export function FundingStep({ formData, setFormData, togglePartnerNeed }: Fundin
             required
             value={formData.fundingType}
             onChange={(event) => setFormData({ ...formData, fundingType: event.target.value })}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-hidden focus:border-teal-500"
           >
             <option value="">Sélectionnez un type</option>
             <option value="don">Don / Subvention</option>
@@ -85,7 +85,7 @@ export function FundingStep({ formData, setFormData, togglePartnerNeed }: Fundin
 
       <div className="bg-green-50 border border-green-200 rounded-lg p-4">
         <div className="flex items-start space-x-3">
-          <i className="ri-lightbulb-line text-green-600 text-xl flex-shrink-0 mt-0.5"></i>
+          <i className="ri-lightbulb-line text-green-600 text-xl shrink-0 mt-0.5"></i>
           <div>
             <p className="text-sm font-medium text-green-900 mb-1">Conseil</p>
             <p className="text-sm text-green-800">

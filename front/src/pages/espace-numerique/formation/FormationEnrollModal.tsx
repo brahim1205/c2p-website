@@ -24,7 +24,7 @@ export default function FormationEnrollModal({
 }: FormationEnrollModalProps) {
   const paid = isPaidCourse(course);
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/55 px-3 py-5 sm:items-center sm:p-6">
+    <div className="fixed inset-0 z-100 flex items-start justify-center overflow-y-auto bg-black/55 px-3 py-5 sm:items-center sm:p-6">
       <div
         role="dialog"
         aria-modal="true"

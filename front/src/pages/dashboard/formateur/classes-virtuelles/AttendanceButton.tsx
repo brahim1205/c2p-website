@@ -69,7 +69,7 @@ function AttendanceSheet({ classId, title, onClose }: { classId: string | number
                 checked={learner.present}
                 disabled={saving === learner.student_id}
                 onChange={(event) => void toggle(learner.student_id, event.target.checked)}
-                className="h-4 w-4 rounded border-gray-300 text-teal-600"
+                className="h-4 w-4 rounded-sm border-gray-300 text-teal-600"
               />
               <label htmlFor={`att-${learner.student_id}`} className="flex-1 text-sm font-medium text-gray-900">{learner.student_name}</label>
               <span className="text-xs text-gray-500">

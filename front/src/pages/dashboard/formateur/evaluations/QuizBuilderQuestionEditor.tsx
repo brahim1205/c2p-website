@@ -53,7 +53,7 @@ export function QuizQuestionEditor({
   const canAddMoreTrueFalseChoices = question.type !== 'true_false' || choices.length < 2;
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs">
       <div className="mb-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -96,7 +96,7 @@ export function QuizQuestionEditor({
               [questionId]: { ...questionDraft, prompt: event.target.value },
             }))}
             rows={3}
-            className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+            className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
           />
         </div>
         <div className="grid gap-4 md:grid-cols-4">
@@ -108,7 +108,7 @@ export function QuizQuestionEditor({
                 ...current,
                 [questionId]: { ...questionDraft, type: event.target.value as QuestionType },
               }))}
-              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
             >
               <option value="single_choice">Choix unique</option>
               <option value="multiple_choice">Choix multiples</option>
@@ -127,7 +127,7 @@ export function QuizQuestionEditor({
                 ...current,
                 [questionId]: { ...questionDraft, points: parseInt(event.target.value, 10) || 1 },
               }))}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
             />
           </div>
           <label className="flex items-center gap-3 pt-7 text-sm text-gray-700 md:col-span-2">
@@ -138,7 +138,7 @@ export function QuizQuestionEditor({
                 ...current,
                 [questionId]: { ...questionDraft, required: event.target.checked },
               }))}
-              className="h-4 w-4 rounded border-gray-300 text-teal-600 focus:ring-teal-500"
+              className="h-4 w-4 rounded-sm border-gray-300 text-teal-600 focus:ring-teal-500"
             />
             Réponse obligatoire
           </label>
@@ -152,7 +152,7 @@ export function QuizQuestionEditor({
               [questionId]: { ...questionDraft, explanation: event.target.value },
             }))}
             rows={2}
-            className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+            className="w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
           />
         </div>
       </div>

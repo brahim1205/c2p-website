@@ -41,12 +41,12 @@ export function ComposeCampaignModal({
         <div className="space-y-4">
           <div>
             <label htmlFor="admin-campaign-title" className="mb-1 block text-sm font-medium text-gray-700">Titre de la campagne</label>
-            <input id="admin-campaign-title" value={composeForm.title} onChange={(e) => setComposeForm({ ...composeForm, title: e.target.value })} placeholder="Titre de la campagne" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="admin-campaign-title" value={composeForm.title} onChange={(e) => setComposeForm({ ...composeForm, title: e.target.value })} placeholder="Titre de la campagne" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="admin-campaign-channel" className="mb-1 block text-sm font-medium text-gray-700">Canal</label>
-              <select id="admin-campaign-channel" value={composeForm.type} onChange={(e) => setComposeForm({ ...composeForm, type: e.target.value as AdminCampaign['type'] })} className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <select id="admin-campaign-channel" value={composeForm.type} onChange={(e) => setComposeForm({ ...composeForm, type: e.target.value as AdminCampaign['type'] })} className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500">
                 <option value="email">Email</option>
                 <option value="sms">SMS</option>
                 <option value="push">Notification push</option>
@@ -55,7 +55,7 @@ export function ComposeCampaignModal({
             </div>
             <div>
               <label htmlFor="admin-campaign-target" className="mb-1 block text-sm font-medium text-gray-700">Audience cible</label>
-              <select id="admin-campaign-target" value={composeForm.target} onChange={(e) => setComposeForm({ ...composeForm, target: e.target.value as CampaignAudience })} className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <select id="admin-campaign-target" value={composeForm.target} onChange={(e) => setComposeForm({ ...composeForm, target: e.target.value as CampaignAudience })} className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500">
                 {campaignAudienceOptions.map((option) => (
                   <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
@@ -64,7 +64,7 @@ export function ComposeCampaignModal({
           </div>
           <div>
             <label htmlFor="admin-campaign-content" className="mb-1 block text-sm font-medium text-gray-700">Contenu du message</label>
-            <textarea id="admin-campaign-content" value={composeForm.content} onChange={(e) => setComposeForm({ ...composeForm, content: e.target.value })} rows={6} maxLength={500} placeholder="Redigez votre message ici..." className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none" />
+            <textarea id="admin-campaign-content" value={composeForm.content} onChange={(e) => setComposeForm({ ...composeForm, content: e.target.value })} rows={6} maxLength={500} placeholder="Redigez votre message ici..." className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500 resize-none" />
           </div>
           <label htmlFor="admin-campaign-schedule-toggle" className="flex items-center gap-3 text-sm text-gray-700">
             <input id="admin-campaign-schedule-toggle" type="checkbox" checked={composeForm.schedule} onChange={(e) => setComposeForm({ ...composeForm, schedule: e.target.checked })} />
@@ -72,7 +72,7 @@ export function ComposeCampaignModal({
           </label>
           {composeForm.schedule && <div>
             <label htmlFor="admin-campaign-schedule-date" className="mb-1 block text-sm font-medium text-gray-700">Date et heure d envoi</label>
-            <input id="admin-campaign-schedule-date" type="datetime-local" value={composeForm.scheduleDate} onChange={(e) => setComposeForm({ ...composeForm, scheduleDate: e.target.value })} className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="admin-campaign-schedule-date" type="datetime-local" value={composeForm.scheduleDate} onChange={(e) => setComposeForm({ ...composeForm, scheduleDate: e.target.value })} className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500" />
           </div>}
         </div>
         <div className="flex gap-3 mt-6">

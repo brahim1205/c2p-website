@@ -12,7 +12,7 @@ export default function AdminPaymentsPageShell({ session }: { session: AdminPaym
   return (
     <div className="mx-auto max-w-7xl">
       <Breadcrumb items={[{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Paiements' }]} />
-      <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+      <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-sm font-medium text-teal-600">Administration</p>

@@ -124,7 +124,7 @@ export default function SubscriptionPlanAdminPanel() {
   const field = (key: keyof SubscriptionPlan, value: unknown) => setForm((current) => ({ ...current, [key]: value }));
 
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
       <div>
         <p className="text-sm font-medium text-rose-600">Tarification dynamique</p>
         <h2 className="mt-1 text-2xl font-bold text-gray-900">Plans et abonnements</h2>

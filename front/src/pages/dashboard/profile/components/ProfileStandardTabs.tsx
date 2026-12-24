@@ -22,7 +22,7 @@ interface ProfileSecurityTabProps {
   onPasswordDataChange: Dispatch<SetStateAction<PasswordData>>;
 }
 
-const fieldClassName = 'block w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all disabled:bg-gray-50 disabled:text-gray-500';
+const fieldClassName = 'block w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-hidden transition-all disabled:bg-gray-50 disabled:text-gray-500';
 
 export function ProfilePersonalTab({
   formData,
@@ -181,7 +181,7 @@ export function ProfileSecurityTab({
               type="password"
               value={passwordData.currentPassword}
               onChange={(event) => onPasswordDataChange({ ...passwordData, currentPassword: event.target.value })}
-              className="block w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all"
+              className="block w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-hidden transition-all"
             />
           </div>
           <div>
@@ -190,7 +190,7 @@ export function ProfileSecurityTab({
               type="password"
               value={passwordData.newPassword}
               onChange={(event) => onPasswordDataChange({ ...passwordData, newPassword: event.target.value })}
-              className="block w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all"
+              className="block w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-hidden transition-all"
             />
             <p className="text-xs text-gray-500 mt-1">Minimum 10 caracteres avec majuscule, minuscule, chiffre et caractere special</p>
           </div>
@@ -200,7 +200,7 @@ export function ProfileSecurityTab({
               type="password"
               value={passwordData.confirmPassword}
               onChange={(event) => onPasswordDataChange({ ...passwordData, confirmPassword: event.target.value })}
-              className="block w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all"
+              className="block w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-hidden transition-all"
             />
           </div>
           <button

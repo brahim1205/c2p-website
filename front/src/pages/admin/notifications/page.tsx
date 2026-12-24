@@ -76,7 +76,7 @@ export default function AdminNotificationsPage() {
       <div className="mx-auto max-w-6xl">
         <Breadcrumb items={[{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Notifications' }]} />
 
-        <section className="mb-5 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+        <section className="mb-5 rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
               <p className="text-sm font-semibold text-teal-600">Centre d'alertes</p>
@@ -98,7 +98,7 @@ export default function AdminNotificationsPage() {
           </div>
         </section>
 
-        <section className="mb-5 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <section className="mb-5 rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="relative flex-1">
               <i className="ri-search-line pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
@@ -107,7 +107,7 @@ export default function AdminNotificationsPage() {
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Rechercher une notification..."
-                className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-sm outline-none focus:border-teal-500 focus:bg-white"
+                className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-sm outline-hidden focus:border-teal-500 focus:bg-white"
               />
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -153,7 +153,7 @@ export default function AdminNotificationsPage() {
           ))}
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xs">
           {filteredNotifications.length === 0 ? (
             <div className="p-12 text-center">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-500">

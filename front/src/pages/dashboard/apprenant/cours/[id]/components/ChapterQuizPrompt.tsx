@@ -80,7 +80,7 @@ export default function ChapterQuizPrompt({
             onChange={(event) => onInstructorQuestionChange(event.target.value)}
             rows={3}
             placeholder="Ex: Pouvez-vous réexpliquer cette partie avec un exemple ?"
-            className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+            className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-hidden focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
           />
           <div className="mt-3 flex justify-end">
             <button

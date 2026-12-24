@@ -41,9 +41,9 @@ export default function EvaluationOverview({
     <>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {stats.map((stat) => (
-          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+          <div key={stat.label} className="bg-white rounded-xl shadow-xs border border-gray-200 p-4">
             <div className="flex items-center gap-3">
-              <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
+              <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center shrink-0`}>
                 <div className="w-5 h-5 flex items-center justify-center">
                   <i className={`${stat.icon} text-white text-sm`}></i>
                 </div>
@@ -57,7 +57,7 @@ export default function EvaluationOverview({
         ))}
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 mb-6">
+      <div className="bg-white rounded-xl shadow-xs border border-gray-200 mb-6">
         <div className="flex overflow-x-auto border-b border-gray-200">
           <button
             type="button"

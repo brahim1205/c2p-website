@@ -87,9 +87,9 @@ export function LearningCoursesPanel({ enrollments }: { enrollments: Enrollment[
         const course = enrollment.courses;
         if (!course) return null;
         return (
-          <div key={enrollment.id} className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+          <div key={enrollment.id} className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xs">
             <div className="flex flex-col md:flex-row">
-              <div className="md:w-64 h-48 md:h-auto flex-shrink-0">
+              <div className="md:w-64 h-48 md:h-auto shrink-0">
                 <img
                   src={getCourseImage(course)}
                   alt={course.title}

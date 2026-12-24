@@ -27,9 +27,9 @@ export function LearnerStatsGrid({ stats }: LearnerStatsGridProps) {
   return (
     <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
       {cards.map((stat) => (
-        <div key={stat.label} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div key={stat.label} className="rounded-xl border border-gray-200 bg-white p-4 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg ${stat.color}`}>
+            <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${stat.color}`}>
               <div className="flex h-5 w-5 items-center justify-center">
                 <i className={`${stat.icon} text-sm text-white`} />
               </div>
@@ -69,7 +69,7 @@ export function LearnerFiltersPanel({
   onStatusChange,
 }: LearnerFiltersPanelProps) {
   return (
-    <div className="mb-6 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+    <div className="mb-6 rounded-xl border border-gray-200 bg-white p-4 shadow-xs">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_240px_220px]">
         <div className="relative">
           <div className="absolute left-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center">
@@ -80,7 +80,7 @@ export function LearnerFiltersPanel({
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Rechercher un apprenant ou une formation..."
-            className="w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-4 text-sm focus:border-teal-500 focus:outline-none"
+            className="w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-4 text-sm focus:border-teal-500 focus:outline-hidden"
           />
         </div>
 
@@ -88,7 +88,7 @@ export function LearnerFiltersPanel({
           value={courseFilter}
           onChange={(event) => onCourseChange(event.target.value)}
           aria-label="Filtrer par formation"
-          className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm focus:border-teal-500 focus:outline-none"
+          className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm focus:border-teal-500 focus:outline-hidden"
         >
           <option value="all">Toutes les formations</option>
           {courses.map((course, index) => (
@@ -102,7 +102,7 @@ export function LearnerFiltersPanel({
           value={attentionFilter}
           onChange={(event) => onAttentionChange(event.target.value)}
           aria-label="Filtrer par attention"
-          className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm focus:border-teal-500 focus:outline-none"
+          className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm focus:border-teal-500 focus:outline-hidden"
         >
           <option value="all">Tous les signaux</option>
           <option value="on_track">Sur la bonne voie</option>
@@ -146,7 +146,7 @@ export function LearnersTable({ loading, students, onMessage, onOpenDetail }: Le
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs">
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead className="border-b border-gray-200 bg-gray-50">

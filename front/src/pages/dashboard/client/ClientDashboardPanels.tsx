@@ -19,7 +19,7 @@ export function ClientDashboardHero({
   onPeriodChange: (period: DashboardPeriod) => void;
 }) {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
         <div className="min-w-0">
           <p className="text-sm font-medium text-teal-600">Espace client</p>
@@ -38,7 +38,7 @@ export function ClientDashboardHero({
                 type="button"
                 onClick={() => onPeriodChange(entry)}
                 className={`flex-1 rounded-2xl px-4 py-2 text-sm font-medium transition-colors xl:flex-none ${
-                  period === entry ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                  period === entry ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500 hover:text-gray-700'
                 }`}
               >
                 {periodLabels[entry]}
@@ -53,7 +53,7 @@ export function ClientDashboardHero({
 
 export function ClientQuickAccessPanel() {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-lg font-bold text-gray-900">Accès rapide</h2>
         <Link to="/dashboard/client/prestataires" className="text-sm font-medium text-teal-600 hover:text-teal-700">
@@ -86,7 +86,7 @@ export function ClientActionsPanel({
   scopedOrders: ClientDashboardOrder[];
 }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="mb-5 flex items-center justify-between">
         <div>
           <h2 className="text-lg font-bold text-gray-900">À traiter maintenant</h2>
@@ -107,7 +107,7 @@ export function ClientActionsPanel({
 
 export function ClientFavoritesPanel({ favorites, loading }: { favorites: ClientFavoriteRow[]; loading: boolean }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-lg font-bold text-gray-900">Prestataires favoris</h2>
         <Link to="/dashboard/client/prestataires" className="text-sm font-medium text-teal-600 hover:text-teal-700">
@@ -127,7 +127,7 @@ export function ClientFavoritesPanel({ favorites, loading }: { favorites: Client
 
 export function ClientSupportPanel() {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <h2 className="text-lg font-bold text-gray-900">Support</h2>
       <p className="mt-1 text-sm text-gray-500">Besoin d’aide sur un devis, une commande ou un rendez-vous.</p>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">

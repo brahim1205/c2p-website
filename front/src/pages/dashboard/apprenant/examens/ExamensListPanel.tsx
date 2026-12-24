@@ -44,7 +44,7 @@ export function ExamensListPanel({
   onSelectResult,
 }: ExamensListPanelProps) {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden mb-8">
+    <div className="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden mb-8">
       <div className="flex flex-col gap-4 px-6 py-4 border-b border-gray-200 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Examens disponibles</h2>
@@ -77,7 +77,7 @@ export function ExamensListPanel({
             const quizReady = exam.type !== 'quiz' || (exam.questions_count ?? 0) > 0;
             const submission = submissions.find((entry) => String(entry.exam_id) === String(exam.id));
             return (
-              <article key={String(exam.id)} className="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-colors hover:border-teal-200">
+              <article key={String(exam.id)} className="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-colors hover:border-teal-200">
                 <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="mb-2 flex flex-wrap items-center gap-2">

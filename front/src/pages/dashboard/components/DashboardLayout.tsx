@@ -60,7 +60,7 @@ export default function DashboardLayout({ children, hideMainScrollbar = false }:
   return (
     <div className="dashboard-layout h-screen overflow-hidden bg-[#f8f9fa]">
       {/* Top Bar - Glassmorphism */}
-      <header className="fixed top-0 left-0 right-0 z-40 flex h-14 items-center border-b border-gray-200/60 bg-white/[0.92] px-3 backdrop-blur-md lg:h-16 lg:px-6">
+      <header className="fixed top-0 left-0 right-0 z-40 flex h-14 items-center border-b border-gray-200/60 bg-white/92 px-3 backdrop-blur-md lg:h-16 lg:px-6">
         <div className="flex items-center justify-between w-full">
           {/* Left: Logo + hamburger */}
           <div className="flex items-center space-x-2 lg:space-x-3">
@@ -105,7 +105,7 @@ export default function DashboardLayout({ children, hideMainScrollbar = false }:
         <button
           type="button"
           aria-label="Fermer le menu"
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-30 lg:hidden transition-opacity duration-300"
+          className="fixed inset-0 bg-black/30 backdrop-blur-xs z-30 lg:hidden transition-opacity duration-300"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -113,10 +113,10 @@ export default function DashboardLayout({ children, hideMainScrollbar = false }:
       <div className="h-full pt-16">
         {/* Sidebar */}
         <aside
-          className={`fixed top-16 left-0 bottom-0 z-30 ${sidebarWidth} bg-white/95 backdrop-blur-sm border-r border-gray-200/60 flex flex-col transition-transform duration-200 ease-out
+          className={`fixed top-16 left-0 bottom-0 z-30 ${sidebarWidth} bg-white/95 backdrop-blur-xs border-r border-gray-200/60 flex flex-col transition-transform duration-200 ease-out
             ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}
         >
-          <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-4 scrollbar-none [&::-webkit-scrollbar]:hidden">
             <p className="px-3 pb-3 text-xs font-semibold uppercase tracking-wider text-gray-400">Navigation</p>
             <ul className={`flex min-h-[calc(100%-1.75rem)] flex-col ${navGapClass}`}>
               {navItems.map((item) => {
@@ -128,7 +128,7 @@ export default function DashboardLayout({ children, hideMainScrollbar = false }:
                       onClick={() => setSidebarOpen(false)}
                       className={`group flex min-h-11 w-full items-center rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-300 cursor-pointer
                         ${isActive
-                          ? 'bg-[#5fa6f3]/10 text-[#5fa6f3] shadow-sm'
+                          ? 'bg-[#5fa6f3]/10 text-[#5fa6f3] shadow-xs'
                           : 'text-gray-600 hover:bg-gray-100/80 hover:text-gray-900'
                         }`}
                     >
@@ -151,8 +151,8 @@ export default function DashboardLayout({ children, hideMainScrollbar = false }:
         <main
           className={`h-full min-w-0 overflow-y-auto overscroll-contain lg:ml-64 ${
             hideMainScrollbar
-              ? '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
-              : '[scrollbar-gutter:stable]'
+              ? 'scrollbar-none [&::-webkit-scrollbar]:hidden'
+              : 'scrollbar-gutter-stable'
           }`}
         >
           <div className="min-h-full p-4 lg:p-8">

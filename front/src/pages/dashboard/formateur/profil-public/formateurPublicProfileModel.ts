@@ -59,7 +59,7 @@ export function buildInitialForm(user?: AuthUser | null): ProfileFormState {
 }
 
 export function getFieldClass() {
-  return 'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20';
+  return 'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden focus:ring-2 focus:ring-teal-500/20';
 }
 
 export function computePublicProfileStats(courses: PublicProfileSnapshot['courses']) {

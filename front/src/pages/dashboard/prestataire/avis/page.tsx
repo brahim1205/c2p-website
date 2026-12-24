@@ -94,7 +94,7 @@ export default function PrestataireAvisPage() {
         {/* Rating Summary */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
           {/* Overall Score */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="bg-white rounded-xl shadow-xs border border-gray-200 p-6">
             <div className="text-center">
               <p className="text-5xl font-bold text-gray-900 mb-2">{averageRating.toFixed(1)}</p>
               <div className="flex items-center justify-center gap-1 mb-2">
@@ -109,7 +109,7 @@ export default function PrestataireAvisPage() {
           </div>
 
           {/* Rating Breakdown */}
-          <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="lg:col-span-2 bg-white rounded-xl shadow-xs border border-gray-200 p-6">
             <h3 className="text-sm font-semibold text-gray-900 mb-4">Répartition des notes</h3>
             <div className="space-y-2">
               {ratingCounts.map(({ star, count, pct }) => (
@@ -163,9 +163,9 @@ export default function PrestataireAvisPage() {
         ) : (
           <div className="space-y-4">
             {filteredReviews.map((review) => (
-              <div key={review.id} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+              <div key={review.id} className="bg-white rounded-xl shadow-xs border border-gray-200 p-6">
                 <div className="flex items-start gap-4">
-                  <img src={review.client_avatar || '/images/brand/image2.webp'} alt={review.client_name} className="w-12 h-12 rounded-full object-cover flex-shrink-0" />
+                  <img src={review.client_avatar || '/images/brand/image2.webp'} alt={review.client_name} className="w-12 h-12 rounded-full object-cover shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                       <div>
@@ -213,7 +213,7 @@ export default function PrestataireAvisPage() {
                           aria-label={`Réponse à l’avis de ${review.client_name}`}
                           placeholder="Écrivez votre réponse..."
                           maxLength={500}
-                          className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#5fa6f3] text-sm"
+                          className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:border-[#5fa6f3] text-sm"
                         />
                         <button
                           type="button"

@@ -26,7 +26,7 @@ export function ClientOrderCard({
   const status = ORDER_STATUS_META[order.status];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xs">
       <button type="button" className="block w-full cursor-pointer p-5 text-left hover:bg-gray-50" onClick={onToggle}>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-1 items-start gap-4">
@@ -81,7 +81,7 @@ function ClientOrderDetails({
 }) {
   return (
     <div className="border-t border-gray-200 bg-gray-50 p-5">
-      <div className="mb-4 grid gap-4 xl:grid-cols-[2fr,1fr]">
+      <div className="mb-4 grid gap-4 xl:grid-cols-[2fr_1fr]">
         <div className="space-y-3">
           {order.items.map((item) => (
             <div key={item.id} className="flex items-center justify-between rounded-xl border border-gray-200 bg-white p-4">

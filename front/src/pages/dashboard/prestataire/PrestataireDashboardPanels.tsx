@@ -83,7 +83,7 @@ const bookingStatusLabels: Record<Booking['status'], string> = {
 
 export function PrestataireHero({ firstName }: PrestataireHeroProps) {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="min-w-0">
         <p className="text-sm font-medium text-teal-600">Espace prestataire</p>
         <h1 className="mt-1 text-2xl font-bold text-gray-900 md:text-3xl">
@@ -101,7 +101,7 @@ export function PrestataireStatsGrid({ stats }: PrestataireStatsGridProps) {
   return (
     <section className="mb-6 grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
       {stats.map((stat) => (
-        <div key={stat.label} className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+        <div key={stat.label} className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm text-gray-500">{stat.label}</p>
@@ -127,7 +127,7 @@ export function PrestataireVerificationPanel({
   onRequestVerification,
 }: PrestataireVerificationPanelProps) {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-sm text-gray-500">Vérification SenPresta</p>
@@ -177,7 +177,7 @@ export function PrestataireVerificationPanel({
 
 export function PrestataireQuickLinksPanel({ quickLinks }: PrestataireQuickLinksPanelProps) {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-lg font-bold text-gray-900">Accès rapide</h2>
         <Link to="/dashboard/prestataire/demandes" className="text-sm font-medium text-teal-600 hover:text-teal-700">
@@ -204,7 +204,7 @@ export function PrestataireQuickLinksPanel({ quickLinks }: PrestataireQuickLinks
 
 export function PrestataireMissionsPanel({ loading, requests, onUpdateStatus }: PrestataireMissionsPanelProps) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Missions attribuées</h2>

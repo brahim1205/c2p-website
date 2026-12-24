@@ -90,7 +90,7 @@ export default function SuperAdminFinancePage() {
       <div className="mx-auto max-w-7xl space-y-6">
         <Breadcrumb items={[{ label: 'Superadmin', path: '/superadmin/dashboard' }, { label: 'Finance et tarifs' }]} />
 
-        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-sm font-medium text-rose-600">Finance sensible</p>
@@ -108,7 +108,7 @@ export default function SuperAdminFinancePage() {
         <SubscriptionPlanAdminPanel />
 
         <section className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(360px,0.75fr)]">
-          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-lg font-bold text-gray-900">Runtime provider</h2>
               <StatusBadge status={runtimeLabel} />
@@ -140,7 +140,7 @@ export default function SuperAdminFinancePage() {
               ['Webhook KO', health.webhookKo],
               ['Jobs actifs', health.activeJobs],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+              <div key={label} className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
                 <p className="text-xs text-gray-500">{label}</p>
                 <p className="mt-3 text-2xl font-bold text-gray-900">{value}</p>
               </div>
@@ -149,7 +149,7 @@ export default function SuperAdminFinancePage() {
         </section>
 
         <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
             <h2 className="text-lg font-bold text-gray-900">Receipts webhook</h2>
             <div className="mt-4 space-y-3">
               {receipts.map((receipt) => (
@@ -167,7 +167,7 @@ export default function SuperAdminFinancePage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
             <h2 className="text-lg font-bold text-gray-900">Transactions provider</h2>
             <div className="mt-4 space-y-3">
               {transactions.map((transaction) => (
@@ -185,7 +185,7 @@ export default function SuperAdminFinancePage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
             <h2 className="text-lg font-bold text-gray-900">Réconciliation</h2>
             <div className="mt-4 space-y-3">
               {jobs.map((job) => (

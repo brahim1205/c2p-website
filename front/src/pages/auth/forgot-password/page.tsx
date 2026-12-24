@@ -59,7 +59,7 @@ export default function ForgotPasswordPage() {
       <div className="relative z-10 mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center gap-8 sm:min-h-[calc(100vh-8rem)] lg:min-h-[calc(100vh-12rem)] lg:grid-cols-[1fr_460px] lg:gap-10">
         <section className="hidden max-w-2xl lg:block">
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.36em] text-[#d5b46f]">Recuperation securisee</p>
-          <h1 className="text-5xl font-semibold leading-[0.98] text-[#172033] xl:text-7xl">
+          <h1 className="text-5xl font-semibold leading-[0.98] text-[#172033] xl:text-7xl xl:leading-none">
             Reprenez l&apos;acces a votre espace C2P.
           </h1>
           <p className="mt-6 text-lg leading-8 text-[#5b6778]">
@@ -79,7 +79,7 @@ export default function ForgotPasswordPage() {
           </div>
         </section>
 
-        <section className="c2p-card rounded-[22px] bg-white/[0.92] p-4 shadow-c2p-lg backdrop-blur sm:rounded-[30px] sm:p-8">
+        <section className="c2p-card rounded-[22px] bg-white/92 p-4 shadow-c2p-lg backdrop-blur-sm sm:rounded-[30px] sm:p-8">
           <div className="mb-6 sm:mb-8">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d5b46f]/25 bg-[#d5b46f]/10 text-[#d5b46f]">
               <i className="ri-lock-password-line text-2xl"></i>

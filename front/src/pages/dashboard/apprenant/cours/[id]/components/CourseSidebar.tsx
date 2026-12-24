@@ -68,7 +68,7 @@ export default function CourseSidebar({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden scrollbar-none [&::-webkit-scrollbar]:hidden">
         {course.modules.map((module) => {
           const prog = getModuleProgress(module);
           return (
@@ -107,7 +107,7 @@ export default function CourseSidebar({
                           e.stopPropagation();
                           onToggleComplete(lesson.id);
                         }}
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors cursor-pointer ${
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors cursor-pointer ${
                           isCompleted
                             ? 'bg-teal-600 border-teal-600'
                             : 'border-gray-300 hover:border-teal-400'
@@ -122,9 +122,9 @@ export default function CourseSidebar({
                         onClick={() => onSelectLesson(lesson)}
                       >
                         <div className="flex items-center gap-1.5">
-                          <div className="w-4 h-4 flex items-center justify-center flex-shrink-0">
+                          <div className="w-4 h-4 flex items-center justify-center shrink-0">
                             {lesson.type === 'video' && lesson.thumbnail ? (
-                              <img src={lesson.thumbnail} alt="" className="w-4 h-4 rounded object-cover" />
+                              <img src={lesson.thumbnail} alt="" className="w-4 h-4 rounded-sm object-cover" />
                             ) : (
                               <i
                                 className={`${typeIcons[lesson.type]} text-xs ${
@@ -146,7 +146,7 @@ export default function CourseSidebar({
                         </p>
                       </button>
 
-                      <div className="flex items-center gap-0.5 flex-shrink-0">
+                      <div className="flex items-center gap-0.5 shrink-0">
                         {hasNote && (
                           <div className="w-5 h-5 flex items-center justify-center text-amber-500" title="Note enregistrée">
                             <i className="ri-sticky-note-fill text-[10px]"></i>
@@ -157,7 +157,7 @@ export default function CourseSidebar({
                             e.stopPropagation();
                             onOpenNotes(lesson);
                           }}
-                          className="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-400 transition-colors cursor-pointer"
+                          className="w-5 h-5 flex items-center justify-center rounded-sm hover:bg-gray-200 text-gray-400 transition-colors cursor-pointer"
                           title="Notes"
                         >
                           <i className="ri-sticky-note-line text-[10px]"></i>

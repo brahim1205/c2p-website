@@ -25,7 +25,7 @@ const STATUS_ACTION: Record<string, { label: string; next: 'ongoing' | 'closed';
 
 export function ExamsTable({ exams, loading, onConfigureQuiz, onDeleteExam, onEditExam, onChangeStatus }: ExamsTableProps) {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div className="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden">
       {loading ? (
         <SkeletonList count={5} />
       ) : (
@@ -139,7 +139,7 @@ interface SubmissionsTableProps {
 
 export function SubmissionsTable({ submissions, exams, loading, onGrade }: SubmissionsTableProps) {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div className="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden">
       {loading ? (
         <SkeletonList count={6} />
       ) : (

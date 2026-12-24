@@ -37,14 +37,14 @@ export function FormationHero({
   onEnroll: () => void;
 }) {
   return (
-    <div className="relative overflow-hidden bg-[#eef8f4] text-[#0f1c35]">
+    <div className="relative overflow-hidden bg-[#eef8f4] text-accent">
       <div className="absolute inset-y-0 right-0 hidden w-1/2 opacity-20 lg:block">
         <img src={getCourseImage(course)} alt="" className="w-full h-full object-cover object-top" />
       </div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_20%,rgba(26,154,150,0.18),transparent_28%),radial-gradient(circle_at_12%_80%,rgba(249,200,70,0.20),transparent_30%)]"></div>
 
       <div className="relative max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
-        <Link to="/espace-numerique" className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d6eee7] bg-white/80 px-4 py-2 text-sm font-semibold text-[#0f766e] shadow-sm hover:bg-white">
+        <Link to="/espace-numerique" className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d6eee7] bg-white/80 px-4 py-2 text-sm font-semibold text-[#0f766e] shadow-xs hover:bg-white">
           <i className="ri-arrow-left-line"></i>
           <span>Retour aux formations</span>
         </Link>
@@ -52,7 +52,7 @@ export function FormationHero({
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
           <div className="lg:col-span-2">
             <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[#1a9a96] px-3 py-1 text-xs font-semibold text-white sm:text-sm">
+              <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white sm:text-sm">
                 {course.category}
               </span>
               <span className={`rounded-full border px-3 py-1 text-xs font-medium sm:text-sm ${getCourseBranchBadgeClass(course.program_branch)}`}>
@@ -62,13 +62,13 @@ export function FormationHero({
                 <i className={getCourseDeliveryIcon(course.delivery_mode)}></i>
                 <span>{getCourseDeliveryLabel(course.delivery_mode)}</span>
               </span>
-              <span className="rounded-full border border-[#d6eee7] bg-white px-3 py-1 text-xs font-medium text-[#0f1c35] shadow-sm sm:text-sm">
+              <span className="rounded-full border border-[#d6eee7] bg-white px-3 py-1 text-xs font-medium text-accent shadow-xs sm:text-sm">
                 {normalizeCourseLevel(course.level)}
               </span>
             </div>
 
-            <h1 className="mb-4 text-3xl font-black leading-tight text-[#0f1c35] sm:text-4xl md:text-5xl">{course.title}</h1>
-            <p className="mb-5 line-clamp-3 max-w-3xl text-base font-medium leading-8 text-[#475569] sm:mb-6 sm:text-lg">
+            <h1 className="mb-4 text-3xl font-black leading-tight text-accent sm:text-4xl md:text-5xl sm:leading-10 md:leading-none">{course.title}</h1>
+            <p className="mb-5 line-clamp-3 max-w-3xl text-base font-medium leading-8 text-[#475569] sm:mb-6 sm:text-lg sm:leading-7">
               {course.subtitle || course.description || 'Formation professionnelle de qualité pour développer vos compétences.'}
             </p>
 
@@ -80,12 +80,12 @@ export function FormationHero({
             </div>
 
             <div className="flex items-center gap-3 sm:gap-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1a9a96] shadow-sm sm:h-12 sm:w-12">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-primary shadow-xs sm:h-12 sm:w-12">
                 <i className="ri-user-star-line text-xl"></i>
               </div>
               <div>
-                <div className="text-sm text-[#64748b]">Formateur</div>
-                <div className="text-base font-bold text-[#0f1c35]">{course.instructor_name || 'Équipe pédagogique C2P'}</div>
+                <div className="text-sm text-accent-light">Formateur</div>
+                <div className="text-base font-bold text-accent">{course.instructor_name || 'Équipe pédagogique C2P'}</div>
               </div>
             </div>
           </div>
@@ -103,7 +103,7 @@ export function FormationHero({
               <button
                 type="button"
                 onClick={onEnroll}
-                className="mb-3 w-full rounded-xl bg-[#1a9a96] px-5 py-3 text-sm font-bold text-white shadow-[0_14px_34px_rgba(26,154,150,0.22)] transition-colors hover:bg-[#147f7b] sm:px-6 sm:text-base"
+                className="mb-3 w-full rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-[0_14px_34px_rgba(26,154,150,0.22)] transition-colors hover:bg-primary-dark sm:px-6 sm:text-base"
               >
                 {hasEnrollment
                   ? 'Accéder à mon apprentissage'
@@ -130,8 +130,8 @@ export function FormationHero({
 
 function HeroMetric({ icon, label }: { icon: string; label: string }) {
   return (
-    <div className="flex items-center gap-2 rounded-full border border-[#d6eee7] bg-white/80 px-3 py-2 shadow-sm">
-      <i className={`${icon} text-base text-[#1a9a96]`}></i>
+    <div className="flex items-center gap-2 rounded-full border border-[#d6eee7] bg-white/80 px-3 py-2 shadow-xs">
+      <i className={`${icon} text-base text-primary`}></i>
       <span className="text-sm font-semibold text-[#334155]">{label}</span>
     </div>
   );

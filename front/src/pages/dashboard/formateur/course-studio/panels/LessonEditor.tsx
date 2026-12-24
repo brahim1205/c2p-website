@@ -204,7 +204,7 @@ export default function LessonEditor({ studio, lesson, assets }: LessonEditorPro
       ) : null}
 
       <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-c2p-border bg-c2p-surface p-4">
-        <input type="checkbox" checked={lesson.is_preview} onChange={(event) => void save({ is_preview: event.target.checked })} className="mt-0.5 h-4 w-4 accent-[var(--c2p-primary)]" />
+        <input type="checkbox" checked={lesson.is_preview} onChange={(event) => void save({ is_preview: event.target.checked })} className="mt-0.5 h-4 w-4 accent-(--c2p-primary)" />
         <span>
           <span className="block text-sm font-bold text-c2p-text">Aperçu gratuit</span>
           <span className="block text-xs text-c2p-muted">Visible par tous sur la page du cours, même sans inscription. Idéal pour la première leçon.</span>

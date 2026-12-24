@@ -18,13 +18,13 @@ export function AlloPrestaHero({
       <div className="mx-auto max-w-7xl overflow-hidden px-4 pb-10 pt-24 sm:px-8 lg:px-14 lg:py-16">
         <div className="grid items-center gap-7 lg:min-h-[590px] lg:grid-cols-[0.95fr_1.05fr]">
           <div className="relative z-10 max-w-xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#ffb41f]/40 bg-white/85 px-4 py-2 text-xs font-black text-[#0b0b4f] shadow-sm">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#ffb41f]/40 bg-white/85 px-4 py-2 text-xs font-black text-[#0b0b4f] shadow-xs">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ffb41f] text-[#0b0b4f]">
                 <i className="ri-briefcase-4-line" />
               </span>
               Services vérifiés par C2P
             </div>
-            <h1 className="text-4xl font-black leading-[1.02] tracking-tight text-[#08084f] sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-black leading-[1.02] tracking-tight text-[#08084f] sm:text-5xl lg:text-6xl sm:leading-none">
               Trouvez le bon service, au bon prix, sans perdre de temps.
             </h1>
             <p className="mt-5 max-w-lg text-base leading-8 text-[#5d6474]">
@@ -40,7 +40,7 @@ export function AlloPrestaHero({
                   placeholder="Rechercher un service..."
                   value={searchQuery}
                   onChange={(event) => onSearchQueryChange(event.target.value)}
-                  className="min-w-0 flex-1 border-0 bg-transparent text-sm font-medium text-[#08084f] outline-none placeholder:text-[#8b8f9c]"
+                  className="min-w-0 flex-1 border-0 bg-transparent text-sm font-medium text-[#08084f] outline-hidden placeholder:text-[#8b8f9c]"
                 />
                 <button
                   type="button"

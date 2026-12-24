@@ -142,7 +142,7 @@ export default function SuperAdminDashboardPage() {
       <div className="mx-auto max-w-7xl space-y-6">
         <Breadcrumb items={[{ label: 'Superadmin', path: '/superadmin/dashboard' }, { label: 'Cockpit' }]} />
 
-        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-sm font-medium text-rose-600">Superadmin uniquement</p>
@@ -165,7 +165,7 @@ export default function SuperAdminDashboardPage() {
                     className={`relative h-7 w-12 rounded-full transition-colors disabled:opacity-50 ${maintenanceFlag.enabled ? 'bg-red-500' : 'bg-gray-300'}`}
                     aria-pressed={maintenanceFlag.enabled}
                   >
-                    <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${maintenanceFlag.enabled ? 'left-6' : 'left-1'}`} />
+                    <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${maintenanceFlag.enabled ? 'left-6' : 'left-1'}`} />
                   </button>
                 </div>
               </div>
@@ -183,7 +183,7 @@ export default function SuperAdminDashboardPage() {
         </section>
 
         <section className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)]">
-          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
             <h2 className="text-lg font-bold text-gray-900">Espaces superadmin</h2>
             <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
               {quickLinks.map((item) => (
@@ -202,7 +202,7 @@ export default function SuperAdminDashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
             <h2 className="text-lg font-bold text-gray-900">Contrôles rapides</h2>
             <div className="mt-4 space-y-3">
               {platformFlags.map((flag) => (
@@ -218,7 +218,7 @@ export default function SuperAdminDashboardPage() {
                     className={`relative h-6 w-11 rounded-full transition-colors disabled:opacity-50 ${flag.enabled ? 'bg-teal-500' : 'bg-gray-300'}`}
                     aria-pressed={flag.enabled}
                   >
-                    <span className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${flag.enabled ? 'left-6' : 'left-1'}`} />
+                    <span className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${flag.enabled ? 'left-6' : 'left-1'}`} />
                   </button>
                 </div>
               ))}

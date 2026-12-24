@@ -108,7 +108,7 @@ export default function AdminSecurityPage() {
                 { label: 'Comptes suspendus', value: securityStats.suspendedAccounts, color: 'bg-orange-100', icon: 'ri-user-forbid-line text-orange-600' },
                 { label: 'Total utilisateurs', value: securityStats.totalUsers, color: 'bg-teal-100', icon: 'ri-group-line text-teal-600' },
               ].map((stat) => (
-                <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                <div key={stat.label} className="bg-white rounded-xl shadow-xs border border-gray-200 p-6">
                   <div className={`w-12 h-12 ${stat.color} rounded-lg flex items-center justify-center mb-4`}><i className={`${stat.icon} text-xl`}></i></div>
                   <p className="text-gray-600 text-sm mb-1">{stat.label}</p>
                   <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
@@ -116,7 +116,7 @@ export default function AdminSecurityPage() {
               ))}
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-xl shadow-xs border border-gray-200 p-6">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg lg:text-xl font-bold text-gray-900">Alertes de securite</h2>
                 <button type="button" aria-label="Actualiser les alertes et indicateurs de securite" onClick={() => void securityQuery.refetch()} className="px-4 py-2 bg-[#5fa6f3] text-white rounded-lg font-medium hover:bg-[#27346b] transition-all whitespace-nowrap text-sm">Actualiser</button>
@@ -154,7 +154,7 @@ export default function AdminSecurityPage() {
         {activeTab === 'users' && (
           <div className="space-y-4" role="tabpanel" id="admin-security-panel-users" aria-labelledby="admin-security-tab-users">
             {users.map((user) => (
-              <div key={user.id} className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div key={user.id} className="bg-white rounded-xl shadow-xs border border-gray-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="font-semibold text-gray-900">{user.firstName} {user.lastName}</p>
                   <p className="text-sm text-gray-600">{user.email} · {ROLE_LABELS[user.role]}</p>
@@ -173,7 +173,7 @@ export default function AdminSecurityPage() {
         )}
 
         {activeTab === 'logs' && (
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6" role="tabpanel" id="admin-security-panel-logs" aria-labelledby="admin-security-tab-logs">
+          <div className="bg-white rounded-xl shadow-xs border border-gray-200 p-6" role="tabpanel" id="admin-security-panel-logs" aria-labelledby="admin-security-tab-logs">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
               <div>
                 <h2 className="text-lg lg:text-xl font-bold text-gray-900 mb-2">Journaux d audit administrateur</h2>
@@ -212,7 +212,7 @@ export default function AdminSecurityPage() {
 
         {activeTab === 'backups' && (
           <div className="space-y-6" role="tabpanel" id="admin-security-panel-backups" aria-labelledby="admin-security-tab-backups">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-xl shadow-xs border border-gray-200 p-6">
               <h2 className="text-lg lg:text-xl font-bold text-gray-900 mb-6">Historique des sauvegardes</h2>
               <div className="space-y-3">
                 {backups.map((backup) => (
@@ -226,7 +226,7 @@ export default function AdminSecurityPage() {
                 ))}
               </div>
             </div>
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-xl shadow-xs border border-gray-200 p-6">
               <h2 className="text-lg lg:text-xl font-bold text-gray-900 mb-4">Sauvegarde manuelle</h2>
               <p className="text-gray-600 mb-6">Creer une sauvegarde immediate de toutes les donnees.</p>
               <button type="button" aria-label="Creer une sauvegarde manuelle immediate" onClick={() => void createManualBackup()} className="px-6 py-3 bg-[#5fa6f3] text-white rounded-lg font-semibold hover:bg-[#27346b] transition-all whitespace-nowrap">Creer une sauvegarde maintenant</button>
@@ -244,7 +244,7 @@ export default function AdminSecurityPage() {
             ].map((item) => {
               const rule = rules.find((entry) => entry.id === item.id);
               return (
-                <div key={item.id} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div key={item.id} className="bg-white rounded-xl shadow-xs border border-gray-200 p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="font-medium text-gray-900">{item.label}</p>
                     <p className="text-sm text-gray-600">{rule?.description}</p>
@@ -263,7 +263,7 @@ export default function AdminSecurityPage() {
             ].map((item) => {
               const rule = rules.find((entry) => entry.id === item.id);
               return (
-                <div key={item.id} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div key={item.id} className="bg-white rounded-xl shadow-xs border border-gray-200 p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="font-medium text-gray-900">{item.label}</p>
                     <p className="text-sm text-gray-600">{rule?.description}</p>

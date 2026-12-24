@@ -12,7 +12,7 @@ export function PrestataireReputationPanel({
   pendingRequestsCount: number;
 }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="mb-5 flex items-center justify-between">
         <h2 className="text-lg font-bold text-gray-900">Réputation</h2>
         <Link to="/dashboard/prestataire/avis" className="text-sm font-medium text-teal-600 hover:text-teal-700">
@@ -39,7 +39,7 @@ export function PrestataireReviewsPanel({
   reviews: PrestataireReview[];
 }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-bold text-gray-900">Avis récents</h2>
         <span className="text-sm text-gray-500">{provider?.reviews_count || 0} avis</span>

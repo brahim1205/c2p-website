@@ -33,7 +33,7 @@ export default function ProfileCertificatesPanel({ completedCourses, onOpenCerti
           {completedCourses.map((entry) => (
             <div key={entry.courseId} className="flex items-center justify-between p-3 bg-amber-50 border border-amber-100 rounded-lg">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center shrink-0">
                   <i className="ri-award-line text-amber-600 text-sm"></i>
                 </div>
                 <div className="min-w-0">
@@ -43,7 +43,7 @@ export default function ProfileCertificatesPanel({ completedCourses, onOpenCerti
               </div>
               <button
                 onClick={() => onOpenCertificate(entry)}
-                className="px-3 py-1.5 bg-teal-600 text-white rounded-lg text-xs font-medium hover:bg-teal-700 transition-colors whitespace-nowrap cursor-pointer flex-shrink-0"
+                className="px-3 py-1.5 bg-teal-600 text-white rounded-lg text-xs font-medium hover:bg-teal-700 transition-colors whitespace-nowrap cursor-pointer shrink-0"
               >
                 <i className="ri-eye-line mr-1"></i>
                 Voir le certificat

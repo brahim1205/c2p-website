@@ -96,7 +96,7 @@ export default function LearningHeatmap({ enrollments }: LearningHeatmapProps) {
                 {week.map((day, dIdx) => (
                   <div
                     key={dIdx}
-                    className={`w-3 h-3 rounded-sm ${
+                    className={`w-3 h-3 rounded-xs ${
                       day.xp > 0 ? getColorClass(day.xp) : 'bg-gray-100'
                     }`}
                     title={`${day.dateStr} · ${day.xp > 0 ? `${day.xp} XP` : 'Aucune activité'}`}
@@ -111,12 +111,12 @@ export default function LearningHeatmap({ enrollments }: LearningHeatmapProps) {
       <div className="flex items-center gap-1.5 mt-3">
         <span className="text-[10px] text-gray-400">Moins</span>
         <div className="flex gap-0.5">
-          <div className="w-3 h-3 rounded-sm bg-gray-100"></div>
-          <div className="w-3 h-3 rounded-sm bg-teal-200"></div>
-          <div className="w-3 h-3 rounded-sm bg-teal-300"></div>
-          <div className="w-3 h-3 rounded-sm bg-teal-400"></div>
-          <div className="w-3 h-3 rounded-sm bg-teal-500"></div>
-          <div className="w-3 h-3 rounded-sm bg-teal-700"></div>
+          <div className="w-3 h-3 rounded-xs bg-gray-100"></div>
+          <div className="w-3 h-3 rounded-xs bg-teal-200"></div>
+          <div className="w-3 h-3 rounded-xs bg-teal-300"></div>
+          <div className="w-3 h-3 rounded-xs bg-teal-400"></div>
+          <div className="w-3 h-3 rounded-xs bg-teal-500"></div>
+          <div className="w-3 h-3 rounded-xs bg-teal-700"></div>
         </div>
         <span className="text-[10px] text-gray-400">Plus</span>
       </div>

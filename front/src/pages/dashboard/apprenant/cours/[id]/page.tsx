@@ -174,7 +174,7 @@ export default function ApprenantCoursDetailPage() {
           </div>
 
           {/* Sidebar desktop */}
-          <div className="hidden lg:block w-[340px] flex-shrink-0">
+          <div className="hidden lg:block w-[340px] shrink-0">
             <div className="sticky top-4 max-h-[calc(100vh-6rem)] min-h-0">
               <CourseSidebar
                 course={course}

@@ -102,7 +102,7 @@ export default function VirtualClassesOverview({
 }: VirtualClassesOverviewProps) {
   return (
     <>
-      <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="mb-2 text-2xl font-bold text-gray-900 md:text-3xl">Classes virtuelles</h1>
           <p className="text-sm text-gray-600 md:text-base">Planifiez les lives liés à vos formations, démarrez la salle et gérez les replays.</p>
@@ -116,7 +116,7 @@ export default function VirtualClassesOverview({
           { label: 'En direct', value: classStats.live, icon: 'ri-broadcast-line', tone: 'bg-red-50 text-red-700' },
           { label: 'Terminées', value: classStats.ended, icon: 'ri-record-circle-line', tone: 'bg-gray-50 text-gray-700' },
         ].map((item) => (
-          <div key={item.label} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div key={item.label} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between gap-3">
               <div><p className="text-sm text-gray-500">{item.label}</p><p className="mt-1 text-2xl font-bold text-gray-900">{item.value}</p></div>
               <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.tone}`}><i className={`${item.icon} text-lg`} /></span>
@@ -125,7 +125,7 @@ export default function VirtualClassesOverview({
         ))}
       </div>
 
-      <div className="mb-6 flex flex-wrap gap-2 rounded-2xl border border-gray-200 bg-white p-2 shadow-sm">
+      <div className="mb-6 flex flex-wrap gap-2 rounded-2xl border border-gray-200 bg-white p-2 shadow-xs">
         {(['all', 'scheduled', 'live', 'ended'] as const).map((value) => (
           <button key={value} onClick={() => onFilterChange(value)} className={`whitespace-nowrap rounded-xl px-4 py-2 text-sm font-medium transition-colors ${filter === value ? 'bg-teal-600 text-white' : 'text-gray-700 hover:bg-gray-50'}`}>
             {value === 'all' ? 'Toutes' : value === 'scheduled' ? 'Programmées' : value === 'live' ? 'En direct' : 'Terminées'}
@@ -138,7 +138,7 @@ export default function VirtualClassesOverview({
       ) : (
         <div className="space-y-4">
           {classes.map((virtualClass) => (
-            <div key={virtualClass.id} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+            <div key={virtualClass.id} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-md">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
                 <div className="flex-1">
                   <div className="mb-2 flex items-center gap-3"><StatusBadge status={virtualClass.status} /><span className="text-sm text-gray-600">{virtualClass.course_name || 'Sans formation associée'}</span></div>

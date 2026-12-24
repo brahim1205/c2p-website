@@ -8,7 +8,7 @@ import {
 
 export function FormateurHero({ firstName }: { firstName?: string }) {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="min-w-0">
         <p className="text-sm font-medium text-teal-600">Espace formateur</p>
         <h1 className="mt-1 text-2xl font-bold text-gray-900 md:text-3xl">
@@ -34,7 +34,7 @@ export function FormateurStatsGrid({ loading, stats }: { loading: boolean; stats
   return (
     <section className="mb-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
       {stats.map((stat) => (
-        <div key={stat.label} className="rounded-2xl border border-gray-200 bg-white px-3 py-3 shadow-sm sm:rounded-3xl sm:px-5 sm:py-5">
+        <div key={stat.label} className="rounded-2xl border border-gray-200 bg-white px-3 py-3 shadow-xs sm:rounded-3xl sm:px-5 sm:py-5">
           <div className="flex items-start justify-between gap-3 sm:gap-4">
             <div>
               <p className="text-xs text-gray-500 sm:text-sm">{stat.label}</p>
@@ -53,7 +53,7 @@ export function FormateurStatsGrid({ loading, stats }: { loading: boolean; stats
 
 export function QuickLinksPanel({ quickLinks }: { quickLinks: DashboardQuickLink[] }) {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-lg font-bold text-gray-900">Accès rapide</h2>
         <Link to="/dashboard/parametres?onglet=profil-public" className="text-sm font-medium text-teal-600 hover:text-teal-700">
@@ -93,7 +93,7 @@ export function ComplementLinksPanel({ latestUpdatedCourse }: { latestUpdatedCou
   ];
 
   return (
-    <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <h2 className="mb-6 text-lg font-bold text-gray-900">Compléments</h2>
       <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-6">
         {links.map((link) => (

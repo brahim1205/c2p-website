@@ -121,7 +121,7 @@ export default function PartenaireDashboardPage() {
       <div className="mx-auto max-w-7xl">
         <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Partenaire' }]} />
 
-        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
           <div className="min-w-0">
             <p className="text-sm font-medium text-teal-600">Espace partenaire</p>
             <h1 className="mt-1 text-2xl font-bold text-gray-900 md:text-3xl">
@@ -134,7 +134,7 @@ export default function PartenaireDashboardPage() {
         </section>
         <section className="mb-6 grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+            <div key={stat.label} className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-sm text-gray-500">{stat.label}</p>
@@ -149,7 +149,7 @@ export default function PartenaireDashboardPage() {
           ))}
         </section>
 
-        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-bold text-gray-900">Accès rapide</h2>
             <Link to="/dashboard/partenaire/opportunites" className="text-sm font-medium text-teal-600 hover:text-teal-700">
@@ -172,8 +172,8 @@ export default function PartenaireDashboardPage() {
           </div>
         </section>
 
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr,1fr]">
-          <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr_1fr]">
+          <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-lg font-bold text-gray-900">Mes suivis</h2>
@@ -208,7 +208,7 @@ export default function PartenaireDashboardPage() {
           </section>
 
           <div className="space-y-6">
-            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-bold text-gray-900">Projets à explorer</h2>
                 <Link to="/dashboard/partenaire/opportunites" className="text-sm font-medium text-teal-600 hover:text-teal-700">Explorer</Link>
@@ -241,7 +241,7 @@ export default function PartenaireDashboardPage() {
               </div>
             </section>
 
-            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+            <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-lg font-bold text-gray-900">Vue collaboration</h2>
                 <Link to="/dashboard/partenaire/collaborations" className="text-sm font-medium text-teal-600 hover:text-teal-700">

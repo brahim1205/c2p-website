@@ -17,7 +17,7 @@ export default function FormationDetailPage() {
       <div className="public-premium-page flex min-h-screen items-center justify-center bg-white">
         <div className="animate-pulse text-center">
           <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-gray-200"></div>
-          <div className="mx-auto h-4 w-48 rounded bg-gray-200"></div>
+          <div className="mx-auto h-4 w-48 rounded-sm bg-gray-200"></div>
         </div>
       </div>
     );

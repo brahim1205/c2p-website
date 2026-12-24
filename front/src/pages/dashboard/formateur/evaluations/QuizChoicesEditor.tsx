@@ -81,7 +81,7 @@ export function QuizChoicesEditor({
                     },
                   }))}
                   placeholder="Nouveau choix"
-                  className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
                 />
               </div>
               <label className="flex items-center gap-2 text-sm text-gray-700">
@@ -95,7 +95,7 @@ export function QuizChoicesEditor({
                       is_correct: event.target.checked,
                     },
                   }))}
-                  className="h-4 w-4 rounded border-gray-300 text-teal-600 focus:ring-teal-500"
+                  className="h-4 w-4 rounded-sm border-gray-300 text-teal-600 focus:ring-teal-500"
                 />
                 Bonne réponse
               </label>
@@ -150,7 +150,7 @@ function QuizChoiceEditor({
               },
             }))}
             placeholder="Texte du choix"
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
           />
         </div>
         <label className="flex items-center gap-2 text-sm text-gray-700">
@@ -161,7 +161,7 @@ function QuizChoiceEditor({
               ...current,
               [choiceId]: { ...choiceDraft, is_correct: event.target.checked },
             }))}
-            className="h-4 w-4 rounded border-gray-300 text-teal-600 focus:ring-teal-500"
+            className="h-4 w-4 rounded-sm border-gray-300 text-teal-600 focus:ring-teal-500"
           />
           Bonne réponse
         </label>

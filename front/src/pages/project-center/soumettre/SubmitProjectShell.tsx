@@ -6,9 +6,9 @@ import {
 
 export function SubmissionHeader({ isDashboardSubmission }: { isDashboardSubmission: boolean }) {
   return (
-    <div className={`${isDashboardSubmission ? 'rounded-2xl border border-gray-200 bg-white px-4 py-6 shadow-sm sm:rounded-3xl sm:px-6 sm:py-8' : 'bg-gradient-to-br from-teal-50 via-blue-50 to-purple-50 pb-8 pt-20 sm:pb-12 sm:pt-24'}`}>
+    <div className={`${isDashboardSubmission ? 'rounded-2xl border border-gray-200 bg-white px-4 py-6 shadow-xs sm:rounded-3xl sm:px-6 sm:py-8' : 'bg-linear-to-br from-teal-50 via-blue-50 to-purple-50 pb-8 pt-20 sm:pb-12 sm:pt-24'}`}>
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <div className="inline-flex items-center space-x-2 px-4 py-2 bg-white rounded-full shadow-sm mb-6">
+        <div className="inline-flex items-center space-x-2 px-4 py-2 bg-white rounded-full shadow-xs mb-6">
           <i className="ri-rocket-line text-teal-500"></i>
           <span className="text-sm font-medium text-gray-700">Soumission de projet</span>
         </div>
@@ -65,7 +65,7 @@ export function SubmissionProgress({
 
 export function AuthRequiredMessage() {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 text-center shadow-sm sm:p-8">
+    <div className="rounded-2xl border border-gray-200 bg-white p-5 text-center shadow-xs sm:p-8">
       <h2 className="text-2xl font-bold text-gray-900">Connexion requise</h2>
       <p className="mt-3 text-gray-600">
         Connectez-vous avec un compte C2P avant de soumettre un projet dans ProjectCenter.

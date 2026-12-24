@@ -7,7 +7,7 @@ import { formatPlanPrice, isMonetizedRole, monetizedRoleContent, type PublicSubs
 import { hasAcceptedMonetizedClauses } from '@/lib/onboardingClauses';
 
 function getPlanTone(index: number, selected: boolean) {
-  if (selected || index === 1) return 'border-[#1a9a96] shadow-[0_26px_70px_rgba(26,154,150,0.16)]';
+  if (selected || index === 1) return 'border-primary shadow-[0_26px_70px_rgba(26,154,150,0.16)]';
   return 'border-[#d6dbe1] shadow-[0_18px_50px_rgba(15,28,53,0.06)]';
 }
 
@@ -84,25 +84,25 @@ export default function OnboardingSubscriptionPage() {
   };
 
   return (
-    <main className="min-h-dvh bg-[#e8f5d8] px-3 py-3 text-[#0f1c35] sm:px-6">
+    <main className="min-h-dvh bg-[#e8f5d8] px-3 py-3 text-accent sm:px-6">
       <div className="mx-auto flex min-h-[calc(100dvh-1.5rem)] max-w-[1050px] items-center justify-center">
         <section className="w-full rounded-[16px] border border-[#d6dbe1] bg-white px-5 py-4 shadow-[0_20px_56px_rgba(15,28,53,0.10)] sm:px-7 sm:py-5">
           <div className="mb-5">
             <div className="flex max-w-[270px] gap-1.5" aria-hidden="true">
               {Array.from({ length: 4 }, (_, item) => (
-                <span key={item} className="h-1.5 flex-1 rounded-full bg-[#1a9a96]" />
+                <span key={item} className="h-1.5 flex-1 rounded-full bg-primary" />
               ))}
             </div>
-            <div className="mt-3 flex items-center gap-2 text-xs font-bold text-[#64748b]">
-              <span className="rounded-full bg-[#e8f5d8] px-2.5 py-1 text-[#1a9a96]">Étape 4/4</span>
+            <div className="mt-3 flex items-center gap-2 text-xs font-bold text-accent-light">
+              <span className="rounded-full bg-[#e8f5d8] px-2.5 py-1 text-primary">Étape 4/4</span>
               <span>Accès {content.shortLabel.toLowerCase()}</span>
             </div>
           </div>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#1a9a96]">{content.shortLabel}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">{content.shortLabel}</p>
               <h1 className="mt-3 text-3xl font-black leading-tight sm:text-[32px]">Choisissez votre abonnement C2P</h1>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#64748b]">{content.gateLabel}</p>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-accent-light">{content.gateLabel}</p>
             </div>
             <span className="rounded-full border border-[#d6dbe1] bg-[#f7f8fc] px-4 py-2 text-sm font-semibold text-[#475569]">
               {visiblePlans.length} option{visiblePlans.length > 1 ? 's' : ''} disponible{visiblePlans.length > 1 ? 's' : ''}
@@ -110,11 +110,11 @@ export default function OnboardingSubscriptionPage() {
           </div>
 
           {loadingPlans ? (
-            <div className="mt-6 rounded-2xl border border-[#d6dbe1] bg-[#f7f8fc] p-8 text-center text-sm text-[#64748b]">
+            <div className="mt-6 rounded-2xl border border-[#d6dbe1] bg-[#f7f8fc] p-8 text-center text-sm text-accent-light">
               Chargement des plans...
             </div>
           ) : visiblePlans.length === 0 ? (
-            <div className="mt-6 rounded-2xl border border-[#d6dbe1] bg-[#f7f8fc] p-8 text-center text-sm text-[#64748b]">
+            <div className="mt-6 rounded-2xl border border-[#d6dbe1] bg-[#f7f8fc] p-8 text-center text-sm text-accent-light">
               Aucun plan actif n est disponible pour ce rôle pour le moment.
             </div>
           ) : (
@@ -131,16 +131,16 @@ export default function OnboardingSubscriptionPage() {
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-2 text-xl font-bold text-[#1a9a96]">{formatPlanPrice(plan.price_monthly, plan.currency)}</p>
+                      <p className="mt-2 text-xl font-bold text-primary">{formatPlanPrice(plan.price_monthly, plan.currency)}</p>
                     </div>
                     <span className="rounded-full bg-[#f7f8fc] px-3 py-1 text-xs font-medium text-[#475569]">
                       commission {plan.commission_rate}%
                     </span>
                   </div>
-                  <ul className="mt-4 space-y-2.5 text-sm leading-6 text-[#64748b]">
+                  <ul className="mt-4 space-y-2.5 text-sm leading-6 text-accent-light">
                     {(plan.features || []).map((feature) => (
                       <li key={feature} className="flex gap-3">
-                        <i className="ri-check-line mt-0.5 text-[#1a9a96]" />
+                        <i className="ri-check-line mt-0.5 text-primary" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -149,7 +149,7 @@ export default function OnboardingSubscriptionPage() {
                     type="button"
                     onClick={() => void activatePlan(plan)}
                     disabled={Boolean(submittingPlanId)}
-                    className="mt-auto w-full rounded-xl bg-[#0f1c35] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#17233f] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-auto w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#17233f] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {submittingPlanId === plan.id ? 'Redirection...' : 'Continuer vers le paiement'}
                   </button>

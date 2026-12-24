@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Design guard: keeps the frontend from drifting further away from the design system.
-//  1. Tailwind opacity modifiers outside the default scale (bg-white/92, opacity-14...) are
-//     silently dropped by Tailwind 3: they must be written as arbitrary values (bg-white/[0.92]).
+//  1. Tailwind 3 utilities removed in Tailwind 4 (bg-opacity-*, flex-shrink-*...) are silently
+//     ignored: use the Tailwind 4 form (bg-black/50, shrink-0...).
 //  2. Hard-coded hex colours in classes (`text-[#0f1c35]`) may only go down: use the `c2p-*`
 //     tokens or the components of `src/components/ui` instead. Lower HEX_BASELINE when it drops.
 //  3. Images in public/images must stay under 1 MB (convert to WebP, resize to display size).
@@ -9,11 +9,23 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
 const frontRoot = resolve(new URL('..', import.meta.url).pathname);
-const HEX_BASELINE = 1385;
+const HEX_BASELINE = 1023;
 const MAX_IMAGE_BYTES = 1024 * 1024;
 // Kept on purpose: possibly referenced by production content, see docs before removing.
 const IMAGE_ALLOWLIST = new Set(['public/images/home/acceuil.png']);
-const TAILWIND_OPACITY_SCALE = new Set([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100]);
+const REMOVED_TAILWIND3_UTILITIES = {
+  'bg-opacity-': 'bg-<couleur>/<opacite>',
+  'text-opacity-': 'text-<couleur>/<opacite>',
+  'border-opacity-': 'border-<couleur>/<opacite>',
+  'divide-opacity-': 'divide-<couleur>/<opacite>',
+  'ring-opacity-': 'ring-<couleur>/<opacite>',
+  'placeholder-opacity-': 'placeholder-<couleur>/<opacite>',
+  'flex-shrink-': 'shrink-*',
+  'flex-grow-': 'grow-*',
+  'overflow-ellipsis': 'text-ellipsis',
+  'decoration-slice': 'box-decoration-slice',
+  'decoration-clone': 'box-decoration-clone',
+};
 
 function walk(directory, accept) {
   return readdirSync(directory).flatMap((entry) => {
@@ -25,8 +37,10 @@ function walk(directory, accept) {
 
 const failures = [];
 const sources = walk(join(frontRoot, 'src'), (path) => /\.(ts|tsx)$/.test(path) && !path.endsWith('.d.ts'));
-const colorModifier = /(?<![\w-])((?:[a-z-]+:)*(?:bg|text|border|ring|from|via|to|fill|stroke|shadow|divide|outline|decoration|placeholder|caret|accent)-(?:\[[^\]]+\]|[a-z]+(?:-\d{2,3})?))\/(\d+)(?![\d\]])/g;
-const opacityUtility = /(?<![\w-])((?:[a-z-]+:)*(?:opacity|bg-opacity|text-opacity|border-opacity))-(\d+)(?![\d\]])/g;
+const removedUtility = new RegExp(
+  `(?<![\\w-])(?:[a-z-]+:)*(${Object.keys(REMOVED_TAILWIND3_UTILITIES).join('|')})[\\w-]*`,
+  'g',
+);
 let hexCount = 0;
 
 for (const file of sources) {
@@ -34,12 +48,8 @@ for (const file of sources) {
   const rel = relative(frontRoot, file);
   hexCount += (content.match(/\[#[0-9A-Fa-f]{3,8}\]/g) ?? []).length;
   content.split('\n').forEach((line, index) => {
-    for (const pattern of [colorModifier, opacityUtility]) {
-      for (const match of line.matchAll(pattern)) {
-        if (!TAILWIND_OPACITY_SCALE.has(Number(match[2]))) {
-          failures.push(`${rel}:${index + 1} classe d'opacite ignoree par Tailwind: "${match[0]}" (ecrire /[0.${match[2].padStart(2, '0')}])`);
-        }
-      }
+    for (const match of line.matchAll(removedUtility)) {
+      failures.push(`${rel}:${index + 1} utilitaire Tailwind 3 ignore par Tailwind 4: "${match[0]}" (ecrire ${REMOVED_TAILWIND3_UTILITIES[match[1]]})`);
     }
   });
 }

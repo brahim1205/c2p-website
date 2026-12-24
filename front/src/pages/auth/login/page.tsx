@@ -52,7 +52,7 @@ export default function LoginPage() {
     <main className="min-h-dvh bg-[#e8f5d8] px-4 pb-3 pt-8 text-c2p-text sm:px-6 lg:px-8">
       <div className="mx-auto flex min-h-[calc(100dvh-2.75rem)] max-w-6xl flex-col justify-center">
         <div className="mb-3 text-center">
-          <span className="inline-flex rounded-lg bg-white/85 px-4 py-1.5 text-base font-semibold text-[#0f1c35] shadow-sm">
+          <span className="inline-flex rounded-lg bg-white/85 px-4 py-1.5 text-base font-semibold text-accent shadow-xs">
             Se connecter
           </span>
         </div>
@@ -66,8 +66,8 @@ export default function LoginPage() {
           </div>
 
           <div className="mb-4">
-            <h1 className="text-3xl font-semibold text-[#0f1c35]">Connexion</h1>
-            <p className="mt-2 text-sm leading-6 text-[#64748b]">
+            <h1 className="text-3xl font-semibold text-accent">Connexion</h1>
+            <p className="mt-2 text-sm leading-6 text-accent-light">
               Accédez à vos services, formations, projets, messages et paiements C2P.
             </p>
           </div>
@@ -94,7 +94,7 @@ export default function LoginPage() {
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <label className="flex cursor-pointer items-center">
-                <input type="checkbox" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} className="h-4 w-4 cursor-pointer rounded border-[#5fa6f3] bg-white text-[#27346b] focus:ring-[#27346b]" disabled={isLoading} />
+                <input type="checkbox" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} className="h-4 w-4 cursor-pointer rounded-sm border-[#5fa6f3] bg-white text-[#27346b] focus:ring-[#27346b]" disabled={isLoading} />
                 <span className="ml-2 text-sm text-[#27346b]">Se souvenir de moi</span>
               </label>
               <Link to="/forgot-password" className="c2p-link text-sm font-medium">
@@ -116,7 +116,7 @@ export default function LoginPage() {
 
           <div className="my-4 flex items-center gap-3">
             <span className="h-px flex-1 bg-[#d6dbe1]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#64748b]">ou</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-light">ou</span>
             <span className="h-px flex-1 bg-[#d6dbe1]" />
           </div>
 
@@ -124,7 +124,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => startSocialAuth('google', { returnTo })}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#d6dbe1] bg-white px-4 py-2.5 text-sm font-semibold text-[#0f1c35] transition-colors hover:bg-[#f7f8fc]"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#d6dbe1] bg-white px-4 py-2.5 text-sm font-semibold text-accent transition-colors hover:bg-[#f7f8fc]"
             >
               <i className="ri-google-fill text-lg" />
               Google
@@ -135,7 +135,7 @@ export default function LoginPage() {
             Vous n&apos;avez pas de compte ?{' '}
             <Link
               to="/auth/register"
-              className="font-semibold text-[#06053a] underline decoration-[#f9c846] decoration-2 underline-offset-4 transition-colors hover:text-[#0f63c8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f9c846]"
+              className="font-semibold text-[#06053a] underline decoration-[#f9c846] decoration-2 underline-offset-4 transition-colors hover:text-[#0f63c8] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f9c846]"
             >
               Créer un compte
             </Link>
@@ -146,8 +146,8 @@ export default function LoginPage() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_22%,rgba(26,154,150,0.13),transparent_28%),radial-gradient(circle_at_80%_74%,rgba(249,200,70,0.22),transparent_30%)]"></div>
           <div className="relative max-w-md text-center">
             <img src="/images/home/front-view-stacked-book-with-glasses-academic-cap-optimized.webp" alt="Connexion C2P" className="mx-auto h-56 w-full rounded-3xl object-cover drop-shadow-[0_20px_38px_rgba(15,28,53,0.12)]" />
-            <h2 className="mt-6 text-2xl font-semibold text-[#0f1c35]">Oser rêver et devenir autonome</h2>
-            <p className="mt-3 text-sm leading-6 text-[#64748b]">
+            <h2 className="mt-6 text-2xl font-semibold text-accent">Oser rêver et devenir autonome</h2>
+            <p className="mt-3 text-sm leading-6 text-accent-light">
               Un seul espace pour piloter votre parcours selon votre rôle : client, prestataire, formateur, apprenant, porteur de projet ou partenaire.
             </p>
           </div>

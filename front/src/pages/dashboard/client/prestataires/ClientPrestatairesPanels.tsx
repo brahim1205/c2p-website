@@ -25,7 +25,7 @@ interface ProvidersListProps {
 
 export function ClientPrestatairesHero() {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="min-w-0">
         <p className="text-sm font-medium text-teal-600">Recherche prestataire</p>
         <h1 className="mt-1 text-2xl font-bold text-gray-900 md:text-3xl">Trouver un prestataire</h1>
@@ -48,7 +48,7 @@ export function ClientPrestatairesFilters({
   setSearch,
 }: SearchFiltersProps) {
   return (
-    <section className="mb-6 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm md:p-6">
+    <section className="mb-6 rounded-3xl border border-gray-200 bg-white p-5 shadow-xs md:p-6">
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <h2 className="text-xl font-bold text-gray-900">Filtres de recherche</h2>
@@ -82,7 +82,7 @@ export function ClientPrestatairesFilters({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Nom, service, localisation ou catégorie"
-                className="h-12 w-full rounded-2xl border border-gray-300 bg-white !pl-16 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-50"
+                className="h-12 w-full rounded-2xl border border-gray-300 bg-white pl-16! pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-teal-500 focus:outline-hidden focus:ring-4 focus:ring-teal-50"
               />
             </span>
           </label>
@@ -92,7 +92,7 @@ export function ClientPrestatairesFilters({
             <select
               value={categoryFilter}
               onChange={(event) => setCategoryFilter(event.target.value)}
-              className="h-12 w-full rounded-2xl border border-gray-300 bg-white px-4 text-sm text-gray-900 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-50"
+              className="h-12 w-full rounded-2xl border border-gray-300 bg-white px-4 text-sm text-gray-900 focus:border-teal-500 focus:outline-hidden focus:ring-4 focus:ring-teal-50"
             >
               {allCategories.map((category) => <option key={category} value={category}>{category}</option>)}
             </select>

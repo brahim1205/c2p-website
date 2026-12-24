@@ -25,7 +25,7 @@ export function C2PRequestsPanel({
   providers: ProviderOption[];
 }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700">Assignation</p>
@@ -78,7 +78,7 @@ export function C2PRequestsPanel({
                   </div>
                 ) : null}
               </div>
-              <div className="rounded-2xl bg-white px-3 py-2 text-sm text-gray-600 shadow-sm">
+              <div className="rounded-2xl bg-white px-3 py-2 text-sm text-gray-600 shadow-xs">
                 <div className="font-black text-gray-950">{formatShortCurrency(Number(booking.price || 0))}</div>
                 <div className="mt-1 text-xs text-gray-500">
                   Commission {Number(booking.platform_fee_amount || 0).toLocaleString('fr-FR')} FCFA
@@ -86,12 +86,12 @@ export function C2PRequestsPanel({
               </div>
             </div>
 
-            <div className="grid gap-3 md:grid-cols-[1fr,auto] md:items-center">
+            <div className="grid gap-3 md:grid-cols-[1fr_auto] md:items-center">
               <select
                 value={getSuggestedProviderId(booking)}
                 onChange={(event) => onSelectProvider(booking.id, event.target.value)}
                 aria-label={`Choisir un prestataire pour ${booking.service || 'cette mission'}`}
-                className="w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-700 focus:border-teal-500 focus:outline-none"
+                className="w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-700 focus:border-teal-500 focus:outline-hidden"
               >
                 <option value="">Choisir un prestataire</option>
                 {providers.map((provider) => (

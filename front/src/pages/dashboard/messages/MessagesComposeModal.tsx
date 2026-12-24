@@ -52,7 +52,7 @@ export default function MessagesComposeModal({
           onChange={(event) => onQueryChange(event.target.value)}
           aria-label="Rechercher un utilisateur"
           placeholder="Rechercher un utilisateur..."
-          className="mb-4 w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-none"
+          className="mb-4 w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-[#5fa6f3] focus:outline-hidden"
         />
         <textarea
           value={message}
@@ -60,7 +60,7 @@ export default function MessagesComposeModal({
           aria-label="Message d'introduction"
           placeholder="Message d'introduction facultatif..."
           rows={3}
-          className="mb-4 w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-[#5fa6f3] focus:outline-none"
+          className="mb-4 w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-[#5fa6f3] focus:outline-hidden"
         />
         <div className="max-h-80 space-y-2 overflow-y-auto">
           {contacts.map((contact) => (

@@ -22,7 +22,7 @@ export default function VirtualClassCreateForm({
       <div className="space-y-5">
         <CreateSection
           icon="ri-book-open-line"
-          iconClassName="bg-white text-teal-700 shadow-sm"
+          iconClassName="bg-white text-teal-700 shadow-xs"
           title="Session"
           description="Le titre visible par les apprenants et la formation rattachée."
           className="bg-gray-50/60"

@@ -4,7 +4,7 @@ ARG NGINX_UNPRIVILEGED_BASE=nginxinc/nginx-unprivileged:1.29-alpine3.23@sha256:0
 FROM ${NODE_ALPINE_BASE} AS builder
 WORKDIR /usr/src/app
 
-COPY package.json package-lock.json tsconfig*.json vite.config.ts postcss.config.ts tailwind.config.ts ./
+COPY package.json package-lock.json tsconfig*.json vite.config.ts postcss.config.ts ./
 COPY public ./public
 COPY src ./src
 COPY index.html ./index.html

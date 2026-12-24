@@ -246,7 +246,7 @@ export default function ParametresPage() {
       <div className="grid gap-6 xl:grid-cols-[280px_minmax(0,1fr)]">
         <SettingsSidebar activeTab={activeTab} onChangeTab={setActiveTab} tabs={tabs} />
 
-        <section className="rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <section className="rounded-2xl border border-gray-200 bg-white shadow-xs">
           {activeTab === 'account' && (
             <AccountSettingsPanel
               accountForm={accountForm}

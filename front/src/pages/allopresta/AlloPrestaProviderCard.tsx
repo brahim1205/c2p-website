@@ -31,7 +31,7 @@ export default function AlloPrestaProviderCard({
     <Link
       to={profilePath}
       aria-label={`Voir le profil ${getProviderDisplayName(prestataire, viewerTier)}`}
-      className="group block overflow-hidden rounded-[22px] border border-[#e5e7eb] bg-white text-inherit transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(15,28,53,0.08)] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1a9a96]/20"
+      className="group block overflow-hidden rounded-[22px] border border-[#e5e7eb] bg-white text-inherit transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(15,28,53,0.08)] focus:outline-hidden focus-visible:ring-4 focus-visible:ring-primary/20"
     >
       <article>
       <div className="relative h-32 w-full overflow-hidden sm:h-56">
@@ -40,9 +40,9 @@ export default function AlloPrestaProviderCard({
           alt={primaryService}
           className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/35 to-transparent"></div>
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/35 to-transparent"></div>
         {prestataire.verified && (
-          <div className="absolute right-4 top-6 flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-black text-[#0f766e] shadow-sm">
+          <div className="absolute right-4 top-6 flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-black text-[#0f766e] shadow-xs">
             <div className="w-4 h-4 flex items-center justify-center">
               <i className="ri-verified-badge-fill"></i>
             </div>
@@ -53,7 +53,7 @@ export default function AlloPrestaProviderCard({
 
       <div className="px-3 pb-4 pt-4 text-center sm:px-5 sm:pb-6 sm:pt-6">
         <div className="mb-3 flex flex-wrap justify-center gap-1.5 sm:gap-2">
-              <span className="rounded-full bg-[#f8fafc] px-3 py-1 text-[11px] font-black text-[#0f1c35]">
+              <span className="rounded-full bg-[#f8fafc] px-3 py-1 text-[11px] font-black text-accent">
                 {getProviderTierLabel(prestataire.public_profile_level)}
               </span>
               <span className="rounded-full bg-[#f8fafc] px-3 py-1 text-[11px] font-black text-[#626b7a]">
@@ -61,7 +61,7 @@ export default function AlloPrestaProviderCard({
               </span>
             </div>
 
-        <h3 className="mx-auto min-h-[48px] max-w-sm text-base font-black uppercase leading-tight text-[#111827] sm:min-h-[56px] sm:text-xl">
+        <h3 className="mx-auto min-h-[48px] max-w-sm text-base font-black uppercase leading-tight text-[#111827] sm:min-h-[56px] sm:text-xl sm:leading-7">
               {primaryService}
         </h3>
             {prestataire.title && prestataire.title !== primaryService ? (
@@ -99,7 +99,7 @@ export default function AlloPrestaProviderCard({
             {secondaryServices.map((service) => (
               <span
                 key={service}
-                className="rounded-full bg-[#f8fafc] px-3 py-1 text-[11px] font-bold text-[#0f1c35]"
+                className="rounded-full bg-[#f8fafc] px-3 py-1 text-[11px] font-bold text-accent"
               >
                 {service}
               </span>
@@ -126,7 +126,7 @@ export default function AlloPrestaProviderCard({
         </div>
 
         <div className="mt-4 flex justify-center sm:mt-6">
-          <span className="inline-flex w-full items-center justify-center rounded-full bg-[#0f1c35] px-4 py-2 text-xs font-black uppercase text-white transition-colors group-hover:bg-[#172b50] sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm">
+          <span className="inline-flex w-full items-center justify-center rounded-full bg-accent px-4 py-2 text-xs font-black uppercase text-white transition-colors group-hover:bg-[#172b50] sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm">
             Voir le profil
           </span>
         </div>

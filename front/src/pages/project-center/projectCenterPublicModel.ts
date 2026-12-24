@@ -49,8 +49,8 @@ export function filterPublicProjects(
 
 export function getProgressColor(funding: number, goal: number) {
   const percentage = goal > 0 ? (funding / goal) * 100 : 0;
-  if (percentage >= 75) return 'bg-[#0f1c35]';
-  if (percentage >= 50) return 'bg-[#1a9a96]';
+  if (percentage >= 75) return 'bg-accent';
+  if (percentage >= 50) return 'bg-primary';
   if (percentage >= 25) return 'bg-[#6fbdb9]';
   return 'bg-[#b8dddb]';
 }

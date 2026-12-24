@@ -122,7 +122,7 @@ export default function AdminContentPage() {
     <AdminLayout>
       <div className="mx-auto max-w-7xl">
         <Breadcrumb items={[{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Contenus' }]} />
-        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-sm">
+        <section className="mb-6 rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="text-sm font-medium text-teal-600">Administration</p>
@@ -135,7 +135,7 @@ export default function AdminContentPage() {
           </div>
         </section>
 
-        <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xs">
           <div className="border-b border-gray-200">
             <div className="flex space-x-6 overflow-x-auto px-6">
               {(['all', 'draft', 'pending', 'published', 'rejected', 'archived'] as const).map((tab) => (
@@ -167,7 +167,7 @@ export default function AdminContentPage() {
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
                   <th className="px-6 py-3 text-left">
-                    <input type="checkbox" checked={filteredContents.length > 0 && selectedContent.length === filteredContents.length} onChange={() => setSelectedContent(selectedContent.length === filteredContents.length ? [] : filteredContents.map((content) => content.id))} className="w-4 h-4 text-[#5fa6f3] border-gray-300 rounded focus:ring-[#5fa6f3] cursor-pointer" />
+                    <input type="checkbox" checked={filteredContents.length > 0 && selectedContent.length === filteredContents.length} onChange={() => setSelectedContent(selectedContent.length === filteredContents.length ? [] : filteredContents.map((content) => content.id))} className="w-4 h-4 text-[#5fa6f3] border-gray-300 rounded-sm focus:ring-[#5fa6f3] cursor-pointer" />
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Titre</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
@@ -183,7 +183,7 @@ export default function AdminContentPage() {
                 {filteredContents.map((content) => (
                   <tr key={content.id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-6 py-4">
-                      <input type="checkbox" checked={selectedContent.includes(content.id)} onChange={() => setSelectedContent((prev) => prev.includes(content.id) ? prev.filter((id) => id !== content.id) : [...prev, content.id])} className="w-4 h-4 text-[#5fa6f3] border-gray-300 rounded focus:ring-[#5fa6f3] cursor-pointer" />
+                      <input type="checkbox" checked={selectedContent.includes(content.id)} onChange={() => setSelectedContent((prev) => prev.includes(content.id) ? prev.filter((id) => id !== content.id) : [...prev, content.id])} className="w-4 h-4 text-[#5fa6f3] border-gray-300 rounded-sm focus:ring-[#5fa6f3] cursor-pointer" />
                     </td>
                     <td className="px-6 py-4 text-sm font-medium text-gray-900">{content.title}</td>
                     <td className="px-6 py-4 text-sm text-gray-600">{content.type}</td>

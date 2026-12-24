@@ -168,7 +168,7 @@ export default function AdminProjectFinancingPage() {
       <div className="mx-auto max-w-7xl space-y-6">
         <Breadcrumb items={[{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Financements projets' }]} />
 
-        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
               <p className="text-sm font-semibold text-emerald-700">Contrôle C2P</p>
@@ -210,7 +210,7 @@ export default function AdminProjectFinancingPage() {
         </section>
 
         <div className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
-          <section className="rounded-3xl border border-gray-200 bg-white shadow-sm">
+          <section className="rounded-3xl border border-gray-200 bg-white shadow-xs">
             <div className="border-b border-gray-200 p-4">
               <div className="flex gap-2 overflow-x-auto">
                 {([
@@ -289,7 +289,7 @@ function FinancingDetail({
 }) {
   if (!commitment) {
     return (
-      <section className="flex min-h-96 items-center justify-center rounded-3xl border border-gray-200 bg-white p-6 text-gray-500 shadow-sm">
+      <section className="flex min-h-96 items-center justify-center rounded-3xl border border-gray-200 bg-white p-6 text-gray-500 shadow-xs">
         Sélectionnez une souscription.
       </section>
     );
@@ -300,7 +300,7 @@ function FinancingDetail({
     : Number(commitment.total_repaid ?? 0);
 
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+    <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <StatusBadge status={commitment.status} />

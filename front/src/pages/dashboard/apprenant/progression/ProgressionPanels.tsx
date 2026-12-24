@@ -48,9 +48,9 @@ export function ProgressionStatsGrid({
   return (
     <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
       {stats.map((stat) => (
-        <div key={stat.label} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div key={stat.label} className="rounded-xl border border-gray-200 bg-white p-4 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg ${stat.color}`}>
+            <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${stat.color}`}>
               <i className={`${stat.icon} text-sm text-white`}></i>
             </div>
             <div>
@@ -76,7 +76,7 @@ export function WeeklyActivityPanel({
   const maxWeeklyValue = Math.max(1, ...points.map((point) => point.value));
 
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-xs">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Engagement hebdomadaire</h2>
@@ -106,7 +106,7 @@ export function WeeklyActivityPanel({
 
 export function ProgressionSummaryPanel({ summary }: { summary: ProgressionSummary }) {
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-xs">
       <h2 className="mb-6 text-lg font-bold text-gray-900">Résumé de progression</h2>
 
       <div className="space-y-5">
@@ -146,7 +146,7 @@ export function ProgressionSummaryPanel({ summary }: { summary: ProgressionSumma
 
 export function FocusAreasPanel({ focusAreas, onSelect }: { focusAreas: FocusArea[]; onSelect: (focus: FocusArea) => void }) {
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-xs">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Mes compétences par domaine</h2>
@@ -172,7 +172,7 @@ export function FocusAreasPanel({ focusAreas, onSelect }: { focusAreas: FocusAre
 
 export function PrioritiesPanel({ priorities }: { priorities: LearningCourse[] }) {
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-xs">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h2 className="text-lg font-bold text-gray-900">Priorités du moment</h2>
@@ -221,7 +221,7 @@ function FocusAreaCard({ focus, onSelect }: { focus: FocusArea; onSelect: (focus
       type="button"
       aria-label={`Voir le détail de ${focus.label}`}
       onClick={() => onSelect(focus)}
-      className="rounded-lg border border-gray-100 p-4 text-left transition-colors hover:border-teal-200 hover:shadow-sm"
+      className="rounded-lg border border-gray-100 p-4 text-left transition-colors hover:border-teal-200 hover:shadow-xs"
     >
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-3">

@@ -43,7 +43,7 @@ export function IdentitySection({ session }: { session: FormateurPublicProfileSe
             type="checkbox"
             checked={Boolean(form.publicProfileEnabled)}
             onChange={(event) => session.patchForm('publicProfileEnabled', event.target.checked)}
-            className="rounded border-gray-300 text-teal-600 focus:ring-teal-500"
+            className="rounded-sm border-gray-300 text-teal-600 focus:ring-teal-500"
           />
           Rendre le profil public
         </label>
