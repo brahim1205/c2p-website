@@ -61,16 +61,18 @@ export default defineConfig({
     }),
   ],
   base,
-  esbuild: process.env.NODE_ENV === "production" ? {
-    drop: ["console", "debugger"],
-  } : undefined,
   build: {
     sourcemap: process.env.GENERATE_SOURCEMAP === "true",
     outDir: "out",
+    rolldownOptions: process.env.NODE_ENV === "production" ? {
+      output: {
+        minify: { compress: { dropConsole: true, dropDebugger: true } },
+      },
+    } : undefined,
   },
   resolve: {
     alias: {
-      "@": resolve(__dirname, "./src"),
+      "@": resolve(import.meta.dirname, "./src"),
     },
   },
   server: {

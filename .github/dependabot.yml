@@ -46,6 +46,12 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # recharts est epingle : 3.11 ajoute ~26 KB gzip et depasse le budget de bundle (750 KB).
+      - dependency-name: "recharts"
+      # typescript-eslint n'accepte pas TypeScript >= 6.1 (TypeScript 7 est le compilateur natif, sans API JS).
+      - dependency-name: "typescript"
+        versions: [">= 6.1.0"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
