@@ -193,6 +193,36 @@ step('paiements : solde du portefeuille affiché', async () => {
   await visible(page.getByText(new RegExp(balance.toLocaleString('fr-FR').replace(/\s/g, '\\s?'))));
 });
 
+step('recharge du portefeuille : créditée seulement après validation par C2P', async () => {
+  const before = await walletBalance();
+  await go('paiements');
+  await page.getByRole('button', { name: 'Recharger' }).first().click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Montant (FCFA)').fill('15000');
+  const response = await saved(() => dialog.getByRole('button', { name: 'Continuer' }).click(), '/wallet/topup');
+  const { reference } = await response.json();
+  await visible(dialog.getByText(reference));
+  await dialog.getByRole('button', { name: 'Terminer' }).click();
+  if (await walletBalance() !== before) throw new Error('Solde crédité avant la validation du paiement');
+
+  const staff = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'fr-FR' });
+  const session = await staff.request.post(`${API_URL}/auth/login`, { data: { email: 'admin@c2p.sn', password: PASSWORD } });
+  if (!session.ok()) throw new Error(`Connexion admin impossible (${session.status()})`);
+  const adminPage = await staff.newPage();
+  adminPage.setDefaultTimeout(TIMEOUT);
+  adminPage.on('dialog', (confirmation) => void confirmation.accept());
+  adminPage.on('pageerror', (error) => problems.push(`erreur JS (admin) : ${error.message}`));
+  await adminPage.goto(`${FRONT_URL}/admin/payments`);
+  const request = adminPage.locator('article').filter({ hasText: reference });
+  await visible(request.getByText('Recharge portefeuille'));
+  await request.getByRole('button', { name: 'Confirmer Wave' }).click();
+  await hidden(request);
+  await staff.close();
+
+  const after = await walletBalance();
+  if (after - before !== 15000) throw new Error(`Recharge validée : ${before} -> ${after} (15 000 FCFA attendus)`);
+});
+
 let failed = false;
 for (const { name, run } of steps) {
   if (ONLY && !name.includes(ONLY)) continue;

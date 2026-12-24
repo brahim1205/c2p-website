@@ -79,9 +79,66 @@ async function topup({ cookieJar, csrfToken, requestId, amount }) {
     body: JSON.stringify({
       amount,
       method: 'wave',
-      description: `Finance idempotency smoke ${requestId}`,
     }),
   });
+}
+
+async function setTransactionStatus({ cookieJar, csrfToken, transactionId, status }) {
+  return readJson(`/payments/admin/transactions/${encodeURIComponent(transactionId)}/status`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: cookieJar, 'X-CSRF-Token': csrfToken },
+    body: JSON.stringify({ status }),
+  });
+}
+
+/** A confirmed Wave payment unlocks the mission it was opened for, once, and nothing else does. */
+async function checkWavePurchase(admin) {
+  const client = await loginAs('client@c2p.sn');
+  const post = (path, body) => readJson(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: client.cookieJar, 'X-CSRF-Token': client.csrfToken },
+    body: JSON.stringify(body),
+  });
+  const day = new Date(Date.now() + 40 * 86_400_000).toISOString().slice(0, 10);
+  const book = (transactionId, price = 4000) => post('/marketplace/client/bookings', {
+    service: 'Controle paiement Wave', booking_date: day, booking_time: '10:00', requested_provider_id: 5,
+    price, payment_method: 'wave', payment_transaction_id: transactionId, address: 'Dakar', description: 'Controle',
+  });
+  const intent = await post('/payments/wave/intents', {
+    amount: 4000, description: 'Controle', target_type: 'prestation', target_id: '5',
+  });
+  assert(intent.response.ok, `expected 2xx on wave intent, got ${intent.response.status}`);
+  const paymentId = intent.payload.transaction.id;
+  const balance = toAmount((await readWallet(client.cookieJar)).balance);
+
+  const unpaid = await book(paymentId);
+  assert(unpaid.response.status === 402, `unpaid booking must be 402, got ${unpaid.response.status}`);
+  const deposit = await topup({ ...client, requestId: `wave-proof-${Date.now()}`, amount: 4000 });
+  await setTransactionStatus({ ...admin, transactionId: deposit.payload.transaction.id, status: 'completed' });
+  const byDeposit = await book(deposit.payload.transaction.id);
+  assert(byDeposit.response.status === 402, `a deposit must not pay a booking, got ${byDeposit.response.status}`);
+
+  const confirmed = await setTransactionStatus({ ...admin, transactionId: paymentId, status: 'completed' });
+  assert(confirmed.response.ok, `expected 2xx on wave confirmation, got ${confirmed.response.status}`);
+  const mine = await readJson('/payments/transactions/me', { headers: { Cookie: client.cookieJar } });
+  assert(mine.payload.find((row) => row.id === paymentId)?.status === 'completed', 'buyer must see the confirmed payment');
+  const tooExpensive = await book(paymentId, 4001);
+  assert(tooExpensive.response.status === 402, `underpaid booking must be 402, got ${tooExpensive.response.status}`);
+  const attempts = await Promise.all([book(paymentId), book(paymentId)]);
+  const codes = attempts.map((entry) => entry.response.status).sort();
+  assert(codes[0] < 300 && codes[1] === 409, `one payment must create one booking, got ${codes.join(', ')}`);
+  assert(toAmount((await readWallet(client.cookieJar)).balance) === balance + 4000, 'only the deposit may change the client balance');
+
+  // Cancelling gives the money back once, and the payment stays used.
+  const booking = attempts.find((entry) => entry.response.ok).payload;
+  const cancelled = await readJson(`/marketplace/client/bookings/${booking.id}/cancel`, {
+    method: 'PATCH',
+    headers: { Cookie: client.cookieJar, 'X-CSRF-Token': client.csrfToken },
+  });
+  assert(cancelled.response.ok, `expected 2xx on booking cancel, got ${cancelled.response.status}`);
+  assert(toAmount((await readWallet(client.cookieJar)).balance) === balance + 8000, 'cancelling must refund the booking once');
+  const reused = await book(paymentId);
+  assert(reused.response.status === 409, `a refunded booking payment must stay used, got ${reused.response.status}`);
 }
 
 async function refundTransaction({ cookieJar, csrfToken, requestId, transactionId }) {
@@ -152,136 +209,88 @@ async function main() {
   const amount = 123;
   const requestId = `finance-smoke-${Date.now()}`;
 
-  const firstTopup = await topup({ cookieJar, csrfToken, requestId, amount });
-  assert(firstTopup.response.ok, `expected 200 on first topup, got ${firstTopup.response.status}`);
-  assert(firstTopup.payload?.financialOperationId, 'first topup must return a financialOperationId');
-  assert(firstTopup.payload?.transaction?.id, 'first topup must return a transaction id');
-  const topupLedger = await prisma.financeLedgerEntry.findMany({
-    where: { financialOperationId: firstTopup.payload.financialOperationId },
-  });
-  assert(topupLedger.length === 1, `topup must create exactly one ledger entry, got ${topupLedger.length}`);
-  assert(topupLedger[0].direction === 'credit', `topup ledger direction must be credit, got ${topupLedger[0].direction}`);
-  assert(topupLedger[0].amount === amount, `topup ledger amount must be ${amount}, got ${topupLedger[0].amount}`);
-
-  const afterFirst = await readWallet(cookieJar);
-  const afterFirstBalance = toAmount(afterFirst.balance);
-  assert(
-    afterFirstBalance === beforeBalance + amount,
-    `wallet balance must increase once after first topup: expected ${beforeBalance + amount}, got ${afterFirstBalance}`,
-  );
-
-  const secondTopup = await topup({ cookieJar, csrfToken, requestId, amount });
-  assert(secondTopup.response.ok, `expected 200 on idempotent second topup, got ${secondTopup.response.status}`);
-  assert(
-    secondTopup.payload.financialOperationId === firstTopup.payload.financialOperationId,
-    'idempotent topup must return the same financialOperationId',
-  );
-  assert(
-    secondTopup.payload.transaction?.id === firstTopup.payload.transaction?.id,
-    'idempotent topup must return the same transaction id',
-  );
-
-  const afterSecond = await readWallet(cookieJar);
-  const afterSecondBalance = toAmount(afterSecond.balance);
-  assert(
-    afterSecondBalance === afterFirstBalance,
-    `wallet balance must not change after idempotent replay: expected ${afterFirstBalance}, got ${afterSecondBalance}`,
-  );
-
   const { cookieJar: adminCookieJar, csrfToken: adminCsrfToken } = await loginAs('admin@c2p.sn');
   assert(adminCsrfToken, 'missing csrf cookie for admin finance flow');
-  const refundRequestId = `${requestId}-refund`;
-  const firstRefund = await refundTransaction({
-    cookieJar: adminCookieJar,
-    csrfToken: adminCsrfToken,
-    requestId: refundRequestId,
-    transactionId: firstTopup.payload.transaction.id,
+  const admin = { cookieJar: adminCookieJar, csrfToken: adminCsrfToken };
+  const expectBalance = async (expected, label) => {
+    const balance = toAmount((await readWallet(cookieJar)).balance);
+    assert(balance === expected, `${label}: expected balance ${expected}, got ${balance}`);
+  };
+  const ownTransaction = async (id) => {
+    const list = await readJson('/payments/transactions/me', { headers: { Cookie: cookieJar } });
+    assert(list.response.ok, `expected 200 on own transactions, got ${list.response.status}`);
+    return list.payload.filter((row) => row.id === id);
+  };
+
+  // A top-up request never credits anything by itself, even replayed.
+  const firstTopup = await topup({ cookieJar, csrfToken, requestId, amount });
+  assert(firstTopup.response.ok, `expected 2xx on topup request, got ${firstTopup.response.status}`);
+  const topupId = firstTopup.payload?.transaction?.id;
+  assert(topupId && firstTopup.payload.reference, 'topup request must return a transaction and a reference');
+  assert(firstTopup.payload.transaction.status === 'pending', 'topup request must stay pending');
+  const replay = await topup({ cookieJar, csrfToken, requestId, amount });
+  assert(replay.payload?.transaction?.id === topupId, 'replayed topup must return the same request');
+  await expectBalance(beforeBalance, 'topup request');
+
+  // Neither the user nor a refund can turn a pending request into money.
+  const selfConfirm = await setTransactionStatus({ cookieJar, csrfToken, transactionId: topupId, status: 'completed' });
+  assert(selfConfirm.response.status === 403, `user confirmation must be 403, got ${selfConfirm.response.status}`);
+  const pendingRefund = await refundTransaction({ ...admin, requestId: `${requestId}-pending-refund`, transactionId: topupId });
+  assert(pendingRefund.response.status === 409, `pending refund must be 409, got ${pendingRefund.response.status}`);
+  await expectBalance(beforeBalance, 'refused confirmations');
+
+  // Concurrent and repeated confirmations credit once, on the same transaction line.
+  const confirmations = await Promise.all([1, 2, 3].map(() => (
+    setTransactionStatus({ ...admin, transactionId: topupId, status: 'completed' })
+  )));
+  const statuses = confirmations.map((entry) => entry.response.status);
+  assert(statuses.every((status) => [200, 201, 409].includes(status)), `unexpected confirmation statuses ${statuses.join(', ')}`);
+  assert(statuses.some((status) => status < 300), 'one confirmation must succeed');
+  await setTransactionStatus({ ...admin, transactionId: topupId, status: 'completed' });
+  await expectBalance(beforeBalance + amount, 'confirmed topup');
+  const confirmedRows = await ownTransaction(topupId);
+  assert(confirmedRows.length === 1 && confirmedRows[0].status === 'completed', 'user must see the confirmed topup once');
+  assert(confirmedRows[0].reference === firstTopup.payload.reference, 'topup reference must be kept');
+  const topupLedger = await prisma.financeLedgerEntry.findMany({ where: { transactionId: topupId } });
+  assert(topupLedger.length === 1 && topupLedger[0].direction === 'credit' && topupLedger[0].amount === amount, 'topup must create one credit ledger entry');
+  const depositRefund = await refundTransaction({ ...admin, requestId: `${requestId}-deposit-refund`, transactionId: topupId });
+  assert(depositRefund.response.status === 409, `deposit refund must be 409, got ${depositRefund.response.status}`);
+  await expectBalance(beforeBalance + amount, 'deposit refund');
+
+  // A refused request credits nothing, and the user sees the refusal.
+  const refused = await topup({ cookieJar, csrfToken, requestId: `${requestId}-refused`, amount });
+  const refusedId = refused.payload.transaction.id;
+  const refusal = await setTransactionStatus({ ...admin, transactionId: refusedId, status: 'failed' });
+  assert(refusal.response.ok, `expected 2xx on refusal, got ${refusal.response.status}`);
+  assert((await ownTransaction(refusedId))[0]?.status === 'failed', 'user must see the refused topup');
+  await expectBalance(beforeBalance + amount, 'refused topup');
+
+  // Refund of a real debit: credited once.
+  const withdrawal = await readJson('/payments/wallet/withdraw', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: cookieJar, 'X-CSRF-Token': csrfToken, 'X-Request-Id': `${requestId}-withdraw` },
+    body: JSON.stringify({ amount, method: 'wallet' }),
   });
-  assert(firstRefund.response.ok, `expected 200 on first refund, got ${firstRefund.response.status}`);
-  assert(firstRefund.payload?.financialOperationId, 'first refund must return a financialOperationId');
-  assert(firstRefund.payload?.transaction?.id, 'first refund must return a transaction id');
-  const refundLedger = await prisma.financeLedgerEntry.findMany({
-    where: { financialOperationId: firstRefund.payload.financialOperationId },
-  });
-  assert(refundLedger.length === 1, `refund must create exactly one ledger entry, got ${refundLedger.length}`);
-  assert(refundLedger[0].direction === 'credit', `refund ledger direction must be credit, got ${refundLedger[0].direction}`);
+  assert(withdrawal.response.ok, `expected 2xx on withdraw, got ${withdrawal.response.status}`);
+  await expectBalance(beforeBalance, 'withdraw');
+  const refundInput = { ...admin, requestId: `${requestId}-refund`, transactionId: withdrawal.payload.transaction.id };
+  const firstRefund = await refundTransaction(refundInput);
+  assert(firstRefund.response.ok, `expected 2xx on refund, got ${firstRefund.response.status}`);
+  const secondRefund = await refundTransaction(refundInput);
+  assert(secondRefund.response.ok, `expected 2xx on idempotent refund, got ${secondRefund.response.status}`);
+  assert(secondRefund.payload.transaction?.id === firstRefund.payload.transaction?.id, 'idempotent refund must return the same transaction');
+  await expectBalance(beforeBalance + amount, 'refund');
 
   const adminLedger = await readAdminLedger({ cookieJar: adminCookieJar });
-  assert(adminLedger.response.ok, `expected 200 on admin ledger read, got ${adminLedger.response.status}`);
-  assert(Array.isArray(adminLedger.payload), 'admin ledger read must return an array');
-  assert(
-    adminLedger.payload.some((entry) => entry.financial_operation_id === firstTopup.payload.financialOperationId),
-    'admin ledger read must expose the topup ledger entry',
-  );
-  assert(
-    adminLedger.payload.some((entry) => entry.financial_operation_id === firstRefund.payload.financialOperationId),
-    'admin ledger read must expose the refund ledger entry',
-  );
-
+  assert(adminLedger.response.ok && Array.isArray(adminLedger.payload), 'admin ledger read must return an array');
+  for (const id of [topupLedger[0].financialOperationId, firstRefund.payload.financialOperationId]) {
+    assert(adminLedger.payload.some((entry) => entry.financial_operation_id === id), `admin ledger must expose ${id}`);
+  }
   const reconciliation = await readAdminLedgerReconciliation({ cookieJar: adminCookieJar });
-  assert(
-    reconciliation.response.ok,
-    `expected 200 on admin ledger reconciliation, got ${reconciliation.response.status}`,
-  );
-  assert(
-    typeof reconciliation.payload?.summary?.ledgerEntries === 'number',
-    'ledger reconciliation must return a numeric ledger entry count',
-  );
+  assert(reconciliation.response.ok, `expected 200 on ledger reconciliation, got ${reconciliation.response.status}`);
+  assert(typeof reconciliation.payload?.summary?.ledgerEntries === 'number', 'ledger reconciliation must return a count');
 
-  const afterFirstRefund = await readWallet(cookieJar);
-  const afterFirstRefundBalance = toAmount(afterFirstRefund.balance);
-  assert(
-    afterFirstRefundBalance === afterSecondBalance + amount,
-    `wallet balance must increase once after first refund: expected ${afterSecondBalance + amount}, got ${afterFirstRefundBalance}`,
-  );
-
-  const secondRefund = await refundTransaction({
-    cookieJar: adminCookieJar,
-    csrfToken: adminCsrfToken,
-    requestId: refundRequestId,
-    transactionId: firstTopup.payload.transaction.id,
-  });
-  assert(secondRefund.response.ok, `expected 200 on idempotent second refund, got ${secondRefund.response.status}`);
-  assert(
-    secondRefund.payload.financialOperationId === firstRefund.payload.financialOperationId,
-    'idempotent refund must return the same financialOperationId',
-  );
-  assert(
-    secondRefund.payload.transaction?.id === firstRefund.payload.transaction?.id,
-    'idempotent refund must return the same transaction id',
-  );
-
-  const afterSecondRefund = await readWallet(cookieJar);
-  const afterSecondRefundBalance = toAmount(afterSecondRefund.balance);
-  assert(
-    afterSecondRefundBalance === afterFirstRefundBalance,
-    `wallet balance must not change after idempotent refund replay: expected ${afterFirstRefundBalance}, got ${afterSecondRefundBalance}`,
-  );
-
-  const concurrentBefore = await readWallet(cookieJar);
-  const concurrentBeforeBalance = toAmount(concurrentBefore.balance);
-  const concurrentRequestId = `${requestId}-concurrent-topup`;
-  const concurrentAmount = 77;
-  const concurrentTopups = await Promise.all([
-    topup({ cookieJar, csrfToken, requestId: concurrentRequestId, amount: concurrentAmount }),
-    topup({ cookieJar, csrfToken, requestId: concurrentRequestId, amount: concurrentAmount }),
-  ]);
-  const statuses = concurrentTopups.map((entry) => entry.response.status);
-  assert(
-    statuses.every((status) => [200, 201, 409].includes(status)),
-    `concurrent idempotent topups must return success or conflict, got ${statuses.join(', ')}`,
-  );
-  assert(
-    statuses.some((status) => [200, 201].includes(status)),
-    `at least one concurrent topup must complete, got ${statuses.join(', ')}`,
-  );
-
-  const concurrentAfter = await readWallet(cookieJar);
-  const concurrentAfterBalance = toAmount(concurrentAfter.balance);
-  assert(
-    concurrentAfterBalance === concurrentBeforeBalance + concurrentAmount,
-    `concurrent idempotent topups must increment balance once: expected ${concurrentBeforeBalance + concurrentAmount}, got ${concurrentAfterBalance}`,
-  );
+  await checkWavePurchase(admin);
 
   const invalidWithdraw = await readJson('/payments/wallet/withdraw', {
     method: 'POST',

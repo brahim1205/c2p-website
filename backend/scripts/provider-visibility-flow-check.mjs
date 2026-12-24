@@ -50,6 +50,17 @@ async function readJson(path, init = {}) {
   return { response, payload };
 }
 
+/** A top-up is credited only once an operator has confirmed the payment. */
+async function confirmTopup(transactionId) {
+  const admin = await loginAs('admin@c2p.sn');
+  const confirmed = await readJson(`/payments/admin/transactions/${encodeURIComponent(transactionId)}/status`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: admin.cookieJar, 'X-CSRF-Token': admin.csrfToken },
+    body: JSON.stringify({ status: 'completed' }),
+  });
+  assert(confirmed.response.ok, `expected 2xx on topup confirmation, got ${confirmed.response.status}`);
+}
+
 async function main() {
   const { cookieJar, csrfToken } = await loginAs('prestataire@c2p.sn');
   assert(csrfToken, 'missing csrf cookie for prestataire');
@@ -94,10 +105,10 @@ async function main() {
       body: JSON.stringify({
         amount: 250_000,
         method: 'wave',
-        description: 'Recharge technique pour test provider visibility',
       }),
     });
     assert(topup.response.ok, `expected 200 on provider wallet topup, got ${topup.response.status}`);
+    await confirmTopup(topup.payload.transaction.id);
   }
 
   const renewed = await readJson('/payments/subscriptions/activate', {

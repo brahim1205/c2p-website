@@ -381,7 +381,7 @@ async function testFormateurCourseCascadeDelete(stamp, checked) {
   }
 }
 
-async function testWalletRefundOnQaAccount(adminCtx, stamp, checked) {
+async function testWalletTopupOnQaAccount(adminCtx, stamp, checked) {
   const qa = await registerQaUser('client', `${stamp}-wallet`);
   try {
     const ctx = qa;
@@ -392,18 +392,23 @@ async function testWalletRefundOnQaAccount(adminCtx, stamp, checked) {
       body: JSON.stringify({
         amount: 25,
         method: 'wave',
-        description: 'Topup QA temporaire pour test remboursement.',
       }),
     });
     assert(topup.response.ok, `QA topup failed (${topup.response.status}) ${JSON.stringify(topup.payload)}`);
     const transactionId = topup.payload?.transaction?.id;
     assert(transactionId, 'QA topup must return transaction id');
+    assert(topup.payload.transaction.status === 'pending', 'QA topup must wait for the payment confirmation');
     const refund = await authJson(adminCtx, `/payments/admin/transactions/${encodeURIComponent(String(transactionId))}/refund`, {
       method: 'POST',
       headers: { 'X-Request-Id': `${requestId}-refund` },
     });
-    assert(refund.response.ok, `QA refund failed (${refund.response.status}) ${JSON.stringify(refund.payload)}`);
-    checked.push('wallet_topup_refund_on_qa_account');
+    assert(refund.response.status === 409, `unpaid QA topup must not be refundable (${refund.response.status})`);
+    const refusal = await authJson(adminCtx, `/payments/admin/transactions/${encodeURIComponent(String(transactionId))}/status`, {
+      method: 'POST',
+      body: JSON.stringify({ status: 'failed' }),
+    });
+    assert(refusal.response.ok, `QA topup refusal failed (${refusal.response.status})`);
+    checked.push('wallet_topup_requires_confirmation_on_qa_account');
   } finally {
     await deleteProfileWithContextIfPossible(qa);
   }
@@ -421,7 +426,7 @@ async function main() {
   await testUserSuspendReactivateDelete(adminCtx, stamp, checked);
   await testPrestataireServiceLifecycle(checked);
   await testFormateurCourseCascadeDelete(stamp, checked);
-  await testWalletRefundOnQaAccount(adminCtx, stamp, checked);
+  await testWalletTopupOnQaAccount(adminCtx, stamp, checked);
 
   console.log(JSON.stringify({ ok: true, checked }, null, 2));
 }
