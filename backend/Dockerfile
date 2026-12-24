@@ -7,8 +7,10 @@ RUN apk add --no-cache openssl
 COPY package.json package-lock.json tsconfig.json tsconfig.build.json prisma.config.ts ./
 COPY prisma ./prisma
 # Lifecycle scripts only for the packages that need them (Prisma engines/client, argon2).
+# Prisma 7 ne genere plus le client a l'installation : generation explicite.
 RUN npm ci --ignore-scripts \
-    && npm rebuild prisma @prisma/engines @prisma/client argon2
+    && npm rebuild prisma @prisma/engines @prisma/client argon2 \
+    && ./node_modules/.bin/prisma generate
 
 COPY src ./src
 RUN npm run build

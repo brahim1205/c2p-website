@@ -77,6 +77,8 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm rebuild prisma @prisma/engines @prisma/client argon2
+          # Prisma 7 ne genere plus le client a l'installation.
+          ./node_modules/.bin/prisma generate
 
       - name: Install frontend dependencies
         working-directory: front
