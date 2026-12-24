@@ -29,7 +29,7 @@ export function ExamPublicationSection({
               }`}
             >
               <span className="flex items-center gap-2 font-bold">
-                <i className={`${statusOption.icon} text-lg`} />
+                <i className={`${statusOption.icon} text-lg`} aria-hidden="true" />
                 {statusOption.label}
               </span>
               <span className="mt-2 block text-xs leading-5 text-gray-600">{statusOption.description}</span>

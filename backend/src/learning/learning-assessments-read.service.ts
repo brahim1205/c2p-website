@@ -5,6 +5,18 @@ import { PrismaService } from '../database/prisma.service.js';
 import { toNumber, trimText } from '../data/data-normalizers.js';
 import type { Row } from '../data/mock-store.js';
 
+/** Les compteurs stockes sur l'examen ne suivent pas les remises : on les recalcule depuis les soumissions. */
+export function examWithSubmissionStats(exam: Row, submissions: Array<{ grade: number | null }>): Row {
+  const graded = submissions.filter((submission) => submission.grade !== null && submission.grade !== undefined);
+  const avgGrade = graded.length ? graded.reduce((sum, submission) => sum + Number(submission.grade), 0) / graded.length : null;
+  return {
+    ...exam,
+    submitted: submissions.length,
+    participants: Math.max(Number(exam.participants ?? 0), submissions.length),
+    avg_grade: avgGrade === null ? null : Number(avgGrade.toFixed(1)),
+  };
+}
+
 @Injectable()
 export class LearningAssessmentsReadService {
   constructor(private readonly prisma: PrismaService) {}
@@ -78,8 +90,15 @@ export class LearningAssessmentsReadService {
     const submissions = examIds.length > 0
       ? await this.prisma.learningSubmission.findMany({ where: { source: 'app_row', examId: { in: examIds } } })
       : [];
+    const submissionsByExam = new Map<string, typeof submissions>();
+    for (const submission of submissions) {
+      const key = String(submission.examId);
+      submissionsByExam.set(key, [...(submissionsByExam.get(key) ?? []), submission]);
+    }
     return {
-      exams: exams.map((row) => this.mapExam(row)).sort((left, right) => this.compareDatesDesc(left.exam_date ?? left.created_at, right.exam_date ?? right.created_at)),
+      exams: exams
+        .map((row) => examWithSubmissionStats(this.mapExam(row), submissionsByExam.get(String(row.id)) ?? []))
+        .sort((left, right) => this.compareDatesDesc(left.exam_date ?? left.created_at, right.exam_date ?? right.created_at)),
       submissions: submissions.map((row) => this.mapSubmission(row)).sort((left, right) => this.compareDatesDesc(left.submitted_at ?? left.created_at, right.submitted_at ?? right.created_at)),
       courses: courses.map((course) => ({ id: this.idValue(course.id), title: course.title, delivery_mode: course.deliveryMode ?? null })),
     };

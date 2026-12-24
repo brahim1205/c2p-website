@@ -21,8 +21,9 @@ export default function VirtualClassEditForm({
       ) : null}
       <div className="dashboard-form-grid">
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">Titre *</label>
+          <label htmlFor="edit-virtual-class-titre" className="mb-1 block text-sm font-medium text-gray-700">Titre *</label>
           <input
+            id="edit-virtual-class-titre"
             type="text"
             value={editForm.title || ''}
             onChange={(event) => onUpdateForm('title', event.target.value)}
@@ -54,8 +55,9 @@ export default function VirtualClassEditForm({
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Date *</label>
+            <label htmlFor="edit-virtual-class-date" className="mb-1 block text-sm font-medium text-gray-700">Date *</label>
             <input
+              id="edit-virtual-class-date"
               type="date"
               value={editForm.class_date || ''}
               onChange={(event) => onUpdateForm('class_date', event.target.value)}
@@ -65,8 +67,9 @@ export default function VirtualClassEditForm({
             {errors.class_date ? <p className="mt-1 text-xs text-red-600">{errors.class_date}</p> : null}
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Heure *</label>
+            <label htmlFor="edit-virtual-class-heure" className="mb-1 block text-sm font-medium text-gray-700">Heure *</label>
             <input
+              id="edit-virtual-class-heure"
               type="time"
               value={editForm.class_time || ''}
               onChange={(event) => onUpdateForm('class_time', event.target.value)}
@@ -78,8 +81,9 @@ export default function VirtualClassEditForm({
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Fournisseur live</label>
+            <label htmlFor="edit-virtual-class-fournisseur-live" className="mb-1 block text-sm font-medium text-gray-700">Fournisseur live</label>
             <select
+              id="edit-virtual-class-fournisseur-live"
               value={String(editForm.provider || 'jitsi')}
               onChange={(event) => onUpdateForm('provider', event.target.value as VirtualClass['provider'])}
               className={getFieldClass(false)}
@@ -89,8 +93,9 @@ export default function VirtualClassEditForm({
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Durée</label>
+            <label htmlFor="edit-virtual-class-duree" className="mb-1 block text-sm font-medium text-gray-700">Durée</label>
             <input
+              id="edit-virtual-class-duree"
               type="text"
               value={editForm.duration || ''}
               onChange={(event) => onUpdateForm('duration', event.target.value)}
@@ -100,8 +105,9 @@ export default function VirtualClassEditForm({
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Max participants</label>
+            <label htmlFor="edit-virtual-class-max-participants" className="mb-1 block text-sm font-medium text-gray-700">Max participants</label>
             <input
+              id="edit-virtual-class-max-participants"
               type="number"
               min={1}
               max={500}
@@ -113,8 +119,9 @@ export default function VirtualClassEditForm({
             {errors.max_students ? <p className="mt-1 text-xs text-red-600">{errors.max_students}</p> : null}
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Slug de la salle</label>
+            <label htmlFor="edit-virtual-class-slug-de-la-salle" className="mb-1 block text-sm font-medium text-gray-700">Slug de la salle</label>
             <input
+              id="edit-virtual-class-slug-de-la-salle"
               type="text"
               value={editForm.meeting_slug || ''}
               onChange={(event) => onUpdateForm('meeting_slug', event.target.value)}
@@ -126,8 +133,9 @@ export default function VirtualClassEditForm({
           </div>
         </div>
         <div className="dashboard-form-wide">
-          <label className="mb-1 block text-sm font-medium text-gray-700">Lien de la salle</label>
+          <label htmlFor="edit-virtual-class-lien-de-la-salle" className="mb-1 block text-sm font-medium text-gray-700">Lien de la salle</label>
           <input
+            id="edit-virtual-class-lien-de-la-salle"
             type="url"
             value={editForm.room_link || ''}
             onChange={(event) => onUpdateForm('room_link', event.target.value)}
@@ -177,8 +185,9 @@ export default function VirtualClassEditForm({
           ) : null}
         </div>
         <div className="dashboard-form-wide">
-          <label className="mb-1 block text-sm font-medium text-gray-700">Notes formateur</label>
+          <label htmlFor="edit-virtual-class-notes-formateur" className="mb-1 block text-sm font-medium text-gray-700">Notes formateur</label>
           <textarea
+            id="edit-virtual-class-notes-formateur"
             rows={4}
             value={editForm.instructor_notes || ''}
             onChange={(event) => onUpdateForm('instructor_notes', event.target.value)}

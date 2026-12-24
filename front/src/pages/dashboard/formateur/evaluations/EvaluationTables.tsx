@@ -2,6 +2,7 @@ import { SkeletonList } from '@/components/base/Skeleton';
 import {
   formatExamGrade,
   getExamTypeLabel,
+  needsGrading,
   type Exam,
   type Submission,
 } from './evaluationModel';
@@ -206,12 +207,12 @@ export function SubmissionsTable({ submissions, exams, loading, onGrade }: Submi
                       <button
                         onClick={() => onGrade(submission)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
-                          submission.status === 'pending'
+                          needsGrading(submission)
                             ? 'bg-teal-600 text-white hover:bg-teal-700'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
-                        {submission.status === 'pending' ? 'Corriger' : 'Modifier'}
+                        {needsGrading(submission) ? 'Corriger' : 'Modifier'}
                       </button>
                     </td>
                   </tr>

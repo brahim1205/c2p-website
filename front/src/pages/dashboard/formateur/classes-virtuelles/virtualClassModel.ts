@@ -52,10 +52,11 @@ export function isFutureClassSlot(classDate: string, classTime: string) {
   return !Number.isNaN(slot.getTime()) && slot.getTime() > Date.now();
 }
 
+/** Same rule as the API: only http(s) links are accepted for rooms and replays. */
 export function isValidUrl(value: string) {
   try {
-    new URL(value);
-    return true;
+    const url = new URL(value);
+    return url.protocol === 'http:' || url.protocol === 'https:';
   } catch {
     return false;
   }

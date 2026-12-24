@@ -56,7 +56,7 @@ export function ExamTypeSelector({
               }`}
             >
               <span className="flex items-center gap-2 font-bold">
-                <i className={`${typeOption.icon} text-lg`} />
+                <i className={`${typeOption.icon} text-lg`} aria-hidden="true" />
                 {typeOption.label}
               </span>
               <span className="mt-2 block text-xs leading-5 text-gray-600">{typeOption.description}</span>

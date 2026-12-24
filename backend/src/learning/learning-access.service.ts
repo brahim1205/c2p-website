@@ -494,7 +494,13 @@ export class LearningAccessService {
     if (String(course.status) !== 'published') {
       throw new BadRequestException('La formation doit etre publiee avant d y inscrire des apprenants.');
     }
-    const student = listUsers().find((account) => String(account.email ?? '').toLowerCase() === email);
+    const findStudent = () => listUsers().find((account) => String(account.email ?? '').toLowerCase() === email);
+    let student = findStudent();
+    if (!student) {
+      // Compte cree depuis la derniere synchronisation (60 s) : on relit la base avant de refuser.
+      await syncAppStoreFromDatabase(this.prisma, { force: true });
+      student = findStudent();
+    }
     if (!student) {
       throw new NotFoundException('Aucun compte C2P avec cette adresse email. L apprenant doit d abord creer son compte.');
     }

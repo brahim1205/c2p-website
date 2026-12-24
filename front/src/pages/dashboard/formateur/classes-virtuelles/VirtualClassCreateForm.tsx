@@ -29,8 +29,9 @@ export default function VirtualClassCreateForm({
         >
           <div className="grid gap-4 md:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">Titre de la session *</label>
+              <label htmlFor="create-virtual-class-titre-de-la-session" className="mb-1 block text-sm font-medium text-gray-700">Titre de la session *</label>
               <input
+                id="create-virtual-class-titre-de-la-session"
                 type="text"
                 value={newClass.title}
                 onChange={(event) => onUpdateClass('title', event.target.value)}
@@ -72,8 +73,9 @@ export default function VirtualClassCreateForm({
         >
           <div className="grid gap-4 md:grid-cols-4">
             <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">Date *</label>
+              <label htmlFor="create-virtual-class-date" className="mb-1 block text-sm font-medium text-gray-700">Date *</label>
               <input
+                id="create-virtual-class-date"
                 type="date"
                 value={newClass.class_date}
                 onChange={(event) => onUpdateClass('class_date', event.target.value)}
@@ -83,8 +85,9 @@ export default function VirtualClassCreateForm({
               {errors.class_date ? <p className="mt-1 text-xs text-red-600">{errors.class_date}</p> : null}
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">Heure *</label>
+              <label htmlFor="create-virtual-class-heure" className="mb-1 block text-sm font-medium text-gray-700">Heure *</label>
               <input
+                id="create-virtual-class-heure"
                 type="time"
                 value={newClass.class_time}
                 onChange={(event) => onUpdateClass('class_time', event.target.value)}
@@ -94,8 +97,9 @@ export default function VirtualClassCreateForm({
               {errors.class_time ? <p className="mt-1 text-xs text-red-600">{errors.class_time}</p> : null}
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">Durée</label>
+              <label htmlFor="create-virtual-class-duree" className="mb-1 block text-sm font-medium text-gray-700">Durée</label>
               <select
+                id="create-virtual-class-duree"
                 value={newClass.duration}
                 onChange={(event) => onUpdateClass('duration', event.target.value)}
                 className={getFieldClass(false)}
@@ -109,8 +113,9 @@ export default function VirtualClassCreateForm({
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">Participants max</label>
+              <label htmlFor="create-virtual-class-participants-max" className="mb-1 block text-sm font-medium text-gray-700">Participants max</label>
               <input
+                id="create-virtual-class-participants-max"
                 type="number"
                 min={1}
                 value={newClass.max_students}
@@ -131,8 +136,9 @@ export default function VirtualClassCreateForm({
         >
           <div className="grid gap-4 md:grid-cols-[260px_1fr]">
             <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">Fournisseur</label>
+              <label htmlFor="create-virtual-class-fournisseur" className="mb-1 block text-sm font-medium text-gray-700">Fournisseur</label>
               <select
+                id="create-virtual-class-fournisseur"
                 value={newClass.provider}
                 onChange={(event) => onUpdateClass('provider', event.target.value as VirtualClassForm['provider'])}
                 className={getFieldClass(false)}
@@ -143,8 +149,9 @@ export default function VirtualClassCreateForm({
             </div>
             {newClass.provider === 'custom' ? (
               <div>
-                <label className="mb-1 block text-sm font-medium text-gray-700">Lien de la salle *</label>
+                <label htmlFor="create-virtual-class-lien-de-la-salle" className="mb-1 block text-sm font-medium text-gray-700">Lien de la salle *</label>
                 <input
+                  id="create-virtual-class-lien-de-la-salle"
                   type="url"
                   value={newClass.room_link}
                   onChange={(event) => onUpdateClass('room_link', event.target.value)}
@@ -171,8 +178,9 @@ export default function VirtualClassCreateForm({
         >
           <div className="space-y-4">
             <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">Notes formateur</label>
+              <label htmlFor="create-virtual-class-notes-formateur" className="mb-1 block text-sm font-medium text-gray-700">Notes formateur</label>
               <textarea
+                id="create-virtual-class-notes-formateur"
                 rows={3}
                 value={newClass.instructor_notes}
                 onChange={(event) => onUpdateClass('instructor_notes', event.target.value)}

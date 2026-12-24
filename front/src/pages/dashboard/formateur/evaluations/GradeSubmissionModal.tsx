@@ -219,8 +219,9 @@ export default function GradeSubmissionModal({
               ) : null}
               <div className="space-y-4">
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-gray-700">Note (/{examMaxGrade})</label>
+                  <label htmlFor="grade-submission-note" className="mb-1 block text-sm font-medium text-gray-700">Note (/{examMaxGrade})</label>
                   <input
+                    id="grade-submission-note"
                     type="number"
                     min="0"
                     max={String(examMaxGrade)}
@@ -245,8 +246,9 @@ export default function GradeSubmissionModal({
                   ) : null}
                 </div>
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-gray-700">Commentaire pour l’apprenant</label>
+                  <label htmlFor="grade-submission-commentaire-pour-lapprenant" className="mb-1 block text-sm font-medium text-gray-700">Commentaire pour l’apprenant</label>
                   <textarea
+                    id="grade-submission-commentaire-pour-lapprenant"
                     value={feedbackValue}
                     onChange={(event) => onFeedbackValueChange(event.target.value)}
                     placeholder="Expliquez la note, les points forts et les corrections attendues..."

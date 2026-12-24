@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { store } from '../data/data-app-store.js';
 import type {
   AuditLog,
   AuditStatus,
@@ -526,16 +527,37 @@ export function publicInstructorProfile(user: StoredUser) {
   };
 }
 
+/**
+ * Comptes connus : ceux de la base (table auth_users, synchronisee dans le store applicatif)
+ * priment sur la liste de demonstration ci-dessus, qui ne sert que sans base (tests, demarrage).
+ */
+let knownUsersCache: { source: unknown[]; size: number; base: number; users: StoredUser[] } | null = null;
+
+function knownUsers(): StoredUser[] {
+  const persisted = (store.auth_users ?? []) as unknown as StoredUser[];
+  if (persisted.length === 0) return users;
+  // Appele pour chaque ligne lors des hydratations : on ne reconstruit la liste que si la source a change.
+  if (knownUsersCache && knownUsersCache.source === persisted && knownUsersCache.size === persisted.length && knownUsersCache.base === users.length) {
+    return knownUsersCache.users;
+  }
+  const byId = new Map(users.map((user) => [user.id, user]));
+  for (const row of persisted) {
+    if (row && row.id && typeof row.email === 'string') byId.set(String(row.id), row);
+  }
+  knownUsersCache = { source: persisted, size: persisted.length, base: users.length, users: [...byId.values()] };
+  return knownUsersCache.users;
+}
+
 export function listUsers() {
-  return users.map(publicUser);
+  return knownUsers().map(publicUser);
 }
 
 export function findUserByEmail(email: string) {
-  return users.find((candidate) => candidate.email.toLowerCase() === email.toLowerCase());
+  return knownUsers().find((candidate) => candidate.email.toLowerCase() === email.toLowerCase());
 }
 
 export function findUserById(id: string) {
-  return users.find((candidate) => candidate.id === id);
+  return knownUsers().find((candidate) => candidate.id === id);
 }
 
 export function createUser(payload: Omit<StoredUser, 'id' | 'backupCodes' | 'status' | 'createdAt' | 'avatar' | 'bio' | 'location'> & Partial<Pick<StoredUser, 'avatar' | 'bio' | 'location'>>) {

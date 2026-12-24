@@ -40,8 +40,13 @@ export function groupQuizChoicesByQuestion(choices: QuizChoice[]) {
   return grouped;
 }
 
+/** A correction is due for a submission handed in on time ("pending") or late and not graded yet. */
+export function needsGrading(submission: { status?: string | null; grade?: number | null }) {
+  return submission.status === 'pending' || (submission.status === 'late' && submission.grade == null);
+}
+
 export function computeEvaluationStats(exams: Exam[], submissions: Submission[]) {
-  const pendingCount = submissions.filter((submission) => submission.status === 'pending').length;
+  const pendingCount = submissions.filter(needsGrading).length;
   const gradedExams = exams.filter((exam) => exam.avg_grade != null && exam.max_grade > 0);
   const averageGradePercent = gradedExams.length
     ? Math.round(

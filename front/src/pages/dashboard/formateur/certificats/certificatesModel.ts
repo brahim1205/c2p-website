@@ -42,12 +42,17 @@ export function filterCertificates(certs: Certificate[], filter: CertificateFilt
 }
 
 export function getCertificateStats(certs: Certificate[]) {
-  const currentMonth = new Date().getMonth();
+  const now = new Date();
+  const issuedThisMonth = (value: string | null | undefined) => {
+    if (!value) return false;
+    const date = new Date(value);
+    return date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth();
+  };
   return [
     { label: 'Total certificats', value: String(certs.length), icon: 'ri-award-line', color: 'bg-teal-500' },
     {
       label: 'Délivrés ce mois',
-      value: String(certs.filter((cert) => cert.status === 'issued' && cert.issued_at && new Date(cert.issued_at).getMonth() === currentMonth).length),
+      value: String(certs.filter((cert) => cert.status === 'issued' && issuedThisMonth(cert.issued_at)).length),
       icon: 'ri-check-double-line',
       color: 'bg-green-500',
     },

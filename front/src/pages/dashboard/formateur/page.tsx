@@ -8,6 +8,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useSubscriptionAccess } from '@/hooks/useSubscriptionAccess';
 import { fetchFormateurDashboardSnapshot } from '@/lib/formateurDashboardApi';
 import { queryKeys } from '@/lib/queryKeys';
+import { needsGrading } from './evaluations/evaluationModel';
 import {
   getCourseReadinessIssues,
   getInstructorWorkflowAction,
@@ -77,7 +78,7 @@ export default function FormateurDashboardPage() {
   }), [courses]);
 
   const pendingCorrectionsCount = useMemo(
-    () => submissions.filter((submission) => submission.status === 'pending').length,
+    () => submissions.filter(needsGrading).length,
     [submissions],
   );
   const atRiskEnrollments = useMemo(
@@ -131,7 +132,7 @@ export default function FormateurDashboardPage() {
 
   const examsWithInsights = useMemo(() => exams.map((exam) => ({
     ...exam,
-    pendingCorrections: submissions.filter((submission) => submission.exam_id === exam.id && submission.status === 'pending').length,
+    pendingCorrections: submissions.filter((submission) => submission.exam_id === exam.id && needsGrading(submission)).length,
   })), [exams, submissions]);
 
   const totalSections = useMemo(
