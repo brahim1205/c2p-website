@@ -328,6 +328,10 @@ jobs:
         working-directory: front
         run: npm run e2e:formateur
 
+      - name: Apprenant end-to-end test
+        working-directory: front
+        run: npm run e2e:apprenant
+
       - name: Print service logs on failure
         if: failure()
         run: |
