@@ -64,9 +64,9 @@
     "prisma:migrate": "prisma migrate dev --name init",
     "prisma:sync:platform": "npm run build && PRISMA_PLATFORM_SYNC_ON_BOOT=false node dist/database/platform-snapshot-sync.cli.js",
     "db:seed:local": "npm run build && PRISMA_PLATFORM_SEED_ENABLED=true PRISMA_PLATFORM_SYNC_ON_BOOT=false node dist/database/platform-snapshot-sync.cli.js",
-    "db:ledger-immutability:local": "prisma db execute --file prisma/migrations/202605191230_finance_ledger_immutability/migration.sql --schema prisma/schema.prisma",
-    "db:uploads-metadata:local": "prisma db execute --file prisma/migrations/202605191315_upload_objects_metadata/migration.sql --schema prisma/schema.prisma",
-    "db:webhook-idempotency:local": "prisma db execute --file prisma/migrations/202605191530_webhook_receipt_idempotency_unique/migration.sql --schema prisma/schema.prisma",
+    "db:ledger-immutability:local": "prisma db execute --file prisma/migrations/202605191230_finance_ledger_immutability/migration.sql",
+    "db:uploads-metadata:local": "prisma db execute --file prisma/migrations/202605191315_upload_objects_metadata/migration.sql",
+    "db:webhook-idempotency:local": "prisma db execute --file prisma/migrations/202605191530_webhook_receipt_idempotency_unique/migration.sql",
     "auth:superadmin:set": "node scripts/superadmin-credentials.mjs",
     "outbox:process": "npm run build && node dist/outbox/outbox-worker.cli.js",
     "finance:validate:contract": "node --import tsx src/payments/finance-capability-contract.cli.ts",
@@ -88,7 +88,8 @@
     "@nestjs/core": "^12.7.6",
     "@nestjs/platform-express": "^12.7.6",
     "@nestjs/swagger": "^12.2.0",
-    "@prisma/client": "^5.15.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "argon2": "^0.45.3",
     "cookie-parser": "^1.4.7",
     "helmet": "^8.3.0",
@@ -105,7 +106,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^24.19.5",
     "@types/swagger-ui-express": "^4.1.8",
-    "prisma": "^5.15.0",
+    "prisma": "^7.10.1",
     "tsx": "^4.23.16",
     "typescript": "^5.5.4"
   },
@@ -114,6 +115,8 @@
     "js-yaml": "5.4.1",
     "multer": "2.5.0",
     "qs": "6.17.1",
-    "proxy-addr": "2.0.8"
+    "proxy-addr": "2.0.8",
+    "effect": "3.22.6",
+    "mysql2": "3.27.0"
   }
 }

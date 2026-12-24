@@ -1,5 +1,5 @@
 import { createHash } from 'crypto';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from './prisma-client.mjs';
 import { randomUUID } from 'node:crypto';
 
 const API_URL = process.env.API_URL || 'http://localhost:3003/api';
@@ -49,7 +49,7 @@ async function postWebhook(payload) {
 }
 
 async function main() {
-  const prisma = new PrismaClient();
+  const prisma = createPrismaClient();
   const suffix = `${Date.now()}-${randomUUID().slice(0, 8)}`;
   const providerEventId = `evt-replay-${suffix}`;
   const providerReference = `order-replay-${suffix}`;

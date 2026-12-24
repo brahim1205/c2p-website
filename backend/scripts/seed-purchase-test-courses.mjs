@@ -1,11 +1,19 @@
-let PrismaClientCtor;
-try {
-  ({ PrismaClient: PrismaClientCtor } = await import('@prisma/client'));
-} catch {
-  ({ PrismaClient: PrismaClientCtor } = await import('/usr/src/app/node_modules/@prisma/client/default.js'));
-}
+// Ce script peut etre passe sur stdin a `node` dans le conteneur backend : les modules sont alors
+// resolus depuis /usr/src/app.
+const importFromApp = async (specifier, containerPath) => {
+  try {
+    return await import(specifier);
+  } catch {
+    return import(`/usr/src/app/node_modules/${containerPath}`);
+  }
+};
+const { PrismaClient } = await importFromApp('@prisma/client', '@prisma/client/default.js');
+const { PrismaPg } = await importFromApp('@prisma/adapter-pg', '@prisma/adapter-pg/dist/index.mjs');
 
-const prisma = new PrismaClientCtor();
+if (!process.env.DATABASE_URL) {
+  throw new Error('DATABASE_URL est requis pour se connecter a la base.');
+}
+const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
 
 const now = new Date().toISOString();
 const instructorId = 'usr-formateur';

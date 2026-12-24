@@ -63,7 +63,7 @@ async function main() {
   const databaseUrl = parseDatabaseUrl();
   const result = await truncatePublicTables(databaseUrl);
 
-  execFileSync(npxBin, ['prisma', 'db', 'push', '--skip-generate'], {
+  execFileSync(npxBin, ['prisma', 'db', 'push'], {
     stdio: 'inherit',
     env: toolEnv,
   });

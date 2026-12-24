@@ -1,6 +1,6 @@
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from './prisma-client.mjs';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 const projections = [
   { appRowTable: 'providers', model: 'marketplaceProvider' },
@@ -38,7 +38,7 @@ async function main() {
 main()
   .catch((error) => {
     if (error && typeof error === 'object' && error.code === 'P2021') {
-      console.error('Schema Prisma Marketplace absent. Execute `npx prisma db push --skip-generate` ou les migrations avant ce check.');
+      console.error('Schema Prisma Marketplace absent. Execute `npx prisma db push` ou les migrations avant ce check.');
       process.exitCode = 1;
       return;
     }

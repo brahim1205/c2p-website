@@ -4,7 +4,7 @@ FROM ${NODE_ALPINE_BASE} AS builder
 WORKDIR /usr/src/app
 RUN apk add --no-cache openssl
 
-COPY package.json package-lock.json tsconfig.json tsconfig.build.json ./
+COPY package.json package-lock.json tsconfig.json tsconfig.build.json prisma.config.ts ./
 COPY prisma ./prisma
 # Lifecycle scripts only for the packages that need them (Prisma engines/client, argon2).
 RUN npm ci --ignore-scripts \
@@ -41,6 +41,7 @@ RUN rm -rf /usr/local/lib/node_modules/npm \
 
 COPY --from=builder /usr/src/app/dist ./dist
 COPY --from=builder /usr/src/app/node_modules/.prisma ./node_modules/.prisma
+COPY scripts/prisma-client.mjs ./scripts/prisma-client.mjs
 COPY scripts/grant-test-non-premium-accounts.mjs ./scripts/grant-test-non-premium-accounts.mjs
 COPY scripts/grant-test-premium-subscriptions.mjs ./scripts/grant-test-premium-subscriptions.mjs
 COPY scripts/upload-object-audit.mjs ./scripts/upload-object-audit.mjs

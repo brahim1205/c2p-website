@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import process from 'node:process';
 import argon2 from 'argon2';
 import { config as loadEnv } from 'dotenv';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from './prisma-client.mjs';
 
 const DEFAULT_SUPERADMIN_ID = 'usr-superadmin';
 
@@ -53,7 +53,7 @@ async function main() {
   const lastName = process.env.C2P_SUPERADMIN_LAST_NAME?.trim() || 'Admin';
   const passwordHash = await argon2.hash(password, { type: argon2.argon2id });
   const now = new Date();
-  const prisma = new PrismaClient();
+  const prisma = createPrismaClient();
 
   try {
     const existing = await prisma.user.findFirst({

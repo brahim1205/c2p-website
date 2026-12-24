@@ -2,7 +2,7 @@ import 'dotenv/config';
 import { access } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import process from 'node:process';
-import { PrismaClient } from '@prisma/client';
+import { createPrismaClient } from './prisma-client.mjs';
 
 const DEFAULT_LIMIT = 5000;
 const DEFAULT_GRACE_DAYS = 7;
@@ -173,7 +173,7 @@ function mergeMetadata(metadata, patch) {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  const prisma = new PrismaClient();
+  const prisma = createPrismaClient();
   const now = new Date();
 
   try {

@@ -153,7 +153,7 @@ jobs:
 
       - name: Prepare PostgreSQL schema
         working-directory: backend
-        run: ./node_modules/.bin/prisma db push --skip-generate
+        run: ./node_modules/.bin/prisma db push
 
       - name: Apply database hardening checks
         working-directory: backend
