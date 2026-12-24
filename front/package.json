@@ -16,6 +16,7 @@
     "test": "NODE_ENV=test vitest run",
     "e2e:formateur": "node scripts/formateur-e2e.mjs",
     "e2e:apprenant": "node scripts/apprenant-e2e.mjs",
+    "e2e:client": "node scripts/client-e2e.mjs",
     "architecture:check": "node ../ops/scripts/architecture-check.mjs",
     "large-file:ratchet": "node ../ops/scripts/large-file-ratchet-check.mjs",
     "state:check": "node scripts/state-boundary-check.mjs",
