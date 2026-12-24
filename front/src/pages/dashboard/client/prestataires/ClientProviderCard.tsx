@@ -40,7 +40,7 @@ export function ClientProviderCard({
           }`}
           title={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
         >
-          <i className={`${isFavorite ? 'ri-heart-fill' : 'ri-heart-line'} text-lg`}></i>
+          <i className={`${isFavorite ? 'ri-heart-fill' : 'ri-heart-line'} text-lg`} aria-hidden="true"></i>
         </button>
       </div>
 

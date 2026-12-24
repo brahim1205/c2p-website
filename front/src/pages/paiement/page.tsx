@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { getRequestErrorMessage } from '@/lib/requestErrors';
 import WavePaymentQr from '@/components/feature/WavePaymentQr';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/useToast';
@@ -176,7 +177,7 @@ export default function PaymentCheckoutPage() {
       success('Paiement Wave lancé', `Référence à indiquer si besoin : ${intent.reference}`);
     } catch (err) {
       console.error(err);
-      const message = err instanceof Error ? err.message : 'Impossible de préparer le paiement Wave.';
+      const message = getRequestErrorMessage(err, 'Impossible de préparer le paiement Wave.');
       toastError('Wave indisponible', message);
     } finally {
       setCreatingWaveIntent(false);
@@ -280,7 +281,7 @@ export default function PaymentCheckoutPage() {
       }
     } catch (err) {
       console.error(err);
-      const message = err instanceof Error ? err.message : 'Impossible de finaliser ce paiement.';
+      const message = getRequestErrorMessage(err, 'Impossible de finaliser ce paiement.');
       toastError('Paiement impossible', message);
     } finally {
       setSubmitting(false);

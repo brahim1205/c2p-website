@@ -21,17 +21,18 @@ function parseDate(value: string | undefined) {
   return Number.isNaN(parsed) ? null : new Date(parsed);
 }
 
-export function isWithinPeriod(dateValue: string | undefined, period: DashboardPeriod) {
+/**
+ * "À suivre" keeps every request still in progress, whatever its date: a quote requested three weeks
+ * ago or an appointment next month still needs follow-up (they used to vanish from the home page).
+ * "7 jours" and "Ce mois" narrow the list by date.
+ */
+export function isWithinPeriod(dateValue: string | undefined, period: DashboardPeriod, now = new Date()) {
+  if (period === 'focus') return true;
   const date = parseDate(dateValue);
   if (!date) return false;
 
-  const now = new Date();
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const diffDays = Math.floor((date.getTime() - startOfToday.getTime()) / 86_400_000);
-
-  if (period === 'focus') {
-    return diffDays >= -2 && diffDays <= 14;
-  }
 
   if (period === 'week') {
     return diffDays >= -7 && diffDays <= 7;

@@ -99,6 +99,7 @@ export default function ClientCommandesPage() {
   };
 
   const updateOrderStatus = async (orderId: number, status: OrderStatus) => {
+    if (status === 'cancelled' && !window.confirm(`Annuler la commande #${orderId} ?`)) return;
     try {
       await updateClientOrderStatus(orderId, status);
       success('Commande mise à jour', 'Le statut de la commande a été modifié.');

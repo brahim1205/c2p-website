@@ -1,7 +1,11 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import { isAdminRole, listUsers, type AuthUser } from '../auth/auth.store.js';
 import { PlatformPersistenceService } from '../database/platform-persistence.service.js';
 import { PrismaService } from '../database/prisma.service.js';
+import { WalletService } from '../database/wallet.service.js';
+import { applyBookingCreateSideEffects, applyBookingUpdateSideEffects } from '../data/data-finance-runtime.js';
+import { getWalletAccountRow } from '../data/data-finance-helpers.js';
+import type { OutboxEventInput } from '../outbox/outbox.types.js';
 import {
   appendAppRows,
   clone,
@@ -17,6 +21,7 @@ import { hydrateRow, hydrateRows } from '../data/data-row-hydration.js';
 import type { Row } from '../data/mock-store.js';
 import { createAppNotificationRow } from '../notifications/notification-payloads.js';
 import { MarketplacePrismaReadService } from './marketplace-prisma-read.service.js';
+import { assertBookingCancellable, assertBookingReviewable, assertClientOrderTransition, normalizeReviewRating, withReviewFlags } from './client-marketplace-rules.js';
 
 @Injectable()
 export class MarketplaceService {
@@ -24,6 +29,7 @@ export class MarketplaceService {
     private readonly prisma: PrismaService,
     private readonly platformPersistenceService: PlatformPersistenceService,
     private readonly marketplacePrismaReadService: MarketplacePrismaReadService,
+    private readonly walletService: WalletService,
   ) {}
 
   async listPublicProviders() {
@@ -85,6 +91,7 @@ export class MarketplaceService {
     const status = this.requireString(input.status, 'Le statut est obligatoire.');
     await syncAppStoreFromDatabase(this.prisma);
     const order = this.findOwnedRow('client_orders', orderId, actor, 'Commande introuvable.');
+    assertClientOrderTransition(order, status);
     const previous = clone(order);
     const updated = patchAppRows('client_orders', (row) => String(row.id) === String(order.id), { status });
     await this.persist('client_orders', updated, actor, 'marketplace:client:order-status:update', [previous]);
@@ -115,7 +122,7 @@ export class MarketplaceService {
     await syncAppStoreFromDatabase(this.prisma);
     const bookings = this.clientRows('bookings', actor);
     return {
-      bookings,
+      bookings: withReviewFlags(bookings, store.provider_reviews ?? [], actor.id),
       providers: this.providerMapForBookings(bookings),
     };
   }
@@ -124,12 +131,23 @@ export class MarketplaceService {
     const actor = this.requireRole(user, 'client');
     await syncAppStoreFromDatabase(this.prisma);
     const booking = this.findOwnedRow('bookings', bookingId, actor, 'Reservation introuvable.');
+    assertBookingCancellable(booking);
     const previous = clone(booking);
     const updated = patchAppRows('bookings', (row) => String(row.id) === String(booking.id), {
       status: 'cancelled',
       updated_at: new Date().toISOString(),
     });
-    await this.persist('bookings', updated, actor, 'marketplace:client:booking:cancel', [previous]);
+    // Same finance rules as the admin side: money held for the mission goes back to the wallet.
+    const rowsToPersist: Record<string, Row[]> = { bookings: updated };
+    const outboxEvents: OutboxEventInput[] = [];
+    await applyBookingUpdateSideEffects([previous], updated, rowsToPersist, outboxEvents, this.walletService, actor.id);
+    await this.platformPersistenceService.persistRows(rowsToPersist, {
+      actorId: actor.id,
+      reason: 'marketplace:client:booking:cancel',
+      beforeRowsByTable: { bookings: [previous] },
+      afterRowsByTable: { bookings: updated },
+      outboxEvents,
+    });
     return updated[0] ?? { ...booking, status: 'cancelled' };
   }
 
@@ -137,14 +155,17 @@ export class MarketplaceService {
     const actor = this.requireRole(user, 'client');
     const input = this.requireObject(payload, 'Avis invalide.');
     const bookingId = this.requireIdentifier(input.booking_id ?? input.bookingId, 'La reservation est obligatoire.');
-    const rating = this.requireNumber(input.rating, 'La note est obligatoire.');
+    const rating = normalizeReviewRating(input.rating);
     await syncAppStoreFromDatabase(this.prisma);
     const booking = this.findOwnedRow('bookings', bookingId, actor, 'Reservation introuvable.');
+    assertBookingReviewable(booking, store.provider_reviews ?? [], actor.id);
+    // The author is the signed-in client, never a name sent by the browser.
     const review = this.insertRow('provider_reviews', {
       provider_id: booking.provider_id,
+      booking_id: booking.id,
       client_id: actor.id,
-      client_name: this.readString(input.client_name ?? input.clientName) ?? `${actor.firstName} ${actor.lastName}`.trim(),
-      client_avatar: this.readString(input.client_avatar ?? input.clientAvatar) ?? null,
+      client_name: `${actor.firstName} ${actor.lastName}`.trim(),
+      client_avatar: actor.avatar ?? null,
       rating,
       comment: this.readString(input.comment) ?? '',
       service: this.readString(input.service) ?? booking.service,
@@ -157,7 +178,7 @@ export class MarketplaceService {
   async publishClientProviderReview(providerId: string, payload: unknown, user: AuthUser | null) {
     const actor = this.requireRole(user, 'client');
     const input = this.requireObject(payload, 'Avis invalide.');
-    const rating = this.requireNumber(input.rating, 'La note est obligatoire.');
+    const rating = normalizeReviewRating(input.rating);
     await syncAppStoreFromDatabase(this.prisma);
     const provider = findRow('providers', providerId);
     if (!provider) {
@@ -167,8 +188,8 @@ export class MarketplaceService {
     const review = this.insertRow('provider_reviews', {
       provider_id: Number.isFinite(Number(providerId)) ? Number(providerId) : providerId,
       client_id: actor.id,
-      client_name: this.readString(input.client_name ?? input.clientName) ?? `${actor.firstName} ${actor.lastName}`.trim(),
-      client_avatar: this.readString(input.client_avatar ?? input.clientAvatar) ?? actor.avatar ?? null,
+      client_name: `${actor.firstName} ${actor.lastName}`.trim(),
+      client_avatar: actor.avatar ?? null,
       rating,
       comment: this.readString(input.comment) ?? '',
       service: this.readString(input.service) ?? providerServices[0] ?? provider.title ?? 'Service general',
@@ -244,6 +265,15 @@ export class MarketplaceService {
     if (requestedProviderId !== null && this.isProviderSlotBlocked(String(requestedProviderId), bookingDate, bookingTime)) {
       throw new BadRequestException('Ce créneau est indisponible pour ce prestataire.');
     }
+    const price = this.numberOrNull(input.price);
+    const paymentMethod = this.readString(input.payment_method ?? input.paymentMethod) ?? 'wallet';
+    const paymentTransactionId = this.readString(input.payment_transaction_id ?? input.paymentTransactionId) ?? null;
+    if (price !== null && price > 0 && paymentMethod === 'wallet' && !paymentTransactionId) {
+      const balance = Number(getWalletAccountRow(actor.id)?.balance ?? 0);
+      if (balance < price) {
+        throw new HttpException('Solde du portefeuille insuffisant pour cette demande.', HttpStatus.PAYMENT_REQUIRED);
+      }
+    }
     const booking = this.insertRow('bookings', {
       client_id: actor.id,
       client_name: this.readString(input.client_name ?? input.clientName) ?? `${actor.firstName} ${actor.lastName}`.trim(),
@@ -256,9 +286,9 @@ export class MarketplaceService {
       booking_time: bookingTime,
       status: 'pending',
       request_type: this.readString(input.request_type ?? input.requestType) ?? 'booking',
-      price: this.numberOrNull(input.price),
-      payment_method: this.readString(input.payment_method ?? input.paymentMethod) ?? 'wallet',
-      payment_transaction_id: this.readString(input.payment_transaction_id ?? input.paymentTransactionId) ?? null,
+      price,
+      payment_method: paymentMethod,
+      payment_transaction_id: paymentTransactionId,
       financial_operation_id: this.readString(input.financial_operation_id ?? input.financialOperationId) ?? null,
       address: this.readString(input.address) ?? '',
       request_channel: 'c2p_managed',
@@ -280,10 +310,16 @@ export class MarketplaceService {
         request_type: booking.request_type,
       },
     })]) : [];
-    await this.platformPersistenceService.persistRows({
+    // Escrow: the mission amount is held from the wallet (or linked to the confirmed external payment)
+    // and an invoice is issued, exactly like bookings created from the admin side.
+    const rowsToPersist: Record<string, Row[]> = {
       bookings: [booking],
       ...(providerNotifications.length ? { notifications: providerNotifications } : {}),
-    }, {
+    };
+    const outboxEvents: OutboxEventInput[] = [];
+    await applyBookingCreateSideEffects([booking], rowsToPersist, outboxEvents, this.walletService, actor.id);
+    await this.platformPersistenceService.persistRows(rowsToPersist, {
+      outboxEvents,
       actorId: actor.id,
       reason: 'marketplace:client:booking:create',
       afterRowsByTable: {
@@ -291,7 +327,7 @@ export class MarketplaceService {
         ...(providerNotifications.length ? { notifications: providerNotifications } : {}),
       },
     });
-    return booking;
+    return findRow('bookings', booking.id) ?? booking;
   }
 
   async getPrestataireDashboard(user: AuthUser | null) {

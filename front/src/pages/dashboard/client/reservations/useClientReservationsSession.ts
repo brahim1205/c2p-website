@@ -4,6 +4,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/useToast';
 import { downloadSimplePdf } from '@/lib/downloads';
 import { queryKeys } from '@/lib/queryKeys';
+import { getRequestErrorMessage } from '@/lib/requestErrors';
 import {
   cancelClientBooking,
   fetchClientBookingsWithProviders,
@@ -64,6 +65,7 @@ export function useClientReservationsSession() {
   };
 
   const handleCancel = async (id: number) => {
+    if (!window.confirm('Annuler cette demande ? Les fonds réservés sur votre portefeuille vous seront rendus.')) return;
     try {
       await cancelClientBooking(id);
 
@@ -72,7 +74,7 @@ export function useClientReservationsSession() {
       success('Réservation annulée', 'Votre réservation a été annulée.');
     } catch (cancelError) {
       console.error(cancelError);
-      error('Erreur', 'Impossible d’annuler cette réservation.');
+      error('Erreur', getRequestErrorMessage(cancelError, 'Impossible d’annuler cette réservation.'));
     }
   };
 
@@ -107,7 +109,7 @@ export function useClientReservationsSession() {
       resetReview();
     } catch (reviewSubmitError) {
       console.error(reviewSubmitError);
-      error('Erreur', 'Impossible de publier votre avis.');
+      error('Erreur', getRequestErrorMessage(reviewSubmitError, 'Impossible de publier votre avis.'));
     }
   };
 

@@ -22,10 +22,10 @@ export function ClientIssueReportModal({
         className="absolute inset-0 bg-black/50"
         onClick={closeModal}
       />
-      <div className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="order-report-title" className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-bold text-gray-900">Signaler un problème</h3>
+            <h3 id="order-report-title" className="text-lg font-bold text-gray-900">Signaler un problème</h3>
             <p className="text-sm text-gray-600">Commande #{reportTarget.id}</p>
           </div>
           <button onClick={closeModal} className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-gray-100">

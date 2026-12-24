@@ -142,13 +142,19 @@ function ReservationActions({
 
       {booking.status === 'completed' ? (
         <>
-          <button
-            type="button"
-            onClick={() => setReviewingId(booking.id)}
-            className="rounded-xl bg-yellow-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-yellow-600"
-          >
-            Noter
-          </button>
+          {booking.reviewed ? (
+            <span className="inline-flex items-center rounded-xl bg-yellow-50 px-4 py-2.5 text-sm font-medium text-yellow-700">
+              <i className="ri-star-fill mr-1.5" aria-hidden="true" />Avis publié
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setReviewingId(booking.id)}
+              className="rounded-xl bg-yellow-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-yellow-600"
+            >
+              Noter
+            </button>
+          )}
           <button
             type="button"
             onClick={() => onOpenProblemReport(booking.id)}
@@ -189,15 +195,18 @@ function ReservationReviewForm({
             key={star}
             type="button"
             onClick={() => setReviewRating(star)}
+            aria-label={`${star} étoile${star > 1 ? 's' : ''}`}
+            aria-pressed={star <= reviewRating}
             className="flex h-8 w-8 items-center justify-center"
           >
-            <i className={`ri-star-fill text-xl ${star <= reviewRating ? 'text-yellow-500' : 'text-gray-300'}`}></i>
+            <i className={`ri-star-fill text-xl ${star <= reviewRating ? 'text-yellow-500' : 'text-gray-300'}`} aria-hidden="true"></i>
           </button>
         ))}
       </div>
       <textarea
         value={reviewComment}
         onChange={(event) => setReviewComment(event.target.value)}
+        aria-label={`Votre avis sur ${providerName}`}
         placeholder="Décrivez votre expérience..."
         maxLength={500}
         className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-yellow-500 focus:outline-hidden"

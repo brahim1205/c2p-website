@@ -25,10 +25,10 @@ export function ClientProviderRequestModal({
         className="absolute inset-0 bg-black/50"
         onClick={closeRequestModal}
       />
-      <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="client-request-title" className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-lg font-bold text-gray-900">
+            <h3 id="client-request-title" className="text-lg font-bold text-gray-900">
               {REQUEST_TYPE_META[requestForm.requestType].label} avec {selectedPrestataire.name}
             </h3>
             <p className="text-sm text-gray-600">C2P reçoit votre besoin, vérifie le cadre puis assigne le bon prestataire.</p>

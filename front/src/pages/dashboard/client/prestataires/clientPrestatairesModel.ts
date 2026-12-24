@@ -37,6 +37,14 @@ export function formatAvailability(provider: Prestataire) {
   return `Prochain créneau ${new Date(provider.nextAvailableAt).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })}`;
 }
 
+/** The provider mentions the search text in its name, title, service, location, categories or services. */
+export function matchesProviderQuery(provider: Prestataire, query: string) {
+  const text = normalize(query.trim());
+  if (!text) return true;
+  return [provider.name, provider.title, provider.service, provider.location, ...provider.categories, ...provider.services]
+    .some((field) => normalize(String(field ?? '')).includes(text));
+}
+
 export function buildSmartScore(provider: Prestataire, query: string) {
   if (!query.trim()) {
     return (provider.rating * 10) + provider.reviews - (provider.distanceKm ?? 20);

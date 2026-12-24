@@ -174,14 +174,14 @@ export function ProblemReportModal({
         className="absolute inset-0 bg-black/50"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="booking-report-title" className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-bold text-gray-900">Signaler un problème</h3>
+            <h3 id="booking-report-title" className="text-lg font-bold text-gray-900">Signaler un problème</h3>
             <p className="text-sm text-gray-600">{reportTarget.service} · {getBookingProviderLabel(reportTarget, providers)}</p>
           </div>
-          <button onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-gray-100">
-            <i className="ri-close-line text-gray-500"></i>
+          <button type="button" onClick={onClose} aria-label="Fermer" className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-gray-100">
+            <i className="ri-close-line text-gray-500" aria-hidden="true"></i>
           </button>
         </div>
         <div className="space-y-4">

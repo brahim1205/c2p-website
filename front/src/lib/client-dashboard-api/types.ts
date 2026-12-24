@@ -9,6 +9,8 @@ export interface ClientDashboardUser {
 }
 
 export interface ClientDashboardBooking {
+  /** The client already reviewed this mission (set by the API). */
+  reviewed?: boolean;
   id: number;
   client_id?: string;
   client_name?: string;

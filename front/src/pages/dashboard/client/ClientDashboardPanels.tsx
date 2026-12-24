@@ -24,7 +24,7 @@ export function ClientDashboardHero({
         <div className="min-w-0">
           <p className="text-sm font-medium text-teal-600">Espace client</p>
           <h1 className="mt-1 text-2xl font-bold text-gray-900 md:text-3xl">
-            Bonjour, {firstName || 'Prestataire'} <span className="align-middle">👋</span>
+            Bonjour, {firstName || 'Client'} <span className="align-middle">👋</span>
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-gray-600 md:text-base">
             Suivez vos demandes de service, devis, réservations, commandes et paiements C2P sans surcharge d’information.
@@ -37,6 +37,7 @@ export function ClientDashboardHero({
                 key={entry}
                 type="button"
                 onClick={() => onPeriodChange(entry)}
+                aria-pressed={period === entry}
                 className={`flex-1 rounded-2xl px-4 py-2 text-sm font-medium transition-colors xl:flex-none ${
                   period === entry ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500 hover:text-gray-700'
                 }`}
@@ -64,7 +65,7 @@ export function ClientQuickAccessPanel() {
         {clientQuickLinks.map((link) => (
           <Link key={link.path} to={link.path} className={`rounded-2xl border border-transparent px-4 py-4 transition-all hover:border-gray-200 hover:bg-white ${link.tone}`}>
             <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white">
-              <i className={`${link.icon} text-lg`} />
+              <i className={`${link.icon} text-lg`} aria-hidden="true" />
             </div>
             <p className="text-sm font-medium">{link.label}</p>
           </Link>
@@ -78,12 +79,10 @@ export function ClientActionsPanel({
   activeOrders,
   activeReservations,
   loading,
-  scopedOrders,
 }: {
   activeOrders: ClientDashboardOrder[];
   activeReservations: ClientDashboardBooking[];
   loading: boolean;
-  scopedOrders: ClientDashboardOrder[];
 }) {
   return (
     <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
@@ -99,7 +98,7 @@ export function ClientActionsPanel({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ReservationSummary loading={loading} activeReservations={activeReservations} />
-        <OrdersSummary loading={loading} scopedOrders={scopedOrders} activeOrdersCount={activeOrders.length} />
+        <OrdersSummary loading={loading} activeOrders={activeOrders} />
       </div>
     </section>
   );
@@ -184,27 +183,19 @@ function ReservationCard({ reservation }: { reservation: ClientDashboardBooking 
   );
 }
 
-function OrdersSummary({
-  loading,
-  scopedOrders,
-  activeOrdersCount,
-}: {
-  loading: boolean;
-  scopedOrders: ClientDashboardOrder[];
-  activeOrdersCount: number;
-}) {
+function OrdersSummary({ loading, activeOrders }: { loading: boolean; activeOrders: ClientDashboardOrder[] }) {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-sm font-semibold text-gray-900">Commandes</h3>
-        <span className="text-xs text-gray-400">{activeOrdersCount} en cours</span>
+        <span className="text-xs text-gray-400">{activeOrders.length} en cours</span>
       </div>
       <div className="space-y-3">
         {loading ? <p className="rounded-2xl bg-gray-50 px-4 py-4 text-sm text-gray-500">Chargement des commandes...</p> : null}
-        {!loading && scopedOrders.length === 0 ? (
-          <p className="rounded-2xl bg-gray-50 px-4 py-4 text-sm text-gray-500">Aucune commande sur cette période.</p>
+        {!loading && activeOrders.length === 0 ? (
+          <p className="rounded-2xl bg-gray-50 px-4 py-4 text-sm text-gray-500">Aucune commande en cours sur cette période.</p>
         ) : null}
-        {!loading && scopedOrders.slice(0, 3).map((order) => <OrderCard key={order.id} order={order} />)}
+        {!loading && activeOrders.slice(0, 3).map((order) => <OrderCard key={order.id} order={order} />)}
       </div>
     </div>
   );
@@ -247,7 +238,7 @@ function FavoriteProviderRow({ favorite }: { favorite: ClientFavoriteRow }) {
       </div>
       <div className="text-right">
         <div className="flex items-center justify-end gap-1 text-sm font-medium text-gray-900">
-          <i className="ri-star-fill text-xs text-yellow-500" />
+          <i className="ri-star-fill text-xs text-yellow-500" aria-hidden="true" />
           {favorite.provider?.rating?.toFixed(1)}
         </div>
         {favorite.provider?.distance_km !== null && favorite.provider?.distance_km !== undefined ? (

@@ -15,6 +15,7 @@ import { savePendingPrestationPayment } from '@/lib/paymentCheckoutStorage';
 import { queryKeys } from '@/lib/queryKeys';
 import {
   buildSmartScore,
+  matchesProviderQuery,
   createRequestForm,
   initialRequestForm,
   type RequestFormState,
@@ -60,7 +61,8 @@ export function useClientPrestatairesSession() {
   const filtered = useMemo(() => {
     return prestataires
       .filter((provider) => {
-        const matchesSearch = !search.trim() || buildSmartScore(provider, search) > provider.rating;
+        // Matching and ranking are separate: a far-away provider that matches is listed, just lower.
+        const matchesSearch = matchesProviderQuery(provider, search);
         const matchesCategory = categoryFilter === 'Toutes' || provider.categories.includes(categoryFilter);
         return matchesSearch && matchesCategory;
       })

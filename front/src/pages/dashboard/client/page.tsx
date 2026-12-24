@@ -70,7 +70,6 @@ export default function ClientDashboardPage() {
               loading={loading}
               activeReservations={activeReservations}
               activeOrders={activeOrders}
-              scopedOrders={scopedOrders}
             />
           </div>
 

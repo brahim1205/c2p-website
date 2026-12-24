@@ -1,3 +1,4 @@
+import { getRequestErrorMessage } from '@/lib/requestErrors';
 import { useState } from 'react';
 import type { AuthUser } from '@/lib/roles';
 import {
@@ -41,15 +42,6 @@ const normalizeTransaction = (rawTransaction: unknown): Transaction => {
     ...transaction,
     lifecycle_status: transaction.lifecycle_status ?? resolvePaymentLifecycleStatus(transaction),
   };
-};
-const getRequestErrorMessage = (requestError: unknown, fallback: string) => {
-  if (requestError instanceof Error) {
-    return requestError.message;
-  }
-  if (requestError && typeof requestError === 'object' && 'message' in requestError) {
-    return String(requestError.message);
-  }
-  return fallback;
 };
 export function usePaymentActions({
   user,
