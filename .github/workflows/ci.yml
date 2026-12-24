@@ -125,6 +125,7 @@ jobs:
           bash -n ops/scripts/postgres-backup.sh
           bash -n ops/scripts/postgres-restore.sh
           node --check ops/scripts/postgres-backup-check.mjs
+          node --check ops/scripts/postgres-backup-offsite.mjs
           node --check ops/scripts/postgres-restore-drill.mjs
           node --check ops/scripts/prepare-production-env.mjs
           node --check ops/scripts/production-env-set.mjs

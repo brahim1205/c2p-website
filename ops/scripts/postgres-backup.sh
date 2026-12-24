@@ -58,3 +58,20 @@ find "$BACKUP_DIR" -type f -name '*.sql.gz' -mtime +"$BACKUP_RETENTION_DAYS" -de
 find "$BACKUP_DIR" -type f -name '*.sql.gz.sha256' -mtime +"$BACKUP_RETENTION_DAYS" -delete
 
 echo "PostgreSQL backup created: $BACKUP_FILE"
+
+# Copie hors serveur (bucket S3/R2 prive) si BACKUP_S3_BUCKET est defini dans le fichier compose.
+# Les identifiants sont repris du fichier d'environnement du backend (UPLOAD_S3_*), sauf BACKUP_S3_* explicites.
+if [[ -n "${BACKUP_S3_BUCKET:-}" ]]; then
+  BACKEND_ENV_PATH="${BACKEND_ENV_FILE:-./ops/env/backend.production.env}"
+  [[ "$BACKEND_ENV_PATH" = /* ]] || BACKEND_ENV_PATH="$REPO_ROOT/${BACKEND_ENV_PATH#./}"
+  if ! command -v node > /dev/null; then
+    echo "Offsite copy skipped: node is not installed on the host" >&2
+    exit 3
+  fi
+  # Tous les fichiers presents sont proposes : ceux deja copies sont ignores, un jour manque est rattrape.
+  if ! node --env-file="$BACKEND_ENV_PATH" "$SCRIPT_DIR/postgres-backup-offsite.mjs" \
+    "$BACKUP_DIR"/*.sql.gz "$BACKUP_DIR"/*.sql.gz.sha256; then
+    echo "Offsite copy FAILED for $BACKUP_FILE" >&2
+    exit 3
+  fi
+fi
