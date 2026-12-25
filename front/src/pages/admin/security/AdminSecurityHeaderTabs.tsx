@@ -10,7 +10,7 @@ const securityTabs: Array<[AdminSecurityTab, string]> = [
   ['users', 'Utilisateurs'],
   ['logs', 'Journaux'],
   ['backups', 'Sauvegardes'],
-  ['settings', 'Parametres'],
+  ['settings', 'Paramètres'],
 ];
 
 export function AdminSecurityHeaderTabs({ activeTab, onChange }: AdminSecurityHeaderTabsProps) {

@@ -18,7 +18,7 @@ export default function MentionsLegalesPage() {
         {
           title: 'Adresse',
           body: [
-            'Almadies 2 - Villa n 39, Route des Émetteurs, Keur Massar, Senegal.',
+            'Almadies 2 - Villa n 39, Route des Émetteurs, Keur Massar, Sénégal.',
             'Les demandes commerciales, administratives et partenariales peuvent être adressées via la page Contact ou les canaux directs affichés sur la plateforme.',
           ],
         },

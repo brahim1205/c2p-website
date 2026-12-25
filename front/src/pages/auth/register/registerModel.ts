@@ -37,14 +37,14 @@ export const roleProfileFields: Record<string, { title: string; description: str
   client: {
     title: 'Localisation',
     description: '',
-    fields: [{ key: 'location', label: 'Localisation', placeholder: 'Ex: Dakar, Senegal', required: true }],
+    fields: [{ key: 'location', label: 'Localisation', placeholder: 'Ex: Dakar, Sénégal', required: true }],
   },
   prestataire: {
     title: 'Profil professionnel',
     description: 'Ces informations préparent votre profil public et vos futures demandes d’accréditation.',
     fields: [
       { key: 'publicTitle', label: 'Métier principal', placeholder: 'Ex: Électricien bâtiment', required: true },
-      { key: 'location', label: 'Zone d’intervention', placeholder: 'Ex: Dakar, Thies, Rufisque', required: true },
+      { key: 'location', label: 'Zone d’intervention', placeholder: 'Ex: Dakar, Thiès, Rufisque', required: true },
       {
         key: 'skills',
         label: 'Services proposés',
@@ -77,7 +77,7 @@ export const roleProfileFields: Record<string, { title: string; description: str
   },
   porteur: {
     title: 'Projet à accompagner',
-    description: 'Ces informations aident C2P a comprendre rapidement votre projet.',
+    description: 'Ces informations aident C2P à comprendre rapidement votre projet.',
     fields: [
       { key: 'publicTitle', label: 'Nom ou résumé du projet', placeholder: 'Ex: Plateforme de livraison locale', required: true },
       { key: 'location', label: 'Localisation du projet', placeholder: 'Ex: Dakar, Thiès, Sénégal', required: true },

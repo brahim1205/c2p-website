@@ -166,7 +166,7 @@ export class LearningService {
     );
     if (existing && !canRetry(existing, exam)) {
       throw new ConflictException(String(exam.type) === 'quiz' && String(existing.status) === 'graded'
-        ? 'Vous avez utilise toutes vos tentatives pour ce quiz.'
+        ? 'Vous avez utilisé toutes vos tentatives pour ce quiz.'
         : 'Cette évaluation a déjà été soumise.');
     }
     if (!payload || typeof payload !== 'object') {
@@ -210,7 +210,7 @@ export class LearningService {
       const notification = withId(prepareInsert('notifications', createAppNotificationRow({
         userId: String(exam.instructor_id),
         title: 'Nouvelle soumission a corriger',
-        message: `Un apprenant a soumis sa réponse pour "${this.text(exam.title, 'Evaluation')}"`,
+        message: `Un apprenant a soumis sa réponse pour "${this.text(exam.title, 'Évaluation')}"`,
         type: 'evaluation',
         link: '/dashboard/formateur/evaluations',
         metadata: {
@@ -321,7 +321,7 @@ export class LearningService {
       const notification = withId(prepareInsert('notifications', createAppNotificationRow({
         userId: String(submission.student_id),
         title: 'Note publiée',
-        message: `Votre évaluation "${this.text(input.examTitle, 'Evaluation')}" a été corrigée.`,
+        message: `Votre évaluation "${this.text(input.examTitle, 'Évaluation')}" a été corrigée.`,
         type: 'evaluation',
         link: '/dashboard/apprenant/examens',
         metadata: {
@@ -375,7 +375,7 @@ export class LearningService {
       const notification = withId(prepareInsert('notifications', createAppNotificationRow({
         userId: String(submission.student_id),
         title: 'Nouvelle version demandée',
-        message: `Votre formateur vous demande de reprendre "${this.text(exam.title, 'Evaluation')}" : ${feedback}`,
+        message: `Votre formateur vous demande de reprendre "${this.text(exam.title, 'Évaluation')}" : ${feedback}`,
         type: 'evaluation',
         link: '/dashboard/apprenant/examens',
         metadata: { exam_id: exam.id, submission_id: submission.id },

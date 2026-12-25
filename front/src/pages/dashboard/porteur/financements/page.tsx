@@ -84,7 +84,7 @@ export default function PorteurFinancementsPage() {
   }, [rounds]);
 
   const formatStatus = (status: string) => {
-    if (status === 'termine') return 'Terminee';
+    if (status === 'termine') return 'Terminée';
     if (status === 'en_cours') return 'En cours';
     return status || 'Non renseigné';
   };
@@ -110,7 +110,7 @@ export default function PorteurFinancementsPage() {
 
     try {
       await createOwnerFundingRound(user.id, {
-        projectId: Number(newRound.projectId),
+        projectId: newRound.projectId,
         type: newRound.type,
         targetAmount: Number(newRound.targetAmount),
         deadline: newRound.deadline,

@@ -148,10 +148,10 @@ export function IntegrationsPanel({
               type="button"
               onClick={() => onToggle(integration)}
               aria-pressed={integration.status === 'connected'}
-              aria-label={`${integration.status === 'connected' ? 'Deconnecter' : 'Connecter'} l’intégration ${integration.name}`}
+              aria-label={`${integration.status === 'connected' ? 'Déconnecter' : 'Connecter'} l’intégration ${integration.name}`}
               className={`rounded-lg px-4 py-2 text-xs font-medium transition-colors ${integration.status === 'connected' ? 'border border-red-200 text-red-600 hover:bg-red-50' : 'bg-teal-600 text-white hover:bg-teal-700'}`}
             >
-              {integration.status === 'connected' ? 'Deconnecter' : 'Connecter'}
+              {integration.status === 'connected' ? 'Déconnecter' : 'Connecter'}
             </button>
           </div>
         </div>

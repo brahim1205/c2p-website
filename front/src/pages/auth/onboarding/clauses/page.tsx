@@ -18,8 +18,8 @@ export default function OnboardingClausesPage() {
 
   const clauses = useMemo(() => [
     'Vos données de compte, de profil public, d’activité, de paiement et d’abonnement sont traitées pour fournir les services C2P.',
-    'Les actions premium sont conditionnées par un abonnement actif ou par un essai gratuit limite.',
-    'Pendant l’essai gratuit, certaines fonctions avancées restent limitées : analytics, financement avance, communauté premium et options de visibilité payantes.',
+    'Les actions premium sont conditionnées par un abonnement actif.',
+    'Sans abonnement complet, certaines fonctions avancées restent limitées : analytics, financement avancé, communauté premium et options de visibilité payantes.',
     'Les paiements, factures, commissions et historiques peuvent être conservés pour les obligations légales, de sécurité et de support.',
     'Vous pouvez modifier votre profil, gérer vos préférences et demander la suppression de votre compte depuis vos paramètres.',
   ], []);
@@ -61,7 +61,7 @@ export default function OnboardingClausesPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">Avant l’abonnement</p>
           <h1 className="mt-3 text-3xl font-black leading-tight sm:text-[34px]">Clauses de confidentialité et d’usage</h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-accent-light">
-            Votre compte {content.shortLabel.toLowerCase()} utilise des fonctions professionnelles. Lisez et acceptez ces clauses avant de choisir un plan ou un essai gratuit.
+            Votre compte {content.shortLabel.toLowerCase()} utilise des fonctions professionnelles. Lisez et acceptez ces clauses avant de choisir un plan.
           </p>
 
           <div className="mt-5 rounded-2xl border border-[#d6dbe1] bg-[#f7f8fc] p-5">
@@ -84,7 +84,7 @@ export default function OnboardingClausesPage() {
               className="mt-1 h-4 w-4 rounded-sm border-[#d6dbe1] text-primary focus:ring-primary"
             />
             <span className="text-sm leading-6 text-[#475569]">
-              J’accepte les clauses de confidentialité, les conditions d’utilisation et les limites de l’essai gratuit applicables à mon rôle.
+              J’accepte les clauses de confidentialité et les conditions d’utilisation applicables à mon rôle.
             </span>
           </label>
 

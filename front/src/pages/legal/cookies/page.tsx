@@ -5,14 +5,14 @@ export default function CookiesPage() {
     <LegalPageTemplate
       eyebrow="Trace technique"
       title="Politique cookies"
-      intro="Le front utilise des mécanismes techniques limits pour maintenir la session, fluidifier la navigation et mémoriser certains choix d’usage."
+      intro="Le site utilise des mécanismes techniques limités pour maintenir la session, fluidifier la navigation et mémoriser certains choix d’usage."
       updatedAt="06 mai 2026"
       sections={[
         {
           title: 'Cookies techniques',
           body: [
             'Les cookies ou stockages équivalentes peuvent servir a maintenir la session de connexion, protéger les parcours auth et mémoriser des préférences d’interface.',
-            'Ces mécanismes sont nécessaires au bon fonctionnement des dashboards, de la navigation rolee et des écrans transactionnels.',
+            'Ces mécanismes sont nécessaires au bon fonctionnement des dashboards, de la navigation par rôle et des écrans transactionnels.',
           ],
         },
         {

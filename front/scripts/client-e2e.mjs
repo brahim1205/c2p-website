@@ -179,11 +179,11 @@ step('avis sur une prestation terminée, une seule fois', async () => {
   await card.getByRole('button', { name: '5 étoiles' }).click();
   await card.getByRole('textbox', { name: /Votre avis sur/ }).fill('Intervention soignée et ponctuelle.');
   await saved(() => card.getByRole('button', { name: 'Publier l’avis' }).click(), '/reviews');
-  await visible(page.getByText('Avis publié'));
+  await visible(card.getByText('Avis publié'));
   await page.reload();
   await page.getByRole('button', { name: 'Terminée', exact: true }).click();
-  await visible(page.getByText('Avis publié'));
-  if (await page.getByRole('button', { name: 'Noter' }).count()) throw new Error('Le bouton « Noter » reste proposé après l’avis');
+  await visible(card.getByText('Avis publié'));
+  if (await card.getByRole('button', { name: 'Noter' }).count()) throw new Error('Le bouton « Noter » reste proposé après l’avis');
 });
 
 step('signalement d’un problème sur une prestation', async () => {

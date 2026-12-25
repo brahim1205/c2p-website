@@ -71,9 +71,9 @@ export default function ProjectDetailPage() {
     return Math.min(100, Math.round((Number(project.funding || 0) / Number(project.funding_goal || 1)) * 100));
   }, [project?.funding, project?.funding_goal]);
   const investorsByRound = useMemo(() => {
-    const next = new Map<number, FundingInvestor[]>();
+    const next = new Map<string, FundingInvestor[]>();
     for (const investor of investors) {
-      const roundId = Number(investor.funding_round_id);
+      const roundId = String(investor.funding_round_id);
       const current = next.get(roundId) ?? [];
       current.push(investor);
       next.set(roundId, current);

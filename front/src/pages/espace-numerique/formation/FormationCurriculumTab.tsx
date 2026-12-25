@@ -5,7 +5,7 @@ export function CurriculumTab({
   progressByLesson,
 }: {
   curriculum: CurriculumSection[];
-  progressByLesson: Map<number, LessonProgressRecord>;
+  progressByLesson: Map<string, LessonProgressRecord>;
 }) {
   return (
     <div className="space-y-4" role="tabpanel" id="course-panel-curriculum" aria-labelledby="course-tab-curriculum">
@@ -25,7 +25,7 @@ function CurriculumSectionBlock({
   progressByLesson,
   section,
 }: {
-  progressByLesson: Map<number, LessonProgressRecord>;
+  progressByLesson: Map<string, LessonProgressRecord>;
   section: CurriculumSection;
 }) {
   return (
@@ -36,7 +36,7 @@ function CurriculumSectionBlock({
       </div>
       <div className="divide-y divide-gray-100">
         {section.lessons.map((lesson) => {
-          const lessonState = progressByLesson.get(Number(lesson.id));
+          const lessonState = progressByLesson.get(String(lesson.id));
           const lessonCompleted = Boolean(lessonState?.completed) || Number(lessonState?.progress ?? 0) >= 100;
           return <CurriculumLessonRow key={lesson.id} lesson={lesson} lessonCompleted={lessonCompleted} lessonState={lessonState} />;
         })}

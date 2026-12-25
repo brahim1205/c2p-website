@@ -1,6 +1,6 @@
 import { withServiceStats } from './provider-service-stats.js';
 import { BadRequestException, ForbiddenException, HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
-import { findUserById, isAdminRole, listUsers, type AuthUser } from '../auth/auth.store.js';
+import { findUserById, isAdminRole, type AuthUser } from '../auth/auth.store.js';
 import { PlatformPersistenceService } from '../database/platform-persistence.service.js';
 import { PrismaService } from '../database/prisma.service.js';
 import { WalletService } from '../database/wallet.service.js';
@@ -23,6 +23,8 @@ import type { Row } from '../data/mock-store.js';
 import { createAppNotificationRow } from '../notifications/notification-payloads.js';
 import { consumeExternalPayment } from '../payments/payment-command-helpers.js';
 import { MarketplacePrismaReadService } from './marketplace-prisma-read.service.js';
+import { buildAdminNotifications } from './admin-notifications.js';
+import { buildAccreditationRow, isProviderListed, providerRowForUser, syncProviderProfile } from './provider-profile.js';
 import { assertBookingCancellable, assertBookingReviewable, assertClientOrderTransition, assertProviderBookingTransition, normalizeReviewRating, PROVIDER_BOOKING_NOTICES, withReviewFlags } from './client-marketplace-rules.js';
 
 @Injectable()
@@ -39,10 +41,12 @@ export class MarketplaceService {
     const prismaProviders = await this.marketplacePrismaReadService.listPublicProviders();
     if (prismaProviders) {
       return prismaProviders
+        .filter(isProviderListed)
         .map((provider) => this.attachActiveServicesToProvider(provider))
         .sort((left, right) => this.compareNumbersDesc(left.rating, right.rating));
     }
     return hydrateRows('providers', store.providers ?? [])
+      .filter(isProviderListed)
       .map((provider) => this.attachActiveServicesToProvider(provider))
       .sort((left, right) => this.compareNumbersDesc(left.rating, right.rating));
   }
@@ -212,6 +216,7 @@ export class MarketplaceService {
     if (prismaProviders && prismaFavorites) {
       return {
         providers: prismaProviders
+          .filter(isProviderListed)
           .map((provider) => this.attachActiveServicesToProvider(provider))
           .sort((left, right) => this.compareNumbersDesc(left.rating, right.rating)),
         favorites: prismaFavorites,
@@ -219,6 +224,7 @@ export class MarketplaceService {
     }
     return {
       providers: hydrateRows('providers', store.providers ?? [])
+        .filter(isProviderListed)
         .map((provider) => this.attachActiveServicesToProvider(provider))
         .sort((left, right) => this.compareNumbersDesc(left.rating, right.rating)),
       favorites: this.clientRows('client_favorites', actor),
@@ -346,10 +352,7 @@ export class MarketplaceService {
   async getPrestataireDashboard(user: AuthUser | null) {
     const actor = this.requireRole(user, 'prestataire');
     await syncAppStoreFromDatabase(this.prisma);
-    const provider = this.providerForUser(actor.id);
-    if (!provider) {
-      return { provider: null, bookings: [], reviews: [], visibilityPass: null, verificationRequest: null };
-    }
+    const provider = await this.providerProfile(actor);
     const [prismaProvider, prismaReviews, prismaVerificationRequest] = await Promise.all([
       this.marketplacePrismaReadService.getProviderByUserId(actor.id),
       this.marketplacePrismaReadService.listProviderReviews(String(provider.id)),
@@ -381,7 +384,19 @@ export class MarketplaceService {
       status: 'pending',
       requested_at: new Date().toISOString(),
     }, { ensureUnique: true });
-    await this.persist('provider_verification_requests', [request], actor, 'marketplace:prestataire:verification-request:create');
+    const accreditation = buildAccreditationRow(provider, findUserById(actor.id) ?? actor, request);
+    const rows = {
+      provider_verification_requests: [request],
+      admin_accreditations: appendAppRows('admin_accreditations', [accreditation]),
+      notifications: appendAppRows('notifications', buildAdminNotifications({
+        title: 'Vérification à traiter',
+        message: `${String(provider.name)} demande la vérification de son profil.`,
+        type: 'accreditation',
+        link: '/admin/accreditations',
+        metadata: { provider_id: provider.id },
+      })),
+    };
+    await this.platformPersistenceService.persistRows(rows, { actorId: actor.id, reason: 'marketplace:prestataire:verification-request:create', afterRowsByTable: rows });
     return this.persistedMarketplaceRow('provider_verification_requests', request);
   }
 
@@ -417,7 +432,7 @@ export class MarketplaceService {
     }
 
     await syncAppStoreFromDatabase(this.prisma);
-    const provider = this.requireProviderForActor(actor);
+    const provider = await this.providerProfile(actor);
     const block = this.insertRow('provider_availability_blocks', {
       provider_id: provider.id,
       user_id: actor.id,
@@ -434,7 +449,7 @@ export class MarketplaceService {
   async deletePrestataireAvailabilityBlock(blockId: string, user: AuthUser | null) {
     const actor = this.requireRole(user, 'prestataire');
     await syncAppStoreFromDatabase(this.prisma);
-    const provider = this.requireProviderForActor(actor);
+    const provider = await this.providerProfile(actor);
     const block = this.findProviderRow('provider_availability_blocks', blockId, provider, 'Créneau introuvable.');
     store.provider_availability_blocks = (store.provider_availability_blocks ?? []).filter((row) => String(row.id) !== String(block.id));
     recomputeDerivedData();
@@ -451,7 +466,7 @@ export class MarketplaceService {
     const input = this.requireObject(payload, 'Statut réservation invalide.');
     const status = this.requireString(input.status, 'Le statut est obligatoire.');
     await syncAppStoreFromDatabase(this.prisma);
-    const provider = this.requireProviderForActor(actor);
+    const provider = await this.providerProfile(actor);
     const booking = this.findProviderRow('bookings', bookingId, provider, 'Réservation introuvable.');
     assertProviderBookingTransition(booking, status);
     const previous = clone(booking);
@@ -492,7 +507,7 @@ export class MarketplaceService {
     const input = this.requireObject(payload, 'Réponse invalide.');
     const response = this.requireString(input.response ?? input.replyText, 'La réponse est obligatoire.');
     await syncAppStoreFromDatabase(this.prisma);
-    const provider = this.requireProviderForActor(actor);
+    const provider = await this.providerProfile(actor);
     const review = this.findProviderRow('provider_reviews', reviewId, provider, 'Avis introuvable.');
     const previous = clone(review);
     const updated = patchAppRows('provider_reviews', (row) => String(row.id) === String(review.id), { response });
@@ -506,7 +521,7 @@ export class MarketplaceService {
     const input = this.requireObject(payload, 'Compteur avis invalide.');
     const helpful = this.requireNumber(input.helpful, 'Le compteur est obligatoire.');
     await syncAppStoreFromDatabase(this.prisma);
-    const provider = this.requireProviderForActor(actor);
+    const provider = await this.providerProfile(actor);
     const review = this.findProviderRow('provider_reviews', reviewId, provider, 'Avis introuvable.');
     const previous = clone(review);
     const updated = patchAppRows('provider_reviews', (row) => String(row.id) === String(review.id), { helpful });
@@ -533,12 +548,12 @@ export class MarketplaceService {
     const actor = this.requireRole(user, 'prestataire');
     const input = this.requireObject(payload, 'Service invalide.');
     await syncAppStoreFromDatabase(this.prisma);
-    const provider = this.requireProviderForActor(actor);
+    const provider = await this.providerProfile(actor);
     const service = this.insertRow('provider_services', {
       provider_id: provider.id,
       provider_user_id: actor.id,
       title: this.requireString(input.title, 'Le titre est obligatoire.'),
-      category: this.readString(input.category) ?? 'General',
+      category: this.readString(input.category) ?? 'Général',
       description: this.readString(input.description) ?? '',
       price: this.readString(input.price) ?? '',
       price_type: this.readString(input.price_type ?? input.priceType) ?? 'fixed',
@@ -550,7 +565,7 @@ export class MarketplaceService {
       created_at: new Date().toISOString(),
     });
     const moderationItem = this.buildServiceModerationItem(service, provider, actor);
-    const notifications = this.buildAdminNotifications({
+    const notifications = buildAdminNotifications({
       title: 'Nouveau service publié',
       message: `${actor.firstName} ${actor.lastName} a publié directement le service "${String(service.title)}".`,
       type: 'service',
@@ -577,7 +592,7 @@ export class MarketplaceService {
     const actor = this.requireRole(user, 'prestataire');
     const input = this.requireObject(payload, 'Service invalide.');
     await syncAppStoreFromDatabase(this.prisma);
-    const provider = this.requireProviderForActor(actor);
+    const provider = await this.providerProfile(actor);
     const service = this.findProviderRow('provider_services', serviceId, provider, 'Service introuvable.');
     const previous = clone(service);
     const patch = this.cleanPatch(input, ['title', 'description', 'price', 'location', 'image', 'category', 'price_type', 'status']);
@@ -596,7 +611,7 @@ export class MarketplaceService {
   async deletePrestataireService(serviceId: string, user: AuthUser | null) {
     const actor = this.requireRole(user, 'prestataire');
     await syncAppStoreFromDatabase(this.prisma);
-    const provider = this.requireProviderForActor(actor);
+    const provider = await this.providerProfile(actor);
     const service = this.findProviderRow('provider_services', serviceId, provider, 'Service introuvable.');
     store.provider_services = (store.provider_services ?? []).filter((row) => String(row.id) !== String(service.id));
     recomputeDerivedData();
@@ -721,14 +736,14 @@ export class MarketplaceService {
   }
 
   private providerForUser(userId: string) {
-    return (store.providers ?? []).find((provider) => String(provider.user_id) === String(userId)) ?? null;
+    return providerRowForUser(userId);
   }
 
-  private requireProviderForActor(actor: AuthUser) {
+  private async providerProfile(actor: AuthUser) {
+    const changed = syncProviderProfile(findUserById(actor.id) ?? actor);
+    if (changed.length) await this.persist('providers', changed, actor, 'marketplace:prestataire:profile:sync');
     const provider = this.providerForUser(actor.id);
-    if (!provider) {
-      throw new NotFoundException('Profil prestataire introuvable.');
-    }
+    if (!provider) throw new NotFoundException('Profil prestataire introuvable.');
     return provider;
   }
 
@@ -783,25 +798,6 @@ export class MarketplaceService {
       provider_id: provider.id,
       provider_user_id: actor.id,
     };
-  }
-
-  private buildAdminNotifications(input: {
-    title: string;
-    message: string;
-    type: string;
-    link: string;
-    metadata: Record<string, unknown>;
-  }) {
-    return listUsers()
-      .filter((candidate) => (candidate.role === 'admin' || candidate.role === 'superadmin') && candidate.status === 'active')
-      .map((admin) => createAppNotificationRow({
-        userId: admin.id,
-        title: input.title,
-        message: input.message,
-        type: input.type,
-        link: input.link,
-        metadata: input.metadata,
-      }));
   }
 
   private async persistedMarketplaceRow(table: string, row: Row) {

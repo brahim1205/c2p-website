@@ -94,7 +94,7 @@ export function createVirtualClassNotifications(input: {
       notificationMessage: `Le replay du live "${title}" est disponible.`,
     },
     'live-cancelled': {
-      notificationTitle: 'Live annule',
+      notificationTitle: 'Live annulé',
       notificationMessage: `Le live "${title}" prévu le ${scheduleLabel} est annulé.`,
     },
     'live-reminder': {

@@ -82,16 +82,17 @@ export default function AvatarUpload({
     setPreview(src || null);
   }, [src]);
 
+  // A read-only avatar often sits inside a button (header menu): it must not be a button itself.
+  const Shell = editable ? 'button' : 'span';
+
   return (
     <div className="relative inline-block">
-      <button
-        type="button"
+      <Shell
         className={`${sizeClasses[size]} rounded-full overflow-hidden flex items-center justify-center bg-teal-100 text-teal-700 font-bold select-none ${isUploading ? 'opacity-60' : ''} ${editable ? 'cursor-pointer' : 'cursor-default'}`}
         onMouseEnter={() => editable && setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
         onClick={editable ? triggerFileInput : undefined}
-        disabled={!editable}
-        aria-label={editable ? 'Changer la photo de profil' : 'Photo de profil'}
+        {...(editable ? { type: 'button' as const, 'aria-label': 'Changer la photo de profil' } : {})}
       >
         {preview ? (
           <img
@@ -110,7 +111,7 @@ export default function AvatarUpload({
             </div>
           </div>
         )}
-      </button>
+      </Shell>
 
       {isUploading && (
         <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-full">

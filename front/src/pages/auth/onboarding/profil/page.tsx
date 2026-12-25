@@ -93,6 +93,7 @@ export default function OnboardingProfilePage() {
   const [searchParams] = useSearchParams();
   const next = searchParams.get('next') || (user?.role ? `/dashboard/${user.role}` : '/dashboard');
   const [submitting, setSubmitting] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [showPartnerDetails, setShowPartnerDetails] = useState(false);
   const [showProviderDetails, setShowProviderDetails] = useState(false);
   const [showGenericDetails, setShowGenericDetails] = useState(false);
@@ -127,8 +128,8 @@ export default function OnboardingProfilePage() {
   const isGenericBasicStep = hasGenericDetailsStep && !showGenericDetails;
   const isGenericDetailsStep = hasGenericDetailsStep && showGenericDetails;
   const isDetailsStep = isProviderDetailsStep || isPartnerDetailsStep || isGenericDetailsStep;
-  const stepMeta = getProfileStepMeta(user.role, isDetailsStep);
-  const illustrationSrc = getOnboardingIllustration(user.role);
+  const stepMeta = getProfileStepMeta(user?.role ?? 'client', isDetailsStep);
+  const illustrationSrc = getOnboardingIllustration(user?.role ?? 'client');
 
   const missingRequiredField = useMemo(() => (
     !roleProfile.firstName.trim()
@@ -143,7 +144,8 @@ export default function OnboardingProfilePage() {
   if (isLoading) return null;
   if (!user) return <Navigate to="/auth/login" replace />;
   if (!requiresProfileOnboarding(user.role)) return <Navigate to={next} replace />;
-  if (isProfileOnboardingComplete(user)) return <Navigate to={next} replace />;
+  // Right after saving, the account is already complete: keep the next onboarding step.
+  if (isProfileOnboardingComplete(user)) return <Navigate to={saved ? getAfterProfilePath(user.role, next) : next} replace />;
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -195,6 +197,7 @@ export default function OnboardingProfilePage() {
           publicProfileEnabled: true,
         }),
       });
+      setSaved(true);
       updateUser(updatedUser);
       success('Profil complété', 'Votre espace est prêt.');
       navigate(getAfterProfilePath(user.role, next), { replace: true });
@@ -297,7 +300,7 @@ export default function OnboardingProfilePage() {
                         id="onboarding-location"
                         label="Localisation *"
                         value={roleProfile.location}
-                        placeholder="Ex: Dakar, Senegal"
+                        placeholder="Ex: Dakar, Sénégal"
                         disabled={submitting}
                         onChange={(value) => setRoleProfile((current) => ({ ...current, location: value }))}
                       />
@@ -321,7 +324,7 @@ export default function OnboardingProfilePage() {
                       id="onboarding-provider-location"
                       label="Zone d’intervention *"
                       value={roleProfile.location}
-                      placeholder="Ex: Dakar, Thies, Rufisque"
+                      placeholder="Ex: Dakar, Thiès, Rufisque"
                       disabled={submitting}
                       onChange={(value) => setRoleProfile((current) => ({ ...current, location: value }))}
                     />

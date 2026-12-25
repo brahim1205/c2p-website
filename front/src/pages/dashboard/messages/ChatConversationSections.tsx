@@ -124,14 +124,14 @@ function ConversationInfoPanel({ conversation, session }: { conversation: Conver
       <div className="rounded-lg bg-white p-3 text-sm text-gray-700"><strong className="block text-gray-900">Nom</strong>{conversation.name}</div>
       <div className="rounded-lg bg-white p-3 text-sm text-gray-700"><strong className="block text-gray-900">Rôle</strong>{conversation.role}</div>
       <div className="rounded-lg bg-white p-3 text-sm text-gray-700"><strong className="block text-gray-900">Participants</strong>{conversation.members || conversation.participants.length}</div>
-      <div className="rounded-lg bg-white p-3 text-sm text-gray-700"><strong className="block text-gray-900">Notifications</strong>{session.mutedConversationIds.includes(conversation.id) ? 'Silenciees' : 'Actives'}</div>
+      <div className="rounded-lg bg-white p-3 text-sm text-gray-700"><strong className="block text-gray-900">Notifications</strong>{session.mutedConversationIds.includes(conversation.id) ? 'Silenciées' : 'Actives'}</div>
     </div>
   );
 }
 
 function ConversationMediaPanel({ session }: { session: ChatConversationSession }) {
   if (session.sharedAttachments.length === 0) {
-    return <p className="text-sm text-gray-500">Aucun média partage dans cette conversation.</p>;
+    return <p className="text-sm text-gray-500">Aucun média partagé dans cette conversation.</p>;
   }
 
   return (

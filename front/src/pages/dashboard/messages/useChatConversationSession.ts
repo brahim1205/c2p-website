@@ -158,7 +158,7 @@ export function useChatConversationSession({
     document.body.appendChild(link);
     link.click();
     link.remove();
-    success('Telechargement', `${attachment.name} a été téléchargé.`);
+    success('Téléchargement', `${attachment.name} a été téléchargé.`);
   };
 
   const handleEmojiClick = useCallback((emoji: string) => {

@@ -47,7 +47,7 @@ export async function fetchFundingRoundsForOwner(ownerId: string) {
   return apiRequest<FundingRound[]>('/project-center/owner/funding-rounds');
 }
 
-export async function fetchOwnerFundingRoundDetail(ownerId: string, roundId: number) {
+export async function fetchOwnerFundingRoundDetail(ownerId: string, roundId: number | string) {
   void ownerId;
   return apiRequest<{ round: FundingRound; investors: FundingInvestor[]; documents: ProjectDocument[]; history: ProjectHistoryItem[] }>(
     `/project-center/owner/funding-rounds/${encodeURIComponent(String(roundId))}`,

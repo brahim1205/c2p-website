@@ -10,6 +10,7 @@ export default function AdminMessagesPage() {
     <AdminLayout>
       <div className="mx-auto max-w-7xl">
         <Breadcrumb items={[{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Messages support' }]} />
+        <h1 className="sr-only">Messages support</h1>
         <AdminMessagesPanels session={session} />
       </div>
     </AdminLayout>

@@ -157,6 +157,11 @@ export default function OnboardingSubscriptionPage() {
               ))}
             </div>
           )}
+          <div className="mt-5 text-center">
+            <button type="button" onClick={goToDashboard} className="text-sm font-semibold text-accent-light underline-offset-4 hover:underline">
+              Choisir plus tard et ouvrir mon espace
+            </button>
+          </div>
         </section>
       </div>
     </main>

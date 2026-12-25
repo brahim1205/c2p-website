@@ -120,7 +120,7 @@ export function useFacturesSession() {
 
   const downloadInvoice = useCallback((invoice: Invoice) => {
     downloadHtmlFile(`${invoice.number}.html`, buildInvoiceHtml(invoice));
-    success('Telechargement', `La facture ${invoice.number} a été téléchargée.`);
+    success('Téléchargement', `La facture ${invoice.number} a été téléchargée.`);
   }, [success]);
 
   const printInvoice = useCallback((invoice: Invoice) => {

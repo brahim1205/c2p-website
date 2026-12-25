@@ -19,7 +19,7 @@ export default function PorteurFinancementDetailPage() {
 
   const roundQuery = useQuery({
     queryKey: queryKeys.porteur.fundingDetail(user?.id, id),
-    queryFn: () => fetchOwnerFundingRoundDetail(user!.id, Number(id)),
+    queryFn: () => fetchOwnerFundingRoundDetail(user!.id, id!),
     enabled: Boolean(user?.id && id),
   });
 
@@ -56,7 +56,7 @@ export default function PorteurFinancementDetailPage() {
 <body>
   <main>
     <h1>${document.name}</h1>
-    <p>Levee : ${round.project_title}</p>
+    <p>Levée : ${round.project_title}</p>
     <p>Type : ${round.type}</p>
     <p>Categorie : ${document.category}</p>
     <p>Date : ${formatDate(document.date)}</p>
@@ -85,7 +85,7 @@ export default function PorteurFinancementDetailPage() {
   return (
     <DashboardLayout>
       <div className="max-w-7xl mx-auto">
-        <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Porteur', path: '/dashboard/porteur' }, { label: 'Financements', path: '/dashboard/porteur/financements' }, { label: round?.project_title || 'Detail' }]} />
+        <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Porteur', path: '/dashboard/porteur' }, { label: 'Financements', path: '/dashboard/porteur/financements' }, { label: round?.project_title || 'Détail' }]} />
 
         {loading ? (
           <p className="text-sm text-gray-500">Chargement de la levée...</p>
@@ -100,14 +100,14 @@ export default function PorteurFinancementDetailPage() {
                     <p className="text-gray-600 mt-2">{round.description}</p>
                   </div>
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${round.status === 'termine' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
-                    {round.status === 'termine' ? 'Terminee' : 'En cours'}
+                    {round.status === 'termine' ? 'Terminée' : 'En cours'}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Objectif</p><p className="text-lg font-semibold text-gray-900">{formatCurrency(round.target_amount)}</p></div>
                   <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Levé</p><p className="text-lg font-semibold text-gray-900">{formatCurrency(round.raised_amount)}</p></div>
                   <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Valorisation</p><p className="text-lg font-semibold text-gray-900">{formatCurrency(round.valuation)}</p></div>
-                  <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Runway</p><p className="text-lg font-semibold text-gray-900">{round.runway || '-'}</p></div>
+                  <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Autonomie financière</p><p className="text-lg font-semibold text-gray-900">{round.runway || '-'}</p></div>
                 </div>
               </section>
 
@@ -120,9 +120,9 @@ export default function PorteurFinancementDetailPage() {
                 <div className="w-full h-3 rounded-full bg-gray-200 mb-4">
                   <div className="h-3 rounded-full bg-green-500" style={{ width: `${progress}%` }}></div>
                 </div>
-                <p className="text-sm text-gray-600">Date limite: {formatDate(round.deadline)}</p>
-                <p className="text-sm text-gray-600 mt-1">Début: {formatDate(round.start_date)}</p>
-                <p className="text-sm text-gray-600 mt-1">Prochain jalon: {round.next_milestone || '-'}</p>
+                <p className="text-sm text-gray-600">Date limite : {formatDate(round.deadline)}</p>
+                <p className="text-sm text-gray-600 mt-1">Début : {formatDate(round.start_date)}</p>
+                <p className="text-sm text-gray-600 mt-1">Prochain jalon : {round.next_milestone || '-'}</p>
               </section>
             </div>
 
@@ -148,20 +148,20 @@ export default function PorteurFinancementDetailPage() {
                 {activeTab === 'overview' && (
                   <div className="grid gap-6 lg:grid-cols-2">
                     <div className="rounded-xl border border-gray-200 p-5">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-3">Data room</h3>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-3">Dossier</h3>
                       <div className="space-y-2 text-sm text-gray-700">
-                        <p>Pitch deck: {round.pitch_deck ? 'Disponible' : 'Manquant'}</p>
-                        <p>Business plan: {round.business_plan ? 'Disponible' : 'Manquant'}</p>
-                        <p>Burn rate: {formatCurrency(round.burn_rate)}</p>
-                        <p>Revenus mensuels: {formatCurrency(round.revenue)}</p>
+                        <p>Présentation : {round.pitch_deck ? 'Disponible' : 'Manquant'}</p>
+                        <p>Business plan : {round.business_plan ? 'Disponible' : 'Manquant'}</p>
+                        <p>Dépenses mensuelles : {formatCurrency(round.burn_rate)}</p>
+                        <p>Revenus mensuels : {formatCurrency(round.revenue)}</p>
                       </div>
                     </div>
                     <div className="rounded-xl border border-gray-200 p-5">
                       <h3 className="text-lg font-semibold text-gray-900 mb-3">Synthèse investisseurs</h3>
                       <div className="space-y-2 text-sm text-gray-700">
-                        <p>Nombre d’investisseurs: {investors.length}</p>
-                        <p>Chèque moyen: {formatCurrency(investors.length ? investors.reduce((sum, investor) => sum + investor.amount, 0) / investors.length : 0)}</p>
-                        <p>Part active: {investors.filter((investor) => investor.status === 'active').length}</p>
+                        <p>Nombre d’investisseurs : {investors.length}</p>
+                        <p>Chèque moyen : {formatCurrency(investors.length ? investors.reduce((sum, investor) => sum + investor.amount, 0) / investors.length : 0)}</p>
+                        <p>Part active : {investors.filter((investor) => investor.status === 'active').length}</p>
                       </div>
                     </div>
                   </div>

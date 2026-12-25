@@ -69,7 +69,7 @@ export default function ForgotPasswordPage() {
             {[
               ['SMS', 'verification'],
               ['Code', 'securise'],
-              ['Acces', 'restaure'],
+              ['Accès', 'restaure'],
             ].map(([value, label]) => (
               <div key={label} className="bg-white p-5 text-center">
                 <div className="text-xl font-semibold text-[#d5b46f]">{value}</div>

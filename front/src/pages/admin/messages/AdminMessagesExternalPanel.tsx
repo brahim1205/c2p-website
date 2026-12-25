@@ -71,7 +71,7 @@ function PublicSubmissionCard({ submission, session }: { submission: PublicConta
               {submission.firstName} {submission.lastName}
             </h2>
             <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${submission.status === 'new' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>
-              {submission.status === 'new' ? 'Nouveau' : 'Traite'}
+              {submission.status === 'new' ? 'Nouveau' : 'Traité'}
             </span>
           </div>
           <p className="text-sm font-medium text-gray-700">{submission.subject}</p>

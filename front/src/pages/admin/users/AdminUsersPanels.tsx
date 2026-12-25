@@ -132,7 +132,7 @@ export function AdminUsersTable({
                   className="h-4 w-4 rounded-sm border-gray-300 text-[#5fa6f3] focus:ring-[#5fa6f3]"
                 />
               </th>
-              {['Utilisateur', 'Role', 'Statut', 'Inscription', 'Actions'].map((head) => (
+              {['Utilisateur', 'Rôle', 'Statut', 'Inscription', 'Actions'].map((head) => (
                 <th key={head} className={`px-6 py-3 text-xs font-semibold uppercase tracking-wider text-gray-500 ${head === 'Actions' ? 'text-right' : 'text-left'}`}>
                   {head}
                 </th>

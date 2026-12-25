@@ -76,10 +76,10 @@ const bookingStatusStyles: Record<Booking['status'], string> = {
 
 const bookingStatusLabels: Record<Booking['status'], string> = {
   pending: 'En attente',
-  confirmed: 'Confirmee',
+  confirmed: 'Confirmée',
   in_progress: 'En cours',
-  completed: 'Terminee',
-  declined: 'Refusee',
+  completed: 'Terminée',
+  declined: 'Refusée',
 };
 
 export function PrestataireHero({ firstName }: PrestataireHeroProps) {

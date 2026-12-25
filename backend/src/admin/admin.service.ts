@@ -20,6 +20,7 @@ import { applyDataDeleteCascade } from '../data/data-delete-cascade.js';
 import { ensureConstraints, prepareInsert, recomputeDerivedData } from '../data/data-runtime.js';
 import { hydrateRows } from '../data/data-row-hydration.js';
 import type { Row } from '../data/mock-store.js';
+import { applyAccreditationDecision } from '../marketplace/provider-profile.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 
 type AdminResourceConfig = {
@@ -82,12 +83,18 @@ export class AdminService {
       return this.updateContentResource(config, previous, patch, actor);
     }
 
+    const statusBefore = previous.status;
+    const beforeRow = clone(previous);
     const updated = patchAppRows(config.table, (row) => String(row.id) === String(previous.id), patch);
-    await this.platformPersistenceService.persistRows({ [config.table]: updated }, {
+    const decision = resource === 'accreditations' && updated[0] && updated[0].status !== statusBefore
+      ? applyAccreditationDecision(updated[0], actor?.id ?? null)
+      : { rows: {}, before: {} };
+    const rowsByTable = { [config.table]: updated, ...decision.rows };
+    await this.platformPersistenceService.persistRows(rowsByTable, {
       actorId: actor?.id ?? null,
       reason: `admin:${resource}:update`,
-      beforeRowsByTable: { [config.table]: [previous] },
-      afterRowsByTable: { [config.table]: updated },
+      beforeRowsByTable: { [config.table]: [beforeRow], ...decision.before },
+      afterRowsByTable: rowsByTable,
     });
     return updated[0] ?? { ...previous, ...patch };
   }

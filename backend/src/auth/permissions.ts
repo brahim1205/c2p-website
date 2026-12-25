@@ -14,7 +14,7 @@ export interface RbacPermissionDefinition {
 
 export const RBAC_ROLE_DEFINITIONS: readonly RbacRoleDefinition[] = [
   { id: 'superadmin', label: 'Super administrateur', description: 'Accès exclusif aux actions sensibles, sécurité, logs, provider et gouvernance.' },
-  { id: 'admin', label: 'Administrateur', description: 'Controle total de la plateforme C2P.' },
+  { id: 'admin', label: 'Administrateur', description: 'Contrôle total de la plateforme C2P.' },
   { id: 'client', label: 'Client / Prestateur', description: 'Soumet des besoins de prestation, suit les missions et passe par C2P pour la mise en relation.' },
   { id: 'prestataire', label: 'Prestataire', description: 'Reçoit des missions attribuées et gère ses flux financiers.' },
   { id: 'formateur', label: 'Formateur', description: 'Publie et vend des formations supervisées par C2P.' },

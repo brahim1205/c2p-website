@@ -16,7 +16,7 @@ interface SearchFiltersProps {
 }
 
 interface ProvidersListProps {
-  favoriteIds: Set<number>;
+  favoriteIds: Set<string>;
   filtered: Prestataire[];
   loading: boolean;
   openRequestModal: (provider: Prestataire, requestType: BookingRequestType) => void;
@@ -145,7 +145,7 @@ export function ClientPrestatairesList({
         {filtered.map((provider) => (
           <ClientProviderCard
             key={provider.resultKey ?? provider.id}
-            isFavorite={favoriteIds.has(provider.id)}
+            isFavorite={favoriteIds.has(String(provider.id))}
             openRequestModal={openRequestModal}
             provider={provider}
             toggleFavorite={toggleFavorite}

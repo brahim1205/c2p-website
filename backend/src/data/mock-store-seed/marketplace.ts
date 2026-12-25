@@ -117,7 +117,7 @@ export const marketplaceSeed: Store = {
         next_available_at: '2026-05-10T16:00:00.000Z',
         payment_methods: ['wave', 'orange_money', 'card', 'wallet'],
         image: '/images/brand/image5.jpeg',
-        services: ['Excel avance', 'PowerPoint', 'Organisation digitale'],
+        services: ['Excel avancé', 'PowerPoint', 'Organisation digitale'],
         languages: ['Français'],
         completed_jobs: 27,
         response_time: '2 h',

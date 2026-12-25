@@ -237,7 +237,7 @@ export default function SecurityPage() {
                     <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                       entry.status === 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
                     }`}>
-                      {entry.status === 'success' ? 'Succes' : 'Echec'}
+                      {entry.status === 'success' ? 'Succès' : 'Échec'}
                     </span>
                   </div>
                 </div>

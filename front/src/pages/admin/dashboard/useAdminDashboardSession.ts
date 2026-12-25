@@ -164,13 +164,13 @@ export function useAdminDashboardSession() {
   );
 
   const handleAssignProvider = async (booking: Booking) => {
-    const providerId = Number(getSuggestedProviderId(booking) || 0);
+    const providerId = getSuggestedProviderId(booking);
     if (!providerId) {
       error('Assignation impossible', 'Choisissez un prestataire avant de confirmer.');
       return;
     }
 
-    const provider = providers.find((entry) => entry.id === providerId);
+    const provider = providers.find((entry) => String(entry.id) === providerId);
     if (!provider) {
       error('Prestataire introuvable', 'Le prestataire sélectionné n’est plus disponible.');
       return;

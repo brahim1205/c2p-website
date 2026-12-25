@@ -33,6 +33,7 @@ export default function DashboardUserMenu({ user, initials, profilePath, onLogou
       <button
         type="button"
         aria-haspopup="menu"
+        aria-label="Mon compte"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         className="flex items-center space-x-1 rounded-xl p-1 transition-all duration-200 hover:bg-gray-100/80 active:scale-95 sm:space-x-2 sm:p-1.5"

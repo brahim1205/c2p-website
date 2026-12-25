@@ -17,7 +17,7 @@ interface ProjectDetailContentProps {
   documents: ProjectDocument[];
   fundingPercent: number;
   history: ProjectHistoryItem[];
-  investorsByRound: Map<number, FundingInvestor[]>;
+  investorsByRound: Map<string, FundingInvestor[]>;
   milestones: ProjectMilestone[];
   partnerships: ProjectPartnership[];
   project: PublicProject;

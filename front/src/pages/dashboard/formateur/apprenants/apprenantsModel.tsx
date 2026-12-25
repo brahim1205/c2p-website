@@ -177,11 +177,13 @@ export function getStatusBadge(status: string) {
     active: 'bg-green-100 text-green-700',
     inactive: 'bg-amber-100 text-amber-700',
     completed: 'bg-teal-100 text-teal-700',
+    in_progress: 'bg-green-100 text-green-700',
   };
   const labels: Record<string, string> = {
     active: 'Actif',
     inactive: 'Inactif',
     completed: 'Terminé',
+    in_progress: 'En cours',
   };
 
   return (

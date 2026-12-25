@@ -10,7 +10,7 @@ export function ProjectFundingPanel({
   rounds,
 }: {
   fundingPercent: number;
-  investorsByRound: Map<number, FundingInvestor[]>;
+  investorsByRound: Map<string, FundingInvestor[]>;
   project: PublicProject;
   rounds: FundingRound[];
 }) {
@@ -38,7 +38,7 @@ export function ProjectFundingPanel({
           rounds.map((round) => (
             <ProjectFundingRoundCard
               key={round.id}
-              investors={investorsByRound.get(Number(round.id)) ?? []}
+              investors={investorsByRound.get(String(round.id)) ?? []}
               project={project}
               round={round}
             />

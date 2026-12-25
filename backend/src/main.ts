@@ -277,7 +277,7 @@ async function bootstrap() {
           type: 'apiKey',
           in: 'cookie',
           name: configService.sessionCookieName,
-          description: 'Cookie de session utilise par le frontend C2P.',
+          description: 'Cookie de session utilisé par le frontend C2P.',
         }, 'session')
         .addApiKey({
           type: 'apiKey',

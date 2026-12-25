@@ -256,7 +256,7 @@ export default function PorteurMesProjetsPage() {
                     onChange={(e) => setEditForm((prev) => ({ ...prev, status: e.target.value }))}
                     className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-green-500 focus:outline-hidden focus:ring-2 focus:ring-green-500/20"
                   >
-                    <option value="pre-incubation">Pre-incubation</option>
+                    <option value="pre-incubation">Pré-incubation</option>
                     <option value="incubation">Incubation</option>
                     <option value="acceleration">Accélération</option>
                     <option value="termine">Terminé</option>

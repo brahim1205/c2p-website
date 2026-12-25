@@ -219,13 +219,13 @@ export default function AdminOperationsPage() {
   };
 
   const handleAssignProvider = async (booking: typeof pendingAssignments[number]) => {
-    const providerId = Number(getSuggestedProviderId(booking.id));
+    const providerId = String(getSuggestedProviderId(booking.id) || '');
     if (!providerId) {
       error('Assignation impossible', 'Choisissez un prestataire avant de confirmer.');
       return;
     }
 
-    const provider = providers.find((entry) => Number(entry.id) === providerId);
+    const provider = providers.find((entry) => String(entry.id) === providerId);
     if (!provider) {
       error('Prestataire introuvable', 'Le prestataire sélectionné est indisponible.');
       return;
@@ -424,7 +424,7 @@ export default function AdminOperationsPage() {
               key={`report-${report.id}`}
               badge="Signalement"
               date={report.date}
-              detail={`${report.reported} signalé par ${report.reporter} · ${statusLabel(report.type)}`}
+              detail={`${report.reported}${report.reporter ? ` signalé par ${report.reporter}` : ''} · ${statusLabel(report.type)}`}
               title={report.reason}
               tone="bg-red-50 text-red-700"
               actions={(

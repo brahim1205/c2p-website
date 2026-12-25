@@ -94,7 +94,7 @@ export class FormateurLearnersService {
     const actor = this.requireFormateurActor(user);
     await syncAppStoreFromDatabase(this.prisma);
     const certificate = this.getInstructorCertificate(certId, actor);
-    const text = String(reason ?? '').trim().slice(0, 300) || 'Revoque par le formateur.';
+    const text = String(reason ?? '').trim().slice(0, 300) || 'Révoqué par le formateur.';
     const previous = clone(certificate);
     const updated = patchAppRows('certificates', (row) => String(row.id) === String(certificate.id), {
       status: 'revoked',

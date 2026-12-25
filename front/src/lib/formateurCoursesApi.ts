@@ -23,7 +23,7 @@ function normalizeCourseAccessType(value: unknown): 'free' | 'paid' {
 
 function normalizeFormateurCourse(course: FormateurCourse): FormateurCourse {
   const merged = {
-    category: 'General',
+    category: 'Général',
     completion_rate: 0,
     duration: 'N/A',
     level: 'intermediate',

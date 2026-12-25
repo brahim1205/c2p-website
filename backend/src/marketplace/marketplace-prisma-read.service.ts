@@ -183,7 +183,7 @@ export class MarketplacePrismaReadService {
       provider_user_id: row.provider_user_id ?? service.providerUserId ?? null,
       title: service.title,
       description: service.description ?? row.description ?? '',
-      category: service.category ?? row.category ?? 'General',
+      category: service.category ?? row.category ?? 'Général',
       location: service.location ?? row.location ?? '',
       price: service.priceLabel ?? row.price ?? (service.price === null ? '' : String(service.price)),
       price_type: service.priceType ?? row.price_type ?? 'fixed',

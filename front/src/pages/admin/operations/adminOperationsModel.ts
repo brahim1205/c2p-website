@@ -44,7 +44,7 @@ export const priorityClassNames = {
 export const kindLabels = {
   assignation: 'Assignation',
   signalement: 'Signalement',
-  accreditation: 'Accreditation',
+  accreditation: 'Accréditation',
   contenu: 'Contenu',
   support: 'Support',
   compte: 'Compte',
@@ -78,7 +78,7 @@ export function buildOperationsQueue(input: Omit<OperationsSnapshot, 'paymentAle
     .map((report) => ({
       id: `report-${report.id}`,
       title: report.reason,
-      subtitle: `${report.reported} signale par ${report.reporter}`,
+      subtitle: `${report.reported} signalé par ${report.reporter}`,
       kind: 'signalement' as const,
       priority: report.priority,
       createdAt: report.date,

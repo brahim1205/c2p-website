@@ -48,7 +48,7 @@ export function useClientPrestatairesSession() {
   const favorites: FavoriteRow[] = useMemo(() => providersQuery.data?.favorites ?? [], [providersQuery.data?.favorites]);
   const providersQueryKey = queryKeys.client.providers(user?.id);
 
-  const favoriteIds = useMemo(() => new Set(favorites.map((favorite) => Number(favorite.provider_id))), [favorites]);
+  const favoriteIds = useMemo(() => new Set(favorites.map((favorite) => String(favorite.provider_id))), [favorites]);
 
   const allCategories = useMemo(() => {
     const categories = new Set<string>(['Toutes']);
@@ -85,7 +85,7 @@ export function useClientPrestatairesSession() {
       return;
     }
 
-    const existing = favorites.find((favorite) => Number(favorite.provider_id) === provider.id);
+    const existing = favorites.find((favorite) => String(favorite.provider_id) === String(provider.id));
     try {
       if (existing) {
         await removeClientFavorite(existing.id);

@@ -110,8 +110,8 @@ export function sanitizeBookingUpdateRecord(existingRow: Row, payload: Row, user
     const providerIdCandidate = payload.provider_id === null
       ? null
       : payload.provider_id !== undefined
-        ? toNumber(payload.provider_id)
-        : toNumber(existingRow.provider_id);
+        ? payload.provider_id
+        : existingRow.provider_id ?? null;
 
     if (payload.provider_id !== undefined && payload.provider_id !== null && providerIdCandidate === null) {
       throw new BadRequestException('Le prestataire assigné est invalide.');

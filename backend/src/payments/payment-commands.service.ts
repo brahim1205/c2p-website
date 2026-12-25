@@ -1,3 +1,4 @@
+import { syncProviderProfile } from '../marketplace/provider-profile.js';
 import { BadRequestException, ConflictException, Injectable } from '@nestjs/common';
 import type { AuthUser } from '../auth/auth.store.js';
 import { PrismaService } from '../database/prisma.service.js';
@@ -449,6 +450,7 @@ export class PaymentCommandsService {
     }
 
     const visibilityContext = createProviderVisibilityContext();
+    if (actor.role === 'prestataire') mergeRowsToPersist(rowsToPersist, 'providers', syncProviderProfile(actor));
     syncProviderStateFromSubscription(candidate, rowsToPersist, visibilityContext);
     issueProviderVisibilityPass(previous, candidate, rowsToPersist, visibilityContext);
 

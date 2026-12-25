@@ -101,9 +101,9 @@ export function useFormationDetailPageSession() {
     : Number(course?.rating ?? 0);
 
   const progressByLesson = useMemo(() => {
-    const map = new Map<number, LessonProgressRecord>();
+    const map = new Map<string, LessonProgressRecord>();
     lessonProgress.forEach((entry) => {
-      map.set(Number(entry.lesson_id), entry);
+      map.set(String(entry.lesson_id), entry);
     });
     return map;
   }, [lessonProgress]);

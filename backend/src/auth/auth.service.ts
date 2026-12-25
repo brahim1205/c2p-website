@@ -117,7 +117,7 @@ export class AuthService {
   }
 
   private ensureLocation() {
-    return 'Dakar, Senegal';
+    return 'Dakar, Sénégal';
   }
 
   private cookieBaseOptions(): CookieOptions {
@@ -805,7 +805,7 @@ export class AuthService {
       }
 
       if (userId) {
-        this.appendAuditLog(auditLogs, sessions, userId, 'Deconnexion', 'success');
+        this.appendAuditLog(auditLogs, sessions, userId, 'Déconnexion', 'success');
       }
 
       await Promise.all([

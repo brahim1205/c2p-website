@@ -133,7 +133,7 @@ export function syncCourseModerationItems() {
       status: mapCourseStatusToAdminContentStatus(String(course.status ?? 'draft')),
       date: updatedAt.slice(0, 10),
       views: toNumber(existingItem?.views) ?? toNumber(course.students_count) ?? 0,
-      category: String(course.category ?? 'General'),
+      category: String(course.category ?? 'Général'),
       description: String(course.description ?? ''),
       thumbnail: trimText(course.thumbnail),
       trailer_url: trimText(course.trailer_url),

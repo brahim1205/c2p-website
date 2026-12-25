@@ -23,7 +23,7 @@ export default function PorteurProjetDetailPage() {
 
   const detailQuery = useQuery({
     queryKey: queryKeys.porteur.projectDetail(user?.id, id),
-    queryFn: () => fetchOwnerProjectDetail(user!.id, Number(id)),
+    queryFn: () => fetchOwnerProjectDetail(user!.id, id!),
     enabled: Boolean(user?.id && id),
   });
 
@@ -70,7 +70,7 @@ export default function PorteurProjetDetailPage() {
   </main>
 </body>
 </html>`);
-    success('Telechargement', `Le document "${document.name}" a été ouvert.`);
+    success('Téléchargement', `Le document "${document.name}" a été ouvert.`);
   };
 
   if (!loading && !project) {
@@ -80,7 +80,7 @@ export default function PorteurProjetDetailPage() {
   return (
     <DashboardLayout>
       <div className="max-w-7xl mx-auto">
-        <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Porteur', path: '/dashboard/porteur' }, { label: 'Mes projets', path: '/dashboard/porteur/mes-projets' }, { label: project?.title || 'Detail' }]} />
+        <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Porteur', path: '/dashboard/porteur' }, { label: 'Mes projets', path: '/dashboard/porteur/mes-projets' }, { label: project?.title || 'Détail' }]} />
 
         {loading ? (
           <p className="text-sm text-gray-500">Chargement du projet...</p>

@@ -132,7 +132,7 @@ export function LearningCoursesPanel({ enrollments }: { enrollments: Enrollment[
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="text-sm text-gray-600">
-                    Statut : <span className="font-medium text-gray-900">{enrollment.progress >= 100 ? 'Terminé' : enrollment.progress > 0 ? 'En cours' : 'A demarrer'}</span>
+                    Statut : <span className="font-medium text-gray-900">{enrollment.progress >= 100 ? 'Terminé' : enrollment.progress > 0 ? 'En cours' : 'À démarrer'}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Link
@@ -161,7 +161,7 @@ export function LearningCoursesPanel({ enrollments }: { enrollments: Enrollment[
             <i className="ri-book-open-line text-2xl text-gray-400"></i>
           </div>
           <h3 className="text-lg font-bold text-gray-900 mb-2">Aucune inscription pour le moment</h3>
-          <p className="text-sm text-gray-600 mb-6">Explorez le catalogue pour commencer un parcours en ligne, presentiel ou hybride.</p>
+          <p className="text-sm text-gray-600 mb-6">Explorez le catalogue pour commencer un parcours en ligne, présentiel ou hybride.</p>
           <Link
             to="/espace-numerique"
             className="inline-block rounded-lg bg-teal-600 px-6 py-3 text-sm font-medium text-white hover:bg-teal-700"
@@ -190,7 +190,7 @@ export function LearningCertificatesPanel({ certificates, user }: { certificates
                   ? 'bg-amber-50 text-amber-700'
                   : 'bg-blue-50 text-blue-700'
             }`}>
-              {certificate.status === 'issued' ? 'Emis' : certificate.status === 'ready' ? 'Pret' : 'En attente'}
+              {certificate.status === 'issued' ? 'Émis' : certificate.status === 'ready' ? 'Prêt' : 'En attente'}
             </span>
           </div>
 
@@ -198,7 +198,7 @@ export function LearningCertificatesPanel({ certificates, user }: { certificates
           <div className="space-y-2 text-sm text-gray-600">
             <div className="flex items-center justify-between gap-3">
               <span>Référence</span>
-              <span className="font-medium text-gray-900">{certificate.certificate_number || 'A generer'}</span>
+              <span className="font-medium text-gray-900">{certificate.certificate_number || 'À générer'}</span>
             </div>
             <div className="flex items-center justify-between gap-3">
               <span>Note finale</span>

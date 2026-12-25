@@ -656,7 +656,7 @@ export function sanitizeSubmissionRecord(row: Row, user: AuthUser) {
       normalized.status = 'pending';
     }
   } else {
-    normalized.file_name = trimText(normalized.file_name) ?? 'Reponse';
+    normalized.file_name = trimText(normalized.file_name) ?? 'Réponse';
     normalized.file_url = requireText(normalized.file_url, 'La réponse de la soumission est obligatoire.');
   }
 
