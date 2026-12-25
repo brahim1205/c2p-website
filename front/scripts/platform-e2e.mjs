@@ -277,7 +277,15 @@ step('admin', 'annonce envoyée et reçue par les porteurs', async ({ page, go, 
   // En production, la file part toute seule toutes les 30 s ; ici, le superadmin la traite.
   const superadmin = await open('superadmin');
   await superadmin.go('/superadmin/operations');
-  await superadmin.saved(() => superadmin.page.getByRole('button', { name: 'Traiter la file' }).click());
+  // Un clic traite 25 envois : on continue jusqu'à vider ce que les contrôles précédents ont laissé.
+  for (let round = 0, claimed = 25; claimed === 25 && round < 40; round += 1) {
+    const button = superadmin.page.getByRole('button', { name: 'Traiter la file' });
+    const [response] = await Promise.all([
+      superadmin.page.waitForResponse((item) => item.url().includes('/outbox/process')),
+      button.click(),
+    ]);
+    ({ claimed } = await response.json());
+  }
   const porteur = await open('porteur');
   await porteur.go('/dashboard/notifications');
   await visible(porteur.page.getByText(CAMPAIGN));
