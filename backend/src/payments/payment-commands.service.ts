@@ -48,11 +48,13 @@ import {
 import type { OutboxEventInput } from '../outbox/outbox.types.js';
 import {
   assertTransactionRefundable,
+  assertTrialAvailable,
   isWalletTopupRequest,
+  isWaveCheckout,
   WALLET_TOPUP_REQUEST_KIND,
   WAVE_CHECKOUT_KIND,
 } from './external-payment-proof.js';
-import { buildTopupDecisionEvent, buildTopupRequestedEvent, buildTopupRequestRow } from './wallet-topup-request.js';
+import { buildPaymentDecisionEvent, buildTopupRequestedEvent, buildTopupRequestRow } from './wave-payment-requests.js';
 import {
   issueProviderVisibilityPassForProduct,
   issueProviderVisibilityPass,
@@ -60,17 +62,16 @@ import {
   syncProviderStateFromSubscription,
 } from '../data/data-provider-visibility.js';
 import {
-  appendDirectPaymentTransaction,
   assertMonetizedRole,
-  assertPrestataireRole,
+  assertWaveTargetAvailable,
   cloneValue,
   commandScopedId,
-  consumeExternalPayment,
   createProviderVisibilityContext,
   getLatestSubscription,
   getWalletRow,
+  requireConfirmedPayment,
+  requireVisibilityPurchase,
   trimPayoutMethod,
-  trimSubscriptionStatus,
 } from './payment-command-helpers.js';
 
 const C2P_WAVE_PAYMENT_URL = 'https://pay.wave.com/m/M_sn_kUcGiCor22EL/c/sn/';
@@ -145,7 +146,7 @@ export class PaymentCommandsService {
       reason: 'admin_wallet_topup_confirm_command',
       beforeRowsByTable: { payment_transactions: [previous] },
       afterRowsByTable: rowsToPersist,
-      outboxEvents: [buildTopupDecisionEvent(actor, request, true)],
+      outboxEvents: [buildPaymentDecisionEvent(actor, request, true)],
     });
     return { transaction: operation.transaction };
   }
@@ -192,6 +193,7 @@ export class PaymentCommandsService {
       };
     }
 
+    assertWaveTargetAvailable(actor, payload.target_type, payload.target_id);
     const rowsToPersist: Record<string, Row[]> = {};
     const financialOperationId = `finop_wave_${Date.now()}_${commandScopedId('direct', actor.id, requestId)}`;
     const reference = `C2P-${intentId.slice(-10).toUpperCase()}`;
@@ -381,6 +383,9 @@ export class PaymentCommandsService {
     const rowsToPersist: Record<string, Row[]> = {};
     const outboxEvents: OutboxEventInput[] = [];
     const previous = getLatestSubscription(actor.id);
+    if (payload.trial) {
+      assertTrialAvailable(listAppRows('user_subscriptions'), actor.id);
+    }
 
     const paymentMethod = payload.payment_method ?? 'wallet';
     const candidate = sanitizeUserSubscriptionRecord(withId(prepareInsert('user_subscriptions', {
@@ -388,19 +393,23 @@ export class PaymentCommandsService {
       user_id: actor.id,
       plan_id: payload.plan_id,
       payment_method: paymentMethod,
-      status: payload.trial ? 'trialing' : trimSubscriptionStatus(previous?.status),
+      status: payload.trial ? 'trialing' : 'active',
       auto_renew: payload.trial ? false : (payload.auto_renew ?? true),
       renew_now: payload.renew_now ?? false,
       trial_days: payload.trial_days ?? 14,
     })), actor);
 
-    // Checked before anything is activated.
-    const paidByWallet = paymentMethod === 'wallet' || ['trialing', 'cancelled'].includes(String(candidate.status));
-    const confirmedTransaction = !paidByWallet && payload.confirmed_transaction_id
-      ? consumeExternalPayment({
+    // Checked before anything is activated. A free plan has nothing to charge.
+    const price = Number(candidate.amount ?? 0);
+    const paidByWallet = (paymentMethod === 'wallet' && price > 0) || String(candidate.status) === 'trialing';
+    if (paymentMethod === 'wallet' && !payload.trial && Number(getWalletRow(actor.id)?.balance ?? 0) < price) {
+      throw new BadRequestException('Solde insuffisant pour activer ou renouveler cet abonnement.');
+    }
+    const confirmedTransaction = !paidByWallet && price > 0
+      ? requireConfirmedPayment({
           transactionId: payload.confirmed_transaction_id,
           userId: actor.id,
-          amount: Number(candidate.amount ?? 0),
+          amount: price,
           targetType: 'abonnement',
           targetId: String(candidate.plan_id),
         }, rowsToPersist)
@@ -435,23 +444,6 @@ export class PaymentCommandsService {
         updated_at: new Date().toISOString(),
       });
       mergeRowsToPersist(rowsToPersist, 'user_subscriptions', collectRowsByIds('user_subscriptions', [String(candidate.id)]));
-    } else {
-      const operation = appendDirectPaymentTransaction(rowsToPersist, {
-        actorId: actor.id,
-        amount: Number(candidate.amount ?? 0),
-        currency: String(candidate.currency ?? 'XAF'),
-        method: paymentMethod,
-        description: `Abonnement ${String(candidate.plan_name ?? 'C2P')}`,
-        sourceId: String(candidate.id),
-        operationKind: 'subscription_direct',
-        requestId,
-      });
-      patchAppRows('user_subscriptions', (row) => String(row.id) === String(candidate.id), {
-        financial_operation_id: operation.financialOperationId,
-        payment_method: paymentMethod,
-        updated_at: new Date().toISOString(),
-      });
-      mergeRowsToPersist(rowsToPersist, 'user_subscriptions', collectRowsByIds('user_subscriptions', [String(candidate.id)]));
     }
 
     const visibilityContext = createProviderVisibilityContext();
@@ -469,29 +461,20 @@ export class PaymentCommandsService {
     };
   }
 
+  private useConfirmedPayment(actor: AuthUser, product: Row, transactionId: string | undefined, rowsToPersist: Record<string, Row[]>) {
+    const transaction = requireConfirmedPayment({
+      transactionId,
+      userId: actor.id,
+      amount: Number(product.price ?? 0),
+      targetType: 'visibilite',
+      targetId: String(product.id),
+    }, rowsToPersist);
+    return { transaction, financialOperationId: String(transaction.financial_operation_id ?? '') };
+  }
+
   async purchaseProviderVisibility(actor: AuthUser, payload: ProviderVisibilityPurchaseDto, requestId: string) {
-    assertPrestataireRole(actor);
     await syncAppStoreFromDatabase(this.prisma);
-
-    const provider = listAppRows('providers').find((row) => String(row.user_id ?? '') === String(actor.id));
-    if (!provider) {
-      throw new BadRequestException('Profil prestataire introuvable.');
-    }
-
-    const subscription = getLatestSubscription(actor.id);
-    if (!subscription || String(subscription.role ?? '') !== 'prestataire' || String(subscription.status ?? '') !== 'active') {
-      throw new BadRequestException('Un abonnement SenPresta complet est requis avant d acheter un billet de visibilite.');
-    }
-
-    const product = listAppRows('provider_visibility_products').find(
-      (row) =>
-        String(row.id) === String(payload.product_id)
-        && Boolean(row.active ?? true)
-        && String(row.role ?? 'prestataire') === 'prestataire',
-    );
-    if (!product) {
-      throw new BadRequestException('Billet SenPresta introuvable.');
-    }
+    const { provider, subscription, product } = requireVisibilityPurchase(actor, payload.product_id);
 
     const rowsToPersist: Record<string, Row[]> = {};
     const outboxEvents: OutboxEventInput[] = [];
@@ -526,16 +509,7 @@ export class PaymentCommandsService {
           reason: 'provider_visibility_purchase_command',
           hooks: createWalletMutationHooks(rowsToPersist),
         })
-      : appendDirectPaymentTransaction(rowsToPersist, {
-          actorId: actor.id,
-          amount: Number(product.price ?? 0),
-          currency: String(product.currency ?? 'XAF'),
-          method: paymentMethod,
-          description: `Billet SenPresta - ${String(product.name ?? 'Visibilite')}`,
-          sourceId: orderId,
-          operationKind: 'provider_visibility_direct',
-          requestId,
-        });
+      : this.useConfirmedPayment(actor, product, payload.confirmed_transaction_id, rowsToPersist);
 
     const visibilityContext = createProviderVisibilityContext();
     syncProviderStateFromVisibilityProduct(actor.id, product, rowsToPersist, visibilityContext);
@@ -755,7 +729,9 @@ export class PaymentCommandsService {
       reason: `admin_transaction_${status}_command`,
       beforeRowsByTable: { payment_transactions: [previous] },
       afterRowsByTable: rowsToPersist,
-      outboxEvents: topupRequest && status === 'failed' ? [buildTopupDecisionEvent(actor, updated, false)] : [],
+      outboxEvents: (topupRequest || isWaveCheckout(current)) && status !== 'pending' && status !== String(previous.status)
+        ? [buildPaymentDecisionEvent(actor, updated, status === 'completed')]
+        : [],
     });
 
     return {

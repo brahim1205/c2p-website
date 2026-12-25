@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { PayoutAccount, SubscriptionPlan, UserSubscription } from '@/lib/saasApi';
-import { formatAmount, type PaymentMethodId } from './paymentPageModel';
+import { formatAmount } from './paymentPageModel';
 
 interface SubscriptionPlansPanelProps {
   activeSubscription: UserSubscription | null;
@@ -10,8 +10,6 @@ interface SubscriptionPlansPanelProps {
   selectedPlanUnavailable: boolean;
   selectedPlanName: string;
   selectedPlanRole: string;
-  availableBalance: number;
-  onActivatePlan: (plan: SubscriptionPlan, paymentMethod: PaymentMethodId) => void;
 }
 
 export default function SubscriptionPlansPanel({
@@ -22,8 +20,6 @@ export default function SubscriptionPlansPanel({
   selectedPlanUnavailable,
   selectedPlanName,
   selectedPlanRole,
-  availableBalance,
-  onActivatePlan,
 }: SubscriptionPlansPanelProps) {
   return (
     <div id="c2p-subscription-plans" className="mb-6 rounded-2xl border border-gray-200 bg-white p-6">
@@ -49,7 +45,6 @@ export default function SubscriptionPlansPanel({
         {plans.map((plan) => {
           const isActive = activeSubscription?.plan_id === plan.id;
           const isSelected = selectedPlanId === String(plan.id);
-          const canUseWallet = availableBalance >= Number(plan.price_monthly ?? 0);
           return (
             <div key={plan.id} className={`rounded-2xl border p-5 ${isActive ? 'border-teal-300 bg-teal-50' : isSelected ? 'border-amber-300 bg-amber-50' : 'border-gray-200 bg-white'}`}>
               <div className="mb-3 flex items-start justify-between gap-3">

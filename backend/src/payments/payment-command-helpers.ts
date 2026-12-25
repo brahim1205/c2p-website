@@ -1,4 +1,4 @@
-import { ForbiddenException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, HttpException, HttpStatus } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import type { AuthUser } from '../auth/auth.store.js';
 import type { Row } from '../data/mock-store.js';
@@ -8,9 +8,7 @@ import {
   listAppRows,
   mergeRowsToPersist,
   patchAppRows,
-  withId,
 } from '../data/data-app-store.js';
-import { prepareInsert } from '../data/data-runtime.js';
 import {
   buildConsumedPaymentPatch,
   requireUsableExternalPayment,
@@ -47,17 +45,48 @@ export function assertPrestataireRole(actor: AuthUser) {
   }
 }
 
+/** Visibility products are sold on top of an active provider subscription. */
+export function requireVisibilityPurchase(actor: AuthUser, productId: string) {
+  assertPrestataireRole(actor);
+  const provider = listAppRows('providers').find((row) => String(row.user_id ?? '') === String(actor.id));
+  if (!provider) {
+    throw new BadRequestException('Profil prestataire introuvable.');
+  }
+  const subscription = getLatestSubscription(actor.id);
+  if (!subscription || String(subscription.role ?? '') !== 'prestataire' || String(subscription.status ?? '') !== 'active') {
+    throw new BadRequestException('Un abonnement SenPresta complet est requis avant d acheter un billet de visibilite.');
+  }
+  const product = listAppRows('provider_visibility_products').find((row) => (
+    String(row.id) === String(productId)
+    && Boolean(row.active ?? true)
+    && String(row.role ?? 'prestataire') === 'prestataire'
+  ));
+  if (!product) {
+    throw new BadRequestException('Billet SenPresta introuvable.');
+  }
+  return { provider, subscription, product };
+}
+
+/** Refuses to open a payment for something the buyer could not activate afterwards. */
+export function assertWaveTargetAvailable(actor: AuthUser, targetType: string, targetId: string) {
+  if (targetType === 'visibilite') {
+    requireVisibilityPurchase(actor, targetId);
+  }
+  if (targetType === 'abonnement') {
+    assertMonetizedRole(actor);
+    const plan = listAppRows('subscription_plans').find((row) => String(row.id) === targetId && Boolean(row.active ?? true));
+    if (!plan || String(plan.role) !== String(actor.role)) {
+      throw new BadRequestException('Ce plan n’est pas disponible pour votre compte.');
+    }
+  }
+}
+
 export function commandScopedId(prefix: string, actorId: string, requestId: string) {
   const hash = createHash('sha256')
     .update(`${prefix}:${actorId}:${requestId}`)
     .digest('hex')
     .slice(0, 24);
   return `${prefix}-${hash}`;
-}
-
-export function trimSubscriptionStatus(value: unknown) {
-  const status = String(value ?? '').trim();
-  return new Set(['trialing', 'active', 'past_due', 'expired', 'cancelled']).has(status) ? status : 'active';
 }
 
 export function trimPayoutMethod(value: unknown) {
@@ -94,37 +123,16 @@ export function consumeExternalPayment(claim: ExternalPaymentClaim, rowsToPersis
   return rows[0]!;
 }
 
-export function appendDirectPaymentTransaction(rowsToPersist: Record<string, Row[]>, input: {
-  actorId: string;
-  amount: number;
-  currency?: string | null;
-  method?: string | null;
-  description: string;
-  sourceId: string;
-  operationKind: string;
-  requestId: string;
-}) {
-  const financialOperationId = `finop_${input.operationKind}_${Date.now()}_${commandScopedId('direct', input.actorId, input.requestId)}`;
-  const transaction = withId(prepareInsert('payment_transactions', {
-    id: commandScopedId('TRX', input.actorId, input.requestId),
-    user_id: input.actorId,
-    type: 'payment',
-    amount: input.amount,
-    currency: input.currency ?? 'XAF',
-    method: input.method ?? 'dexpay',
-    status: 'completed',
-    description: input.description,
-    date: new Date().toISOString(),
-    reference: commandScopedId('PAY', input.actorId, input.requestId),
-    financial_operation_id: financialOperationId,
-    metadata: {
-      operation_kind: input.operationKind,
-      source_id: input.sourceId,
-      payment_method: input.method ?? 'dexpay',
-      financial_operation_id: financialOperationId,
-    },
-  }));
-  appendAppRows('payment_transactions', [transaction]);
-  mergeRowsToPersist(rowsToPersist, 'payment_transactions', collectRowsByIds('payment_transactions', [String(transaction.id)]));
-  return { transaction, financialOperationId };
+/** Outside the wallet, nothing is activated without a confirmed payment. */
+export function requireConfirmedPayment(
+  claim: Omit<ExternalPaymentClaim, 'transactionId'> & { transactionId?: string },
+  rowsToPersist: Record<string, Row[]>,
+) {
+  if (!claim.transactionId) {
+    throw new HttpException(
+      'Paiement requis : payez avec votre portefeuille C2P, ou avec Wave puis attendez la confirmation.',
+      HttpStatus.PAYMENT_REQUIRED,
+    );
+  }
+  return consumeExternalPayment({ ...claim, transactionId: claim.transactionId }, rowsToPersist);
 }

@@ -54,7 +54,7 @@ export const waveIntentCreateSchema = z.object({
   amount: z.number().int().positive().max(1_000_000_000),
   currency: z.string().trim().min(1).max(12).default('XAF'),
   description: z.string().trim().min(1).max(180),
-  target_type: z.enum(['formation', 'abonnement', 'prestation']),
+  target_type: z.enum(['formation', 'abonnement', 'prestation', 'visibilite']),
   target_id: z.string().trim().min(1).max(180),
   return_to: z.string().trim().max(500).optional(),
 });
@@ -62,6 +62,7 @@ export const waveIntentCreateSchema = z.object({
 export const providerVisibilityPurchaseSchema = z.object({
   product_id: z.string().trim().min(1),
   payment_method: paymentMethodSchema.default('wallet'),
+  confirmed_transaction_id: z.string().trim().min(1).max(160).optional(),
   idempotency_key: z.string().trim().min(1).max(160).optional(),
 });
 

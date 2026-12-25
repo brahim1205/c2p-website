@@ -468,6 +468,10 @@ export class PlatformPersistenceService {
           where: { id: row.id, status: { notIn: [row.status, 'completed'] } },
           data: { status: row.status, metadata: row.metadata },
         });
+        // The buyer must also see that a payment was used, to avoid being offered it again.
+        if ((row.metadata as Row | undefined)?.consumed_at) {
+          await tx.walletTransaction.updateMany({ where: { id: row.id }, data: { metadata: row.metadata } });
+        }
       }
     }
   }

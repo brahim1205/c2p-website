@@ -16,6 +16,8 @@ import {
 import {
   activateSubscriptionPlan,
   createWavePaymentIntent,
+  fetchProviderVisibilityProducts,
+  purchaseProviderVisibility,
   type WavePaymentIntent,
 } from '@/lib/paymentsApi';
 import {
@@ -23,10 +25,11 @@ import {
   readPendingPrestationPayment,
   type PendingPrestationPayment,
 } from '@/lib/paymentCheckoutStorage';
-import { fetchFinanceTransactions, fetchSubscriptionPlans, type FinanceTransaction, type SubscriptionPlan } from '@/lib/saasApi';
+import { fetchFinanceTransactions, fetchSubscriptionPlans, type FinanceTransaction, type ProviderVisibilityProduct, type SubscriptionPlan } from '@/lib/saasApi';
+import { findOpenWavePayment } from './waveCheckout';
 import { formatCoursePrice, isPaidCourse, type Course, type EnrollmentRecord } from '../espace-numerique/formation/formationDetailModel';
 
-type PaymentKind = 'formation' | 'abonnement' | 'prestation';
+type PaymentKind = 'formation' | 'abonnement' | 'prestation' | 'visibilite';
 
 function formatAmount(amount: number, currency = 'FCFA') {
   return `${new Intl.NumberFormat('fr-SN').format(amount)} ${currency === 'XAF' ? 'FCFA' : currency}`;
@@ -41,10 +44,12 @@ export default function PaymentCheckoutPage() {
   const returnTo = searchParams.get('returnTo') || '';
   const courseId = searchParams.get('course') || '';
   const planId = searchParams.get('plan') || '';
+  const productId = searchParams.get('product') || '';
   const planRole = searchParams.get('planRole') || user?.role || '';
 
   const [course, setCourse] = useState<Course | null>(null);
   const [enrollment, setEnrollment] = useState<EnrollmentRecord | null>(null);
+  const [visibilityProduct, setVisibilityProduct] = useState<ProviderVisibilityProduct | null>(null);
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
   const [pendingPrestation, setPendingPrestation] = useState<PendingPrestationPayment | null>(null);
   const [loading, setLoading] = useState(true);
@@ -75,6 +80,11 @@ export default function PaymentCheckoutPage() {
           setPlans(await fetchSubscriptionPlans(planRole || undefined));
         }
 
+        if (kind === 'visibilite') {
+          const products = await fetchProviderVisibilityProducts();
+          setVisibilityProduct(products.find((entry) => String(entry.id) === productId) ?? null);
+        }
+
         if (kind === 'prestation') {
           setPendingPrestation(readPendingPrestationPayment());
         }
@@ -86,7 +96,7 @@ export default function PaymentCheckoutPage() {
     };
 
     void load();
-  }, [courseId, isLoading, kind, navigate, planRole, searchParams, user?.id]);
+  }, [courseId, isLoading, kind, navigate, planRole, productId, searchParams, user?.id]);
 
   const plan = useMemo(() => plans.find((entry) => String(entry.id) === String(planId)) ?? null, [planId, plans]);
   const participantName = `${user?.firstName || ''} ${user?.lastName || ''}`.trim() || 'Utilisateur C2P';
@@ -101,8 +111,11 @@ export default function PaymentCheckoutPage() {
     if (kind === 'prestation' && pendingPrestation) {
       return Number(pendingPrestation.price ?? 0);
     }
+    if (kind === 'visibilite' && visibilityProduct) {
+      return Number(visibilityProduct.price ?? 0);
+    }
     return 0;
-  }, [course, kind, pendingPrestation, plan]);
+  }, [course, kind, pendingPrestation, plan, visibilityProduct]);
 
   const summary = useMemo(() => {
     if (kind === 'formation' && course) {
@@ -141,8 +154,19 @@ export default function PaymentCheckoutPage() {
         ],
       };
     }
+    if (kind === 'visibilite' && visibilityProduct) {
+      return {
+        eyebrow: 'Billet SenPresta',
+        title: visibilityProduct.name,
+        amount: formatAmount(Number(visibilityProduct.price || 0), visibilityProduct.currency),
+        lines: [
+          ['Prestataire', participantName],
+          ['Durée', `${visibilityProduct.duration_days} jours`],
+        ],
+      };
+    }
     return null;
-  }, [course, kind, participantName, pendingPrestation, plan, user?.email]);
+  }, [course, kind, participantName, pendingPrestation, plan, user?.email, visibilityProduct]);
 
   const paymentTarget = useMemo(() => {
     if (kind === 'formation' && course) {
@@ -154,8 +178,27 @@ export default function PaymentCheckoutPage() {
     if (kind === 'prestation' && pendingPrestation) {
       return { id: String(pendingPrestation.requestedProviderId), label: `Prestation - ${pendingPrestation.service}` };
     }
+    if (kind === 'visibilite' && visibilityProduct) {
+      return { id: String(visibilityProduct.id), label: `Billet SenPresta - ${visibilityProduct.name}` };
+    }
     return null;
-  }, [course, kind, pendingPrestation, plan]);
+  }, [course, kind, pendingPrestation, plan, visibilityProduct]);
+
+  // Resume the Wave payment opened earlier for this purchase, if any.
+  const targetId = paymentTarget?.id ?? '';
+  useEffect(() => {
+    if (!targetId || payableAmount <= 0) return undefined;
+    let active = true;
+    fetchFinanceTransactions()
+      .then((transactions) => {
+        const open = findOpenWavePayment(transactions, { type: kind, id: targetId, amount: payableAmount });
+        if (active && open) setWaveIntent((current) => current ?? open);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [kind, payableAmount, targetId]);
 
   const startWavePayment = async () => {
     if (!paymentTarget || payableAmount <= 0) {
@@ -205,6 +248,17 @@ export default function PaymentCheckoutPage() {
     return transaction;
   };
 
+  const activateVisibility = async (paymentMethod: 'wallet' | 'wave', transactionId?: string) => {
+    if (!visibilityProduct) throw new Error('Billet introuvable.');
+    const { pass } = await purchaseProviderVisibility({
+      product_id: visibilityProduct.id,
+      payment_method: paymentMethod,
+      confirmed_transaction_id: transactionId,
+    });
+    success('Billet activé', `${visibilityProduct.name} est actif${pass?.code ? ` avec le code ${pass.code}` : ''}.`);
+    navigate(returnTo || '/dashboard/paiements');
+  };
+
   const finalizeWavePayment = async (transaction: FinanceTransaction) => {
     if (kind === 'formation') {
       if (!course) throw new Error('Formation introuvable.');
@@ -225,6 +279,11 @@ export default function PaymentCheckoutPage() {
       });
       success('Abonnement activé', `Le plan ${plan.name} est actif.`);
       navigate(returnTo || (plan.role ? `/dashboard/${plan.role}` : '/dashboard'));
+      return;
+    }
+
+    if (kind === 'visibilite') {
+      await activateVisibility('wave', transaction.id);
       return;
     }
 
@@ -269,6 +328,11 @@ export default function PaymentCheckoutPage() {
         await activateSubscriptionPlan({ plan_id: plan.id, payment_method: paymentMethod, auto_renew: true, renew_now: true });
         success('Abonnement activé', `Le plan ${plan.name} est actif.`);
         navigate(returnTo || (plan.role ? `/dashboard/${plan.role}` : '/dashboard'));
+        return;
+      }
+
+      if (kind === 'visibilite') {
+        await activateVisibility('wallet');
         return;
       }
 
@@ -342,7 +406,7 @@ export default function PaymentCheckoutPage() {
                   <p className="text-xs font-bold uppercase tracking-[0.24em] text-sky-700">Référence Wave</p>
                   <p className="mt-2 text-2xl font-black text-accent">{waveIntent.reference}</p>
                   <p className="mt-2 text-sm leading-6 text-accent-light">
-                    Après paiement, cliquez sur vérifier. L’accès ne s’active que si la transaction est confirmée.
+                    C2P vérifie chaque paiement et vous prévient. Vous pouvez quitter cette page et revenir ensuite pour finaliser.
                   </p>
                   <a
                     href={waveIntent.paymentUrl}

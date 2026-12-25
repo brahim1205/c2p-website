@@ -6,7 +6,7 @@ export const WALLET_TOPUP_REQUEST_KIND = 'wallet_topup_request';
 /** Checkout opened for one precise purchase (course, subscription or service). */
 export const WAVE_CHECKOUT_KIND = 'wave_checkout';
 
-export type ExternalPaymentTarget = 'formation' | 'abonnement' | 'prestation';
+export type ExternalPaymentTarget = 'formation' | 'abonnement' | 'prestation' | 'visibilite';
 
 export interface ExternalPaymentClaim {
   transactionId: string;
@@ -25,6 +25,10 @@ function readMetadata(row: Row): Record<string, unknown> {
   return row.metadata && typeof row.metadata === 'object' && !Array.isArray(row.metadata)
     ? row.metadata as Record<string, unknown>
     : {};
+}
+
+export function isWaveCheckout(row: Row) {
+  return String(row.type) === 'payment' && String(readMetadata(row).operation_kind ?? '') === WAVE_CHECKOUT_KIND;
 }
 
 export function isWalletTopupRequest(row: Row) {
@@ -64,6 +68,13 @@ export function requireUsableExternalPayment(readRows: ReadRows, claim: External
     throw new ConflictException(refunded ? 'Ce paiement a été remboursé.' : 'Ce paiement a déjà été utilisé.');
   }
   return transaction;
+}
+
+/** One free trial per account: a new one would replace the paid plan, or extend the trial forever. */
+export function assertTrialAvailable(subscriptions: Row[], userId: string) {
+  if (subscriptions.some((row) => String(row.user_id) === userId)) {
+    throw new ConflictException('L’essai gratuit n’est proposé qu’une fois, avant le premier abonnement.');
+  }
 }
 
 export function buildConsumedPaymentPatch(claim: ExternalPaymentClaim): Row {

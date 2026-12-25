@@ -118,8 +118,7 @@ export default function PaiementsPage() {
             getProviderCapabilitySummary={(transaction) => session.getSelfServiceCapabilities(transaction, 'provider_console').summary}
             canSyncProvider={(transaction) => session.getSelfServiceCapabilities(transaction, 'provider_console').actions.sync_provider}
             onSyncDexPayTransaction={(transaction) => void actions.handleSyncDexPayTransaction(transaction)}
-            onActivatePlan={(plan, paymentMethod) => void actions.handleActivatePlan(plan, paymentMethod)}
-            onPurchaseVisibilityProduct={(product, paymentMethod) => void actions.handlePurchaseVisibilityProduct(product, paymentMethod)}
+            onPurchaseVisibilityProduct={(product) => void actions.handlePurchaseVisibilityProduct(product)}
           />
         ) : null}
       </PaymentTabs>

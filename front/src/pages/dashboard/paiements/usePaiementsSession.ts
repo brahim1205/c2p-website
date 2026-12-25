@@ -170,7 +170,6 @@ export function usePaiementsSession() {
     monetizedRole: derivedState.monetizedRole,
     defaultPayoutAccount: derivedState.defaultPayoutAccount,
     dexPayAvailable,
-    activeSubscription: derivedState.activeSubscription,
     refreshPayments,
     success,
     error,

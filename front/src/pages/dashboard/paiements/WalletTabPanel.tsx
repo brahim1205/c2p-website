@@ -15,7 +15,6 @@ import type {
 } from '@/lib/saasApi';
 import {
   formatAmount,
-  type PaymentMethodId,
   type Transaction,
 } from './paymentPageModel';
 import ProviderCyclePanel from './ProviderCyclePanel';
@@ -58,8 +57,7 @@ interface WalletTabPanelProps {
   getProviderCapabilitySummary: (transaction: Transaction) => string;
   canSyncProvider: (transaction: Transaction) => boolean;
   onSyncDexPayTransaction: (transaction: Transaction) => void;
-  onActivatePlan: (plan: SubscriptionPlan, paymentMethod: PaymentMethodId) => void;
-  onPurchaseVisibilityProduct: (product: ProviderVisibilityProduct, paymentMethod: PaymentMethodId) => void;
+  onPurchaseVisibilityProduct: (product: ProviderVisibilityProduct) => void;
 }
 
 export default function WalletTabPanel({
@@ -97,7 +95,6 @@ export default function WalletTabPanel({
   getProviderCapabilitySummary,
   canSyncProvider,
   onSyncDexPayTransaction,
-  onActivatePlan,
   onPurchaseVisibilityProduct,
 }: WalletTabPanelProps) {
   return (
@@ -178,8 +175,6 @@ export default function WalletTabPanel({
           selectedPlanUnavailable={selectedPlanUnavailable}
           selectedPlanName={selectedPlanName}
           selectedPlanRole={selectedPlanRole}
-          availableBalance={availableBalance}
-          onActivatePlan={onActivatePlan}
         />
       )}
 

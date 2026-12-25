@@ -85,7 +85,7 @@ export interface WavePaymentIntentPayload {
   amount: number;
   currency?: string;
   description: string;
-  target_type: 'formation' | 'abonnement' | 'prestation';
+  target_type: 'formation' | 'abonnement' | 'prestation' | 'visibilite';
   target_id: string;
   return_to?: string;
 }
@@ -106,7 +106,8 @@ export interface WavePaymentIntent {
 
 export interface ProviderVisibilityPurchasePayload {
   product_id: string;
-  payment_method?: WalletCommandPayload['method'];
+  payment_method?: 'wallet' | 'wave';
+  confirmed_transaction_id?: string;
 }
 
 export async function fetchDexPayStatus() {

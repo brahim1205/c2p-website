@@ -1,9 +1,10 @@
+import { Link } from 'react-router-dom';
 import type {
   ProviderVisibilityOrder,
   ProviderVisibilityPassRecord,
   ProviderVisibilityProduct,
 } from '@/lib/saasApi';
-import { formatAmount, formatDate, type PaymentMethodId } from './paymentPageModel';
+import { formatAmount, formatDate } from './paymentPageModel';
 
 import { plural } from '@/lib/formatters';
 interface ProviderVisibilityPanelProps {
@@ -13,7 +14,7 @@ interface ProviderVisibilityPanelProps {
   orders: ProviderVisibilityOrder[];
   purchasingProductId: string | null;
   availableBalance: number;
-  onPurchaseProduct: (product: ProviderVisibilityProduct, paymentMethod: PaymentMethodId) => void;
+  onPurchaseProduct: (product: ProviderVisibilityProduct) => void;
 }
 
 export default function ProviderVisibilityPanel({
@@ -89,19 +90,18 @@ export default function ProviderVisibilityPanel({
                 ) : null}
               </div>
               <div className="mt-5 grid gap-2">
-                <button
-                  onClick={() => onPurchaseProduct(product, 'wave')}
-                  disabled={isBusy}
-                  className="w-full rounded-lg bg-[#27346b] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1d2854] disabled:cursor-not-allowed disabled:opacity-60"
+                <Link
+                  to={`/paiement?type=visibilite&product=${encodeURIComponent(product.id)}&returnTo=${encodeURIComponent('/dashboard/paiements')}`}
+                  className="w-full rounded-lg bg-[#27346b] px-4 py-2 text-center text-sm font-medium text-white transition-colors hover:bg-[#1d2854]"
                 >
-                  {isBusy ? 'Achat en cours...' : 'Payer directement'}
-                </button>
+                  Payer avec Wave
+                </Link>
                 <button
-                  onClick={() => onPurchaseProduct(product, 'wallet')}
+                  onClick={() => onPurchaseProduct(product)}
                   disabled={isBusy || !canUseWallet}
                   className="w-full rounded-lg border border-[#27346b]/20 bg-white px-4 py-2 text-sm font-medium text-[#27346b] transition-colors hover:bg-[#f7f8fc] disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Utiliser mon solde C2P
+                  {isBusy ? 'Achat en cours...' : 'Utiliser mon solde C2P'}
                 </button>
               </div>
             </div>

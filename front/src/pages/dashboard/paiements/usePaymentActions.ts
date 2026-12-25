@@ -2,7 +2,6 @@ import { getRequestErrorMessage } from '@/lib/requestErrors';
 import { useState } from 'react';
 import type { AuthUser } from '@/lib/roles';
 import {
-  activateSubscriptionPlan,
   createDexPayCheckout,
   createPayoutRequest,
   purchaseProviderVisibility,
@@ -10,7 +9,6 @@ import {
   requestWalletTopup,
   withdrawWallet,
 } from '@/lib/paymentsApi';
-import { openC2PWavePayment } from '@/lib/wavePayment';
 import {
   getPaymentLifecycleLabel,
   resolvePaymentLifecycleStatus,
@@ -18,11 +16,9 @@ import {
 import type {
   PayoutAccount,
   ProviderVisibilityProduct,
-  SubscriptionPlan,
-  UserSubscription,
 } from '@/lib/saasApi';
 import type { DexPayCheckoutForm } from './DexPayCheckoutModal';
-import type { PaymentMethodId, RechargeRequest, Transaction } from './paymentPageModel';
+import type { RechargeRequest, Transaction } from './paymentPageModel';
 type ToastFn = (title: string, message?: string) => void;
 interface UsePaymentActionsParams {
   user: AuthUser | null;
@@ -31,7 +27,6 @@ interface UsePaymentActionsParams {
   monetizedRole: boolean;
   defaultPayoutAccount: PayoutAccount | null;
   dexPayAvailable: boolean;
-  activeSubscription: UserSubscription | null;
   refreshPayments: () => Promise<void>;
   success: ToastFn;
   error: ToastFn;
@@ -50,7 +45,6 @@ export function usePaymentActions({
   monetizedRole,
   defaultPayoutAccount,
   dexPayAvailable,
-  activeSubscription,
   refreshPayments,
   success,
   error,
@@ -225,42 +219,15 @@ export function usePaymentActions({
     await syncDexPayTransaction(transactionRow);
   };
 
-  const handleActivatePlan = async (plan: SubscriptionPlan, paymentMethod: PaymentMethodId = 'dexpay') => {
-    if (!user?.id) return;
-    try {
-      if (paymentMethod === 'wave') {
-        openC2PWavePayment();
-      }
-      await activateSubscriptionPlan({
-        plan_id: plan.id,
-        payment_method: paymentMethod,
-        auto_renew: true,
-        renew_now: Boolean(activeSubscription),
-      });
-      await refreshPayments();
-      success(
-        'Abonnement mis à jour',
-        paymentMethod === 'wallet'
-          ? `Le plan ${plan.name} a été réglé avec votre solde C2P.`
-          : `Le plan ${plan.name} a été réglé directement via ${paymentMethod === 'dexpay' ? 'DexPay' : paymentMethod}.`,
-      );
-    } catch (requestError) {
-      error('Abonnement impossible', getRequestErrorMessage(requestError, 'Impossible d’activer ce plan.'));
-    }
-  };
-
-  const handlePurchaseVisibilityProduct = async (product: ProviderVisibilityProduct, paymentMethod: PaymentMethodId = 'dexpay') => {
+  const handlePurchaseVisibilityProduct = async (product: ProviderVisibilityProduct) => {
     if (user?.role !== 'prestataire') return;
     setPurchasingVisibilityProductId(product.id);
     try {
-      if (paymentMethod === 'wave') {
-        openC2PWavePayment();
-      }
-      const result = await purchaseProviderVisibility({ product_id: product.id, payment_method: paymentMethod });
+      const result = await purchaseProviderVisibility({ product_id: product.id, payment_method: 'wallet' });
       await refreshPayments();
       success(
         'Billet activé',
-        `${product.name} est actif${result.pass?.code ? ` avec le code ${result.pass.code}` : ''}. Paiement ${paymentMethod === 'wallet' ? 'par solde C2P' : 'direct'}.`,
+        `${product.name} est actif${result.pass?.code ? ` avec le code ${result.pass.code}` : ''}. Paiement par solde C2P.`,
       );
     } catch (requestError) {
       error('Achat impossible', getRequestErrorMessage(requestError, 'Impossible d’acheter ce billet SenPresta.'));
@@ -274,7 +241,6 @@ export function usePaymentActions({
     closeWithdrawModal,
     dexPayForm,
     dexPaySubmitting,
-    handleActivatePlan,
     handlePurchaseVisibilityProduct,
     handleRecharge,
     handleStartDexPayCheckout,

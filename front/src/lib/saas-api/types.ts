@@ -246,6 +246,11 @@ export interface FinanceTransaction {
   } | null;
   deposit_address?: string | null;
   settled_to_wallet?: boolean;
+  operation_kind?: string | null;
+  target_type?: string | null;
+  target_id?: string | null;
+  /** Set once the payment has unlocked its purchase. */
+  consumed_at?: string | null;
 }
 
 export interface InvoiceLine {
