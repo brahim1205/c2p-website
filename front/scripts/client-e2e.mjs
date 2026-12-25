@@ -73,6 +73,28 @@ const walletBalance = async () => Number((await (await context.request.get(`${AP
 const providerCard = (name) => page.locator('article').filter({ hasText: name }).first();
 const bookingCard = (text) => page.locator('div.rounded-2xl.p-5').filter({ hasText: text }).first();
 
+/** Confirms a Wave payment from the admin page, as a C2P operator would. */
+async function confirmAsAdmin(reference, label) {
+  const { staffContext, staffPage } = await openSession('admin@c2p.sn');
+  await staffPage.goto(`${FRONT_URL}/admin/payments`);
+  const request = staffPage.locator('article').filter({ hasText: reference });
+  await visible(request.getByText(label));
+  await request.getByRole('button', { name: 'Confirmer Wave' }).click();
+  await hidden(request);
+  await staffContext.close();
+}
+
+async function openSession(email) {
+  const staffContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'fr-FR' });
+  const session = await staffContext.request.post(`${API_URL}/auth/login`, { data: { email, password: PASSWORD } });
+  if (!session.ok()) throw new Error(`Connexion ${email} impossible (${session.status()})`);
+  const staffPage = await staffContext.newPage();
+  staffPage.setDefaultTimeout(TIMEOUT);
+  staffPage.on('dialog', (confirmation) => void confirmation.accept());
+  staffPage.on('pageerror', (error) => problems.push(`erreur JS (${email}) : ${error.message}`));
+  return { staffContext, staffPage };
+}
+
 step('nouveau client : profil demandé avant d’entrer dans l’espace', async () => {
   const fresh = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'fr-FR' });
   const email = `client.e2e.${stamp}@example.com`;
@@ -205,22 +227,33 @@ step('recharge du portefeuille : créditée seulement après validation par C2P'
   await dialog.getByRole('button', { name: 'Terminer' }).click();
   if (await walletBalance() !== before) throw new Error('Solde crédité avant la validation du paiement');
 
-  const staff = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'fr-FR' });
-  const session = await staff.request.post(`${API_URL}/auth/login`, { data: { email: 'admin@c2p.sn', password: PASSWORD } });
-  if (!session.ok()) throw new Error(`Connexion admin impossible (${session.status()})`);
-  const adminPage = await staff.newPage();
-  adminPage.setDefaultTimeout(TIMEOUT);
-  adminPage.on('dialog', (confirmation) => void confirmation.accept());
-  adminPage.on('pageerror', (error) => problems.push(`erreur JS (admin) : ${error.message}`));
-  await adminPage.goto(`${FRONT_URL}/admin/payments`);
-  const request = adminPage.locator('article').filter({ hasText: reference });
-  await visible(request.getByText('Recharge portefeuille'));
-  await request.getByRole('button', { name: 'Confirmer Wave' }).click();
-  await hidden(request);
-  await staff.close();
+  await confirmAsAdmin(reference, 'Recharge portefeuille');
 
   const after = await walletBalance();
   if (after - before !== 15000) throw new Error(`Recharge validée : ${before} -> ${after} (15 000 FCFA attendus)`);
+});
+
+step('billet SenPresta payé par Wave : activé après validation, même en revenant plus tard', async () => {
+  const { staffContext, staffPage } = await openSession('prestataire@c2p.sn');
+  // Wave s'ouvre dans un autre onglet : inutile de charger le vrai site pendant le test.
+  await staffContext.route(/pay\.wave\.com/, (route) => route.abort());
+  const checkout = `${FRONT_URL}/paiement?type=visibilite&product=visprod-premium-30&returnTo=${encodeURIComponent('/tarifs')}`;
+  await staffPage.goto(checkout);
+  const opened = staffPage.waitForResponse((response) => response.url().includes('/wave/intents') && response.request().method() === 'POST');
+  await staffPage.getByRole('button', { name: 'Payer avec Wave' }).click();
+  const { reference } = await (await opened).json();
+  await staffPage.getByRole('button', { name: 'Vérifier et finaliser' }).click();
+  await visible(staffPage.getByText('Paiement Wave non confirmé'));
+  await staffPage.goto(`${FRONT_URL}/tarifs`);
+
+  await confirmAsAdmin(reference, 'visibilite');
+
+  await staffPage.goto(checkout);
+  await visible(staffPage.getByText(reference));
+  await staffPage.getByRole('button', { name: 'Vérifier et finaliser' }).click();
+  await staffPage.waitForURL(/\/tarifs/);
+  await visible(staffPage.getByText('Billet activé'));
+  await staffContext.close();
 });
 
 let failed = false;

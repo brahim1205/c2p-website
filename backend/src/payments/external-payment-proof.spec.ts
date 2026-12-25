@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type { HttpException } from '@nestjs/common';
 import type { Row } from '../data/mock-store.js';
 import { isEscrowFunded } from '../data/data-escrow-funding.js';
-import { assertTransactionRefundable, isWalletTopupRequest, requireUsableExternalPayment } from './external-payment-proof.js';
+import { assertTransactionRefundable, assertTrialAvailable, isWalletTopupRequest, requireUsableExternalPayment } from './external-payment-proof.js';
 
 const claim = { transactionId: 'wave-1', userId: 'u1', amount: 5000, targetType: 'formation', targetId: 'c1' } as const;
 const wave = (patch: Row = {}, metadata: Row = {}): Row => ({
@@ -45,6 +45,15 @@ describe('external payment proof', () => {
   it('refuses a refunded payment', () => {
     const refund = { id: 'r1', type: 'refund', metadata: { refund_for_transaction_id: 'wave-1' } };
     assert.throws(() => use({ payment_transactions: [wave(), refund] }), status(409));
+  });
+});
+
+describe('free trial', () => {
+  it('is available once, before the first subscription, even a cancelled one', () => {
+    assertTrialAvailable([{ id: 's1', user_id: 'u2', status: 'active' }], 'u1');
+    for (const state of ['active', 'trialing', 'expired', 'cancelled']) {
+      assert.throws(() => assertTrialAvailable([{ id: 's1', user_id: 'u1', status: state }], 'u1'), status(409), state);
+    }
   });
 });
 
