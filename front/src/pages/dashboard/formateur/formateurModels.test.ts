@@ -48,16 +48,17 @@ describe('certificats', () => {
 describe('revenus', () => {
   const request = (status: string, amount: number) => ({ status, amount }) as PayoutRequest;
 
-  it('computes what the instructor can still withdraw', () => {
+  it('shows what the wallet lets the instructor withdraw, not an estimate from the sales', () => {
     const totals = buildRevenueTotals(
       [{ id: 1, title: 'A', revenue: 50000, students_count: 4 }, { id: 2, title: 'B', revenue: 20000, students_count: 1 }],
       [request('paid', 30000), request('pending', 10000), request('approved', 5000), request('rejected', 99999)],
+      42000,
     );
-    expect(totals).toEqual({ grossRevenue: 70000, paidOut: 30000, pending: 15000, available: 25000 });
+    expect(totals).toEqual({ grossRevenue: 70000, paidOut: 30000, pending: 15000, available: 42000 });
   });
 
   it('never shows a negative balance', () => {
-    expect(buildRevenueTotals([], [request('paid', 1000)]).available).toBe(0);
+    expect(buildRevenueTotals([], [request('paid', 1000)], -5).available).toBe(0);
   });
 
   it('counts withdrawal requests by status', () => {

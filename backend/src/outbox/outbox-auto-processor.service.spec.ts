@@ -23,6 +23,8 @@ describe('OutboxAutoProcessorService', () => {
     await service.tick();
     const types = calls[0]?.eventTypes ?? [];
     assert.ok(types.includes('virtual_class.scheduled'));
+    // Every step of a withdrawal must reach the user.
+    for (const type of ['payout.requested', 'payout.completed', 'payout.rejected']) assert.ok(types.includes(type), type);
     assert.ok(!types.some((type) => /email|sms|webhook/.test(type)), `unexpected types: ${types.join(', ')}`);
     assert.ok(calls[0]?.createdAfter instanceof Date);
   });

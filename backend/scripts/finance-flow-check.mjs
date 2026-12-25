@@ -152,7 +152,7 @@ async function refundTransaction({ cookieJar, csrfToken, requestId, transactionI
   });
 }
 
-async function readAdminLedger({ cookieJar, limit = 25 }) {
+async function readAdminLedger({ cookieJar, limit = 50 }) {
   return readJson(`/payments/admin/ledger?limit=${encodeURIComponent(String(limit))}`, {
     headers: { Cookie: cookieJar },
   });
@@ -164,40 +164,86 @@ async function readAdminLedgerReconciliation({ cookieJar }) {
   });
 }
 
-async function createPayoutAccount({ cookieJar, csrfToken, requestId }) {
-  return readJson('/payments/payout-accounts', {
+/** A withdrawal reserves the money, and only the admin's "paid" decision takes it out of the wallet. */
+async function checkWithdrawal(admin, email) {
+  const user = await loginAs(email);
+  const stamp = Date.now();
+  const post = (session, path, body, requestId = `withdraw-${stamp}-${Math.random()}`) => readJson(path, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Cookie: cookieJar,
-      'X-CSRF-Token': csrfToken,
-      'X-Request-Id': requestId,
-    },
-    body: JSON.stringify({
-      method: 'wave',
-      account_name: 'Finance Smoke',
-      account_identifier: `+22177000${String(Date.now()).slice(-4)}`,
-      label: `Smoke ${requestId}`,
-      is_default: false,
-    }),
+    headers: { 'Content-Type': 'application/json', Cookie: session.cookieJar, 'X-CSRF-Token': session.csrfToken, 'X-Request-Id': requestId },
+    body: JSON.stringify(body),
   });
-}
+  const decide = (id, status) => post(admin, `/payments/admin/payouts/${encodeURIComponent(id)}/status`, { status });
+  const funds = async () => {
+    const wallet = await readWallet(user.cookieJar);
+    return { balance: toAmount(wallet.balance), available: toAmount(wallet.available_balance), pending: toAmount(wallet.pending_payout_amount) };
+  };
+  const expectFunds = async (expected, label) => {
+    const actual = await funds();
+    assert(JSON.stringify(actual) === JSON.stringify(expected), `${email} ${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
+  };
 
-async function createPayoutRequest({ cookieJar, csrfToken, requestId, accountId, amount }) {
-  return readJson('/payments/payouts/request', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Cookie: cookieJar,
-      'X-CSRF-Token': csrfToken,
-      'X-Request-Id': requestId,
-    },
-    body: JSON.stringify({
-      amount,
-      account_id: accountId,
-      note: `Finance payout idempotency smoke ${requestId}`,
-    }),
+  const direct = await post(user, '/payments/wallet/withdraw', { amount: 1000, method: 'wallet' });
+  assert(direct.response.status === 404, `direct wallet debit must be closed, got ${direct.response.status}`);
+
+  const deposit = await topup({ ...user, requestId: `withdraw-fund-${email}-${stamp}`, amount: 3000 });
+  await setTransactionStatus({ ...admin, transactionId: deposit.payload.transaction.id, status: 'completed' });
+
+  const account = await post(user, '/payments/payout-accounts', {
+    method: 'wave', account_name: 'Controle Retrait', account_identifier: '+221770001122', label: `Controle ${stamp}`, is_default: false,
   });
+  assert(account.response.ok && account.payload?.account?.id, `${email}: expected a payout account, got ${account.response.status}`);
+  const ask = (amount, requestId) => post(user, '/payments/payouts/request', { amount, account_id: account.payload.account.id }, requestId);
+
+  const start = await funds();
+  assert((await ask(999)).response.status === 400, 'a withdrawal under 1000 must be refused');
+  assert((await ask(start.available + 1)).response.status === 400, 'a withdrawal above the available balance must be refused');
+
+  // The whole available balance is reserved once, even when the request is replayed.
+  const requestId = `withdraw-${email}-${stamp}`;
+  const first = await ask(start.available, requestId);
+  assert(first.response.ok, `${email}: expected 2xx on withdrawal request, got ${first.response.status}`);
+  const replay = await ask(start.available, requestId);
+  assert(replay.payload?.request?.id === first.payload.request.id, 'replayed withdrawal must return the same request');
+  const reserved = { balance: start.balance, available: 0, pending: start.pending + start.available };
+  await expectFunds(reserved, 'after the request');
+  assert((await ask(1000)).response.status === 400, 'reserved money must not be withdrawn twice');
+  if (email === 'client@c2p.sn') {
+    const booking = await post(user, '/marketplace/client/bookings', {
+      service: 'Controle retrait', booking_date: new Date(stamp + 41 * 86_400_000).toISOString().slice(0, 10), booking_time: '10:00',
+      requested_provider_id: 5, price: 1000, payment_method: 'wallet', address: 'Dakar', description: 'Controle',
+    });
+    assert(booking.response.status === 402, `reserved money must not pay a booking, got ${booking.response.status}`);
+  }
+  const selfApproved = await post(user, `/payments/admin/payouts/${first.payload.request.id}/status`, { status: 'paid' });
+  assert(selfApproved.response.status === 403, `a user must not settle a withdrawal, got ${selfApproved.response.status}`);
+
+  assert((await decide(first.payload.request.id, 'rejected')).response.ok, 'admin must be able to refuse a withdrawal');
+  await expectFunds(start, 'after the refusal');
+
+  const second = await ask(start.available);
+  assert(second.response.ok, `expected 2xx on the second withdrawal request, got ${second.response.status}`);
+  assert((await decide(second.payload.request.id, 'approved')).response.ok, 'admin must be able to approve a withdrawal');
+  await expectFunds(reserved, 'after the approval');
+  const paid = await decide(second.payload.request.id, 'paid');
+  assert(paid.response.ok, `${email}: expected 2xx when paying a withdrawal, got ${paid.response.status}`);
+  await expectFunds({ balance: start.balance - start.available, available: 0, pending: start.pending }, 'after the payment');
+  await decide(second.payload.request.id, 'paid');
+  await expectFunds({ balance: start.balance - start.available, available: 0, pending: start.pending }, 'after a second payment click');
+
+  const mine = await readJson('/payments/transactions/me', { headers: { Cookie: user.cookieJar } });
+  const debits = mine.payload.filter((row) => row.type === 'withdrawal' && row.financial_operation_id === paid.payload.request.financial_operation_id);
+  assert(debits.length === 1 && debits[0].amount === start.available, `${email}: a paid withdrawal must create one debit, got ${debits.length}`);
+
+  // Refund of a real debit (the transfer bounced): credited once.
+  const refundInput = { ...admin, requestId: `withdraw-refund-${email}-${stamp}`, transactionId: debits[0].id };
+  const firstRefund = await refundTransaction(refundInput);
+  assert(firstRefund.response.ok, `expected 2xx on refund, got ${firstRefund.response.status}`);
+  const secondRefund = await refundTransaction(refundInput);
+  assert(secondRefund.response.ok, `expected 2xx on idempotent refund, got ${secondRefund.response.status}`);
+  assert(secondRefund.payload.transaction?.id === firstRefund.payload.transaction?.id, 'idempotent refund must return the same transaction');
+  await expectFunds(start, 'after the refund');
+  return firstRefund.payload.financialOperationId;
 }
 
 async function main() {
@@ -265,25 +311,14 @@ async function main() {
   assert((await ownTransaction(refusedId))[0]?.status === 'failed', 'user must see the refused topup');
   await expectBalance(beforeBalance + amount, 'refused topup');
 
-  // Refund of a real debit: credited once.
-  const withdrawal = await readJson('/payments/wallet/withdraw', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Cookie: cookieJar, 'X-CSRF-Token': csrfToken, 'X-Request-Id': `${requestId}-withdraw` },
-    body: JSON.stringify({ amount, method: 'wallet' }),
-  });
-  assert(withdrawal.response.ok, `expected 2xx on withdraw, got ${withdrawal.response.status}`);
-  await expectBalance(beforeBalance, 'withdraw');
-  const refundInput = { ...admin, requestId: `${requestId}-refund`, transactionId: withdrawal.payload.transaction.id };
-  const firstRefund = await refundTransaction(refundInput);
-  assert(firstRefund.response.ok, `expected 2xx on refund, got ${firstRefund.response.status}`);
-  const secondRefund = await refundTransaction(refundInput);
-  assert(secondRefund.response.ok, `expected 2xx on idempotent refund, got ${secondRefund.response.status}`);
-  assert(secondRefund.payload.transaction?.id === firstRefund.payload.transaction?.id, 'idempotent refund must return the same transaction');
-  await expectBalance(beforeBalance + amount, 'refund');
+  const refundIds = [];
+  for (const email of ['client@c2p.sn', 'apprenant@c2p.sn', 'formateur@c2p.sn']) {
+    refundIds.push(await checkWithdrawal(admin, email));
+  }
 
   const adminLedger = await readAdminLedger({ cookieJar: adminCookieJar });
   assert(adminLedger.response.ok && Array.isArray(adminLedger.payload), 'admin ledger read must return an array');
-  for (const id of [topupLedger[0].financialOperationId, firstRefund.payload.financialOperationId]) {
+  for (const id of [topupLedger[0].financialOperationId, ...refundIds]) {
     assert(adminLedger.payload.some((entry) => entry.financial_operation_id === id), `admin ledger must expose ${id}`);
   }
   const reconciliation = await readAdminLedgerReconciliation({ cookieJar: adminCookieJar });
@@ -291,54 +326,6 @@ async function main() {
   assert(typeof reconciliation.payload?.summary?.ledgerEntries === 'number', 'ledger reconciliation must return a count');
 
   await checkWavePurchase(admin);
-
-  const invalidWithdraw = await readJson('/payments/wallet/withdraw', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Cookie: cookieJar,
-      'X-CSRF-Token': csrfToken,
-      'X-Request-Id': `${requestId}-invalid-withdraw`,
-    },
-    body: JSON.stringify({
-      amount: 0,
-      method: 'wave',
-      description: 'Invalid withdraw must fail validation',
-    }),
-  });
-  assert(invalidWithdraw.response.status === 400, `expected 400 on zero withdraw, got ${invalidWithdraw.response.status}`);
-
-  const payoutAccount = await createPayoutAccount({
-    cookieJar,
-    csrfToken,
-    requestId: `${requestId}-payout-account`,
-  });
-  assert(payoutAccount.response.ok, `expected 200 on payout account create, got ${payoutAccount.response.status}`);
-  assert(payoutAccount.payload?.account?.id, 'payout account create must return an account id');
-
-  const payoutRequestId = `${requestId}-payout-request`;
-  const firstPayoutRequest = await createPayoutRequest({
-    cookieJar,
-    csrfToken,
-    requestId: payoutRequestId,
-    accountId: payoutAccount.payload.account.id,
-    amount: 1000,
-  });
-  assert(firstPayoutRequest.response.ok, `expected 200 on first payout request, got ${firstPayoutRequest.response.status}`);
-  assert(firstPayoutRequest.payload?.request?.id, 'first payout request must return a request id');
-
-  const secondPayoutRequest = await createPayoutRequest({
-    cookieJar,
-    csrfToken,
-    requestId: payoutRequestId,
-    accountId: payoutAccount.payload.account.id,
-    amount: 1000,
-  });
-  assert(secondPayoutRequest.response.ok, `expected 200 on idempotent payout request, got ${secondPayoutRequest.response.status}`);
-  assert(
-    secondPayoutRequest.payload.request.id === firstPayoutRequest.payload.request.id,
-    'idempotent payout request must return the same request id',
-  );
 
   console.log('finance-flow-check: ok');
 }

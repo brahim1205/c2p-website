@@ -233,6 +233,34 @@ step('recharge du portefeuille : créditée seulement après validation par C2P'
   if (after - before !== 15000) throw new Error(`Recharge validée : ${before} -> ${after} (15 000 FCFA attendus)`);
 });
 
+step('retrait : réservé à la demande, débité quand C2P l’a payé', async () => {
+  const before = await walletBalance();
+  await go('paiements');
+  await page.getByRole('button', { name: 'Retirer' }).first().click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Montant (FCFA)').fill('2000');
+  // Le compte peut avoir deja un moyen de retrait enregistre.
+  const known = dialog.getByLabel('Recevoir sur');
+  if (await known.count()) await known.selectOption({ label: 'Un autre compte' });
+  await dialog.getByLabel('Numéro Wave').fill('77 555 44 33');
+  await saved(() => dialog.getByRole('button', { name: 'Envoyer la demande' }).click(), '/payouts/request');
+  await hidden(dialog);
+  if (await walletBalance() !== before) throw new Error('Portefeuille débité avant le paiement du retrait');
+
+  const { staffContext, staffPage } = await openSession('admin@c2p.sn');
+  await staffPage.goto(`${FRONT_URL}/admin/payments`);
+  const request = staffPage.locator('div.rounded-2xl.p-4').filter({ hasText: '77 555 44 33' });
+  await visible(request);
+  await request.getByRole('button', { name: 'Approuver' }).click();
+  await visible(request.getByText('Approuvé'));
+  await request.getByRole('button', { name: 'Marquer payé' }).click();
+  await hidden(request);
+  await staffContext.close();
+
+  const after = await walletBalance();
+  if (before - after !== 2000) throw new Error(`Retrait payé : ${before} -> ${after} (2 000 FCFA attendus)`);
+});
+
 step('billet SenPresta payé par Wave : activé après validation, même en revenant plus tard', async () => {
   const { staffContext, staffPage } = await openSession('prestataire@c2p.sn');
   // Wave s'ouvre dans un autre onglet : inutile de charger le vrai site pendant le test.
