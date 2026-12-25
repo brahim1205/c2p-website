@@ -132,7 +132,7 @@ export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayout
           <div>
             <h4 className="c2p-eyebrow mb-6 tracking-[0.28em]">Accès</h4>
             <ul className="space-y-3">
-              <li><Link to="/a-propos" onClick={onInternalLinkClick('/a-propos')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">A propos</Link></li>
+              <li><Link to="/a-propos" onClick={onInternalLinkClick('/a-propos')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">À propos</Link></li>
               <li><Link to="/contact" onClick={onInternalLinkClick('/contact')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Contact</Link></li>
               <li><Link to="/auth/register" onClick={onInternalLinkClick('/auth/register')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Créer un compte</Link></li>
               <li><Link to="/auth/login" onClick={onInternalLinkClick('/auth/login')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Espace C2P</Link></li>

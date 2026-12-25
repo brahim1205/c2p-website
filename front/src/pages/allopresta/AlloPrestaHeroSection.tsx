@@ -56,7 +56,7 @@ export function AlloPrestaHero({
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/auth/register?role=prestataire"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#08084f] px-6 py-3 text-sm font-black text-white transition hover:bg-[#111177]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#08084f] px-6 py-3 text-sm font-black text-white transition hover:bg-[#111177]"
               >
                 <i className="ri-briefcase-line text-lg" />
                 Devenir prestataire
