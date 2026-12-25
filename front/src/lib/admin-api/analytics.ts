@@ -5,7 +5,7 @@ import { formatShortCurrency } from '../formatters';
 
 export interface AdminAnalyticsSnapshot {
   stats: { label: string; value: string; change: string; icon: string; color: string }[];
-  moduleStats: { name: string; users: number; revenue: string; growth: string; color: string }[];
+  moduleStats: { name: string; users: number; revenue: string; growth: string; icon: string; color: string }[];
   topPrestataires: { name: string; profession: string; rating: number; services: number; revenue: string; avatar: string }[];
 }
 
@@ -63,9 +63,9 @@ export function buildAdminAnalytics(source: AnalyticsSource, days: number, now =
       { label: 'Note moyenne des prestataires', value: satisfaction ? `${satisfaction.toFixed(1).replace('.', ',')}/5` : 'Aucun avis', change: '', icon: 'ri-star-line', color: 'bg-yellow-500' },
     ],
     moduleStats: [
-      { name: 'AlloPresta', users: distinct(booked, 'client_id'), revenue: `${sum(booked, 'price').toLocaleString('fr-FR')} FCFA`, growth: periodChange(booked.length, bookedBefore.length), color: 'bg-[#5fa6f3]' },
-      { name: 'Espace Numérique', users: distinct(enrolled, 'student_id'), revenue: `${sum(learning, 'amount').toLocaleString('fr-FR')} FCFA`, growth: periodChange(enrolled.length, enrolledBefore.length), color: 'bg-teal-600' },
-      { name: 'ProjectCenter', users: source.users.filter(isProjectUser).length, revenue: `${sum(projects, 'amount').toLocaleString('fr-FR')} FCFA`, growth: periodChange(joined.filter(isProjectUser).length, joinedBefore.filter(isProjectUser).length), color: 'bg-green-500' },
+      { name: 'AlloPresta', users: distinct(booked, 'client_id'), revenue: `${sum(booked, 'price').toLocaleString('fr-FR')} FCFA`, growth: periodChange(booked.length, bookedBefore.length), color: 'bg-[#5fa6f3]', icon: 'ri-tools-line' },
+      { name: 'Espace Numérique', users: distinct(enrolled, 'student_id'), revenue: `${sum(learning, 'amount').toLocaleString('fr-FR')} FCFA`, growth: periodChange(enrolled.length, enrolledBefore.length), color: 'bg-teal-600', icon: 'ri-graduation-cap-line' },
+      { name: 'ProjectCenter', users: source.users.filter(isProjectUser).length, revenue: `${sum(projects, 'amount').toLocaleString('fr-FR')} FCFA`, growth: periodChange(joined.filter(isProjectUser).length, joinedBefore.filter(isProjectUser).length), color: 'bg-green-500', icon: 'ri-lightbulb-line' },
     ],
     topPrestataires: source.providers
       .map((provider) => ({

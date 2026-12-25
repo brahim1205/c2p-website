@@ -109,7 +109,7 @@ export default function AdminAnalyticsPage() {
             {snapshot.moduleStats.map((module) => (
               <div key={module.name} className="border border-gray-200 rounded-lg p-6">
                 <div className="flex items-center space-x-3 mb-4">
-                  <div className={`w-10 h-10 ${module.color} rounded-lg`}></div>
+                  <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${module.color}`}><i className={`${module.icon} text-lg text-white`}></i></div>
                   <h3 className="text-base lg:text-lg font-bold text-gray-900">{module.name}</h3>
                 </div>
                 <div className="space-y-3">
@@ -153,7 +153,7 @@ export default function AdminAnalyticsPage() {
                     </div>
                   </div>
                   <div className="text-center">
-                    <p className="text-xs text-gray-500 mb-1">Services</p>
+                    <p className="text-xs text-gray-500 mb-1">Missions</p>
                     <p className="text-sm font-bold text-gray-900">{prestataire.services}</p>
                   </div>
                   <div className="text-center">

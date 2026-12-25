@@ -1,3 +1,4 @@
+import { plural } from '../formatters';
 import { apiRequest } from '@/lib/api';
 import type {
   ClientDashboardProviderRow,
@@ -69,11 +70,7 @@ function mapProviderRowToServiceCards(provider: ClientDashboardProviderRow): Cli
       avatar: service.image || base.avatar,
       location: service.location || base.location,
       pricePerHour: priceToNumber(servicePrice) ?? base.pricePerHour,
-      categories: [
-        serviceCategory ? String(serviceCategory) : null,
-        provider.category ? String(provider.category) : null,
-        title,
-      ].filter(Boolean) as string[],
+      categories: uniqueLabels([serviceCategory, provider.category, title]),
       serviceDescription: service.description ?? null,
       servicePriceLabel: servicePrice,
       serviceCategory,
@@ -98,16 +95,23 @@ function mapProviderRowToPrestataire(provider: ClientDashboardProviderRow): Clie
     availabilityStatus: provider.availability_status || 'today',
     nextAvailableAt: provider.next_available_at || null,
     verified: Boolean(provider.verified),
-    categories: [
-      provider.category ? String(provider.category) : null,
-      ...(Array.isArray(provider.services) ? provider.services.slice(0, 2) : []),
-    ].filter(Boolean) as string[],
-    experience: `${Number(provider.completed_jobs || 0)} missions`,
+    categories: uniqueLabels([provider.category, ...(Array.isArray(provider.services) ? provider.services.slice(0, 2) : [])]),
+    experience: plural(provider.completed_jobs, 'mission(s)'),
     distanceKm: provider.distance_km ? Number(provider.distance_km) : null,
     paymentMethods: Array.isArray(provider.payment_methods) && provider.payment_methods.length > 0
       ? provider.payment_methods
       : ['wave', 'orange_money', 'card'],
   };
+}
+
+/** Labels shown on the card: capitalised, each one once. */
+export function uniqueLabels(values: unknown[]) {
+  const labels = new Map<string, string>();
+  for (const value of values) {
+    const text = String(value ?? '').trim();
+    if (text && !labels.has(text.toLowerCase())) labels.set(text.toLowerCase(), text[0].toUpperCase() + text.slice(1));
+  }
+  return [...labels.values()];
 }
 
 function priceToNumber(value: unknown) {
