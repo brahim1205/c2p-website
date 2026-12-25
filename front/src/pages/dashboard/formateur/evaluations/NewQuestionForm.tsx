@@ -13,7 +13,7 @@ export function NewQuestionForm({ draft, onDraftChange, onCreateQuestion }: NewQ
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
           <h4 className="text-base font-bold text-gray-900">Nouvelle question</h4>
-          <p className="text-sm text-gray-600">Ajoutez la structure du quiz avant de l ouvrir aux apprenants.</p>
+          <p className="text-sm text-gray-600">Ajoutez la structure du quiz avant de l’ouvrir aux apprenants.</p>
         </div>
       </div>
       <div className="space-y-4">

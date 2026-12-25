@@ -16,6 +16,7 @@ import {
   mapLegacyTransaction,
   mapPayoutAccount,
   mapPayoutRequest,
+  withPayoutAccount,
   mapProviderVisibilityOrder,
   mapProviderVisibilityPass,
   mapProviderVisibilityProduct,
@@ -44,7 +45,7 @@ export class FinanceReadService {
     if (PUBLIC_PLAN_ROLE_VALUES.includes(normalized as PublicPlanRole)) {
       return normalized as PublicPlanRole;
     }
-    throw new BadRequestException('Role de plan invalide.');
+    throw new BadRequestException('Rôle de plan invalide.');
   }
 
   async getTransactionById(actor: FinanceActor, transactionId: string) {
@@ -349,11 +350,16 @@ export class FinanceReadService {
       ? await this.prisma.subscriptionPlan.findMany({ where: { id: { in: planIds } } })
       : [];
     const plansById = new Map(plans.map((plan) => [plan.id, mapSubscriptionPlan(plan)]));
+    const accountIds = [...new Set(payoutRequests.map((row) => row.accountId).filter((id): id is string => Boolean(id)))];
+    const accounts = accountIds.length > 0
+      ? await this.prisma.payoutAccount.findMany({ where: { id: { in: accountIds } } })
+      : [];
+    const accountsById = new Map(accounts.map((account) => [account.id, mapPayoutAccount(account)]));
 
     return {
       transactions: transactions.map((row) => mapTransaction(row)),
       escrowCases: escrowCases.map((row) => mapEscrow(row)),
-      payoutRequests: payoutRequests.map((row) => mapPayoutRequest(row)),
+      payoutRequests: payoutRequests.map((row) => withPayoutAccount(mapPayoutRequest(row), accountsById.get(String(row.accountId)))),
       subscriptions: subscriptions.map((row) => mapUserSubscription(row, plansById.get(row.planId) ?? null)),
       commissionEntries: commissionEntries.map((row) => mapCommission(row)),
       invoices: invoices.map((row) => mapInvoice(row)),

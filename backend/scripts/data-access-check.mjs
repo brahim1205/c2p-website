@@ -704,7 +704,7 @@ async function main() {
     body: JSON.stringify({
       course_id: 201,
       title: `Smoke quiz ${Date.now()}`,
-      course_name: 'Marketing digital avance',
+      course_name: 'Marketing digital avancé',
       type: 'quiz',
       instructions: 'Question de smoke test CI.',
       attachments: [],
@@ -780,7 +780,7 @@ async function main() {
       'X-CSRF-Token': formateurCsrfToken,
     },
     body: JSON.stringify({
-      examTitle: 'Marketing digital avance',
+      examTitle: 'Marketing digital avancé',
       grade: 16,
       maxGrade: 20,
       feedback: 'Correction smoke test.',

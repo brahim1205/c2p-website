@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import DashboardLayout from '../../../components/DashboardLayout';
@@ -69,9 +70,9 @@ export default function PorteurFinancementDetailPage() {
     return (
       <DashboardLayout>
         <div className="max-w-5xl mx-auto">
-          <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Porteur', path: '/dashboard/porteur' }, { label: 'Financements', path: '/dashboard/porteur/financements' }, { label: 'Detail' }]} />
+          <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Porteur', path: '/dashboard/porteur' }, { label: 'Financements', path: '/dashboard/porteur/financements' }, { label: 'Détail' }]} />
           <div className="py-20 text-center">
-            <h2 className="text-2xl font-bold text-gray-900 mb-3">Levee introuvable</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-3">Levée introuvable</h2>
             <Link to="/dashboard/porteur/financements" className="inline-flex px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700">
               Retour aux financements
             </Link>
@@ -87,14 +88,14 @@ export default function PorteurFinancementDetailPage() {
         <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Porteur', path: '/dashboard/porteur' }, { label: 'Financements', path: '/dashboard/porteur/financements' }, { label: round?.project_title || 'Detail' }]} />
 
         {loading ? (
-          <p className="text-sm text-gray-500">Chargement de la levee...</p>
+          <p className="text-sm text-gray-500">Chargement de la levée...</p>
         ) : round && (
           <>
             <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr] mb-8">
               <section className="bg-white rounded-2xl border border-gray-200 p-6">
                 <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between mb-6">
                   <div>
-                    <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">{round.type}</span>
+                    <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">{statusLabel(round.type)}</span>
                     <h1 className="text-3xl font-bold text-gray-900 mt-3">{round.project_title}</h1>
                     <p className="text-gray-600 mt-2">{round.description}</p>
                   </div>
@@ -104,23 +105,23 @@ export default function PorteurFinancementDetailPage() {
                 </div>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Objectif</p><p className="text-lg font-semibold text-gray-900">{formatCurrency(round.target_amount)}</p></div>
-                  <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Leve</p><p className="text-lg font-semibold text-gray-900">{formatCurrency(round.raised_amount)}</p></div>
+                  <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Levé</p><p className="text-lg font-semibold text-gray-900">{formatCurrency(round.raised_amount)}</p></div>
                   <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Valorisation</p><p className="text-lg font-semibold text-gray-900">{formatCurrency(round.valuation)}</p></div>
                   <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Runway</p><p className="text-lg font-semibold text-gray-900">{round.runway || '-'}</p></div>
                 </div>
               </section>
 
               <section className="bg-white rounded-2xl border border-gray-200 p-6">
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">Execution</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">Exécution</h2>
                 <div className="flex items-end justify-between mb-2">
-                  <p className="text-sm text-gray-600">Progression de la levee</p>
+                  <p className="text-sm text-gray-600">Progression de la levée</p>
                   <p className="text-2xl font-bold text-gray-900">{progress}%</p>
                 </div>
                 <div className="w-full h-3 rounded-full bg-gray-200 mb-4">
                   <div className="h-3 rounded-full bg-green-500" style={{ width: `${progress}%` }}></div>
                 </div>
                 <p className="text-sm text-gray-600">Date limite: {formatDate(round.deadline)}</p>
-                <p className="text-sm text-gray-600 mt-1">Debut: {formatDate(round.start_date)}</p>
+                <p className="text-sm text-gray-600 mt-1">Début: {formatDate(round.start_date)}</p>
                 <p className="text-sm text-gray-600 mt-1">Prochain jalon: {round.next_milestone || '-'}</p>
               </section>
             </div>
@@ -156,10 +157,10 @@ export default function PorteurFinancementDetailPage() {
                       </div>
                     </div>
                     <div className="rounded-xl border border-gray-200 p-5">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-3">Synthese investisseurs</h3>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-3">Synthèse investisseurs</h3>
                       <div className="space-y-2 text-sm text-gray-700">
-                        <p>Nombre d investisseurs: {investors.length}</p>
-                        <p>Cheque moyen: {formatCurrency(investors.length ? investors.reduce((sum, investor) => sum + investor.amount, 0) / investors.length : 0)}</p>
+                        <p>Nombre d’investisseurs: {investors.length}</p>
+                        <p>Chèque moyen: {formatCurrency(investors.length ? investors.reduce((sum, investor) => sum + investor.amount, 0) / investors.length : 0)}</p>
                         <p>Part active: {investors.filter((investor) => investor.status === 'active').length}</p>
                       </div>
                     </div>
@@ -172,7 +173,7 @@ export default function PorteurFinancementDetailPage() {
                       <div key={investor.id} className="rounded-xl border border-gray-200 p-4 flex items-center justify-between">
                         <div>
                           <p className="font-medium text-gray-900">{investor.name}</p>
-                          <p className="text-sm text-gray-600">{investor.type} · {investor.equity}</p>
+                          <p className="text-sm text-gray-600">{statusLabel(investor.type)} · {investor.equity}</p>
                           <p className="text-xs text-gray-500 mt-1">{investor.notes}</p>
                         </div>
                         <div className="text-right">
@@ -183,8 +184,8 @@ export default function PorteurFinancementDetailPage() {
                     ))}
                     {investors.length === 0 && (
                       <div className="rounded-xl border border-dashed border-gray-300 p-8 text-center">
-                        <p className="font-medium text-gray-900">Aucun investisseur renseigne</p>
-                        <p className="mt-1 text-sm text-gray-500">Les investisseurs apparaitront ici quand C2P aura rattache des engagements a cette levee.</p>
+                        <p className="font-medium text-gray-900">Aucun investisseur renseigné</p>
+                        <p className="mt-1 text-sm text-gray-500">Les investisseurs apparaîtront ici quand C2P aura rattaché des engagements à cette levée.</p>
                       </div>
                     )}
                   </div>
@@ -206,7 +207,7 @@ export default function PorteurFinancementDetailPage() {
                     {documents.length === 0 && (
                       <div className="rounded-xl border border-dashed border-gray-300 p-8 text-center">
                         <p className="font-medium text-gray-900">Aucun document disponible</p>
-                        <p className="mt-1 text-sm text-gray-500">Ajoutez ou transmettez les pieces de financement pour completer la data room.</p>
+                        <p className="mt-1 text-sm text-gray-500">Ajoutez ou transmettez les pièces de financement pour compléter la data room.</p>
                       </div>
                     )}
                   </div>
@@ -224,7 +225,7 @@ export default function PorteurFinancementDetailPage() {
                     {history.length === 0 && (
                       <div className="rounded-xl border border-dashed border-gray-300 p-8 text-center">
                         <p className="font-medium text-gray-900">Aucun historique</p>
-                        <p className="mt-1 text-sm text-gray-500">Les actions C2P et les changements de statut seront affiches ici.</p>
+                        <p className="mt-1 text-sm text-gray-500">Les actions C2P et les changements de statut seront affichés ici.</p>
                       </div>
                     )}
                   </div>

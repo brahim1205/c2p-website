@@ -44,7 +44,7 @@ export class MonitoringController {
       throw new NotFoundException();
     }
     if (!this.hasValidMetricsToken(request)) {
-      throw new UnauthorizedException('Acces refuse.');
+      throw new UnauthorizedException('Accès refusé.');
     }
     return this.monitoringService.getMetrics();
   }
@@ -55,7 +55,7 @@ export class MonitoringController {
     @Body() payload: unknown,
   ) {
     if (!this.hasValidMetricsToken(request)) {
-      throw new UnauthorizedException('Acces refuse.');
+      throw new UnauthorizedException('Accès refusé.');
     }
     await this.alertmanagerNotificationService.notify(payload);
     return { success: true };

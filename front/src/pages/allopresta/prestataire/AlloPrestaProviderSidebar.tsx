@@ -2,6 +2,7 @@ import {
   getProviderTierLabel,
   getProviderVisibilityLabel,
 } from '@/lib/providerApi';
+import { statusLabel } from '@/lib/statusLabels';
 import type { ProviderDetailRecord } from './providerDetailTypes';
 
 export default function AlloPrestaProviderSidebar({
@@ -18,7 +19,7 @@ export default function AlloPrestaProviderSidebar({
         <div className="space-y-3 text-sm leading-6 text-accent-light">
           <p><strong className="text-accent">Accès :</strong> {profileUnlocked ? 'Profil détaillé visible' : getProviderTierLabel(prestataire.public_profile_level)}</p>
           <p><strong className="text-accent">Visibilité :</strong> {getProviderVisibilityLabel(prestataire.visibility_tier)}</p>
-          <p><strong className="text-accent">Statut abonnement :</strong> {prestataire.subscription_status || 'Non renseigné'}</p>
+          <p><strong className="text-accent">Statut abonnement :</strong> {statusLabel(prestataire.subscription_status) || 'Non renseigné'}</p>
           <p><strong className="text-accent">Plan actif :</strong> {prestataire.plan_name || 'Aucun plan indiqué'}</p>
           <p><strong className="text-accent">Alertes :</strong> {prestataire.alerts_enabled ? 'Activées' : 'Non activées'}</p>
           <p><strong className="text-accent">Publication :</strong> {prestataire.operations_managed ? 'Cadrée par C2P' : 'Directe'}</p>

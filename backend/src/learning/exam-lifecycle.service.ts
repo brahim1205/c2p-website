@@ -53,7 +53,7 @@ export class ExamLifecycleService {
     }
     const graded = (store.submissions ?? []).some((row) => String(row.exam_id) === String(exam.id) && String(row.status) === 'graded');
     if ('max_grade' in changes && Number(changes.max_grade) !== Number(exam.max_grade) && graded) {
-      throw new BadRequestException('Le bareme ne peut plus changer : des copies sont deja notees sur cette base.');
+      throw new BadRequestException('Le barème ne peut plus changer : des copies sont déjà notées sur cette base.');
     }
     const previous = clone(exam);
     const sanitized = sanitizeExamRecord({ ...exam, ...changes }, actor);
@@ -81,11 +81,11 @@ export class ExamLifecycleService {
     }
     const hasSubmissions = (store.submissions ?? []).some((row) => String(row.exam_id) === String(exam.id));
     if (status === 'upcoming' && hasSubmissions) {
-      throw new BadRequestException('Des apprenants ont deja rendu leur copie : fermez l evaluation plutot que de la depublier.');
+      throw new BadRequestException('Des apprenants ont déjà rendu leur copie : fermez l’évaluation plutôt que de la dépublier.');
     }
     if (status === 'ongoing' && String(exam.type) === 'quiz') {
       const questions = (store.quiz_questions ?? []).filter((row) => String(row.exam_id) === String(exam.id));
-      if (!questions.length) throw new BadRequestException('Ajoutez au moins une question avant d ouvrir ce quiz.');
+      if (!questions.length) throw new BadRequestException('Ajoutez au moins une question avant d’ouvrir ce quiz.');
     }
     const previous = clone(exam);
     const now = new Date().toISOString();
@@ -99,8 +99,8 @@ export class ExamLifecycleService {
     if (status === 'ongoing' && current !== 'closed') {
       const notifications = this.learnerIds(exam.course_id).map((studentId) => withId(prepareInsert('notifications', createAppNotificationRow({
         userId: studentId,
-        title: 'Nouvelle evaluation disponible',
-        message: `« ${String(exam.title)} » est ouverte pour ${String(exam.course_name ?? 'votre formation')}${examDeadline(exam) ? ` jusqu au ${examDeadline(exam)?.toLocaleDateString('fr-FR')}` : ''}.`,
+        title: 'Nouvelle évaluation disponible',
+        message: `« ${String(exam.title)} » est ouverte pour ${String(exam.course_name ?? 'votre formation')}${examDeadline(exam) ? ` jusqu’au ${examDeadline(exam)?.toLocaleDateString('fr-FR')}` : ''}.`,
         type: 'evaluation',
         link: '/dashboard/apprenant/examens',
         metadata: { exam_id: exam.id, course_id: exam.course_id },
@@ -121,10 +121,10 @@ export class ExamLifecycleService {
    * opening, so reloading the page does not restart the countdown.
    */
   async startQuiz(examId: string, user: AuthUser | null) {
-    if (!user || user.role !== 'apprenant') throw new ForbiddenException('Seul un apprenant peut demarrer un quiz.');
+    if (!user || user.role !== 'apprenant') throw new ForbiddenException('Seul un apprenant peut démarrer un quiz.');
     await syncAppStoreFromDatabase(this.prisma);
     const exam = this.accessibleRows('exams', user).find((row) => String(row.id) === String(examId));
-    if (!exam || String(exam.status) !== 'ongoing') throw new NotFoundException('Evaluation indisponible.');
+    if (!exam || String(exam.status) !== 'ongoing') throw new NotFoundException('Évaluation indisponible.');
     const timer = toNumber(exam.timer_minutes) ?? 0;
     const submission = (store.submissions ?? []).find((row) => String(row.exam_id) === String(exam.id) && String(row.student_id) === String(user.id));
     const attempt = (toNumber(submission?.attempt) ?? 0) + 1;
@@ -176,7 +176,7 @@ export class ExamLifecycleService {
     const exam = this.accessibleRows('exams', user).find((row) => String(row.id) === String(examId));
     const course = exam ? (store.courses ?? []).find((row) => String(row.id) === String(exam.course_id)) : null;
     if (!exam || (!isAdminRole(user) && String(course?.instructor_id) !== String(user.id) && String(exam.instructor_id) !== String(user.id))) {
-      throw new NotFoundException('Evaluation introuvable.');
+      throw new NotFoundException('Évaluation introuvable.');
     }
     return exam;
   }
@@ -187,13 +187,13 @@ export class ExamLifecycleService {
 
   private requireFormateur(user: AuthUser | null) {
     if (!user || (user.role !== 'formateur' && !isAdminRole(user))) {
-      throw new ForbiddenException('Seul un formateur peut modifier une evaluation.');
+      throw new ForbiddenException('Seul un formateur peut modifier une évaluation.');
     }
     return user;
   }
 
   private requireObject(payload: unknown): Row {
-    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new BadRequestException('Donnees invalides.');
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new BadRequestException('Données invalides.');
     return payload as Row;
   }
 }

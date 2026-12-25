@@ -40,7 +40,7 @@ export async function markEscrowReleased(
   });
 
   if (updated.count !== 1) {
-    throw new ConflictException('Le sequestre a deja ete traite ou n est plus liberable.');
+    throw new ConflictException('Le séquestre a déjà été traité ou n’est plus libérable.');
   }
 }
 
@@ -76,7 +76,7 @@ export async function markEscrowRefunded(
   });
 
   if (updated.count !== 1) {
-    throw new ConflictException('Le sequestre a deja ete rembourse ou n est plus remboursable.');
+    throw new ConflictException('Le séquestre a déjà été remboursé ou n’est plus remboursable.');
   }
 }
 
@@ -111,7 +111,7 @@ export async function markPayoutPaid(
   });
 
   if (updated.count !== 1) {
-    throw new ConflictException('La demande de retrait a deja ete traitee ou n est plus payable.');
+    throw new ConflictException('La demande de retrait a déjà été traitée ou n’est plus payable.');
   }
 }
 

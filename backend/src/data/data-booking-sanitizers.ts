@@ -16,11 +16,11 @@ import type { Row } from './mock-store.js';
 
 export function sanitizeBookingCreateRecord(row: Row, user: AuthUser) {
   if (user.role !== 'client' || String(row.client_id ?? user.id) !== user.id) {
-    throw new ForbiddenException('Acces refuse.');
+    throw new ForbiddenException('Accès refusé.');
   }
 
-  const bookingDate = requireText(row.booking_date, 'La date souhaitee est obligatoire.');
-  ensureFutureDateString(bookingDate, 'La date souhaitee doit etre dans le futur.');
+  const bookingDate = requireText(row.booking_date, 'La date souhaitée est obligatoire.');
+  ensureFutureDateString(bookingDate, 'La date souhaitée doit être dans le futur.');
   const bookingTime = trimText(row.booking_time) ?? '09:00';
   const price = row.price === null || row.price === undefined ? null : requireNumberInRange(row.price, 0, 100_000_000, 'Le budget est invalide.');
   const requestedProviderId = trimText(row.requested_provider_id ?? row.provider_id);
@@ -36,9 +36,9 @@ export function sanitizeBookingCreateRecord(row: Row, user: AuthUser) {
     requested_provider_id: requestedProvider ? requestedProvider.id : requestedProviderId,
     requested_provider_name: requestedProvider?.name ?? null,
     requested_category: trimText(row.requested_category) ?? trimText(requestedProvider?.category),
-    service: requireText(row.service, 'Le service souhaite est obligatoire.'),
+    service: requireText(row.service, 'Le service souhaité est obligatoire.'),
     description: requireText(row.description, 'La description du besoin est obligatoire.'),
-    address: requireText(row.address, 'L adresse ou le lieu d intervention est obligatoire.'),
+    address: requireText(row.address, 'L’adresse ou le lieu d’intervention est obligatoire.'),
     booking_date: bookingDate,
     booking_time: bookingTime,
     request_type: normalizeBookingRequestType(row.request_type),
@@ -64,13 +64,13 @@ export function sanitizeBookingUpdateRecord(existingRow: Row, payload: Row, user
 
   if (user.role === 'client') {
     if (String(existingRow.client_id) !== user.id) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     if (nextStatus !== 'cancelled') {
-      throw new ForbiddenException('Le client ne peut qu annuler sa demande.');
+      throw new ForbiddenException('Le client ne peut qu’annuler sa demande.');
     }
     if (!new Set(['pending', 'confirmed']).has(currentStatus)) {
-      throw new BadRequestException('Cette demande ne peut plus etre annulee.');
+      throw new BadRequestException('Cette demande ne peut plus être annulée.');
     }
     return {
       status: 'cancelled',
@@ -83,7 +83,7 @@ export function sanitizeBookingUpdateRecord(existingRow: Row, payload: Row, user
     const currentProviderId = String(existingRow.provider_id ?? '');
     const providerIds = getProviderIdsForUser(user.id);
     if (!providerIds.includes(currentProviderId)) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
 
     const allowedTransitions = new Map<string, string[]>([
@@ -114,12 +114,12 @@ export function sanitizeBookingUpdateRecord(existingRow: Row, payload: Row, user
         : toNumber(existingRow.provider_id);
 
     if (payload.provider_id !== undefined && payload.provider_id !== null && providerIdCandidate === null) {
-      throw new BadRequestException('Le prestataire assigne est invalide.');
+      throw new BadRequestException('Le prestataire assigné est invalide.');
     }
 
     const assignedProvider = providerIdCandidate !== null ? findRow('providers', providerIdCandidate) : null;
     if (providerIdCandidate !== null && !assignedProvider) {
-      throw new BadRequestException('Le prestataire assigne est introuvable.');
+      throw new BadRequestException('Le prestataire assigné est introuvable.');
     }
 
     const nextPrice = payload.price === undefined
@@ -146,5 +146,5 @@ export function sanitizeBookingUpdateRecord(existingRow: Row, payload: Row, user
     };
   }
 
-  throw new ForbiddenException('Acces refuse.');
+  throw new ForbiddenException('Accès refusé.');
 }

@@ -1,4 +1,6 @@
 import type { PrestataireBooking as Booking } from '@/lib/prestataireDashboardApi';
+import { dateLabel } from '@/lib/formatters';
+import { statusLabel } from '@/lib/statusLabels';
 import {
   prestataireDemandStatusFilters,
   type getPrestataireDemandStats,
@@ -22,7 +24,7 @@ export function PrestataireStatusBadge({ status }: { status: string }) {
   };
   return (
     <span className={`px-3 py-1 rounded-full text-xs font-medium ${styles[status] || 'bg-gray-100 text-gray-700'}`}>
-      {labels[status] || status}
+      {labels[status] || statusLabel(status)}
     </span>
   );
 }
@@ -182,7 +184,7 @@ export function PrestataireRequestsList(props: {
               </div>
               <div>
                 <dt className="text-xs text-gray-500">Date</dt>
-                <dd className="font-medium text-gray-900">{request.booking_date}</dd>
+                <dd className="font-medium text-gray-900">{dateLabel(request.booking_date)}</dd>
               </div>
               <div className="col-span-2">
                 <dt className="text-xs text-gray-500">Localisation</dt>
@@ -229,7 +231,7 @@ export function PrestataireRequestsList(props: {
                 <td className="px-4 py-3 text-sm font-medium text-gray-900">{request.price ? `${Number(request.price).toLocaleString('fr-FR')} FCFA` : 'Sur devis'}</td>
                 <td className="px-4 py-3 text-sm text-gray-600">{request.address || 'Non précisé'}</td>
                 <td className="px-4 py-3"><PrestataireStatusBadge status={request.status} /></td>
-                <td className="px-4 py-3 text-sm text-gray-600">{request.booking_date}</td>
+                <td className="px-4 py-3 text-sm text-gray-600">{dateLabel(request.booking_date)}</td>
                 <td className="px-4 py-3">
                   <PrestataireDemandActions request={request} onOpenDetail={onOpenDetail} onUpdateStatus={onUpdateStatus} />
                 </td>

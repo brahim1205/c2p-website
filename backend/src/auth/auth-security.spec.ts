@@ -189,7 +189,7 @@ describe('session exposure', () => {
     assert.equal(summarizeUserAgent(''), 'Navigateur Web');
     assert.equal(summarizeUserAgent('Mozilla/5.0 (Macintosh) Version/17 Safari/605'), 'Safari sur macOS');
     assert.equal(summarizeUserAgent('HeadlessChrome/120'), 'Navigateur local de test');
-    assert.equal(normalizeIp(''), 'Adresse masquee');
+    assert.equal(normalizeIp(''), 'Adresse masquée');
     assert.equal(normalizeIp('41.82.1.2'), '41.82.1.2');
   });
 

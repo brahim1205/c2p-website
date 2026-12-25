@@ -70,7 +70,7 @@ export class ProviderIntegrationService {
 
   private assertDexPayConfigured(action: string) {
     if (!this.getDexPay().isConfigured()) {
-      throw new ServiceUnavailableException(`Integration DexPay indisponible pour ${action}.`);
+      throw new ServiceUnavailableException(`Intégration DexPay indisponible pour ${action}.`);
     }
   }
 
@@ -298,7 +298,7 @@ export class ProviderIntegrationService {
           ip: input.ip ?? null,
           userAgent: input.userAgent ?? null,
         });
-        throw new ConflictException('Webhook DexPay deja traite avec un payload different.');
+        throw new ConflictException('Webhook DexPay déjà traité avec un payload différent.');
       }
 
       return {
@@ -363,7 +363,7 @@ export class ProviderIntegrationService {
         },
         error: 'provider_reference_missing',
       });
-      throw new BadRequestException('Reference provider absente.');
+      throw new BadRequestException('Référence provider absente.');
     }
 
     try {
@@ -423,7 +423,7 @@ export class ProviderIntegrationService {
   }
 
   async runDexPayReconciliation(actorId: string, payload: DexPayReconcileDto) {
-    this.assertDexPayConfigured('la reconciliation live');
+    this.assertDexPayConfigured('la réconciliation live');
     const jobId = `rec-dexpay-${Date.now()}-${randomUUID()}`;
     const startedAt = new Date();
     await this.prisma.reconciliationJob.create({
@@ -558,7 +558,7 @@ export class ProviderIntegrationService {
     const providerReference = extractDexPayProviderReference(rawPayload ?? {})
       ?? readProviderString(readProviderRecord(receipt.metadata)?.providerReference);
     if (!providerReference) {
-      throw new BadRequestException('Reference provider absente sur ce webhook receipt.');
+      throw new BadRequestException('Référence provider absente sur ce webhook receipt.');
     }
 
     try {

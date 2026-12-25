@@ -32,9 +32,9 @@ export default function CreateFundingRoundModal({
         <div className="flex items-center justify-between mb-6">
           <div>
             <h3 className="text-lg font-bold text-gray-900">Demande de financement</h3>
-            <p className="mt-1 text-sm text-gray-500">C2P utilisera ces informations pour cadrer la levee et suivre les partenaires financiers.</p>
+            <p className="mt-1 text-sm text-gray-500">C2P utilisera ces informations pour cadrer la levée et suivre les partenaires financiers.</p>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-lg hover:bg-gray-100">
+          <button aria-label="Fermer" onClick={onClose} className="w-8 h-8 rounded-lg hover:bg-gray-100">
             <i className="ri-close-line text-xl text-gray-500"></i>
           </button>
         </div>
@@ -53,7 +53,7 @@ export default function CreateFundingRoundModal({
                 <option value="amorcage">Amorçage</option>
                 <option value="subvention">Subvention</option>
                 <option value="concours">Concours</option>
-                <option value="serie_a">Serie A</option>
+                <option value="serie_a">Série A</option>
               </select>
             </div>
             <div>

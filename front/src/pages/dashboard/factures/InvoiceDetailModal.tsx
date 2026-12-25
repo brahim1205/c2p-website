@@ -36,7 +36,7 @@ export default function InvoiceDetailModal({
       <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white shadow-xl">
         <div className="sticky top-0 flex items-center justify-between border-b border-gray-200 bg-white px-6 py-4">
           <h2 className="text-xl font-bold text-gray-900">Détails de la facture</h2>
-          <button onClick={onClose} className="flex h-8 w-8 items-center justify-center text-gray-400 transition-colors hover:text-gray-600">
+          <button aria-label="Fermer" onClick={onClose} className="flex h-8 w-8 items-center justify-center text-gray-400 transition-colors hover:text-gray-600">
             <div className="flex h-5 w-5 items-center justify-center"><i className="ri-close-line text-xl" /></div>
           </button>
         </div>

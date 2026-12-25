@@ -328,7 +328,7 @@ export default function OnboardingProfilePage() {
                   </div>
                   <OnboardingInput
                     id="onboarding-provider-services"
-                    label="Services proposes *"
+                    label="Services proposés *"
                     value={roleProfile.skills}
                     placeholder="Installation électrique, dépannage, maintenance"
                     disabled={submitting}

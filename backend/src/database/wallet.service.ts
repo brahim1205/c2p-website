@@ -274,7 +274,7 @@ export class WalletService {
             currency: wallet.currency,
             method: params.method ?? 'wallet',
             status: 'completed',
-            description: `Sequestre C2P - ${params.serviceLabel}`,
+            description: `Séquestre C2P - ${params.serviceLabel}`,
             reference: walletOperationReference('ESC', operationId),
             occurredAt: new Date(),
             source: 'native',
@@ -345,7 +345,7 @@ export class WalletService {
             currency: wallet.currency,
             method: 'wallet',
             status: 'completed',
-            description: `Liberation sequestre - ${params.serviceLabel}`,
+            description: `Libération séquestre - ${params.serviceLabel}`,
             reference: walletOperationReference('REL', operationId),
             occurredAt: new Date(),
             source: 'native',
@@ -437,7 +437,7 @@ export class WalletService {
             currency: wallet.currency,
             method: 'wallet',
             status: 'completed',
-            description: `Remboursement sequestre - ${params.serviceLabel}`,
+            description: `Remboursement séquestre - ${params.serviceLabel}`,
             reference: walletOperationReference('RFD', operationId),
             occurredAt: new Date(),
             source: 'native',
@@ -735,7 +735,7 @@ export class WalletService {
       data: { status: 'completed', source: 'native', metadata },
     });
     if (completed.count !== 1) {
-      throw new ConflictException('Cette demande a deja ete traitee.');
+      throw new ConflictException('Cette demande a déjà été traitée.');
     }
     return tx.walletTransaction.findUniqueOrThrow({ where: { id: transactionId } });
   }
@@ -782,7 +782,7 @@ export class WalletService {
       }
 
       if (operation.status === 'pending' && operation.id !== requestedOperationId) {
-        throw new ConflictException('Une operation financiere identique est deja en cours.');
+        throw new ConflictException('Une opération financière identique est déjà en cours.');
       }
 
       const operationId = operation.id;
@@ -1068,12 +1068,12 @@ export class WalletService {
     });
 
     if (updated.count !== 1) {
-      throw new ConflictException('Le wallet a ete modifie en parallele. Reessayez.');
+      throw new ConflictException('Le wallet a été modifié en parallèle. Réessayez.');
     }
 
     const reloaded = await tx.wallet.findUnique({ where: { id: wallet.id } });
     if (!reloaded) {
-      throw new ConflictException('Wallet introuvable apres mise a jour.');
+      throw new ConflictException('Wallet introuvable après mise à jour.');
     }
 
     return reloaded;

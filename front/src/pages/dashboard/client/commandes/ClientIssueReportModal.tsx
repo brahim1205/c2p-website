@@ -28,7 +28,7 @@ export function ClientIssueReportModal({
             <h3 id="order-report-title" className="text-lg font-bold text-gray-900">Signaler un problème</h3>
             <p className="text-sm text-gray-600">Commande #{reportTarget.id}</p>
           </div>
-          <button onClick={closeModal} className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-gray-100">
+          <button aria-label="Fermer" onClick={closeModal} className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-gray-100">
             <i className="ri-close-line text-gray-500"></i>
           </button>
         </div>

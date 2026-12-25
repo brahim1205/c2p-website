@@ -184,7 +184,7 @@ export default function AdminCommunicationsPage() {
             )}
             </div>
           </div>
-          <button type="button" onClick={() => setShowCompose(true)} aria-label="Creer une nouvelle campagne de communication" className="px-6 py-3 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors font-medium whitespace-nowrap flex items-center gap-2">
+          <button type="button" onClick={() => setShowCompose(true)} aria-label="Créer une nouvelle campagne de communication" className="px-6 py-3 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors font-medium whitespace-nowrap flex items-center gap-2">
             <i className="ri-add-line"></i>
             Nouvelle campagne
           </button>
@@ -192,9 +192,9 @@ export default function AdminCommunicationsPage() {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {[
-            { label: 'Campagnes envoyees', value: campaigns.filter((campaign) => campaign.status === 'sent').length, icon: 'ri-send-plane-line', color: 'bg-teal-500' },
+            { label: 'Campagnes envoyées', value: campaigns.filter((campaign) => campaign.status === 'sent').length, icon: 'ri-send-plane-line', color: 'bg-teal-500' },
             { label: 'En brouillon', value: campaigns.filter((campaign) => campaign.status === 'draft').length, icon: 'ri-draft-line', color: 'bg-gray-500' },
-            { label: 'Planifiees', value: campaigns.filter((campaign) => campaign.status === 'scheduled').length, icon: 'ri-calendar-schedule-line', color: 'bg-amber-500' },
+            { label: 'Planifiées', value: campaigns.filter((campaign) => campaign.status === 'scheduled').length, icon: 'ri-calendar-schedule-line', color: 'bg-amber-500' },
             { label: 'Taux moyen d’ouverture', value: averageOpenRate, icon: 'ri-eye-line', color: 'bg-teal-500' },
           ].map((stat) => (
             <div key={stat.label} className="bg-white rounded-xl shadow-xs border border-gray-200 p-5">
@@ -227,8 +227,8 @@ export default function AdminCommunicationsPage() {
                 >
                   {tab === 'all' && `Toutes (${campaigns.length})`}
                   {tab === 'draft' && `Brouillons (${campaigns.filter((campaign) => campaign.status === 'draft').length})`}
-                  {tab === 'scheduled' && `Planifiees (${campaigns.filter((campaign) => campaign.status === 'scheduled').length})`}
-                  {tab === 'sent' && `Envoyees (${campaigns.filter((campaign) => campaign.status === 'sent').length})`}
+                  {tab === 'scheduled' && `Planifiées (${campaigns.filter((campaign) => campaign.status === 'scheduled').length})`}
+                  {tab === 'sent' && `Envoyées (${campaigns.filter((campaign) => campaign.status === 'sent').length})`}
                 </button>
               ))}
             </div>

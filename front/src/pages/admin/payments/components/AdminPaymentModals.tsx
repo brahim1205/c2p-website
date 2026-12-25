@@ -52,8 +52,8 @@ export function AdminPaymentModals({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-lg rounded-xl bg-white p-6">
             <div className="mb-6 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-gray-900">Detail transaction</h3>
-              <button onClick={onCloseDetail} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100"><i className="ri-close-line text-xl text-gray-500" /></button>
+              <h3 className="text-lg font-bold text-gray-900">Détail transaction</h3>
+              <button aria-label="Fermer" onClick={onCloseDetail} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100"><i className="ri-close-line text-xl text-gray-500" /></button>
             </div>
             <div className="space-y-4 text-sm">
               <TransactionDetailRow label="ID">{transaction.id}</TransactionDetailRow>
@@ -63,7 +63,7 @@ export function AdminPaymentModals({
               <TransactionDetailRow label="Montant">{transaction.amount.toLocaleString('fr-FR')} FCFA</TransactionDetailRow>
               <TransactionDetailRow label="Frais">{transaction.fee.toLocaleString('fr-FR')} FCFA</TransactionDetailRow>
               <div className="flex justify-between border-b border-gray-100 py-2"><span className="text-gray-500">Net</span><span className="font-medium text-green-600">{transaction.net.toLocaleString('fr-FR')} FCFA</span></div>
-              <TransactionDetailRow label="Methode">{transaction.method}</TransactionDetailRow>
+              <TransactionDetailRow label="Méthode">{transaction.method}</TransactionDetailRow>
               {transaction.target_type ? <TransactionDetailRow label="Cible">{transaction.target_type}</TransactionDetailRow> : null}
               {transaction.target_id ? <TransactionDetailRow label="ID cible">{transaction.target_id}</TransactionDetailRow> : null}
               {transaction.financial_operation_id ? <TransactionDetailRow label="Opération">{transaction.financial_operation_id}</TransactionDetailRow> : null}
@@ -82,7 +82,7 @@ export function AdminPaymentModals({
           <div className="w-full max-w-md rounded-xl bg-white p-6">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-lg font-bold text-gray-900">Rembourser la transaction</h3>
-              <button onClick={onCloseRefund} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100"><i className="ri-close-line text-xl text-gray-500" /></button>
+              <button aria-label="Fermer" onClick={onCloseRefund} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100"><i className="ri-close-line text-xl text-gray-500" /></button>
             </div>
             <p className="mb-6 text-sm text-red-600">Vous allez rembourser {transaction.amount.toLocaleString('fr-FR')} FCFA a {transaction.user}.</p>
             <div className="flex gap-3">

@@ -49,13 +49,7 @@ export default function LessonResources({ resources }: LessonResourcesProps) {
                 {content}
               </a>
             ) : (
-              <button
-              key={resource.id}
-              type="button"
-                className={className}
-            >
-                {content}
-              </button>
+              <div key={resource.id} className={className} title="Fichier non fourni">{content}</div>
             );
           })}
         </div>

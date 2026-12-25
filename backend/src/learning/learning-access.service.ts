@@ -136,7 +136,7 @@ export class LearningAccessService {
     const course = getAccessibleCourse(courseId, actor);
     const enrollment = getAccessibleEnrollment(courseId, actor);
     if (!canReadCourseDetail(course, enrollment, actor)) {
-      throw new ForbiddenException('Acces a la classe virtuelle refuse.');
+      throw new ForbiddenException('Accès à la classe virtuelle refusé.');
     }
 
     return {
@@ -259,7 +259,7 @@ export class LearningAccessService {
       ? input.answers as Record<string, unknown>
       : null;
     if (!rawAnswers) {
-      throw new BadRequestException('Les reponses du quiz sont obligatoires.');
+      throw new BadRequestException('Les réponses du quiz sont obligatoires.');
     }
 
     await syncAppStoreFromDatabase(this.prisma);
@@ -271,7 +271,7 @@ export class LearningAccessService {
 
     const quiz = buildCourseQuiz(courseId, actor);
     if (quiz.length === 0) {
-      throw new BadRequestException('Aucune question publiee pour ce quiz.');
+      throw new BadRequestException('Aucune question publiée pour ce quiz.');
     }
 
     const answers = Object.fromEntries(
@@ -281,7 +281,7 @@ export class LearningAccessService {
     );
     const answeredCount = Object.keys(answers).length;
     if (answeredCount < quiz.length) {
-      throw new BadRequestException('Toutes les questions doivent etre renseignees.');
+      throw new BadRequestException('Toutes les questions doivent être renseignées.');
     }
 
     const score = quiz.filter((question) => answers[String(question.id)] === question.correctIndex).length;
@@ -332,7 +332,7 @@ export class LearningAccessService {
   async enrollApprenantCourse(courseId: string, user: AuthUser | null) {
     const actor = requireLearningActor(user);
     if (actor.role !== 'apprenant' && !isAdminRole(actor)) {
-      throw new ForbiddenException('Seul un apprenant peut s inscrire a cette formation.');
+      throw new ForbiddenException('Seul un apprenant peut s’inscrire à cette formation.');
     }
     await syncAppStoreFromDatabase(this.prisma);
     const course = hydrateRows('courses', store.courses ?? []).find((row) =>
@@ -346,7 +346,7 @@ export class LearningAccessService {
     if (existing) return existing;
     if (this.getCoursePrice(course) > 0) {
       throw new HttpException(
-        'Cette formation est payante. Le paiement doit être confirmé avant l inscription.',
+        'Cette formation est payante. Le paiement doit être confirmé avant l’inscription.',
         HttpStatus.PAYMENT_REQUIRED,
       );
     }
@@ -483,7 +483,7 @@ export class LearningAccessService {
     }
     const email = String((payload as Row | null)?.email ?? '').trim().toLowerCase();
     if (!email || !email.includes('@')) {
-      throw new BadRequestException('Adresse email de l apprenant invalide.');
+      throw new BadRequestException('Adresse email de l’apprenant invalide.');
     }
     await syncAppStoreFromDatabase(this.prisma);
     const course = (store.courses ?? []).find((row) => String(row.id) === String(courseId));
@@ -491,7 +491,7 @@ export class LearningAccessService {
       throw new NotFoundException('Formation introuvable.');
     }
     if (String(course.status) !== 'published') {
-      throw new BadRequestException('La formation doit etre publiee avant d y inscrire des apprenants.');
+      throw new BadRequestException('La formation doit être publiée avant d’y inscrire des apprenants.');
     }
     const findStudent = () => listUsers().find((account) => String(account.email ?? '').toLowerCase() === email);
     let student = findStudent();
@@ -501,13 +501,13 @@ export class LearningAccessService {
       student = findStudent();
     }
     if (!student) {
-      throw new NotFoundException('Aucun compte C2P avec cette adresse email. L apprenant doit d abord creer son compte.');
+      throw new NotFoundException('Aucun compte C2P avec cette adresse email. L’apprenant doit d’abord créer son compte.');
     }
     if (student.role !== 'apprenant') {
-      throw new BadRequestException('Ce compte n est pas un compte apprenant.');
+      throw new BadRequestException('Ce compte n’est pas un compte apprenant.');
     }
     if ((store.course_enrollments ?? []).some((row) => String(row.course_id) === String(course.id) && String(row.student_id) === String(student.id))) {
-      throw new HttpException('Cet apprenant est deja inscrit a cette formation.', HttpStatus.CONFLICT);
+      throw new HttpException('Cet apprenant est déjà inscrit à cette formation.', HttpStatus.CONFLICT);
     }
     const enrollment = await this.createEnrollment(course, student, undefined, { enrolledBy: user });
     return enrollment;
@@ -553,7 +553,7 @@ export class LearningAccessService {
       const notification = withId(prepareInsert('notifications', createAppNotificationRow({
         userId: String(course.instructor_id),
         title: 'Nouvelle inscription',
-        message: `${`${actor.firstName} ${actor.lastName}`.trim() || actor.email || 'Un apprenant'} s est inscrit a "${text(course.title, 'Formation')}".`,
+        message: `${`${actor.firstName} ${actor.lastName}`.trim() || actor.email || 'Un apprenant'} s’est inscrit à "${text(course.title, 'Formation')}".`,
         type: 'learning',
         link: '/dashboard/formateur/apprenants',
         metadata: { course_id: course.id, student_id: actor.id },
@@ -563,8 +563,8 @@ export class LearningAccessService {
     if (options.enrolledBy) {
       const welcome = withId(prepareInsert('notifications', createAppNotificationRow({
         userId: String(actor.id),
-        title: 'Vous avez ete inscrit a une formation',
-        message: `${`${options.enrolledBy.firstName} ${options.enrolledBy.lastName}`.trim()} vous a inscrit a "${text(course.title, 'Formation')}".`,
+        title: 'Vous avez été inscrit à une formation',
+        message: `${`${options.enrolledBy.firstName} ${options.enrolledBy.lastName}`.trim()} vous a inscrit à "${text(course.title, 'Formation')}".`,
         type: 'formation',
         link: `/dashboard/apprenant/cours/${encodeURIComponent(String(course.id))}`,
         metadata: { course_id: course.id },
@@ -599,7 +599,7 @@ export class LearningAccessService {
       throw new ForbiddenException('Inscription requise pour publier un avis.');
     }
     if (clampProgress(enrollment.progress) <= 0 && String(enrollment.status) !== 'completed') {
-      throw new ForbiddenException('Suivez au moins une lecon avant de publier un avis.');
+      throw new ForbiddenException('Suivez au moins une leçon avant de publier un avis.');
     }
     const course = getAccessibleCourse(courseId, actor);
     const now = new Date().toISOString();
@@ -640,7 +640,7 @@ export class LearningAccessService {
   async updateApprenantCourseProgress(courseId: string, payload: unknown, user: AuthUser | null) {
     const actor = requireLearningActor(user);
     if (actor.role !== 'apprenant' && !isAdminRole(actor)) {
-      throw new ForbiddenException('Seul un apprenant peut mettre a jour cette progression.');
+      throw new ForbiddenException('Seul un apprenant peut mettre à jour cette progression.');
     }
     await syncAppStoreFromDatabase(this.prisma);
     const input = parseProgressPayload(payload);
@@ -686,12 +686,12 @@ export class LearningAccessService {
   async updateApprenantCourseActivity(courseId: string, payload: unknown, user: AuthUser | null) {
     const actor = requireLearningActor(user);
     if (actor.role !== 'apprenant' && !isAdminRole(actor)) {
-      throw new ForbiddenException('Seul un apprenant peut mettre a jour cette activite.');
+      throw new ForbiddenException('Seul un apprenant peut mettre à jour cette activité.');
     }
-    const input = requireObject(payload, 'Activite invalide.');
+    const input = requireObject(payload, 'Activité invalide.');
     const deltaSeconds = nonNegativeInteger(input.learningTimeSecondsDelta ?? input.deltaSeconds);
     if (deltaSeconds <= 0) {
-      throw new BadRequestException('Duree d activite invalide.');
+      throw new BadRequestException('Durée d’activité invalide.');
     }
     await syncAppStoreFromDatabase(this.prisma);
     const enrollment = getAccessibleEnrollment(courseId, actor);
@@ -720,7 +720,7 @@ export class LearningAccessService {
   async updateApprenantLessonProgress(courseId: string, lessonId: string, payload: unknown, user: AuthUser | null) {
     const actor = requireLearningActor(user);
     if (actor.role !== 'apprenant' && !isAdminRole(actor)) {
-      throw new ForbiddenException('Seul un apprenant peut mettre a jour cette progression.');
+      throw new ForbiddenException('Seul un apprenant peut mettre à jour cette progression.');
     }
     const input = requireObject(payload, 'Progression invalide.');
     await syncAppStoreFromDatabase(this.prisma);
@@ -732,7 +732,7 @@ export class LearningAccessService {
       String(row.id) === String(lessonId) && String(row.course_id) === String(courseId)
     );
     if (!lesson) {
-      throw new NotFoundException('Lecon introuvable.');
+      throw new NotFoundException('Leçon introuvable.');
     }
     const existing = (store.lesson_progress ?? []).find((row) =>
       String(row.course_id) === String(courseId)

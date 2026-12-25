@@ -251,7 +251,7 @@ async function bootstrap() {
         callback(null, true);
         return;
       }
-      callback(new Error('Origin non autorisee'));
+      callback(new Error('Origin non autorisée'));
     },
     credentials: true,
   });
@@ -262,7 +262,7 @@ async function bootstrap() {
       app,
       new DocumentBuilder()
         .setTitle('C2P API')
-        .setDescription('Documentation OpenAPI des endpoints publics, metier, financiers, monitoring et administration C2P.')
+        .setDescription('Documentation OpenAPI des endpoints publics, métier, financiers, monitoring et administration C2P.')
         .setVersion('2.0.0')
         .addBearerAuth(
           {
@@ -283,7 +283,7 @@ async function bootstrap() {
           type: 'apiKey',
           in: 'header',
           name: 'x-csrf-token',
-          description: 'Jeton CSRF requis pour les mutations authentifiees.',
+          description: 'Jeton CSRF requis pour les mutations authentifiées.',
         }, 'csrf')
         .build(),
       { deepScanRoutes: true },
@@ -312,6 +312,6 @@ async function bootstrap() {
 }
 
 bootstrap().catch((error: unknown) => {
-  console.error('Echec du demarrage du serveur', error);
+  console.error('Échec du démarrage du serveur', error);
   process.exit(1);
 });

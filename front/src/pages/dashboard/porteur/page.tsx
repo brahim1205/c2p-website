@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout';
@@ -98,9 +99,9 @@ export default function PorteurDashboardPage() {
     const labels: Record<string, string> = {
       incubation: 'En incubation',
       'pre-incubation': 'Pre-incubation',
-      acceleration: 'Acceleration',
+      acceleration: 'Accélération',
     };
-    return <span className={`px-3 py-1 rounded-full text-xs font-medium ${styles[status] || 'bg-gray-100 text-gray-700'}`}>{labels[status] || status}</span>;
+    return <span className={`px-3 py-1 rounded-full text-xs font-medium ${styles[status] || 'bg-gray-100 text-gray-700'}`}>{labels[status] || statusLabel(status)}</span>;
   };
 
   return (
@@ -205,14 +206,14 @@ export default function PorteurDashboardPage() {
                       </div>
                     </div>
                     <Link to={`/dashboard/porteur/mes-projets/${project.id}`} className="px-3 py-1.5 bg-green-600 text-white rounded-lg text-xs font-medium hover:bg-green-700 text-center">
-                      Details
+                      Détails
                     </Link>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
                     <div className="bg-green-500 h-2 rounded-full" style={{ width: `${project.progress}%` }}></div>
                   </div>
                   <div className="flex items-center justify-between text-sm text-gray-600">
-                    <span>{project.phase}</span>
+                    <span>{statusLabel(project.phase)}</span>
                     <span>{project.next_milestone}</span>
                   </div>
                 </div>
@@ -262,7 +263,7 @@ export default function PorteurDashboardPage() {
                         {round.status === 'termine' ? 'Terminé' : 'En cours'}
                       </span>
                     </div>
-                    <p className="mb-3 text-sm text-gray-600">{round.type}</p>
+                    <p className="mb-3 text-sm text-gray-600">{statusLabel(round.type)}</p>
                     <p className="mb-2 text-sm font-medium text-gray-900">{formatCurrency(round.raised_amount)} / {formatShortCurrency(round.target_amount)}</p>
                     <div className="h-2 w-full rounded-full bg-gray-200">
                       <div className="h-2 rounded-full bg-teal-500" style={{ width: `${round.progress_percent || 0}%` }}></div>

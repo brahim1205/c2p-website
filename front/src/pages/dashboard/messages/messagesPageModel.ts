@@ -1,3 +1,4 @@
+import { createClientRandomId } from '@/lib/randomId';
 import type { DirectoryUser } from '@/lib/accountApi';
 import { canMessageDirectoryUser } from '@/lib/messagingPolicy';
 import type { Conversation } from '@/hooks/useBackendMessaging';
@@ -67,8 +68,9 @@ export function findContactById(contacts: ContactOption[], contactId: string) {
   return contacts.find((contact) => contact.id === contactId) ?? null;
 }
 
-export function formatCallDuration(duration: number) {
-  const mins = Math.floor(duration / 60);
-  const secs = duration % 60;
-  return mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+export function buildCallRoom(type: 'audio' | 'video') {
+  const base = `https://meet.jit.si/${createClientRandomId('c2p-appel')}`;
+  const url = type === 'audio' ? `${base}#config.startWithVideoMuted=true` : base;
+  const label = type === 'video' ? 'Appel vidéo' : 'Appel audio';
+  return { url, message: `${label} : rejoignez-moi ici ${url}` };
 }

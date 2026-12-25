@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { Link } from 'react-router-dom';
 import AdminLayout from '@/components/feature/AdminLayout';
 import Breadcrumb from '@/components/base/Breadcrumb';
@@ -158,7 +159,7 @@ export default function SuperAdminDashboardPage() {
                     <p className="text-sm font-semibold text-gray-900">Mode maintenance</p>
                     <p className="text-xs text-gray-600">{maintenanceFlag.enabled ? 'Plateforme bloquée pour les utilisateurs' : 'Plateforme ouverte'}</p>
                   </div>
-                  <button
+                  <button aria-label="Mode maintenance"
                     type="button"
                     disabled={busyFlag !== null}
                     onClick={() => void toggleFlag(maintenanceFlag)}
@@ -209,9 +210,9 @@ export default function SuperAdminDashboardPage() {
                 <div key={flag.id} className="flex items-center justify-between gap-3 rounded-2xl border border-gray-200 p-4">
                   <div>
                     <p className="font-semibold text-gray-900">{flag.label}</p>
-                    <p className="text-xs text-gray-500">{flag.scope} · {flag.risk}</p>
+                    <p className="text-xs text-gray-500">{flag.scope} · {statusLabel(flag.risk)}</p>
                   </div>
-                  <button
+                  <button aria-label={flag.name}
                     type="button"
                     disabled={busyFlag !== null}
                     onClick={() => void toggleFlag(flag)}

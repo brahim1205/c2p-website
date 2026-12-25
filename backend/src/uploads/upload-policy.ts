@@ -96,10 +96,10 @@ export function assertUploadTypeAllowed(input: {
   if (!allowedMimeTypes?.has(mimeType)) {
     throw new BadRequestException(
       input.resourceType === 'image'
-        ? 'Le fichier doit etre une image autorisee.'
+        ? 'Le fichier doit être une image autorisée.'
         : input.resourceType === 'video'
-          ? 'Le fichier doit etre une video autorisee.'
-          : 'Type de fichier non autorise.',
+          ? 'Le fichier doit être une vidéo autorisée.'
+          : 'Type de fichier non autorisé.',
     );
   }
 
@@ -110,6 +110,6 @@ export function assertUploadTypeAllowed(input: {
 
   const expectedExtensions = MIME_EXTENSION_MAP[mimeType] ?? [];
   if (!expectedExtensions.includes(extension)) {
-    throw new BadRequestException('Extension de fichier incoherente avec le type MIME.');
+    throw new BadRequestException('Extension de fichier incohérente avec le type MIME.');
   }
 }

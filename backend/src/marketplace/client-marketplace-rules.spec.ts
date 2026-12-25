@@ -24,11 +24,11 @@ describe('assertBookingReviewable', () => {
   it('allows one review per finished mission', () => {
     assert.doesNotThrow(() => assertBookingReviewable(completed, [], 'usr-client'));
     assert.doesNotThrow(() => assertBookingReviewable(completed, [{ booking_id: 2203, client_id: 'someone-else' }], 'usr-client'));
-    assert.throws(() => assertBookingReviewable(completed, [{ booking_id: '2203', client_id: 'usr-client' }], 'usr-client'), /deja note/);
+    assert.throws(() => assertBookingReviewable(completed, [{ booking_id: '2203', client_id: 'usr-client' }], 'usr-client'), /déjà noté/);
   });
 
   it('refuses a mission not finished or without provider', () => {
-    assert.throws(() => assertBookingReviewable({ ...completed, status: 'pending' }, [], 'usr-client'), /terminee/);
+    assert.throws(() => assertBookingReviewable({ ...completed, status: 'pending' }, [], 'usr-client'), /terminée/);
     assert.throws(() => assertBookingReviewable({ ...completed, provider_id: null }, [], 'usr-client'), /prestataire/);
   });
 });

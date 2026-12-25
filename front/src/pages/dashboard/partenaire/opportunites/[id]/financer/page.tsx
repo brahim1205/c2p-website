@@ -1,3 +1,4 @@
+import { getRequestErrorMessage } from '@/lib/requestErrors';
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
@@ -48,9 +49,10 @@ export default function PartenaireFinancerProjetPage() {
     onSuccess: setSimulation,
     onError: (err) => {
       console.error(err);
-      error('Simulation impossible', 'Vérifiez le montant, la durée et le type de financement.');
+      error('Simulation impossible', getRequestErrorMessage(err, 'Vérifiez le montant, la durée et le type de financement.'));
     },
   });
+  const needsAccreditation = /accréditation|statut partenaire/i.test(getRequestErrorMessage(simulateMutation.error, ''));
   const commitmentMutation = useMutation({
     mutationFn: () => createProjectFundingCommitment({
       projectId: id!,
@@ -66,7 +68,7 @@ export default function PartenaireFinancerProjetPage() {
     },
     onError: (err) => {
       console.error(err);
-      error('Souscription impossible', 'Acceptez le contrat et les risques avant de confirmer.');
+      error('Souscription impossible', getRequestErrorMessage(err, 'Acceptez le contrat et les risques avant de confirmer.'));
     },
   });
 
@@ -115,6 +117,15 @@ export default function PartenaireFinancerProjetPage() {
                 {simulateMutation.isPending ? 'Calcul...' : 'Visualiser la simulation'}
               </button>
             </div>
+            {needsAccreditation ? (
+              <div role="alert" className="mt-4 rounded-2xl border border-violet-200 bg-violet-50 p-4 text-sm text-violet-950">
+                <p className="font-semibold">Accréditation nécessaire</p>
+                <p className="mt-1">Le financement est ouvert aux partenaires Nianthio, Djambars ou Ndanane. Choisissez votre niveau pour débloquer la simulation et la souscription.</p>
+                <Link to={`/auth/onboarding/abonnement?next=${encodeURIComponent(`/dashboard/partenaire/opportunites/${id}/financer`)}`} className="mt-3 inline-flex rounded-xl bg-[#27346b] px-4 py-2 font-semibold text-white">
+                  Choisir mon accréditation
+                </Link>
+              </div>
+            ) : null}
             <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
               <strong>Cadre prudentiel :</strong> aucune somme n’est débitée sur cet écran. La souscription est contrôlée par C2P avant contrat, décaissement et activation de la garantie éventuelle.
             </div>

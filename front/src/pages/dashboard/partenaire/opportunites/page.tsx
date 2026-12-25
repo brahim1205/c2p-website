@@ -63,7 +63,7 @@ export default function PartenaireOpportunitesPage() {
         partner: user,
         project,
         partnerType,
-        ownerMessage: `${user.firstName} ${user.lastName} souhaite etudier ${project.title} comme partenaire ${partnerType === 'technique' ? 'technique' : 'financier'}.`,
+        ownerMessage: `${user.firstName} ${user.lastName} souhaite étudier ${project.title} comme partenaire ${partnerType === 'technique' ? 'technique' : 'financier'}.`,
       });
 
       success(
@@ -90,16 +90,16 @@ export default function PartenaireOpportunitesPage() {
   return (
     <DashboardLayout>
       <div className="max-w-7xl mx-auto">
-        <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Partenaire', path: '/dashboard/partenaire' }, { label: 'Opportunites' }]} />
+        <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Partenaire', path: '/dashboard/partenaire' }, { label: 'Opportunités' }]} />
 
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Opportunites de collaboration</h1>
-          <p className="text-gray-600">Selection dynamique des projets encore ouverts a l accompagnement ou au financement.</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Opportunités de collaboration</h1>
+          <p className="text-gray-600">Sélection dynamique des projets encore ouverts à l’accompagnement ou au financement.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-gray-900">{projects.length}</p><p className="text-sm text-gray-600">Projets disponibles</p></div>
-          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-green-600">{projects.filter((project) => project.progress >= 50).length}</p><p className="text-sm text-gray-600">Avancement superieur a 50%</p></div>
+          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-green-600">{projects.filter((project) => project.progress >= 50).length}</p><p className="text-sm text-gray-600">Avancement supérieur à 50%</p></div>
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-[#5fa6f3]">{formatShortCurrency(projects.reduce((sum, project) => sum + project.funding_goal, 0))}</p><p className="text-sm text-gray-600">Recherche totale</p></div>
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-blue-600">{projects.filter((project) => project.status === 'incubation').length}</p><p className="text-sm text-gray-600">En incubation</p></div>
         </div>
@@ -118,7 +118,7 @@ export default function PartenaireOpportunitesPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {loading && <p className="text-sm text-gray-500">Chargement des opportunites...</p>}
+          {loading && <p className="text-sm text-gray-500">Chargement des opportunités...</p>}
           {!loading && filteredProjects.map((project) => (
             <div key={project.id} className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:border-[#5fa6f3] transition-colors">
               <div className="p-5">
@@ -140,14 +140,14 @@ export default function PartenaireOpportunitesPage() {
                 <p className="text-sm text-gray-600 mb-4 line-clamp-3">{project.description}</p>
                 <div className="grid grid-cols-2 gap-3 mb-4">
                   <div className="rounded-lg bg-gray-50 p-3"><p className="text-xs text-gray-500">Recherche</p><p className="font-semibold text-gray-900">{formatShortCurrency(project.funding_goal)}</p></div>
-                  <div className="rounded-lg bg-gray-50 p-3"><p className="text-xs text-gray-500">Equipe</p><p className="font-semibold text-gray-900">{project.team_size}</p></div>
+                  <div className="rounded-lg bg-gray-50 p-3"><p className="text-xs text-gray-500">Équipe</p><p className="font-semibold text-gray-900">{project.team_size}</p></div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Link to={`/project-center/projet/${project.id}`} className="min-w-[150px] flex-1 px-4 py-2 rounded-lg border border-gray-200 text-center text-sm font-medium text-gray-700 hover:bg-gray-50">
-                    Voir le detail
+                    Voir le détail
                   </Link>
                   <button onClick={() => handleInterest(project, 'financier')} className="min-w-[150px] flex-1 px-4 py-2 bg-[#5fa6f3] text-white rounded-lg text-sm font-medium hover:bg-[#27346b]">
-                    Interet financier
+                    Intérêt financier
                   </button>
                   <Link to={`/dashboard/partenaire/opportunites/${project.id}/financer`} className="min-w-[150px] flex-1 rounded-lg bg-emerald-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-emerald-700">
                     Simuler un financement
@@ -159,7 +159,7 @@ export default function PartenaireOpportunitesPage() {
                   </summary>
                   <div className="grid gap-2 border-t border-gray-200 p-3 sm:grid-cols-2">
                     <button onClick={() => handleInterest(project, 'technique')} className="rounded-lg border border-[#5fa6f3]/25 bg-white px-4 py-2 text-sm font-medium text-[#27346b] hover:bg-[#5fa6f3]/5">
-                      Interet technique
+                      Intérêt technique
                     </button>
                     <button onClick={() => void handleAction(project, 'mentor')} className="rounded-lg border border-blue-200 bg-white px-4 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50">
                       Rejoindre les mentors

@@ -113,11 +113,11 @@ export function createPendingActions(input: {
 export function createAdminModules(isSuperAdmin: boolean): AdminModuleItem[] {
   return [
     { title: 'Utilisateurs', description: 'Validation, suspension et suivi des comptes.', path: '/admin/users', icon: 'ri-user-settings-line' },
-    { title: 'Contenus', description: 'Formations, projets et contenus a valider.', path: '/admin/content', icon: 'ri-layout-grid-line' },
+    { title: 'Contenus', description: 'Formations, projets et contenus à valider.', path: '/admin/content', icon: 'ri-layout-grid-line' },
     { title: 'Paiements', description: 'Transactions, commissions et rapprochement.', path: '/admin/payments', icon: 'ri-bank-card-line' },
     { title: 'Communications', description: 'Campagnes et messages plateforme.', path: '/admin/communications', icon: 'ri-mail-send-line' },
-    ...(isSuperAdmin ? [{ title: 'Securite', description: 'Backups, alertes et supervision systeme.', path: '/admin/security', icon: 'ri-shield-keyhole-line' }] : []),
-    { title: 'Parametres', description: 'Regles, categories et configuration.', path: '/admin/settings', icon: 'ri-settings-4-line' },
+    ...(isSuperAdmin ? [{ title: 'Sécurité', description: 'Backups, alertes et supervision système.', path: '/admin/security', icon: 'ri-shield-keyhole-line' }] : []),
+    { title: 'Paramètres', description: 'Règles, catégories et configuration.', path: '/admin/settings', icon: 'ri-settings-4-line' },
   ];
 }
 

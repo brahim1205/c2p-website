@@ -34,10 +34,10 @@ export default function DexPayCheckoutModal({
       <div className="w-full max-w-2xl rounded-xl bg-white p-6 shadow-xl">
         <div className="mb-6 flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-gray-900">Nouvelle operation DexPay</h2>
+            <h2 className="text-lg font-bold text-gray-900">Nouvelle opération DexPay</h2>
             <p className="mt-1 text-sm text-gray-500">Flux devise fiat / stablecoin pilote par DexPay</p>
           </div>
-          <button onClick={onClose} className="flex h-8 w-8 items-center justify-center text-gray-400 transition-colors hover:text-gray-600">
+          <button aria-label="Fermer" onClick={onClose} className="flex h-8 w-8 items-center justify-center text-gray-400 transition-colors hover:text-gray-600">
             <div className="flex h-5 w-5 items-center justify-center">
               <i className="ri-close-line text-xl"></i>
             </div>
@@ -121,7 +121,7 @@ export default function DexPayCheckoutModal({
                 />
               </div>
               <div className="md:col-span-2">
-                <label className="mb-1 block text-sm font-medium text-gray-700">Numero de compte</label>
+                <label className="mb-1 block text-sm font-medium text-gray-700">Numéro de compte</label>
                 <input
                   type="text"
                   value={form.accountNumber}

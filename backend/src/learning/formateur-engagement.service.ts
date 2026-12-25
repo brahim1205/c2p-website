@@ -44,10 +44,10 @@ export class FormateurEngagementService {
   /** Sets (or clears, with an empty text) the instructor's public answer to a review. */
   async respondToReview(reviewId: string, payload: unknown, user: AuthUser | null) {
     const actor = this.requireFormateurActor(user);
-    const input = this.requireObject(payload, 'Reponse a l avis invalide.');
+    const input = this.requireObject(payload, 'Réponse à l’avis invalide.');
     const response = trimText(input.response);
     if (response && response.length > RESPONSE_MAX) {
-      throw new BadRequestException(`La reponse ne doit pas depasser ${RESPONSE_MAX} caracteres.`);
+      throw new BadRequestException(`La réponse ne doit pas dépasser ${RESPONSE_MAX} caractères.`);
     }
     await syncAppStoreFromDatabase(this.prisma);
     const review = this.accessibleRows('course_reviews', actor).find((row) => String(row.id) === String(reviewId));
@@ -100,10 +100,10 @@ export class FormateurEngagementService {
     const title = trimText(input.title);
     const message = trimText(input.message);
     if (!title || !message) {
-      throw new BadRequestException('Le titre et le message de l annonce sont obligatoires.');
+      throw new BadRequestException('Le titre et le message de l’annonce sont obligatoires.');
     }
     if (title.length > ANNOUNCEMENT_TITLE_MAX || message.length > ANNOUNCEMENT_MESSAGE_MAX) {
-      throw new BadRequestException(`Titre limite a ${ANNOUNCEMENT_TITLE_MAX} caracteres, message a ${ANNOUNCEMENT_MESSAGE_MAX}.`);
+      throw new BadRequestException(`Titre limite a ${ANNOUNCEMENT_TITLE_MAX} caractères, message a ${ANNOUNCEMENT_MESSAGE_MAX}.`);
     }
     await syncAppStoreFromDatabase(this.prisma);
     const course = this.getInstructorCourses(actor).find((row) => String(row.id) === String(courseId));
@@ -112,7 +112,7 @@ export class FormateurEngagementService {
     }
     const recipients = this.recipientIds(course.id);
     if (!recipients.length) {
-      throw new BadRequestException('Aucun apprenant n est encore inscrit a cette formation.');
+      throw new BadRequestException('Aucun apprenant n’est encore inscrit à cette formation.');
     }
     const now = new Date().toISOString();
     const row = withId({
@@ -189,7 +189,7 @@ export class FormateurEngagementService {
       throw new ForbiddenException('Authentification requise.');
     }
     if (user.role !== 'formateur' && !isAdminRole(user)) {
-      throw new ForbiddenException('Seul un formateur peut acceder a ces donnees.');
+      throw new ForbiddenException('Seul un formateur peut accéder à ces données.');
     }
     return user;
   }

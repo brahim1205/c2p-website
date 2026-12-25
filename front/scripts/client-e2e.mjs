@@ -15,8 +15,8 @@ const ONLY = process.env.C2P_E2E_ONLY ?? '';
 const TIMEOUT = 15_000;
 // Donnees de demonstration du compte client@c2p.sn (base fraichement initialisee).
 const DEMO = {
-  activeRequests: ['Installation electrique', 'Plomberie residentielle'],
-  completedBooking: 'Reparation fuite',
+  activeRequests: ['Installation électrique', 'Plomberie résidentielle'],
+  completedBooking: 'Réparation fuite',
   newFavorite: 'Ibrahima Seck',
   newFavoriteSearch: 'Maintenance informatique',
   cancellableOrder: '4903',

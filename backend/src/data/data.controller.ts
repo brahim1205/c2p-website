@@ -198,7 +198,7 @@ export class DataController {
     const matchedIds = new Set(rows.filter((row) => matches(row, query)).map((row) => String(row.id)));
     const accessibleMatched = actorRows.filter((row) => matches(row, query));
     if (matchedIds.size > 0 && accessibleMatched.length === 0) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     assertMutationRowBudget('PATCH', accessibleMatched.length);
     const user = request.auth?.user;
@@ -269,7 +269,7 @@ export class DataController {
     await assertTableAccess(table, request.auth?.user ?? null, 'DELETE', this.authService);
     assertScopedMutationQuery('DELETE', query);
     if (APPEND_ONLY_TABLES.has(table)) {
-      throw new BadRequestException('Cette table est immutable et ne peut pas etre supprimee.');
+      throw new BadRequestException('Cette table est immutable et ne peut pas être supprimée.');
     }
     ensureTable(table);
     const rows = store[table] ?? [];
@@ -278,7 +278,7 @@ export class DataController {
     const matchedIds = new Set(rows.filter((row) => matches(row, query)).map((row) => String(row.id)));
     const removed = rows.filter((row) => matches(row, query) && actorRowIds.has(String(row.id)));
     if (matchedIds.size > 0 && removed.length === 0) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     assertMutationRowBudget('DELETE', removed.length);
     store[table] = rows.filter((row) => !(matches(row, query) && actorRowIds.has(String(row.id))));

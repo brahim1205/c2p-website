@@ -34,6 +34,6 @@ export function getMessagingAudienceHint(role: UserRole) {
     case 'superadmin':
       return 'Vous pouvez échanger avec tous les comptes de la plateforme.';
     default:
-      return 'Vous pouvez échanger avec les contacts autorises par C2P selon le contexte support, formation ou projet.';
+      return 'Vous pouvez échanger avec les contacts autorisés par C2P selon le contexte support, formation ou projet.';
   }
 }

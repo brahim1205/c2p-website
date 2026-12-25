@@ -52,7 +52,7 @@ export default function CourseStatusBanners({
             </div>
             <div>
               <p className="text-sm font-semibold text-gray-900">Cours terminé !</p>
-              <p className="text-xs text-gray-500">Le certificat est disponible dans votre espace certificats lorsqu il est émis.</p>
+              <p className="text-xs text-gray-500">Le certificat est disponible dans votre espace certificats lorsqu’il est émis.</p>
             </div>
           </div>
           <Link

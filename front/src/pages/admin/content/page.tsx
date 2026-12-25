@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { dateLabel } from '@/lib/formatters';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import AdminLayout from '@/components/feature/AdminLayout';
 import Breadcrumb from '@/components/base/Breadcrumb';
@@ -57,11 +59,11 @@ export default function AdminContentPage() {
       queryClient.setQueryData<AdminContentItem[]>(queryKeys.admin.content(), (current = []) => current.map((content) => (content.id === id ? updated : content)));
       await queryClient.invalidateQueries({ queryKey: queryKeys.admin.content() });
       const labels: Record<AdminContentItem['status'], string> = {
-        draft: 'Contenu repasse en brouillon',
+        draft: 'Contenu repassé en brouillon',
         pending: 'Contenu renvoyé en révision',
         published: 'Contenu publié',
         rejected: 'Contenu rejeté',
-        archived: 'Contenu archive',
+        archived: 'Contenu archivé',
       };
       success(labels[status], updated.title);
     } catch (err) {
@@ -83,7 +85,7 @@ export default function AdminContentPage() {
       success('Traitement terminé', `${plural(updates.length, 'contenu(s)')} mis à jour.`);
     } catch (err) {
       console.error(err);
-      error('Erreur', 'Le traitement en masse a echoue.');
+      error('Erreur', 'Le traitement en masse a échoué.');
     }
   };
 
@@ -143,9 +145,9 @@ export default function AdminContentPage() {
                   {tab === 'all' && `Tous (${contents.length})`}
                   {tab === 'draft' && `Brouillons (${contents.filter((content) => content.status === 'draft').length})`}
                   {tab === 'pending' && `En attente (${contents.filter((content) => content.status === 'pending').length})`}
-                  {tab === 'published' && `Publies (${contents.filter((content) => content.status === 'published').length})`}
-                  {tab === 'rejected' && `Rejetes (${contents.filter((content) => content.status === 'rejected').length})`}
-                  {tab === 'archived' && `Archives (${contents.filter((content) => content.status === 'archived').length})`}
+                  {tab === 'published' && `Publiés (${contents.filter((content) => content.status === 'published').length})`}
+                  {tab === 'rejected' && `Rejetés (${contents.filter((content) => content.status === 'rejected').length})`}
+                  {tab === 'archived' && `Archivés (${contents.filter((content) => content.status === 'archived').length})`}
                 </button>
               ))}
             </div>
@@ -167,12 +169,12 @@ export default function AdminContentPage() {
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
                   <th className="px-6 py-3 text-left">
-                    <input type="checkbox" checked={filteredContents.length > 0 && selectedContent.length === filteredContents.length} onChange={() => setSelectedContent(selectedContent.length === filteredContents.length ? [] : filteredContents.map((content) => content.id))} className="w-4 h-4 text-[#5fa6f3] border-gray-300 rounded-sm focus:ring-[#5fa6f3] cursor-pointer" />
+                    <input type="checkbox" aria-label="Tout sélectionner" checked={filteredContents.length > 0 && selectedContent.length === filteredContents.length} onChange={() => setSelectedContent(selectedContent.length === filteredContents.length ? [] : filteredContents.map((content) => content.id))} className="w-4 h-4 text-[#5fa6f3] border-gray-300 rounded-sm focus:ring-[#5fa6f3] cursor-pointer" />
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Titre</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Auteur</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categorie</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Catégorie</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vues</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
@@ -183,15 +185,15 @@ export default function AdminContentPage() {
                 {filteredContents.map((content) => (
                   <tr key={content.id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-6 py-4">
-                      <input type="checkbox" checked={selectedContent.includes(content.id)} onChange={() => setSelectedContent((prev) => prev.includes(content.id) ? prev.filter((id) => id !== content.id) : [...prev, content.id])} className="w-4 h-4 text-[#5fa6f3] border-gray-300 rounded-sm focus:ring-[#5fa6f3] cursor-pointer" />
+                      <input type="checkbox" aria-label={`Sélectionner ${content.title}`} checked={selectedContent.includes(content.id)} onChange={() => setSelectedContent((prev) => prev.includes(content.id) ? prev.filter((id) => id !== content.id) : [...prev, content.id])} className="w-4 h-4 text-[#5fa6f3] border-gray-300 rounded-sm focus:ring-[#5fa6f3] cursor-pointer" />
                     </td>
                     <td className="px-6 py-4 text-sm font-medium text-gray-900">{content.title}</td>
-                    <td className="px-6 py-4 text-sm text-gray-600">{content.type}</td>
+                    <td className="px-6 py-4 text-sm text-gray-600">{statusLabel(content.type)}</td>
                     <td className="px-6 py-4 text-sm text-gray-900">{content.author}</td>
                     <td className="px-6 py-4 text-sm text-gray-600">{content.category}</td>
                     <td className="px-6 py-4 text-sm text-gray-900">{content.views}</td>
                     <td className="px-6 py-4">{getStatusBadge(content.status)}</td>
-                    <td className="px-6 py-4 text-sm text-gray-500">{content.date}</td>
+                    <td className="px-6 py-4 text-sm text-gray-500">{dateLabel(content.date)}</td>
                     <td className="px-6 py-4 text-right">
                       <details className="relative inline-block text-left">
                         <summary className="list-none rounded-xl border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer">
@@ -219,7 +221,7 @@ export default function AdminContentPage() {
             <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white p-6">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-bold text-gray-900">{selectedItem.title}</h3>
-                <button onClick={() => setShowViewModal(false)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors"><i className="ri-close-line text-gray-500 text-xl"></i></button>
+                <button aria-label="Fermer" onClick={() => setShowViewModal(false)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors"><i className="ri-close-line text-gray-500 text-xl"></i></button>
               </div>
               <div className="space-y-4">
                 {selectedItem.thumbnail ? (
@@ -239,12 +241,12 @@ export default function AdminContentPage() {
                     Votre navigateur ne peut pas lire cette vidéo.
                   </video>
                 ) : null}
-                <div className="flex items-center gap-3">{getStatusBadge(selectedItem.status)}<span className="text-sm text-gray-600">{selectedItem.type} • {selectedItem.category}</span></div>
+                <div className="flex items-center gap-3">{getStatusBadge(selectedItem.status)}<span className="text-sm text-gray-600">{statusLabel(selectedItem.type)} • {selectedItem.category}</span></div>
                 <p className="text-sm text-gray-700">{selectedItem.description}</p>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-3 bg-gray-50 rounded-lg"><p className="text-xs text-gray-500">Auteur</p><p className="text-sm font-medium text-gray-900">{selectedItem.author}</p></div>
                   <div className="p-3 bg-gray-50 rounded-lg"><p className="text-xs text-gray-500">Vues</p><p className="text-sm font-medium text-gray-900">{selectedItem.views}</p></div>
-                  <div className="p-3 bg-gray-50 rounded-lg"><p className="text-xs text-gray-500">Date</p><p className="text-sm font-medium text-gray-900">{selectedItem.date}</p></div>
+                  <div className="p-3 bg-gray-50 rounded-lg"><p className="text-xs text-gray-500">Date</p><p className="text-sm font-medium text-gray-900">{dateLabel(selectedItem.date)}</p></div>
                   <div className="p-3 bg-gray-50 rounded-lg"><p className="text-xs text-gray-500">ID</p><p className="text-sm font-medium text-gray-900">#{selectedItem.id}</p></div>
                 </div>
               </div>
@@ -269,9 +271,9 @@ export default function AdminContentPage() {
             <div className="bg-white rounded-xl max-w-md w-full p-6">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-gray-900">Supprimer ce contenu ?</h3>
-                <button onClick={() => setShowDeleteModal(false)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors"><i className="ri-close-line text-gray-500 text-xl"></i></button>
+                <button aria-label="Fermer" onClick={() => setShowDeleteModal(false)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors"><i className="ri-close-line text-gray-500 text-xl"></i></button>
               </div>
-              <p className="text-sm text-gray-600 mb-6">Vous allez supprimer <strong>{selectedItem.title}</strong>. Cette action est irreversible.</p>
+              <p className="text-sm text-gray-600 mb-6">Vous allez supprimer <strong>{selectedItem.title}</strong>. Cette action est irréversible.</p>
               <div className="flex gap-3">
                 <button onClick={() => setShowDeleteModal(false)} className="flex-1 px-4 py-2.5 border border-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors">Annuler</button>
                 <button onClick={() => void confirmDelete()} className="flex-1 px-4 py-2.5 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors">Supprimer</button>

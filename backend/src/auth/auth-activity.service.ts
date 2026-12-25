@@ -47,12 +47,12 @@ export class AuthActivityService {
   async switchActivity(request: AuthenticatedRequest, role?: Role) {
     const actor = request.auth?.user;
     if (!actor) throw new UnauthorizedException('Connexion requise.');
-    if (!role || !ACTIVITY_ROLES.has(role)) throw new BadRequestException('Activite invalide.');
+    if (!role || !ACTIVITY_ROLES.has(role)) throw new BadRequestException('Activité invalide.');
     if (isAdminRole(actor)) {
-      throw new BadRequestException('Les comptes administrateurs ne changent pas d activite depuis cet ecran.');
+      throw new BadRequestException('Les comptes administrateurs ne changent pas d’activité depuis cet écran.');
     }
     if (!this.prisma.isConnected) {
-      throw new ServiceUnavailableException('La base de donnees est indisponible.');
+      throw new ServiceUnavailableException('La base de données est indisponible.');
     }
 
     const userRow = await this.prisma.appRow.findUnique({

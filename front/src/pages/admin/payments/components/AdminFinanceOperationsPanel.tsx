@@ -1,4 +1,5 @@
 
+import { statusLabel } from '@/lib/statusLabels';
 import { plural } from '@/lib/formatters';
 import { getPayoutStatusLabel } from '@/lib/paymentStatus';
 import { getMethodLabel } from '@/lib/payoutMethods';
@@ -76,7 +77,7 @@ export default function AdminFinanceOperationsPanel<TEscrow extends AdminEscrowO
                 <div>
                   <p className="font-medium text-gray-900">{escrow.booking_title || escrow.service || `Mission ${escrow.booking_id}`}</p>
                   <p className="mt-1 text-sm text-gray-600">{escrow.client} → {escrow.provider}</p>
-                  <p className="mt-1 text-xs text-gray-500">Statut: {escrow.status}</p>
+                  <p className="mt-1 text-xs text-gray-500">Statut: {statusLabel(escrow.status)}</p>
                 </div>
                 <div className="text-right">
                   <p className="font-semibold text-gray-900">{Number(escrow.amount_total || 0).toLocaleString('fr-FR')} FCFA</p>

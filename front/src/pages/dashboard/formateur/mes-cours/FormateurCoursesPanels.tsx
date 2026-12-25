@@ -231,7 +231,7 @@ export function WorkflowModal({ course, onCancel, onConfirm }: WorkflowModalProp
         <p className="text-gray-600 mb-6">
           {course.status === 'draft' && (
             <>
-              Soumettre <strong>"{course.title}"</strong> à l équipe admin pour validation.
+              Soumettre <strong>"{course.title}"</strong> à l’équipe admin pour validation.
             </>
           )}
           {course.status === 'review' && (

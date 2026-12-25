@@ -187,7 +187,7 @@ export class RbacService {
     const effective = await this.getEffectivePermissions(actor);
     const missing = permissions.filter((permission) => !effective.has(permission));
     if (missing.length > 0) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     return actor;
   }

@@ -29,7 +29,7 @@ export default function VideoPlayerControls({ session, chapters, isCompleted, on
 
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1 md:gap-3">
-          <button
+          <button aria-label={session.isPlaying ? 'Mettre en pause' : 'Lire'}
             onClick={session.togglePlay}
             className="flex h-8 w-8 cursor-pointer items-center justify-center text-white transition-colors hover:text-teal-400"
           >
@@ -53,7 +53,7 @@ export default function VideoPlayerControls({ session, chapters, isCompleted, on
           <SpeedControl session={session} />
 
           {chapters && chapters.length > 0 ? (
-            <button
+            <button aria-label={session.showChapterMarkers ? 'Masquer les chapitres' : 'Afficher les chapitres'}
               onClick={() => session.setShowChapterMarkers((prev) => !prev)}
               className={`flex h-8 w-8 cursor-pointer items-center justify-center transition-colors ${
                 session.showChapterMarkers ? 'text-teal-400' : 'text-white/70 hover:text-white'
@@ -66,7 +66,7 @@ export default function VideoPlayerControls({ session, chapters, isCompleted, on
 
           <VolumeControl session={session} />
 
-          <button
+          <button aria-label={session.isFocusMode ? 'Quitter le mode focus' : 'Mode focus'}
             onClick={() => session.setIsFocusMode((prev) => !prev)}
             className={`flex h-8 w-8 cursor-pointer items-center justify-center transition-colors ${
               session.isFocusMode ? 'text-teal-400' : 'text-white/70 hover:text-white'
@@ -76,7 +76,7 @@ export default function VideoPlayerControls({ session, chapters, isCompleted, on
             <i className="ri-focus-3-line text-base md:text-lg"></i>
           </button>
 
-          <button
+          <button aria-label={session.isPiP ? 'Quitter Picture-in-Picture' : 'Picture-in-Picture'}
             onClick={session.togglePiP}
             className={`flex h-8 w-8 cursor-pointer items-center justify-center transition-colors ${
               session.isPiP ? 'text-teal-400' : 'text-white/70 hover:text-white'
@@ -86,7 +86,7 @@ export default function VideoPlayerControls({ session, chapters, isCompleted, on
             <i className="ri-picture-in-picture-2-line text-base md:text-lg"></i>
           </button>
 
-          <button
+          <button aria-label={session.isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
             onClick={session.toggleFullscreen}
             className="flex h-8 w-8 cursor-pointer items-center justify-center text-white/70 transition-colors hover:text-white"
             title={session.isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
@@ -189,7 +189,7 @@ function VolumeControl({ session }: { session: VideoPlayerSession }) {
       onMouseEnter={session.handleVolumeMouseEnter}
       onMouseLeave={session.handleVolumeMouseLeave}
     >
-      <button
+      <button aria-label={session.isMuted ? 'Activer le son' : 'Couper le son'}
         onClick={session.toggleMute}
         className="flex h-8 w-8 cursor-pointer items-center justify-center text-white/70 transition-colors hover:text-white"
         title={session.isMuted ? 'Activer le son' : 'Couper le son'}

@@ -7,7 +7,7 @@ import type { Row } from '../data/mock-store.js';
 export function normalizeReviewRating(value: unknown) {
   const rating = Number(value);
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-    throw new BadRequestException('La note doit etre comprise entre 1 et 5.');
+    throw new BadRequestException('La note doit être comprise entre 1 et 5.');
   }
   return rating;
 }
@@ -15,7 +15,7 @@ export function normalizeReviewRating(value: unknown) {
 /** A booking can be reviewed once, after the service is done and by a provider who was assigned. */
 export function assertBookingReviewable(booking: Row, existingReviews: Row[], clientId: string) {
   if (String(booking.status) !== 'completed') {
-    throw new BadRequestException('Vous pourrez noter la prestation une fois terminee.');
+    throw new BadRequestException('Vous pourrez noter la prestation une fois terminée.');
   }
   if (booking.provider_id == null || booking.provider_id === '') {
     throw new BadRequestException('Aucun prestataire assigne sur cette prestation.');
@@ -23,7 +23,7 @@ export function assertBookingReviewable(booking: Row, existingReviews: Row[], cl
   const already = existingReviews.some((review) =>
     String(review.booking_id ?? '') === String(booking.id) && String(review.client_id) === String(clientId));
   if (already) {
-    throw new ConflictException('Vous avez deja note cette prestation.');
+    throw new ConflictException('Vous avez déjà noté cette prestation.');
   }
 }
 
@@ -32,7 +32,7 @@ export const CANCELLABLE_BOOKING_STATUSES = new Set(['pending', 'confirmed']);
 /** Only a request still being handled can be cancelled: a finished or closed one keeps its history. */
 export function assertBookingCancellable(booking: Row) {
   if (!CANCELLABLE_BOOKING_STATUSES.has(String(booking.status))) {
-    throw new ConflictException('Cette reservation ne peut plus etre annulee.');
+    throw new ConflictException('Cette réservation ne peut plus être annulée.');
   }
 }
 
@@ -55,6 +55,6 @@ export function assertClientOrderTransition(order: Row, nextStatus: string) {
     throw new BadRequestException('Vous pouvez seulement annuler une commande.');
   }
   if (!CLIENT_CANCELLABLE_ORDER_STATUSES.has(String(order.status))) {
-    throw new ConflictException('Cette commande ne peut plus etre annulee.');
+    throw new ConflictException('Cette commande ne peut plus être annulée.');
   }
 }

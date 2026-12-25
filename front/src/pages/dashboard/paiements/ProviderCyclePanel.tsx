@@ -2,6 +2,7 @@ import {
   getPaymentLifecycleLabel,
   getPaymentLifecycleTone,
 } from '@/lib/paymentStatus';
+import { statusLabel } from '@/lib/statusLabels';
 import {
   formatAmount,
   formatDate,
@@ -62,7 +63,7 @@ export default function ProviderCyclePanel({
             <div>
               <p className="font-medium text-gray-900">{transaction.description}</p>
               <p className="mt-1 text-sm text-gray-600">
-                {formatAmount(transaction.amount, transaction.currency)} · {transaction.provider_status || 'provider pending'} · {formatDate(transaction.date)}
+                {formatAmount(transaction.amount, transaction.currency)} · {statusLabel(transaction.provider_status) || 'En attente de confirmation'} · {formatDate(transaction.date)}
               </p>
               <p className="mt-1 text-xs text-gray-500">
                 {getCapabilitySummary(transaction)}

@@ -101,11 +101,11 @@ export default function SecurityPage() {
   return (
     <DashboardLayout>
       <div className="max-w-7xl mx-auto">
-        <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Securite' }]} />
+        <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Sécurité' }]} />
 
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Securite du compte</h1>
-          <p className="text-gray-600">Mot de passe, reinitialisation securisee, sessions actives et journal d acces.</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Sécurité du compte</h1>
+          <p className="text-gray-600">Mot de passe, réinitialisation sécurisée, sessions actives et journal d’accès.</p>
         </div>
 
         <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
@@ -113,13 +113,13 @@ export default function SecurityPage() {
             <section className="bg-white border border-gray-200 rounded-2xl p-6">
               <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                 <div>
-                  <h2 className="text-xl font-semibold text-gray-900">Reinitialisation securisee</h2>
+                  <h2 className="text-xl font-semibold text-gray-900">Réinitialisation sécurisée</h2>
                   <p className="text-sm text-gray-600 mt-1">
-                    En cas d oubli du mot de passe, un code SMS est desormais demande avant toute reinitialisation.
+                    En cas d’oubli du mot de passe, un code SMS est désormais demandé avant toute réinitialisation.
                   </p>
                 </div>
                 <span className="inline-flex items-center rounded-full bg-[#5fa6f3]/10 px-3 py-1.5 text-xs font-semibold text-[#27346b] border border-[#5fa6f3]/20">
-                  Verification SMS active
+                  Vérification SMS active
                 </span>
               </div>
             </section>
@@ -160,7 +160,7 @@ export default function SecurityPage() {
                   onClick={handlePasswordChange}
                   className="px-5 py-2.5 bg-[#5fa6f3] text-white rounded-lg text-sm font-medium hover:bg-[#27346b]"
                 >
-                  Mettre a jour
+                  Mettre à jour
                 </button>
               </div>
             </section>
@@ -169,13 +169,13 @@ export default function SecurityPage() {
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-semibold text-gray-900">Sessions actives</h2>
-                  <p className="text-sm text-gray-600 mt-1">Controlez les appareils actuellement connectes.</p>
+                  <p className="text-sm text-gray-600 mt-1">Contrôlez les appareils actuellement connectés.</p>
                 </div>
                 <button
                   onClick={handleRevokeOthers}
                   className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50"
                 >
-                  Revoquer les autres sessions
+                  Révoquer les autres sessions
                 </button>
               </div>
 
@@ -202,28 +202,28 @@ export default function SecurityPage() {
                       <div>
                         <p className="font-medium text-gray-900">{session.device}</p>
                         <p className="text-sm text-gray-600">{session.location} · {session.ip}</p>
-                        <p className="text-xs text-gray-500 mt-1">Derniere activite: {formatDateTime(session.lastActive)}</p>
+                        <p className="text-xs text-gray-500 mt-1">Dernière activité: {formatDateTime(session.lastActive)}</p>
                       </div>
                       <button
                         onClick={() => handleRevokeSession(session.id)}
                         className="px-3 py-2 border border-red-200 text-red-700 rounded-lg text-sm font-medium hover:bg-red-50"
                       >
-                        Revoquer
+                        Révoquer
                       </button>
                     </div>
                   </div>
                 ))}
 
                 {!loading && sessions.length === 0 && (
-                  <p className="text-sm text-gray-500">Aucune session active detectee.</p>
+                  <p className="text-sm text-gray-500">Aucune session active détectée.</p>
                 )}
               </div>
             </section>
           </div>
 
           <section className="bg-white border border-gray-200 rounded-2xl p-6 h-fit">
-            <h2 className="text-xl font-semibold text-gray-900">Journal recent</h2>
-            <p className="text-sm text-gray-600 mt-1">Connexions, changements sensibles et activite compte.</p>
+            <h2 className="text-xl font-semibold text-gray-900">Journal récent</h2>
+            <p className="text-sm text-gray-600 mt-1">Connexions, changements sensibles et activité compte.</p>
             <div className="mt-5 space-y-3">
               {loading && <p className="text-sm text-gray-500">Chargement du journal...</p>}
               {auditLogs.map((entry) => (

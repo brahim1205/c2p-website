@@ -19,14 +19,14 @@ export default function CookiesPage() {
           title: 'Mesure et sécurité',
           body: [
             'Des éléments de suivi technique peuvent être utilisés pour diagnostiquer des erreurs, vérifier la disponibilité des services et surveiller des anomalies de sécurité.',
-            'Ils ne doivent pas être detournes pour un usage incompatible avec les attentes legitimes des utilisateurs.',
+            'Ils ne doivent pas être détournés pour un usage incompatible avec les attentes légitimes des utilisateurs.',
           ],
         },
         {
           title: 'Gestion',
           body: [
-            'Le navigateur permet de restreindre ou supprimer ces cookies. Une telle action peut toutefois dégrader la connexion, les formulaires proteges et certaines fonctions temps reel.',
-            'Les choix de gestion des cookies doivent rester compatibles avec le niveau de service attendu sur les espaces securises.',
+            'Le navigateur permet de restreindre ou supprimer ces cookies. Une telle action peut toutefois dégrader la connexion, les formulaires protégés et certaines fonctions temps réel.',
+            'Les choix de gestion des cookies doivent rester compatibles avec le niveau de service attendu sur les espaces sécurisés.',
           ],
         },
       ]}

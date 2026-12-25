@@ -2,6 +2,7 @@ import {
   getPaymentLifecycleLabel,
   getPaymentLifecycleTone,
 } from '@/lib/paymentStatus';
+import { statusLabel } from '@/lib/statusLabels';
 import type { TransactionRow } from './useAdminPaymentsData';
 
 export function getTransactionStatusBadge(status: TransactionRow['status']) {
@@ -27,5 +28,5 @@ export function getProviderStatusBadge(status?: string | null) {
       : normalized.includes('fail') || normalized.includes('reject') || normalized.includes('cancel') || normalized.includes('dead')
         ? 'bg-red-100 text-red-700'
         : 'bg-gray-100 text-gray-700';
-  return <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${styles}`}>{status || 'unknown'}</span>;
+  return <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${styles}`}>{statusLabel(status) || 'Inconnu'}</span>;
 }

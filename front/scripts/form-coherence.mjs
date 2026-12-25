@@ -55,8 +55,8 @@ async function testAdminCategory(page) {
   await page.goto(`${FRONT_URL}/admin/settings`, { waitUntil: 'domcontentloaded' });
   await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => null);
 
-  await expectVisible(page.getByRole('heading', { name: /Parametrage de la plateforme/i }), 'admin-settings-loaded');
-  await page.getByRole('button', { name: /Ajouter une categorie/i }).click();
+  await expectVisible(page.getByRole('heading', { name: /Paramétrage de la plateforme/i }), 'admin-settings-loaded');
+  await page.getByRole('button', { name: /Ajouter une catégorie/i }).click();
   await page.locator('#admin-category-name').fill(categoryName);
   await page.locator('#admin-category-type').selectOption('formation');
   await page.getByRole('button', { name: /^Creer$/i }).click();
@@ -65,9 +65,9 @@ async function testAdminCategory(page) {
   await expectVisible(page.getByText('Formation', { exact: true }).first(), 'created-category-type-visible');
 
   const card = page.getByRole('heading', { name: categoryName, exact: true }).locator('xpath=ancestor::div[contains(@class,"rounded-xl")][1]');
-  await card.getByRole('button', { name: new RegExp(`Desactiver la categorie ${categoryName}`) }).click();
+  await card.getByRole('button', { name: new RegExp(`Désactiver la catégorie ${categoryName}`) }).click();
   await expectVisible(card.getByText('Desactivee', { exact: true }), 'category-toggle-displayed');
-  await card.getByRole('button', { name: new RegExp(`Supprimer la categorie ${categoryName}`) }).click();
+  await card.getByRole('button', { name: new RegExp(`Supprimer la catégorie ${categoryName}`) }).click();
   await page.waitForTimeout(1500);
 
   const remaining = await page.getByRole('heading', { name: categoryName, exact: true }).count();
@@ -96,7 +96,7 @@ async function testAdminCampaign(page) {
 
   const card = page.getByRole('heading', { name: title, exact: true }).locator('xpath=ancestor::div[contains(@class,"rounded-xl")][1]');
   await card.getByRole('button', { name: /^Apercu$/i }).click();
-  const previewDialog = page.getByRole('dialog', { name: /Apercu de la campagne/i });
+  const previewDialog = page.getByRole('dialog', { name: /Aperçu de la campagne/i });
   await expectVisible(previewDialog.getByText(content, { exact: true }), 'campaign-preview-content-visible');
   await page.getByRole('button', { name: /^Fermer$/i }).click();
   await card.getByRole('button', { name: new RegExp(`Supprimer la campagne ${title}`) }).click();

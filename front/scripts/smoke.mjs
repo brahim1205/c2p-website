@@ -331,11 +331,11 @@ async function runRegistrationSmoke(browser, failures) {
 
     const currentUrl = page.url();
     const bodyText = await page.locator('body').innerText();
-    if (/Erreur d inscription/i.test(bodyText)) {
+    if (/Erreur d’inscription/i.test(bodyText)) {
       throw new Error(`register:${role}: erreur d inscription visible`);
     }
     if (['prestataire', 'formateur', 'porteur'].includes(role)) {
-      if (!currentUrl.includes('/auth/onboarding/') && !/clauses|confidentialite|abonnement|conditions/i.test(bodyText)) {
+      if (!currentUrl.includes('/auth/onboarding/') && !/clauses|confidentialité|abonnement|conditions/i.test(bodyText)) {
         throw new Error(`register:${role}: onboarding attendu, url=${currentUrl}`);
       }
     } else if (currentUrl.includes('/auth/register')) {

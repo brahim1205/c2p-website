@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import AdminLayout from '@/components/feature/AdminLayout';
 import Breadcrumb from '@/components/base/Breadcrumb';
 import { useToast } from '@/hooks/useToast';
@@ -23,7 +24,7 @@ function statusTone(status?: string | null) {
 }
 
 function StatusBadge({ status }: { status?: string | null }) {
-  return <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${statusTone(status)}`}>{status || 'unknown'}</span>;
+  return <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${statusTone(status)}`}>{statusLabel(status) || 'Inconnu'}</span>;
 }
 
 export default function SuperAdminOperationsPage() {

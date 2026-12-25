@@ -289,7 +289,7 @@ async function applyBookingCreateSideEffectsInternal(
       funded_at: new Set(['funded', 'assigned']).has(fundingStatus) ? new Date().toISOString() : null,
       payment_transaction_id: paymentTransactionId,
       financial_operation_id: financialOperationId,
-      note: 'Demande recue par C2P.',
+      note: 'Demande reçue par C2P.',
     }));
     const escrow = await walletService.syncEscrowCase(escrowDraft, {
       actorId: actorId ?? undefined,
@@ -316,7 +316,7 @@ async function applyBookingCreateSideEffectsInternal(
 
     appendFinanceNotificationRows(ctx, outboxEvents, [
       buildNotificationRow(ctx, 'usr-admin', 'Nouvelle demande C2P', `Une mission "${String(booking.service ?? 'mission')}" attend assignation.`, '/admin/dashboard', 'booking'),
-      buildNotificationRow(ctx, String(booking.client_id), 'Demande transmise à C2P', 'Votre besoin a ete enregistre et sera analyse par C2P.', '/dashboard/client/reservations', 'booking'),
+      buildNotificationRow(ctx, String(booking.client_id), 'Demande transmise à C2P', 'Votre besoin a été enregistré et sera analysé par C2P.', '/dashboard/client/reservations', 'booking'),
     ], 'booking.requested', String(booking.id), financialOperationId, actorId ?? null);
   }
 }
@@ -395,7 +395,7 @@ export async function applyBookingUpdateSideEffects(
         nextPatch.refund_transaction_id = operation.transaction.id;
         nextPatch.financial_operation_id = operation.financialOperationId;
         appendFinanceNotificationRows(ctx, outboxEvents, [
-          buildNotificationRow(ctx, String(booking.client_id), 'Mission rembousee', 'Le montant de votre mission a ete recredite dans votre wallet C2P.', '/dashboard/paiements', 'finance'),
+          buildNotificationRow(ctx, String(booking.client_id), 'Mission rembousee', 'Le montant de votre mission a été recrédité dans votre wallet C2P.', '/dashboard/paiements', 'finance'),
         ], 'booking.refunded', String(booking.id), operation.financialOperationId, actorId ?? null);
       } else {
         nextPatch.status = 'cancelled';
@@ -417,8 +417,8 @@ export async function applyBookingUpdateSideEffects(
     if (previous && String(previous.provider_id ?? '') !== String(booking.provider_id ?? '') && booking.provider_id) {
       const providerUserId = ctx.trimText(assignedProvider?.user_id);
       appendFinanceNotificationRows(ctx, outboxEvents, [
-        buildNotificationRow(ctx, String(booking.client_id), 'Prestataire assigne', 'C2P a attribue votre demande a un prestataire et supervise la mission.', '/dashboard/client/reservations', 'booking'),
-        ...(providerUserId ? [buildNotificationRow(ctx, providerUserId, 'Mission attribuee par C2P', `Une mission "${String(booking.service ?? 'mission')}" vous a ete attribuee.`, '/dashboard/prestataire/demandes', 'booking')] : []),
+        buildNotificationRow(ctx, String(booking.client_id), 'Prestataire assigne', 'C2P a attribué votre demande à un prestataire et supervise la mission.', '/dashboard/client/reservations', 'booking'),
+        ...(providerUserId ? [buildNotificationRow(ctx, providerUserId, 'Mission attribuée par C2P', `Une mission "${String(booking.service ?? 'mission')}" vous a été attribuée.`, '/dashboard/prestataire/demandes', 'booking')] : []),
       ], 'booking.assigned', String(booking.id), null, actorId ?? null);
     }
   }
@@ -458,8 +458,8 @@ export async function applyEscrowUpdateSideEffects(
       });
       escrow.financial_operation_id = operation.financialOperationId;
       appendFinanceNotificationRows(ctx, outboxEvents, [
-        buildNotificationRow(ctx, String(escrow.provider_user_id), 'Paiement libere', 'C2P a libere votre paiement dans le wallet interne.', '/dashboard/paiements', 'finance'),
-        buildNotificationRow(ctx, String(escrow.client_id), 'Mission validee', 'C2P a valide la mission et a libere le paiement au prestataire.', '/dashboard/client/reservations', 'booking'),
+        buildNotificationRow(ctx, String(escrow.provider_user_id), 'Paiement libéré', 'C2P a libéré votre paiement dans le wallet interne.', '/dashboard/paiements', 'finance'),
+        buildNotificationRow(ctx, String(escrow.client_id), 'Mission validée', 'C2P a validé la mission et a libéré le paiement au prestataire.', '/dashboard/client/reservations', 'booking'),
       ], 'escrow.released', String(escrow.id), operation.financialOperationId, actorId ?? null);
     }
 
@@ -479,7 +479,7 @@ export async function applyEscrowUpdateSideEffects(
         });
         escrow.financial_operation_id = operation.financialOperationId;
         appendFinanceNotificationRows(ctx, outboxEvents, [
-          buildNotificationRow(ctx, String(escrow.client_id), 'Remboursement effectue', 'Le sequestre a ete rembourse dans votre wallet C2P.', '/dashboard/paiements', 'finance'),
+          buildNotificationRow(ctx, String(escrow.client_id), 'Remboursement effectué', 'Le séquestre a été remboursé dans votre wallet C2P.', '/dashboard/paiements', 'finance'),
         ], 'escrow.refunded', String(escrow.id), operation.financialOperationId, actorId ?? null);
       }
     }

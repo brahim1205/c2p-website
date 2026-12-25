@@ -43,7 +43,7 @@ export const monetizedRoleContent: Record<
     label: 'Formateurs',
     shortLabel: 'Formateur',
     summary: 'Lancer des cours, des classes virtuelles et des évaluations dans l’espace numérique.',
-    purpose: 'L’abonnement sert à gérer votre offre pédagogique et vos outils de suivi avances.',
+    purpose: 'L’abonnement sert à gérer votre offre pédagogique et vos outils de suivi avancés.',
     unlocks: ['Publication des cours', 'Classes virtuelles', 'Évaluations et analytics'],
     gateLabel: 'Un plan actif est requis pour publier vos formations et piloter vos cohortes.',
   },

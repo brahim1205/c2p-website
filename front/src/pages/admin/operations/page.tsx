@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { dateLabel } from '@/lib/formatters';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import AdminLayout from '@/components/feature/AdminLayout';
@@ -261,7 +263,7 @@ export default function AdminOperationsPage() {
   return (
     <AdminLayout>
       <div className="mx-auto max-w-7xl">
-        <Breadcrumb items={[{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Operations' }]} />
+        <Breadcrumb items={[{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Opérations' }]} />
 
         <section className="mb-4 rounded-2xl border border-gray-200 bg-white px-4 py-4 shadow-xs sm:px-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -327,7 +329,7 @@ export default function AdminOperationsPage() {
                   <div className="mt-3 space-y-1 text-sm text-gray-500">
                     <p className="truncate">{booking.client_name || 'Client'}</p>
                     <p>{formatDate(booking.created_at || new Date().toISOString())}</p>
-                    <p>{booking.booking_date || 'Date à confirmer'}</p>
+                    <p>{dateLabel(booking.booking_date) || 'Date à confirmer'}</p>
                   </div>
 
                   <div className="mt-4 space-y-3">
@@ -372,7 +374,7 @@ export default function AdminOperationsPage() {
                 key={`content-${content.id}`}
                 badge={isService ? 'Service à valider' : 'Publication à valider'}
                 date={content.date}
-                detail={`${content.type} · ${content.author} · ${content.category}`}
+                detail={`${statusLabel(content.type)} · ${content.author} · ${content.category}`}
                 title={content.title}
                 tone="bg-sky-50 text-sky-700"
                 actions={(
@@ -421,7 +423,7 @@ export default function AdminOperationsPage() {
               key={`report-${report.id}`}
               badge="Signalement"
               date={report.date}
-              detail={`${report.reported} signalé par ${report.reporter} · ${report.type}`}
+              detail={`${report.reported} signalé par ${report.reporter} · ${statusLabel(report.type)}`}
               title={report.reason}
               tone="bg-red-50 text-red-700"
               actions={(

@@ -102,7 +102,7 @@ export function usePaymentActions({
 
   const handleStartDexPayCheckout = async () => {
     if (!dexPayAvailable) {
-      error('DexPay indisponible', 'Le provider DexPay n’est pas encore configure.');
+      error('DexPay indisponible', 'Le provider DexPay n’est pas encore configuré.');
       return;
     }
     setDexPaySubmitting(true);
@@ -143,7 +143,7 @@ export function usePaymentActions({
       const transaction = normalizeTransaction(result.transaction);
       setSelectedTransaction(transaction);
       await refreshPayments();
-      success('Statut synchronise', `Cycle de paiement: ${getPaymentLifecycleLabel(resolvePaymentLifecycleStatus(transaction))}.`);
+      success('Statut synchronisé', `Cycle de paiement: ${getPaymentLifecycleLabel(resolvePaymentLifecycleStatus(transaction))}.`);
     } catch (requestError) {
       error('Synchronisation impossible', getRequestErrorMessage(requestError, 'Impossible de synchroniser la transaction DexPay.'));
     } finally {

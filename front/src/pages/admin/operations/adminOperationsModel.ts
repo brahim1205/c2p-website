@@ -60,7 +60,7 @@ export function getAgeHours(value: string) {
 export function getSlaLabel(item: QueueItem) {
   const age = getAgeHours(item.createdAt);
   const limit = item.priority === 'high' ? 4 : item.priority === 'medium' ? 24 : 72;
-  if (age >= limit) return { label: `SLA depasse (${age}h)`, className: 'bg-red-50 text-red-700' };
+  if (age >= limit) return { label: `SLA dépassé (${age}h)`, className: 'bg-red-50 text-red-700' };
   return { label: `${Math.max(1, limit - age)}h restantes`, className: 'bg-gray-100 text-gray-700' };
 }
 

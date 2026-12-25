@@ -115,9 +115,9 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
           {(['all', 'completed', 'pending', 'failed'] as const).map((tab) => (
             <button key={tab} onClick={() => onTabChange(tab)} className={`py-4 px-1 border-b-2 font-medium text-sm whitespace-nowrap ${activeTab === tab ? 'border-[#5fa6f3] text-[#5fa6f3]' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
               {tab === 'all' && `Toutes (${transactions.length})`}
-              {tab === 'completed' && `Completees (${transactions.filter((item) => item.status === 'completed').length})`}
+              {tab === 'completed' && `Complétées (${transactions.filter((item) => item.status === 'completed').length})`}
               {tab === 'pending' && `En attente (${transactions.filter((item) => item.status === 'pending').length})`}
-              {tab === 'failed' && `Echouees (${transactions.filter((item) => item.status === 'failed').length})`}
+              {tab === 'failed' && `Échouées (${transactions.filter((item) => item.status === 'failed').length})`}
             </button>
           ))}
         </div>
@@ -131,7 +131,7 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Utilisateur</th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Montant</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Methode</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Méthode</th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
               <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
@@ -152,7 +152,7 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
                 <td className="px-6 py-4 text-sm text-gray-500">{new Date(transaction.date).toLocaleString('fr-FR')}</td>
                 <td className="px-6 py-4 text-right">
                   <div className="flex items-center justify-end gap-2">
-                    <button onClick={() => onOpenDetails(transaction)} className="px-3 py-1.5 text-[#5fa6f3] hover:text-[#27346b] text-sm font-medium whitespace-nowrap hover:bg-[#5fa6f3]/10 rounded-lg transition-colors">Details</button>
+                    <button onClick={() => onOpenDetails(transaction)} className="px-3 py-1.5 text-[#5fa6f3] hover:text-[#27346b] text-sm font-medium whitespace-nowrap hover:bg-[#5fa6f3]/10 rounded-lg transition-colors">Détails</button>
                     {transaction.status === 'pending' && (
                       <button
                         onClick={() => onMarkCompleted(transaction)}
@@ -162,8 +162,8 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
                         {transaction.method === 'wave' ? 'Confirmer Wave' : 'Valider'}
                       </button>
                     )}
-                    {canRetry(transaction) && <button onClick={() => onRetry(transaction)} className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-orange-50 transition-colors" title="Relancer"><i className="ri-restart-line text-orange-500 text-sm"></i></button>}
-                    {canRefund(transaction) && <button onClick={() => onRefund(transaction)} className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-red-50 transition-colors" title="Rembourser"><i className="ri-refund-line text-red-500 text-sm"></i></button>}
+                    {canRetry(transaction) && <button aria-label="Relancer" onClick={() => onRetry(transaction)} className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-orange-50 transition-colors" title="Relancer"><i className="ri-restart-line text-orange-500 text-sm"></i></button>}
+                    {canRefund(transaction) && <button aria-label="Rembourser" onClick={() => onRefund(transaction)} className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-red-50 transition-colors" title="Rembourser"><i className="ri-refund-line text-red-500 text-sm"></i></button>}
                   </div>
                 </td>
               </tr>

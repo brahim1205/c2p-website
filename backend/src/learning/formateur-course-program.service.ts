@@ -350,7 +350,7 @@ export class FormateurCourseProgramService {
 
   async saveLesson(courseId: string, payload: unknown, user: AuthUser | null, lessonId?: string) {
     const actor = this.requireFormateurActor(user);
-    const input = this.requireObject(payload, 'Lecon invalide.');
+    const input = this.requireObject(payload, 'Leçon invalide.');
     await syncAppStoreFromDatabase(this.prisma);
     this.getInstructorCourse(courseId, actor);
     if (lessonId) {
@@ -457,7 +457,7 @@ export class FormateurCourseProgramService {
 
   async reorderLessons(courseId: string, payload: unknown, user: AuthUser | null) {
     const actor = this.requireFormateurActor(user);
-    const input = this.requireObject(payload, 'Ordre des lecons invalide.');
+    const input = this.requireObject(payload, 'Ordre des leçons invalide.');
     await syncAppStoreFromDatabase(this.prisma);
     const current = this.getInstructorLesson(courseId, this.getPayloadId(input, 'current'), actor);
     const target = this.getInstructorLesson(courseId, this.getPayloadId(input, 'target'), actor);
@@ -469,14 +469,14 @@ export class FormateurCourseProgramService {
     const actor = this.requireFormateurActor(user);
     const input = this.requireObject(payload, 'Ordre du programme invalide.');
     if (!Array.isArray(input.sections)) {
-      throw new BadRequestException('La liste ordonnee des sections est obligatoire.');
+      throw new BadRequestException('La liste ordonnée des sections est obligatoire.');
     }
     await syncAppStoreFromDatabase(this.prisma);
     const course = this.getInstructorCourse(courseId, actor);
     const courseSections = this.accessibleRows('course_sections', actor).filter((row) => String(row.course_id) === String(course.id));
     const courseLessons = this.accessibleRows('course_lessons', actor).filter((row) => String(row.course_id) === String(course.id));
 
-    const orderedSections = (input.sections as unknown[]).map((entry) => this.requireObject(entry, 'Section invalide dans l ordre du programme.'));
+    const orderedSections = (input.sections as unknown[]).map((entry) => this.requireObject(entry, 'Section invalide dans l’ordre du programme.'));
     const sectionIds = orderedSections.map((entry) => String(entry.id ?? ''));
     const lessonPlacements = orderedSections.flatMap((entry, sectionIndex) => {
       const lessonIds = Array.isArray(entry.lesson_ids) ? entry.lesson_ids.map(String) : [];
@@ -521,7 +521,7 @@ export class FormateurCourseProgramService {
     const expected = new Set(rows.map((row) => String(row.id)));
     const received = new Set(orderedIds);
     if (received.size !== orderedIds.length || received.size !== expected.size || orderedIds.some((id) => !expected.has(id))) {
-      throw new BadRequestException(`L ordre envoye ne correspond pas aux ${label} actuelles du programme. Rechargez la page.`);
+      throw new BadRequestException(`L’ordre envoyé ne correspond pas aux ${label} actuelles du programme. Rechargez la page.`);
     }
   }
 
@@ -600,7 +600,7 @@ export class FormateurCourseProgramService {
       throw new ForbiddenException('Authentification requise.');
     }
     if (user.role !== 'formateur' && !isAdminRole(user)) {
-      throw new ForbiddenException('Seul un formateur peut acceder a ces donnees.');
+      throw new ForbiddenException('Seul un formateur peut accéder à ces données.');
     }
     return user;
   }
@@ -616,7 +616,7 @@ export class FormateurCourseProgramService {
     if (typeof id === 'string' || typeof id === 'number') {
       return id;
     }
-    throw new BadRequestException('Identifiant de creation invalide.');
+    throw new BadRequestException('Identifiant de création invalide.');
   }
 
   private getPayloadId(input: Row, key: 'current' | 'target') {
@@ -668,7 +668,7 @@ export class FormateurCourseProgramService {
     const lesson = this.accessibleRows('course_lessons', user)
       .find((row) => String(row.id) === String(lessonId) && String(row.course_id) === String(courseId));
     if (!lesson) {
-      throw new NotFoundException('Lecon introuvable.');
+      throw new NotFoundException('Leçon introuvable.');
     }
     return lesson;
   }

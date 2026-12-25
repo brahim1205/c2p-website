@@ -32,7 +32,7 @@ import {
 
 export function sanitizeAdminContentItemRecord(row: Row, user: AuthUser) {
   if (!isAdminRole(user)) {
-    throw new ForbiddenException('Acces refuse.');
+    throw new ForbiddenException('Accès refusé.');
   }
 
   const normalized = clone(row);
@@ -45,7 +45,7 @@ export function sanitizeAdminContentItemRecord(row: Row, user: AuthUser) {
   if (String(normalized.source_table) === 'courses') {
     const course = findRow('courses', normalized.source_id);
     if (!course) {
-      throw new BadRequestException('La formation associee est introuvable.');
+      throw new BadRequestException('La formation associée est introuvable.');
     }
 
     const nextCourseStatus = mapAdminContentStatusToCourseStatus(status);
@@ -72,7 +72,7 @@ export function sanitizeAdminContentItemRecord(row: Row, user: AuthUser) {
   if (String(normalized.source_table) === 'provider_services') {
     const service = findRow('provider_services', normalized.source_id);
     if (!service) {
-      throw new BadRequestException('Le service associe est introuvable.');
+      throw new BadRequestException('Le service associé est introuvable.');
     }
 
     const serviceStatus = status === 'published'
@@ -102,7 +102,7 @@ const COURSE_LIST_FIELDS = ['objectives', 'prerequisites', 'target_audience', 't
 function limitText(value: unknown, maxLength: number, label: string) {
   const text = trimText(value);
   if (text && text.length > maxLength) {
-    throw new BadRequestException(`${label} ne doit pas depasser ${maxLength} caracteres.`);
+    throw new BadRequestException(`${label} ne doit pas dépasser ${maxLength} caractères.`);
   }
   return text;
 }
@@ -113,14 +113,14 @@ function sanitizeTextList(value: unknown, field: string) {
   // Legacy rows may hold a newline-separated string: accept it rather than block unrelated edits.
   const entries = typeof value === 'string' ? value.split('\n') : value;
   if (!Array.isArray(entries)) {
-    throw new BadRequestException(`Le champ ${field} doit etre une liste.`);
+    throw new BadRequestException(`Le champ ${field} doit être une liste.`);
   }
   const items = entries.map((entry) => trimText(entry)).filter((entry): entry is string => Boolean(entry));
   if (items.length > COURSE_LIST_MAX_ITEMS) {
-    throw new BadRequestException(`Le champ ${field} accepte au plus ${COURSE_LIST_MAX_ITEMS} elements.`);
+    throw new BadRequestException(`Le champ ${field} accepte au plus ${COURSE_LIST_MAX_ITEMS} éléments.`);
   }
   if (items.some((entry) => entry.length > COURSE_LIST_ITEM_MAX)) {
-    throw new BadRequestException(`Chaque element de ${field} doit faire au plus ${COURSE_LIST_ITEM_MAX} caracteres.`);
+    throw new BadRequestException(`Chaque élément de ${field} doit faire au plus ${COURSE_LIST_ITEM_MAX} caractères.`);
   }
   return items;
 }
@@ -130,7 +130,7 @@ export function sanitizeCourseRecord(row: Row, user: AuthUser) {
   const existingCourse = normalized.id !== undefined && normalized.id !== null ? findRow('courses', normalized.id) : undefined;
   const currentStatus = trimText(existingCourse?.status);
   normalized.title = requireText(normalized.title, 'Le titre de la formation est obligatoire.');
-  normalized.category = requireText(normalized.category, 'La categorie de la formation est obligatoire.');
+  normalized.category = requireText(normalized.category, 'La catégorie de la formation est obligatoire.');
   normalized.description = trimText(normalized.description) ?? '';
   // A draft can exist before its programme (and so its duration) is known; the readiness
   // check below still requires a duration before review or publication.
@@ -147,23 +147,23 @@ export function sanitizeCourseRecord(row: Row, user: AuthUser) {
     normalized.certificate_pass_percentage ?? 50,
     1,
     100,
-    'Le seuil de reussite du certificat doit etre compris entre 1 et 100 %.',
+    'Le seuil de réussite du certificat doit être compris entre 1 et 100 %.',
   );
   // Instructor's scanned signature printed on certificates (uploaded image).
   normalized.instructor_signature_url = trimText(normalized.instructor_signature_url);
   if (normalized.instructor_signature_url
     && !String(normalized.instructor_signature_url).startsWith('/uploads/')
     && !isValidAbsoluteUrl(String(normalized.instructor_signature_url))) {
-    throw new BadRequestException('La signature doit etre une image envoyee sur C2P.');
+    throw new BadRequestException('La signature doit être une image envoyée sur C2P.');
   }
   // Minimum attendance to the live / on-site sessions (0 = not required).
   normalized.certificate_min_attendance = requireNumberInRange(
     normalized.certificate_min_attendance ?? 0,
     0,
     100,
-    'Le taux de presence minimum doit etre compris entre 0 et 100 %.',
+    'Le taux de présence minimum doit être compris entre 0 et 100 %.',
   );
-  normalized.modules = requireInteger(normalized.modules, 1, 200, 'Le nombre de modules doit etre compris entre 1 et 200.');
+  normalized.modules = requireInteger(normalized.modules, 1, 200, 'Le nombre de modules doit être compris entre 1 et 200.');
   normalized.level = normalizeCourseLevel(normalized.level);
   if (!normalized.level) {
     throw new BadRequestException('Le niveau de la formation est invalide.');
@@ -171,13 +171,13 @@ export function sanitizeCourseRecord(row: Row, user: AuthUser) {
   normalized.program_branch = normalizeCourseBranch(normalized.program_branch) ?? 'form_actions';
   normalized.delivery_mode = trimText(normalized.delivery_mode) ?? 'online';
   if (!new Set(['online', 'onsite', 'hybrid']).has(String(normalized.delivery_mode))) {
-    throw new BadRequestException('La modalite de la formation est invalide.');
+    throw new BadRequestException('La modalité de la formation est invalide.');
   }
   normalized.price = requireNumberInRange(normalized.price ?? 0, 0, 1000000000, 'Le prix de la formation est invalide.');
   normalized.is_free = parseBoolean(normalized.is_free, (toNumber(normalized.price) ?? 0) <= 0);
   normalized.access_type = trimText(normalized.access_type) ?? (normalized.is_free ? 'free' : 'paid');
   if (!new Set(['free', 'paid']).has(String(normalized.access_type))) {
-    throw new BadRequestException('Le mode d acces de la formation est invalide.');
+    throw new BadRequestException('Le mode d’accès de la formation est invalide.');
   }
   normalized.promotion_percentage = requireNumberInRange(
     normalized.promotion_percentage ?? 0,
@@ -187,7 +187,7 @@ export function sanitizeCourseRecord(row: Row, user: AuthUser) {
   );
   normalized.trailer_url = trimText(normalized.trailer_url);
   if (normalized.trailer_url && !isValidAbsoluteUrl(String(normalized.trailer_url))) {
-    throw new BadRequestException('La bande-annonce doit etre une URL valide.');
+    throw new BadRequestException('La bande-annonce doit être une URL valide.');
   }
   if (normalized.is_free) {
     normalized.price = 0;
@@ -206,7 +206,7 @@ export function sanitizeCourseRecord(row: Row, user: AuthUser) {
   if (!isAdminRole(user)) {
     const requestedInstructorId = trimText(normalized.instructor_id);
     if (requestedInstructorId && requestedInstructorId !== user.id) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     normalized.instructor_id = user.id;
   }
@@ -215,7 +215,7 @@ export function sanitizeCourseRecord(row: Row, user: AuthUser) {
     const readinessIssues = getCourseReadinessIssues(normalized);
     if (readinessIssues.length > 0) {
       throw new BadRequestException(
-        `La formation doit comporter ${readinessIssues.join(', ')} avant ${status === 'review' ? 'soumission en revision' : 'publication'}.`,
+        `La formation doit comporter ${readinessIssues.join(', ')} avant ${status === 'review' ? 'soumission en révision' : 'publication'}.`,
       );
     }
   }
@@ -254,19 +254,19 @@ export function sanitizeCourseLessonRecord(row: Row, user: AuthUser) {
   normalized.section_title = String(section.title);
   normalized.course_name = String(course.title);
   normalized.instructor_id = course.instructor_id;
-  normalized.title = requireText(normalized.title, 'Le titre de la lecon est obligatoire.');
+  normalized.title = requireText(normalized.title, 'Le titre de la leçon est obligatoire.');
   normalized.description = trimText(normalized.description) ?? '';
   normalized.duration = trimText(normalized.duration);
 
   if (normalized.position === undefined || normalized.position === null || normalized.position === '') {
     normalized.position = (store.course_lessons ?? []).filter((lesson) => String(lesson.section_id) === String(parsedSectionId)).length + 1;
   } else {
-    normalized.position = requireInteger(normalized.position, 1, 9999, 'La position de la lecon est invalide.');
+    normalized.position = requireInteger(normalized.position, 1, 9999, 'La position de la leçon est invalide.');
   }
 
   const type = trimText(normalized.type) ?? 'article';
   if (!new Set(['video', 'article', 'pdf', 'quiz', 'assignment', 'live', 'practice', 'coding']).has(type)) {
-    throw new BadRequestException('Le type de lecon est invalide.');
+    throw new BadRequestException('Le type de leçon est invalide.');
   }
   normalized.type = type;
   normalized.content = trimText(normalized.content) ?? '';
@@ -275,7 +275,7 @@ export function sanitizeCourseLessonRecord(row: Row, user: AuthUser) {
   if (normalized.exam_id) {
     const exam = findRow('exams', normalized.exam_id);
     if (!exam || String(exam.course_id) !== String(normalized.course_id) || String(exam.type) !== 'quiz') {
-      throw new BadRequestException('Le quiz lie doit etre un quiz de cette formation.');
+      throw new BadRequestException('Le quiz lié doit être un quiz de cette formation.');
     }
   }
   normalized.code_language = trimText(normalized.code_language) ?? 'text';
@@ -284,7 +284,7 @@ export function sanitizeCourseLessonRecord(row: Row, user: AuthUser) {
 
   const status = trimText(normalized.status) ?? 'draft';
   if (!new Set(['draft', 'published']).has(status)) {
-    throw new BadRequestException('Le statut de la lecon est invalide.');
+    throw new BadRequestException('Le statut de la leçon est invalide.');
   }
   normalized.status = status;
   normalized.is_preview = parseBoolean(normalized.is_preview, false);

@@ -108,7 +108,7 @@ export function useApprenantExamensSession() {
 
   const openSubmit = (exam: Exam) => {
     if (exam.type === 'quiz' && (exam.questions_count ?? 0) === 0) {
-      toastError('Quiz indisponible', 'Ce quiz n’est pas encore configure par le formateur.');
+      toastError('Quiz indisponible', 'Ce quiz n’est pas encore configuré par le formateur.');
       return;
     }
 

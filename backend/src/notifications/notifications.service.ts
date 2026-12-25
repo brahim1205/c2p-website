@@ -53,7 +53,7 @@ export class NotificationsService {
     const notificationType = normalizeNotificationType(input.type);
     await syncAppStoreFromDatabase(this.prisma);
     if (!canNotifyUser(actor, userId, notificationType)) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     const now = new Date().toISOString();
     const row = withId({

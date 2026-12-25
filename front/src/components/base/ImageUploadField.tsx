@@ -93,7 +93,7 @@ export default function ImageUploadField({
           ) : (
             <div className="flex flex-col items-center gap-2 text-gray-400">
               <i className="ri-image-line text-3xl"></i>
-              <span className="text-sm">Aucune image importee</span>
+              <span className="text-sm">Aucune image importée</span>
             </div>
           )}
         </div>

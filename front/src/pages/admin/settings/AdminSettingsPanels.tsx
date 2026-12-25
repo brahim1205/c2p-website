@@ -10,7 +10,7 @@ export function AdminSettingsTabs({
 }) {
   return (
     <div className="mb-6 rounded-xl border border-gray-200 bg-white shadow-xs">
-      <div className="flex overflow-x-auto border-b border-gray-200" role="tablist" aria-label="Sections du parametrage plateforme">
+      <div className="flex overflow-x-auto border-b border-gray-200" role="tablist" aria-label="Sections du paramétrage plateforme">
         {adminSettingsTabs.map((tab) => (
           <button
             key={tab.id}
@@ -47,10 +47,10 @@ export function CategoriesPanel({
   return (
     <div className="space-y-6" role="tabpanel" id="admin-settings-panel-categories" aria-labelledby="admin-settings-tab-categories">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-gray-600">{categories.length} categories au total</p>
-        <button type="button" onClick={onAdd} aria-label="Ajouter une categorie" className="flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-700">
+        <p className="text-sm text-gray-600">{categories.length} catégories au total</p>
+        <button type="button" onClick={onAdd} aria-label="Ajouter une catégorie" className="flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-700">
           <i className="ri-add-line"></i>
-          Ajouter une categorie
+          Ajouter une catégorie
         </button>
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -82,7 +82,7 @@ export function RulesPanel({
   return (
     <div className="space-y-6" role="tabpanel" id="admin-settings-panel-rules" aria-labelledby="admin-settings-tab-rules">
       <div className="rounded-xl border border-gray-200 bg-white p-6">
-        <h2 className="mb-6 text-lg font-bold text-gray-900">Regles de la plateforme</h2>
+        <h2 className="mb-6 text-lg font-bold text-gray-900">Règles de la plateforme</h2>
         <div className="space-y-4">
           {rules.map((rule) => (
             <RuleRow
@@ -135,12 +135,12 @@ export function IntegrationsPanel({
                 </span>
               </div>
               <p className="text-xs text-gray-500">{integration.description}</p>
-              {integration.lastSync ? <p className="mt-0.5 text-xs text-gray-400">Derniere sync : {integration.lastSync}</p> : null}
+              {integration.lastSync ? <p className="mt-0.5 text-xs text-gray-400">Dernière sync : {integration.lastSync}</p> : null}
             </div>
           </div>
           <div className="flex items-center gap-2">
             {integration.status === 'connected' ? (
-              <button type="button" onClick={() => onSync(integration)} aria-label={`Synchroniser l integration ${integration.name}`} className="rounded-lg border border-gray-200 px-4 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50">
+              <button type="button" onClick={() => onSync(integration)} aria-label={`Synchroniser l’intégration ${integration.name}`} className="rounded-lg border border-gray-200 px-4 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50">
                 Synchroniser
               </button>
             ) : null}
@@ -148,7 +148,7 @@ export function IntegrationsPanel({
               type="button"
               onClick={() => onToggle(integration)}
               aria-pressed={integration.status === 'connected'}
-              aria-label={`${integration.status === 'connected' ? 'Deconnecter' : 'Connecter'} l integration ${integration.name}`}
+              aria-label={`${integration.status === 'connected' ? 'Deconnecter' : 'Connecter'} l’intégration ${integration.name}`}
               className={`rounded-lg px-4 py-2 text-xs font-medium transition-colors ${integration.status === 'connected' ? 'border border-red-200 text-red-600 hover:bg-red-50' : 'bg-teal-600 text-white hover:bg-teal-700'}`}
             >
               {integration.status === 'connected' ? 'Deconnecter' : 'Connecter'}
@@ -175,18 +175,18 @@ export function AddCategoryModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div className="w-full max-w-md rounded-xl bg-white p-6" role="dialog" aria-modal="true" aria-labelledby="admin-settings-add-category-title">
         <div className="mb-6 flex items-center justify-between">
-          <h3 id="admin-settings-add-category-title" className="text-lg font-bold text-gray-900">Nouvelle categorie</h3>
-          <button type="button" onClick={onClose} aria-label="Fermer la creation de categorie" className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100">
+          <h3 id="admin-settings-add-category-title" className="text-lg font-bold text-gray-900">Nouvelle catégorie</h3>
+          <button type="button" onClick={onClose} aria-label="Fermer la création de catégorie" className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100">
             <i className="ri-close-line text-xl text-gray-500"></i>
           </button>
         </div>
         <div className="space-y-4">
           <div>
-            <label htmlFor="admin-category-name" className="mb-1 block text-sm font-medium text-gray-700">Nom de la categorie</label>
+            <label htmlFor="admin-category-name" className="mb-1 block text-sm font-medium text-gray-700">Nom de la catégorie</label>
             <input id="admin-category-name" type="text" value={category.name} onChange={(event) => onCategoryChange({ ...category, name: event.target.value })} placeholder="Ex: Menuiserie" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500" />
           </div>
           <div>
-            <label htmlFor="admin-category-type" className="mb-1 block text-sm font-medium text-gray-700">Type de categorie</label>
+            <label htmlFor="admin-category-type" className="mb-1 block text-sm font-medium text-gray-700">Type de catégorie</label>
             <select id="admin-category-type" value={category.type} onChange={(event) => onCategoryChange({ ...category, type: event.target.value as AdminCategory['type'] })} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500">
               <option value="service">Service (AlloPresta)</option>
               <option value="formation">Formation (Espace Numérique)</option>
@@ -196,7 +196,7 @@ export function AddCategoryModal({
         </div>
         <div className="mt-6 flex gap-3">
           <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">Annuler</button>
-          <button type="button" onClick={onCreate} disabled={!category.name.trim()} className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${category.name.trim() ? 'bg-teal-600 text-white hover:bg-teal-700' : 'cursor-not-allowed bg-gray-300 text-gray-500'}`}>Creer</button>
+          <button type="button" onClick={onCreate} disabled={!category.name.trim()} className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${category.name.trim() ? 'bg-teal-600 text-white hover:bg-teal-700' : 'cursor-not-allowed bg-gray-300 text-gray-500'}`}>Créer</button>
         </div>
       </div>
     </div>
@@ -209,17 +209,17 @@ function CategoryCard({ category, onDelete, onToggle }: { category: AdminCategor
     <div className={`rounded-xl border bg-white p-4 transition-all hover:shadow-md ${category.active ? 'border-gray-200' : 'border-gray-200 opacity-60'}`}>
       <div className="mb-3 flex items-start justify-between">
         <span className={`rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${typeInfo.className}`}>{typeInfo.label}</span>
-        <button type="button" onClick={() => onToggle(category.id)} aria-pressed={category.active} aria-label={`${category.active ? 'Desactiver' : 'Activer'} la categorie ${category.name}`} className="relative inline-flex cursor-pointer items-center">
+        <button type="button" onClick={() => onToggle(category.id)} aria-pressed={category.active} aria-label={`${category.active ? 'Desactiver' : 'Activer'} la catégorie ${category.name}`} className="relative inline-flex cursor-pointer items-center">
           <div className={`h-5 w-9 rounded-full transition-colors ${category.active ? 'bg-teal-500' : 'bg-gray-300'}`}>
             <div className={`ml-0.5 mt-0.5 h-4 w-4 rounded-full bg-white shadow-xs transition-transform ${category.active ? 'translate-x-4' : ''}`} />
           </div>
         </button>
       </div>
       <h3 className="mb-1 text-sm font-bold text-gray-900">{category.name}</h3>
-      <p className="mb-3 text-xs text-gray-500">{category.count} elements associes</p>
+      <p className="mb-3 text-xs text-gray-500">{category.count} éléments associés</p>
       <div className="flex items-center justify-between">
         <span className={`text-[10px] font-medium ${category.active ? 'text-teal-600' : 'text-gray-400'}`}>{category.active ? 'Active' : 'Desactivee'}</span>
-        <button type="button" onClick={() => onDelete(category.id)} aria-label={`Supprimer la categorie ${category.name}`} className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-red-50" title="Supprimer">
+        <button type="button" onClick={() => onDelete(category.id)} aria-label={`Supprimer la catégorie ${category.name}`} className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-red-50" title="Supprimer">
           <i className="ri-delete-bin-line text-sm text-red-400"></i>
         </button>
       </div>
@@ -251,14 +251,14 @@ function RuleRow({
       <div className="flex items-center gap-3">
         {editing ? (
           rule.type === 'toggle' ? (
-            <input aria-label={`Activer ou desactiver ${rule.label}`} type="checkbox" checked={editValues[rule.id] !== undefined ? Boolean(editValues[rule.id]) : Boolean(rule.value)} onChange={(event) => onEditValuesChange({ ...editValues, [rule.id]: event.target.checked })} />
+            <input aria-label={`Activer ou désactiver ${rule.label}`} type="checkbox" checked={editValues[rule.id] !== undefined ? Boolean(editValues[rule.id]) : Boolean(rule.value)} onChange={(event) => onEditValuesChange({ ...editValues, [rule.id]: event.target.checked })} />
           ) : (
             <input aria-label={`Valeur pour ${rule.label}`} type={rule.type === 'text' ? 'text' : 'number'} value={editValues[rule.id] !== undefined ? String(editValues[rule.id]) : String(rule.value)} onChange={(event) => onEditValuesChange({ ...editValues, [rule.id]: event.target.value })} className="w-28 rounded-lg border border-gray-200 px-2 py-1.5 text-right text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500" />
           )
         ) : (
           <span className="text-sm font-bold text-gray-900">{rule.type === 'toggle' ? (rule.value ? 'Active' : 'Desactive') : `${rule.value}${rule.type === 'percent' ? '%' : ''}`}</span>
         )}
-        <button type="button" onClick={() => (editing ? onSaveRule(rule) : onEditRule(rule))} aria-label={editing ? `Enregistrer la regle ${rule.label}` : `Modifier la regle ${rule.label}`} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100">
+        <button type="button" onClick={() => (editing ? onSaveRule(rule) : onEditRule(rule))} aria-label={editing ? `Enregistrer la règle ${rule.label}` : `Modifier la règle ${rule.label}`} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100">
           <i className={`${editing ? 'ri-check-line text-teal-600' : 'ri-edit-line text-gray-500'} text-sm`}></i>
         </button>
       </div>

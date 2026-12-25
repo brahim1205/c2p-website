@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import Breadcrumb from '@/components/base/Breadcrumb';
@@ -60,13 +61,13 @@ export default function ParentDashboardPage() {
             Bonjour, {user?.firstName || 'Parent'}
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-7 text-gray-600 md:text-base md:leading-6">
-            Cet espace vous permet de suivre la progression academique rattachee a votre compte parent, de consulter les certificats emis et de rester en lien avec C2P.
+            Cet espace vous permet de suivre la progression académique rattachée à votre compte parent, de consulter les certificats émis et de rester en lien avec C2P.
           </p>
         </section>
 
         <section className="mb-6 grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
           {[
-            { label: 'Enfants rattaches', value: String(trackedStudentIds.length), icon: 'ri-parent-line', tone: 'bg-[#eef6ff] text-[#27346b]' },
+            { label: 'Enfants rattachés', value: String(trackedStudentIds.length), icon: 'ri-parent-line', tone: 'bg-[#eef6ff] text-[#27346b]' },
             { label: 'Parcours actifs', value: String(activeEnrollments.length), icon: 'ri-book-open-line', tone: 'bg-teal-50 text-teal-700' },
             { label: 'Progression moyenne', value: `${averageProgress}%`, icon: 'ri-bar-chart-grouped-line', tone: 'bg-emerald-50 text-emerald-700' },
             { label: 'Certificats émis', value: String(recentCertificates.length), icon: 'ri-award-line', tone: 'bg-amber-50 text-amber-700' },
@@ -89,8 +90,8 @@ export default function ParentDashboardPage() {
           <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
             <div className="mb-5 flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-gray-900">Apprenant rattache</h2>
-                <p className="text-sm text-gray-500">Le rattachement parent-apprenant reste pilote par l equipe C2P.</p>
+                <h2 className="text-lg font-bold text-gray-900">Apprenant rattaché</h2>
+                <p className="text-sm text-gray-500">Le rattachement parent-apprenant reste piloté par l’équipe C2P.</p>
               </div>
               <Link to="/dashboard/messages?support=1" className="text-sm font-medium text-teal-600 hover:text-teal-700">
                 Contacter C2P
@@ -115,7 +116,7 @@ export default function ParentDashboardPage() {
               </div>
             ) : (
               <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-sm text-gray-600">
-                Aucun apprenant n est encore rattache a ce compte parent. L equipe C2P peut activer ce suivi depuis votre dossier.
+                Aucun apprenant n’est encore rattaché à ce compte parent. L’équipe C2P peut activer ce suivi depuis votre dossier.
               </div>
             )}
 
@@ -141,8 +142,8 @@ export default function ParentDashboardPage() {
                       <div className="h-2 rounded-full bg-teal-600" style={{ width: `${Math.max(0, Math.min(100, Number(entry.progress || 0)))}%` }}></div>
                     </div>
                     <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-gray-500">
-                      <span>Derniere activite: {formatDate(entry.last_active)}</span>
-                      <span>Statut: {entry.status || 'active'}</span>
+                      <span>Dernière activité: {formatDate(entry.last_active)}</span>
+                      <span>Statut : {statusLabel(entry.status) || 'Actif'}</span>
                       {entry.grade !== null && entry.grade !== undefined ? <span>Note actuelle: {entry.grade}/20</span> : null}
                     </div>
                   </div>
@@ -169,7 +170,7 @@ export default function ParentDashboardPage() {
                     <p className="font-semibold text-gray-900">{certificate.title || certificate.course_name || 'Certificat C2P'}</p>
                     <p className="mt-1 text-sm text-gray-500">{certificate.student_name}</p>
                     <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-gray-500">
-                      <span>Statut: {certificate.status || 'ready'}</span>
+                      <span>Statut : {statusLabel(certificate.status) || 'Prêt'}</span>
                       <span>Date: {formatDate(certificate.issued_at || certificate.completion_date)}</span>
                       {certificate.grade !== null && certificate.grade !== undefined ? <span>Note: {certificate.grade}/20</span> : null}
                     </div>
@@ -178,7 +179,7 @@ export default function ParentDashboardPage() {
 
                 {!loading && recentCertificates.length === 0 ? (
                   <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-sm text-gray-600">
-                    Aucun certificat emis pour l instant.
+                    Aucun certificat émis pour l’instant.
                   </div>
                 ) : null}
               </div>
@@ -188,13 +189,13 @@ export default function ParentDashboardPage() {
               <h2 className="text-lg font-bold text-gray-900">Actions utiles</h2>
               <div className="mt-4 grid grid-cols-1 gap-3">
                 <Link to="/dashboard/messages?support=1" className="rounded-2xl border border-gray-200 px-4 py-4 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50">
-                  Ecrire a C2P
+                  Écrire à C2P
                 </Link>
                 <Link to="/espace-numerique" className="rounded-2xl border border-gray-200 px-4 py-4 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50">
                   Voir le catalogue END et Form Actions
                 </Link>
                 <Link to="/dashboard/securite" className="rounded-2xl border border-gray-200 px-4 py-4 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50">
-                  Securite du compte parent
+                  Sécurité du compte parent
                 </Link>
               </div>
             </section>
@@ -205,7 +206,7 @@ export default function ParentDashboardPage() {
           <section className="mt-6 rounded-3xl border border-[#d7e6fb] bg-[#f8fbff] px-5 py-5 text-sm leading-7 text-[#31445f] shadow-xs">
             <p className="font-semibold text-[#27346b]">Cadre actuel</p>
             <p className="mt-2">
-              Le suivi parent expose les parcours rattaches, la progression agrégée et les certificats. Les demandes sensibles, changements de rattachement et arbitrages passent encore par l équipe C2P.
+              Le suivi parent expose les parcours rattachés, la progression agrégée et les certificats. Les demandes sensibles, changements de rattachement et arbitrages passent encore par l’équipe C2P.
             </p>
           </section>
         ) : null}

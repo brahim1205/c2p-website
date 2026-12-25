@@ -5,7 +5,7 @@ export default function ConfidentialitePage() {
     <LegalPageTemplate
       eyebrow="Données personnelles"
       title="Politique de confidentialité"
-      intro="Cette page precise la collecte minimale, les usages métier et les principes de conservation appliques dans l’écosystème Centre C2P."
+      intro="Cette page précise la collecte minimale, les usages métier et les principes de conservation appliqués dans l’écosystème Centre C2P."
       updatedAt="06 mai 2026"
       sections={[
         {

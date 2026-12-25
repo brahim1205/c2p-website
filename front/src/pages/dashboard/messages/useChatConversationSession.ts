@@ -147,7 +147,7 @@ export function useChatConversationSession({
 
   const handleDownloadAttachment = (attachment: Attachment) => {
     if (!attachment.url) {
-      error('Fichier indisponible', 'Cette piece jointe ne contient pas de lien de téléchargement.');
+      error('Fichier indisponible', 'Cette pièce jointe ne contient pas de lien de téléchargement.');
       return;
     }
 
@@ -185,7 +185,7 @@ export function useChatConversationSession({
   const toggleMuted = () => {
     setShowMoreMenu(false);
     setMutedConversationIds((prev) => prev.includes(conversation.id) ? prev.filter((item) => item !== conversation.id) : [...prev, conversation.id]);
-    success('Notifications', mutedConversationIds.includes(conversation.id) ? 'Notifications reactivees pour cette conversation' : 'Notifications silenciées pour cette conversation');
+    success('Notifications', mutedConversationIds.includes(conversation.id) ? 'Notifications réactivées pour cette conversation' : 'Notifications silenciées pour cette conversation');
   };
 
   const reportConversation = () => {

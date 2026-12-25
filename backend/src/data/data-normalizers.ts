@@ -210,7 +210,7 @@ export function normalizeBookingStatus(value: unknown, fallback: string) {
 export function normalizeEscrowStatus(value: unknown, fallback: string) {
   const status = trimText(value) ?? fallback;
   if (!new Set(['awaiting_quote', 'awaiting_funding', 'funded', 'assigned', 'in_progress', 'delivery_review', 'released', 'refunded', 'cancelled']).has(status)) {
-    throw new BadRequestException('Le statut du sequestre est invalide.');
+    throw new BadRequestException('Le statut du séquestre est invalide.');
   }
   return status as
     | 'awaiting_quote'

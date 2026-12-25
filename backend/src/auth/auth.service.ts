@@ -111,7 +111,7 @@ export class AuthService {
     if (patch.phone === undefined) return;
     const normalizedPhone = normalizeUserPhoneForStorage(patch.phone);
     if (patch.phone && !normalizedPhone) {
-      throw new BadRequestException('Numero de telephone invalide.');
+      throw new BadRequestException('Numéro de téléphone invalide.');
     }
     patch.phone = normalizedPhone;
   }
@@ -146,7 +146,7 @@ export class AuthService {
 
   private async loadRows<T>(table: AuthTableName): Promise<T[]> {
     if (!this.prisma.isConnected) {
-      throw new ServiceUnavailableException('La base de donnees est indisponible.');
+      throw new ServiceUnavailableException('La base de données est indisponible.');
     }
 
     const rows = await this.prisma.appRow.findMany({
@@ -159,7 +159,7 @@ export class AuthService {
 
   private async saveRows<T extends { id: string }>(table: AuthTableName, rows: T[]) {
     if (!this.prisma.isConnected) {
-      throw new ServiceUnavailableException('La base de donnees est indisponible.');
+      throw new ServiceUnavailableException('La base de données est indisponible.');
     }
 
     await this.prisma.$transaction(async (tx) => {
@@ -278,14 +278,14 @@ export class AuthService {
 
   private validatePasswordPolicy(password: string, previousHashes: string[]) {
     if (password.length < 10) {
-      throw new BadRequestException('Le mot de passe doit contenir au moins 10 caracteres.');
+      throw new BadRequestException('Le mot de passe doit contenir au moins 10 caractères.');
     }
     if (!/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
-      throw new BadRequestException('Le mot de passe doit contenir une minuscule, une majuscule, un chiffre et un caractere special.');
+      throw new BadRequestException('Le mot de passe doit contenir une minuscule, une majuscule, un chiffre et un caractère spécial.');
     }
     return Promise.all(previousHashes.slice(0, 5).map((hash) => argon2.verify(hash, password).catch(() => false))).then((results) => {
       if (results.some(Boolean)) {
-        throw new BadRequestException('Le nouveau mot de passe a deja ete utilise recemment.');
+        throw new BadRequestException('Le nouveau mot de passe a déjà été utilisé récemment.');
       }
     });
   }
@@ -397,7 +397,7 @@ export class AuthService {
   requireRole(request: AuthenticatedRequest, allowedRoles: Role[]) {
     const actor = this.getActor(request);
     if (!allowedRoles.includes(actor.role)) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     return actor;
   }
@@ -462,7 +462,7 @@ export class AuthService {
     }
 
     if (!granted) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
 
     return actor;
@@ -489,7 +489,7 @@ export class AuthService {
   requireSelfOrAdmin(request: AuthenticatedRequest, userId: string) {
     const actor = this.getActor(request);
     if (!isAdminRole(actor) && actor.id !== userId) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     return actor;
   }
@@ -497,7 +497,7 @@ export class AuthService {
   requireSelf(request: AuthenticatedRequest, userId: string) {
     const actor = this.getActor(request);
     if (actor.id !== userId) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     return actor;
   }
@@ -670,12 +670,12 @@ export class AuthService {
       }
 
       if (user.lockedUntil && !isExpired(user.lockedUntil)) {
-        this.appendAuditLog(auditLogs, sessions, user.id, 'Tentative de connexion sur compte verrouille', 'failed', {
+        this.appendAuditLog(auditLogs, sessions, user.id, 'Tentative de connexion sur compte verrouillé', 'failed', {
           ip: meta.ip,
           device: ensureAuthDevice(meta.userAgent),
         });
         await this.saveAuditLogs(auditLogs);
-        throw new UnauthorizedException('Compte temporairement verrouille. Reessayez plus tard.');
+        throw new UnauthorizedException('Compte temporairement verrouillé. Réessayez plus tard.');
       }
 
       const passwordValid = await this.verifyPassword(user, password);
@@ -684,7 +684,7 @@ export class AuthService {
         if ((user.failedLoginAttempts ?? 0) >= 5) {
           user.lockedUntil = addMinutes(new Date().toISOString(), 15);
         }
-        this.appendAuditLog(auditLogs, sessions, user.id, 'Tentative de connexion echouee', 'failed', {
+        this.appendAuditLog(auditLogs, sessions, user.id, 'Tentative de connexion échouée', 'failed', {
           ip: meta.ip,
           device: ensureAuthDevice(meta.userAgent),
         });
@@ -699,7 +699,7 @@ export class AuthService {
       user.lastLoginAt = new Date().toISOString();
 
       const issued = this.issueSession(user, sessions, refreshTokens, meta);
-      this.appendAuditLog(auditLogs, sessions, user.id, 'Connexion reussie', 'success', {
+      this.appendAuditLog(auditLogs, sessions, user.id, 'Connexion réussie', 'success', {
         ip: meta.ip,
         device: ensureAuthDevice(meta.userAgent),
       });
@@ -724,7 +724,7 @@ export class AuthService {
     void payload;
     void request;
     void response;
-    throw new BadRequestException('La verification secondaire n est plus utilisee pour la connexion.');
+    throw new BadRequestException('La vérification secondaire n’est plus utilisée pour la connexion.');
   }
 
   async resendTwoFactor(
@@ -733,26 +733,26 @@ export class AuthService {
   ) {
     void payload;
     void request;
-    throw new BadRequestException('La verification secondaire n est plus utilisee pour la connexion.');
+    throw new BadRequestException('La vérification secondaire n’est plus utilisée pour la connexion.');
   }
 
   async refresh(request: AuthenticatedRequest, response: Response): Promise<RefreshResult> {
     return this.runSerializedMutation(async () => {
       const refreshToken = request.cookies?.[this.config.refreshCookieName];
       if (!refreshToken) {
-        throw new UnauthorizedException('Session expiree.');
+        throw new UnauthorizedException('Session expirée.');
       }
 
       const meta = this.getRequestMeta(request);
       const { users, sessions, refreshTokens, auditLogs } = await this.loadSnapshot();
       const refreshRow = refreshTokens.find((candidate) => candidate.tokenHash === hashAuthToken(refreshToken) && !candidate.revokedAt);
       if (!refreshRow || isExpired(refreshRow.expiresAt)) {
-        throw new UnauthorizedException('Session expiree.');
+        throw new UnauthorizedException('Session expirée.');
       }
 
       const user = findStoredUserById(refreshRow.userId, users);
       if (!user) {
-        throw new UnauthorizedException('Session expiree.');
+        throw new UnauthorizedException('Session expirée.');
       }
 
       await this.revokeSessionChain(refreshRow.sessionId, sessions, refreshTokens);
@@ -829,11 +829,11 @@ export class AuthService {
       await this.validatePasswordPolicy(payload.password, []);
       const phone = normalizeUserPhoneForStorage(payload.phone);
       if (payload.phone && !phone) {
-        throw new BadRequestException('Numero de telephone invalide.');
+        throw new BadRequestException('Numéro de téléphone invalide.');
       }
       const { users, sessions, refreshTokens, auditLogs } = await this.loadSnapshot();
       if (findStoredUserByEmail(email, users)) {
-        throw new ConflictException('Un compte existe deja avec cette adresse email.');
+        throw new ConflictException('Un compte existe déjà avec cette adresse email.');
       }
 
       const meta = this.getRequestMeta(request);
@@ -905,13 +905,13 @@ export class AuthService {
           latestChallenge
           && (Date.now() - Date.parse(latestChallenge.createdAt)) < PASSWORD_RESET_COOLDOWN_SECONDS * 1000
         ) {
-          this.appendAuditLog(auditLogs, sessions, user.id, 'Demande de reinitialisation du mot de passe ignoree (cooldown)', 'failed', {
+          this.appendAuditLog(auditLogs, sessions, user.id, 'Demande de réinitialisation du mot de passe ignorée (cooldown)', 'failed', {
             ip: meta.ip,
             device: ensureAuthDevice(meta.userAgent),
           });
           await this.saveAuditLogs(auditLogs);
           return {
-            message: 'Si un compte existe, un code de reinitialisation sera envoye.',
+            message: 'Si un compte existe, un code de réinitialisation sera envoyé.',
           };
         }
 
@@ -930,7 +930,7 @@ export class AuthService {
         });
 
         await this.securityDeliveryService.deliverSecurityCode(user, code, 'password-reset');
-        this.appendAuditLog(auditLogs, sessions, user.id, 'Demande de reinitialisation du mot de passe', 'success', {
+        this.appendAuditLog(auditLogs, sessions, user.id, 'Demande de réinitialisation du mot de passe', 'success', {
           ip: meta.ip,
           device: ensureAuthDevice(meta.userAgent),
         });
@@ -942,7 +942,7 @@ export class AuthService {
       }
 
       return {
-        message: 'Si un compte existe, un code de reinitialisation sera envoye.',
+        message: 'Si un compte existe, un code de réinitialisation sera envoyé.',
       };
     });
   }
@@ -960,27 +960,27 @@ export class AuthService {
         throw new BadRequestException('Adresse email invalide.');
       }
       if (!isSixDigitCode(code)) {
-        throw new BadRequestException('Code de verification invalide.');
+        throw new BadRequestException('Code de vérification invalide.');
       }
 
       const meta = this.getRequestMeta(request);
       const { users, sessions, refreshTokens, pendingChallenges, auditLogs } = await this.loadSnapshot();
       const user = findStoredUserByEmail(email, users);
       if (!user) {
-        throw new UnauthorizedException('Code de verification invalide.');
+        throw new UnauthorizedException('Code de vérification invalide.');
       }
 
       const challenge = getPasswordResetChallenges(user.id, pendingChallenges)[0];
 
       if (!challenge || isExpired(challenge.expiresAt)) {
-        throw new UnauthorizedException('Code de verification expire.');
+        throw new UnauthorizedException('Code de vérification expiré.');
       }
 
       challenge.attempts += 1;
       const codeMatches = challenge.codeHash === hashAuthToken(code);
       if (!codeMatches || challenge.attempts > PASSWORD_RESET_MAX_ATTEMPTS) {
         const shouldInvalidateChallenge = !codeMatches && challenge.attempts >= PASSWORD_RESET_MAX_ATTEMPTS;
-        this.appendAuditLog(auditLogs, sessions, user.id, 'Echec de reinitialisation du mot de passe', 'failed', {
+        this.appendAuditLog(auditLogs, sessions, user.id, 'Échec de réinitialisation du mot de passe', 'failed', {
           ip: meta.ip,
           device: ensureAuthDevice(meta.userAgent),
         });
@@ -995,7 +995,7 @@ export class AuthService {
             this.saveAuditLogs(auditLogs),
           ]);
         }
-        throw new UnauthorizedException('Code de verification invalide.');
+        throw new UnauthorizedException('Code de vérification invalide.');
       }
 
       await this.validatePasswordPolicy(newPassword, [user.passwordHash ?? '', ...(user.passwordHistory ?? [])].filter(Boolean));
@@ -1014,7 +1014,7 @@ export class AuthService {
 
       const remainingChallenges = withoutPasswordResetChallenges(user.id, pendingChallenges);
 
-      this.appendAuditLog(auditLogs, sessions, user.id, 'Reinitialisation du mot de passe', 'success', {
+      this.appendAuditLog(auditLogs, sessions, user.id, 'Réinitialisation du mot de passe', 'success', {
         ip: meta.ip,
         device: ensureAuthDevice(meta.userAgent),
       });
@@ -1029,7 +1029,7 @@ export class AuthService {
 
       return {
         success: true,
-        message: 'Le mot de passe a ete reinitialise. Vous pouvez vous reconnecter.',
+        message: 'Le mot de passe a été réinitialisé. Vous pouvez vous reconnecter.',
       };
     });
   }
@@ -1094,7 +1094,7 @@ export class AuthService {
         patch.email = patch.email.trim().toLowerCase();
         const existing = findStoredUserByEmail(patch.email, users);
         if (existing && existing.id !== id) {
-          throw new ConflictException('Un compte existe deja avec cette adresse email.');
+          throw new ConflictException('Un compte existe déjà avec cette adresse email.');
         }
       }
       this.normalizePhonePatch(patch);
@@ -1107,7 +1107,7 @@ export class AuthService {
 
       if (sensitiveAccessChange) {
         if (actor.id === user.id && (roleWillChange || statusWillChange)) {
-          throw new BadRequestException('Un administrateur ne peut pas modifier son propre role ou statut.');
+          throw new BadRequestException('Un administrateur ne peut pas modifier son propre rôle ou statut.');
         }
 
         await this.assertPermissionForActor(actor, 'superadmin.sensitive.write', {
@@ -1131,7 +1131,7 @@ export class AuthService {
       }
 
       Object.assign(user, patch);
-      this.appendAuditLog(auditLogs, sessions, actor.id, `Mise a jour utilisateur (${Object.keys(payload).join(', ') || 'profil'})`, 'success');
+      this.appendAuditLog(auditLogs, sessions, actor.id, `Mise à jour utilisateur (${Object.keys(payload).join(', ') || 'profil'})`, 'success');
 
       await Promise.all([
         this.saveUsers(users),
@@ -1220,7 +1220,7 @@ export class AuthService {
         patch.email = patch.email.trim().toLowerCase();
         const existing = findStoredUserByEmail(patch.email, users);
         if (existing && existing.id !== id) {
-          throw new ConflictException('Un compte existe deja avec cette adresse email.');
+          throw new ConflictException('Un compte existe déjà avec cette adresse email.');
         }
       }
       this.normalizePhonePatch(patch);
@@ -1369,12 +1369,12 @@ export class AuthService {
 
   async activateTwoFactor(request: AuthenticatedRequest, payload: { userId?: string }) {
     this.requireSelfOrAdmin(request, payload.userId ?? '');
-    throw new BadRequestException('La verification forte est reservee a la reinitialisation du mot de passe.');
+    throw new BadRequestException('La vérification forte est réservée à la réinitialisation du mot de passe.');
   }
 
   async deactivateTwoFactor(request: AuthenticatedRequest, payload: { userId?: string }) {
     this.requireSelfOrAdmin(request, payload.userId ?? '');
-    throw new BadRequestException('La verification forte est reservee a la reinitialisation du mot de passe.');
+    throw new BadRequestException('La vérification forte est réservée à la réinitialisation du mot de passe.');
   }
 
   async deleteSession(request: AuthenticatedRequest, sessionId: string, userId?: string) {
@@ -1391,7 +1391,7 @@ export class AuthService {
       }
 
       await this.revokeSessionChain(sessionId, sessions, refreshTokens);
-      this.appendAuditLog(auditLogs, sessions, actor.id, 'Revocation de session', 'success');
+      this.appendAuditLog(auditLogs, sessions, actor.id, 'Révocation de session', 'success');
 
       await Promise.all([
         this.saveSessions(sessions),
@@ -1417,7 +1417,7 @@ export class AuthService {
       }
 
       if (removable.length > 0) {
-        this.appendAuditLog(auditLogs, sessions, actor.id, 'Revocation des autres sessions', 'success');
+        this.appendAuditLog(auditLogs, sessions, actor.id, 'Révocation des autres sessions', 'success');
       }
 
       await Promise.all([

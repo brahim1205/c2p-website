@@ -107,7 +107,7 @@ export function ChatConversationPanelDrawer({ conversation, session }: { convers
     <div className="mb-4 max-w-full overflow-hidden rounded-xl border border-gray-200 bg-gray-50 p-4">
       <div className="mb-3 flex items-center justify-between">
         <p className="text-sm font-semibold text-gray-900">
-          {session.panelMode === 'info' ? 'Infos de la conversation' : session.panelMode === 'media' ? 'Medias et fichiers' : 'Recherche dans la conversation'}
+          {session.panelMode === 'info' ? 'Infos de la conversation' : session.panelMode === 'media' ? 'Médias et fichiers' : 'Recherche dans la conversation'}
         </p>
         <button type="button" onClick={() => session.setPanelMode('none')} className="rounded-lg px-2 py-1 text-xs text-gray-500 hover:bg-white hover:text-gray-700">Fermer</button>
       </div>
@@ -122,7 +122,7 @@ function ConversationInfoPanel({ conversation, session }: { conversation: Conver
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="rounded-lg bg-white p-3 text-sm text-gray-700"><strong className="block text-gray-900">Nom</strong>{conversation.name}</div>
-      <div className="rounded-lg bg-white p-3 text-sm text-gray-700"><strong className="block text-gray-900">Role</strong>{conversation.role}</div>
+      <div className="rounded-lg bg-white p-3 text-sm text-gray-700"><strong className="block text-gray-900">Rôle</strong>{conversation.role}</div>
       <div className="rounded-lg bg-white p-3 text-sm text-gray-700"><strong className="block text-gray-900">Participants</strong>{conversation.members || conversation.participants.length}</div>
       <div className="rounded-lg bg-white p-3 text-sm text-gray-700"><strong className="block text-gray-900">Notifications</strong>{session.mutedConversationIds.includes(conversation.id) ? 'Silenciees' : 'Actives'}</div>
     </div>
@@ -131,7 +131,7 @@ function ConversationInfoPanel({ conversation, session }: { conversation: Conver
 
 function ConversationMediaPanel({ session }: { session: ChatConversationSession }) {
   if (session.sharedAttachments.length === 0) {
-    return <p className="text-sm text-gray-500">Aucun media partage dans cette conversation.</p>;
+    return <p className="text-sm text-gray-500">Aucun média partage dans cette conversation.</p>;
   }
 
   return (
@@ -142,7 +142,7 @@ function ConversationMediaPanel({ session }: { session: ChatConversationSession 
             <p className="text-sm font-medium text-gray-900">{attachment.name}</p>
             <p className="text-xs text-gray-500">{attachment.type} · {attachment.size} · {attachment.senderName}</p>
           </div>
-          <button type="button" aria-label={`Télécharger ${attachment.name}`} onClick={() => session.handleDownloadAttachment(attachment)} className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50">Telecharger</button>
+          <button type="button" aria-label={`Télécharger ${attachment.name}`} onClick={() => session.handleDownloadAttachment(attachment)} className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50">Télécharger</button>
         </div>
       ))}
     </div>

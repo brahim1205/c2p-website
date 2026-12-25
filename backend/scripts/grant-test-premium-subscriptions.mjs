@@ -18,7 +18,7 @@ const plans = [
     analytics_level: 'premium',
     support_level: 'vip',
     verified_badge: true,
-    features: ['Badge verifie C2P', 'Billet de visibilite premium', 'Priorite matching et support VIP'],
+    features: ['Badge vérifié C2P', 'Billet de visibilité premium', 'Priorité matching et support VIP'],
     active: true,
   },
   {
@@ -33,7 +33,7 @@ const plans = [
     analytics_level: 'premium',
     support_level: 'vip',
     verified_badge: true,
-    features: ['Badge formateur certifie', 'Rapports avances', 'Support lancement cohortes'],
+    features: ['Badge formateur certifié', 'Rapports avancés', 'Support lancement cohortes'],
     active: true,
   },
   {
@@ -48,7 +48,7 @@ const plans = [
     analytics_level: 'premium',
     support_level: 'vip',
     verified_badge: true,
-    features: ['Incubation prioritaire', 'Mentorat renforce', 'Preparation levee de fonds'],
+    features: ['Incubation prioritaire', 'Mentorat renforcé', 'Préparation levée de fonds'],
     active: true,
   },
 ];

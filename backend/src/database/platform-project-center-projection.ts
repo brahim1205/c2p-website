@@ -223,7 +223,7 @@ async function persistHistory(tx: Prisma.TransactionClient, rows: Row[]) {
       projectId: toString(row.project_id),
       eventDate: toNullableString(row.date),
       actorName: toNullableString(row.user),
-      action: toString(row.action, 'Evenement projet'),
+      action: toString(row.action, 'Événement projet'),
       eventType: toNullableString(row.type),
       metadata: toJson(row),
       source: 'app_row',

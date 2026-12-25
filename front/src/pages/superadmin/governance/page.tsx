@@ -11,7 +11,7 @@ export default function SuperAdminGovernancePage() {
           <p className="text-sm font-medium text-rose-600">Accès sensibles</p>
           <h1 className="mt-1 text-3xl font-bold text-gray-900">Gouvernance superadmin</h1>
           <p className="mt-2 max-w-3xl text-sm text-gray-600">
-            Gérer les comptes privilégiés, les feature flags, les intégrations, les sessions, les sauvegardes et l audit récent.
+            Gérer les comptes privilégiés, les feature flags, les intégrations, les sessions, les sauvegardes et l’audit récent.
           </p>
         </section>
         <SuperAdminGovernance />

@@ -8,7 +8,7 @@ export function AdminProfileHeader({ isEditing, onToggleEditing }: AdminProfileH
     <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
       <div>
         <h1 className="text-3xl font-bold text-gray-900">Profil administrateur</h1>
-        <p className="mt-1 text-gray-600">Coordonnees, presentation et securite du compte admin.</p>
+        <p className="mt-1 text-gray-600">Coordonnées, présentation et sécurité du compte admin.</p>
       </div>
       <button
         type="button"

@@ -20,7 +20,7 @@ export class LearningAssessmentsCommandService {
 
   async createFormateurExam(payload: unknown, user: AuthUser | null) {
     const actor = this.requireFormateurActor(user);
-    const input = this.requireObject(payload, 'Evaluation invalide.');
+    const input = this.requireObject(payload, 'Évaluation invalide.');
     await syncAppStoreFromDatabase(this.prisma);
     const sanitized = sanitizeExamRecord(withoutClientId(input), actor);
     ensureConstraints('exams', [sanitized]);
@@ -153,7 +153,7 @@ export class LearningAssessmentsCommandService {
     const current = this.getInstructorQuestion(input.currentId, actor);
     const target = this.getInstructorQuestion(input.targetId, actor);
     if (String(current.exam_id) !== String(examId) || String(target.exam_id) !== String(examId)) {
-      throw new BadRequestException('Deplacement de question invalide.');
+      throw new BadRequestException('Déplacement de question invalide.');
     }
     const previous = [clone(current), clone(target)];
     const updated = [
@@ -236,7 +236,7 @@ export class LearningAssessmentsCommandService {
     const current = this.getInstructorChoice(input.currentId, actor);
     const target = this.getInstructorChoice(input.targetId, actor);
     if (String(current.exam_id) !== String(examId) || String(target.exam_id) !== String(examId)) {
-      throw new BadRequestException('Deplacement de choix invalide.');
+      throw new BadRequestException('Déplacement de choix invalide.');
     }
     const previous = [clone(current), clone(target)];
     const updated = [
@@ -257,7 +257,7 @@ export class LearningAssessmentsCommandService {
       throw new ForbiddenException('Authentification requise.');
     }
     if (user.role !== 'formateur' && !isAdminRole(user)) {
-      throw new ForbiddenException('Seul un formateur peut acceder a ces donnees.');
+      throw new ForbiddenException('Seul un formateur peut accéder à ces données.');
     }
     return user;
   }
@@ -270,11 +270,11 @@ export class LearningAssessmentsCommandService {
   }
 
   private parseReorderPayload(payload: unknown) {
-    const input = this.requireObject(payload, 'Deplacement invalide.');
+    const input = this.requireObject(payload, 'Déplacement invalide.');
     const currentId = input.currentId ?? input.current_id;
     const targetId = input.targetId ?? input.target_id;
     if (!this.isScalarId(currentId) || !this.isScalarId(targetId)) {
-      throw new BadRequestException('Deplacement invalide.');
+      throw new BadRequestException('Déplacement invalide.');
     }
     return { currentId: String(currentId), targetId: String(targetId) };
   }
@@ -300,7 +300,7 @@ export class LearningAssessmentsCommandService {
       && (isAdminRole(user) || courseIds.has(String(row.course_id)) || String(row.instructor_id) === String(user.id))
     );
     if (!exam) {
-      throw new NotFoundException('Evaluation introuvable.');
+      throw new NotFoundException('Évaluation introuvable.');
     }
     return exam;
   }

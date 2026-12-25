@@ -55,10 +55,10 @@ export function AdminIdentitySection({
       </div>
 
       <div className="grid gap-4 mt-6 md:grid-cols-2">
-        <AdminTextField id="admin-profile-first-name" label="Prenom" value={formData.firstName} disabled={!isEditing} onChange={(value) => onFormChange((prev) => ({ ...prev, firstName: value }))} />
+        <AdminTextField id="admin-profile-first-name" label="Prénom" value={formData.firstName} disabled={!isEditing} onChange={(value) => onFormChange((prev) => ({ ...prev, firstName: value }))} />
         <AdminTextField id="admin-profile-last-name" label="Nom" value={formData.lastName} disabled={!isEditing} onChange={(value) => onFormChange((prev) => ({ ...prev, lastName: value }))} />
         <AdminTextField id="admin-profile-email" label="Email" type="email" value={formData.email} disabled={!isEditing} onChange={(value) => onFormChange((prev) => ({ ...prev, email: value }))} />
-        <AdminTextField id="admin-profile-phone" label="Telephone" type="tel" value={formData.phone} disabled={!isEditing} onChange={(value) => onFormChange((prev) => ({ ...prev, phone: value }))} />
+        <AdminTextField id="admin-profile-phone" label="Téléphone" type="tel" value={formData.phone} disabled={!isEditing} onChange={(value) => onFormChange((prev) => ({ ...prev, phone: value }))} />
         <AdminTextField id="admin-profile-location" label="Localisation" value={formData.location} disabled={!isEditing} className="md:col-span-2" onChange={(value) => onFormChange((prev) => ({ ...prev, location: value }))} />
         <div className="md:col-span-2">
           <label htmlFor="admin-profile-bio" className="block text-sm font-medium text-gray-700 mb-1">Biographie</label>
@@ -95,7 +95,7 @@ export function AdminSecuritySection({
 }) {
   return (
     <section className="bg-white rounded-2xl border border-gray-200 p-6">
-      <h2 className="text-xl font-semibold text-gray-900">Securite</h2>
+      <h2 className="text-xl font-semibold text-gray-900">Sécurité</h2>
       <div className="grid gap-4 mt-5">
         <AdminPasswordField id="admin-profile-current-password" label="Mot de passe actuel" value={passwordForm.currentPassword} onChange={(value) => onPasswordChange((prev) => ({ ...prev, currentPassword: value }))} />
         <AdminPasswordField id="admin-profile-new-password" label="Nouveau mot de passe" value={passwordForm.newPassword} onChange={(value) => onPasswordChange((prev) => ({ ...prev, newPassword: value }))} />
@@ -113,7 +113,7 @@ export function AdminSecuritySection({
 export function AdminSessionsSection({ loading, sessions }: { loading: boolean; sessions: SecuritySession[] }) {
   return (
     <section className="bg-white rounded-2xl border border-gray-200 p-6">
-      <h2 className="text-xl font-semibold text-gray-900">Sessions recentes</h2>
+      <h2 className="text-xl font-semibold text-gray-900">Sessions récentes</h2>
       <div className="mt-5 space-y-3">
         {loading && <p className="text-sm text-gray-500">Chargement des sessions...</p>}
         {!loading && sessions.map((session) => (

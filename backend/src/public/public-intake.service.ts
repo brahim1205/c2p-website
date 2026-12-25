@@ -71,7 +71,7 @@ export class PublicIntakeService {
 
   private assertLength(value: string, label: string, minimum: number, maximum: number) {
     if (value.length < minimum || value.length > maximum) {
-      throw new BadRequestException(`${label} doit contenir entre ${minimum} et ${maximum} caracteres.`);
+      throw new BadRequestException(`${label} doit contenir entre ${minimum} et ${maximum} caractères.`);
     }
   }
 
@@ -140,7 +140,7 @@ export class PublicIntakeService {
       throw new BadRequestException('Adresse email invalide.');
     }
     this.assertLength(email, "L'adresse email", 6, 254);
-    this.assertLength(firstName, 'Le prenom', 2, 80);
+    this.assertLength(firstName, 'Le prénom', 2, 80);
     this.assertLength(lastName, 'Le nom', 2, 80);
     this.assertLength(subject, 'Le sujet', 4, 160);
     this.assertLength(message, 'Le message', 10, 2000);
@@ -166,7 +166,7 @@ export class PublicIntakeService {
           id: `notif-contact-${row.id}`,
           userId: 'usr-admin',
           title: 'Nouveau message public',
-          message: `${row.firstName} ${row.lastName} a envoye une demande de contact.`,
+          message: `${row.firstName} ${row.lastName} a envoyé une demande de contact.`,
           type: 'support',
           link: '/admin/messages',
           metadata: {
@@ -182,7 +182,7 @@ export class PublicIntakeService {
         },
       }));
     } catch (err) {
-      this.logger.error(`Impossible d'enregistrer l'evenement outbox pour la demande publique ${row.id}.`, err instanceof Error ? err.stack : undefined);
+      this.logger.error(`Impossible d'enregistrer l'événement outbox pour la demande publique ${row.id}.`, err instanceof Error ? err.stack : undefined);
     }
     return { success: true };
   }

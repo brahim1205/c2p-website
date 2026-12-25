@@ -156,7 +156,7 @@ export function assertFinanceTransition(
   const current = normalizeState(currentState);
   const next = normalizeState(nextState);
   if (!isKnownState(graph, current)) {
-    throw new BadRequestException(message ?? `Etat ${String(currentState)} inconnu pour ${kind}.`);
+    throw new BadRequestException(message ?? `État ${String(currentState)} inconnu pour ${kind}.`);
   }
   if (!isKnownState(graph, next)) {
     throw new BadRequestException(message ?? `Transition vers ${String(nextState)} inconnue pour ${kind}.`);
@@ -182,7 +182,7 @@ export function resolveMonotonicFinanceTransition(
   const attempted = normalizeState(attemptedState);
 
   if (!isKnownState(graph, attempted)) {
-    throw new BadRequestException(`Etat cible ${String(attemptedState)} inconnu pour ${kind}.`);
+    throw new BadRequestException(`État cible ${String(attemptedState)} inconnu pour ${kind}.`);
   }
 
   if (!isKnownState(graph, current)) {

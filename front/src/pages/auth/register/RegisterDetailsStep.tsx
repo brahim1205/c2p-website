@@ -96,7 +96,7 @@ export default function RegisterDetailsStep({
             value={formData.password}
             visible={showPassword}
             disabled={isLoading}
-            hint="Minimum 10 caractères avec majuscule, minuscule, chiffre et caractère special."
+            hint="Minimum 10 caractères avec majuscule, minuscule, chiffre et caractère spécial."
             onChange={(value) => onFormDataChange({ ...formData, password: value })}
             onToggle={onTogglePassword}
           />
@@ -114,7 +114,7 @@ export default function RegisterDetailsStep({
         <label className="flex cursor-pointer items-start">
           <input type="checkbox" checked={formData.acceptTerms} onChange={(event) => onFormDataChange({ ...formData, acceptTerms: event.target.checked })} className="mt-1 h-4 w-4 cursor-pointer rounded-sm border-[#d8c8af] bg-white text-[#d5b46f] focus:ring-[#d5b46f]" disabled={isLoading} />
           <span className="ml-2 text-xs leading-5 text-[#5b6778] sm:text-sm">
-            J&apos;accepte les <Link to="/cgu" className="c2p-link font-medium">conditions d&apos;utilisation</Link> et la <Link to="/confidentialite" className="c2p-link font-medium">politique de confidentialite</Link>
+            J&apos;accepte les <Link to="/cgu" className="c2p-link font-medium">conditions d&apos;utilisation</Link> et la <Link to="/confidentialite" className="c2p-link font-medium">politique de confidentialité</Link>
           </span>
         </label>
 
@@ -122,7 +122,7 @@ export default function RegisterDetailsStep({
           {isLoading ? (
             <span className="flex items-center justify-center">
               <i className="ri-loader-4-line mr-2 animate-spin"></i>
-              Creation du compte...
+              Création du compte...
             </span>
           ) : (
             'Créer mon compte'
@@ -131,7 +131,7 @@ export default function RegisterDetailsStep({
       </form>
 
       <p className="mt-3 text-center text-sm text-[#5b6778]">
-        Vous avez deja un compte ?{' '}
+        Vous avez déjà un compte ?{' '}
         <Link to="/auth/login" className="c2p-link font-medium">
           Se connecter
         </Link>
@@ -189,7 +189,7 @@ function PasswordInput({
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-[#475569]">{label}</label>
       <div className="relative">
         <input id={id} type={visible ? 'text' : 'password'} required value={value} onChange={(event) => onChange(event.target.value)} className={`${inputClass} pr-10`} placeholder="••••••••" disabled={disabled} />
-        <button type="button" onClick={onToggle} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#94a3b8] transition-colors hover:text-[#b68b3f]">
+        <button aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'} type="button" onClick={onToggle} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#94a3b8] transition-colors hover:text-[#b68b3f]">
           <i className={visible ? 'ri-eye-off-line' : 'ri-eye-line'}></i>
         </button>
       </div>

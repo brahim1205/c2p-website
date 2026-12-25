@@ -46,3 +46,10 @@ export function formatCount(value: number) {
   // fr-FR groups with a narrow no-break space (U+202F), nearly invisible in bold Inter: use U+00A0.
   return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(value).replace(/\u202f/g, '\u00a0');
 }
+
+/** Date lisible : « 25 déc. 2026 ». Un texte qui n’est pas une date ISO est rendu tel quel. */
+export function dateLabel(value: string | null | undefined) {
+  const raw = String(value ?? '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}/.test(raw) || Number.isNaN(Date.parse(raw))) return raw;
+  return formatDate(raw.slice(0, 10));
+}

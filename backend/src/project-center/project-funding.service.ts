@@ -80,7 +80,6 @@ export class ProjectFundingService {
   async listCommitments(user: AuthUser | null) {
     const partner = requireProjectPartnerUser(user);
     await syncAppStoreFromDatabase(this.prisma);
-    this.requireFundingBadge(partner);
     return clone(store.project_funding_commitments ?? [])
       .filter((row) => String(row.partner_id) === partner.id)
       .sort((left, right) => String(right.created_at ?? '').localeCompare(String(left.created_at ?? '')));

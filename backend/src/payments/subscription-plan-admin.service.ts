@@ -170,12 +170,12 @@ export class SubscriptionPlanAdminService implements OnModuleInit {
     const durationValue = durationUnit === 'aucun'
       ? 1
       : Number(payload.duration_value ?? fallback.duration_value ?? 1);
-    if (!ALLOWED_ROLES.has(role)) throw new BadRequestException('Role de plan invalide.');
+    if (!ALLOWED_ROLES.has(role)) throw new BadRequestException('Rôle de plan invalide.');
     if (!name || !slug) throw new BadRequestException('Nom et identifiant du plan requis.');
     if (!Number.isFinite(price) || price < 0) throw new BadRequestException('Prix invalide.');
     if (!Number.isFinite(commission) || commission < 0 || commission > 100) throw new BadRequestException('Commission invalide.');
-    if (!Number.isFinite(durationValue) || durationValue <= 0) throw new BadRequestException('Duree invalide.');
-    if (!ALLOWED_DURATION_UNITS.has(durationUnit)) throw new BadRequestException('Unite de duree invalide.');
+    if (!Number.isFinite(durationValue) || durationValue <= 0) throw new BadRequestException('Durée invalide.');
+    if (!ALLOWED_DURATION_UNITS.has(durationUnit)) throw new BadRequestException('Unité de durée invalide.');
     return {
       role,
       name,

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import AdminLayout from '@/components/feature/AdminLayout';
 import Breadcrumb from '@/components/base/Breadcrumb';
@@ -107,8 +108,8 @@ export default function AdminReportsPage() {
               {(['pending', 'resolved', 'dismissed'] as const).map((tab) => (
                 <button key={tab} onClick={() => setActiveTab(tab)} className={`py-4 px-1 border-b-2 font-medium text-sm whitespace-nowrap ${activeTab === tab ? 'border-[#5fa6f3] text-[#5fa6f3]' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
                   {tab === 'pending' && `En attente (${reports.filter((report) => report.status === 'pending').length})`}
-                  {tab === 'resolved' && `Resolus (${reports.filter((report) => report.status === 'resolved').length})`}
-                  {tab === 'dismissed' && `Rejetes (${reports.filter((report) => report.status === 'dismissed').length})`}
+                  {tab === 'resolved' && `Résolus (${reports.filter((report) => report.status === 'resolved').length})`}
+                  {tab === 'dismissed' && `Rejetés (${reports.filter((report) => report.status === 'dismissed').length})`}
                 </button>
               ))}
             </div>
@@ -129,7 +130,7 @@ export default function AdminReportsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                   <div><p className="text-xs text-gray-500 mb-1">Signale par</p><p className="text-sm font-medium text-gray-900">{report.reporter}</p></div>
                   <div><p className="text-xs text-gray-500 mb-1">Utilisateur signale</p><p className="text-sm font-medium text-gray-900">{report.reported}</p></div>
-                  <div><p className="text-xs text-gray-500 mb-1">Type</p><p className="text-sm font-medium text-gray-900">{report.type}</p></div>
+                  <div><p className="text-xs text-gray-500 mb-1">Type</p><p className="text-sm font-medium text-gray-900">{statusLabel(report.type)}</p></div>
                   <div><p className="text-xs text-gray-500 mb-1">Raison</p><p className="text-sm font-medium text-gray-900">{report.reason}</p></div>
                 </div>
 
@@ -147,17 +148,17 @@ export default function AdminReportsPage() {
 
                 {report.status === 'pending' && (
                   <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-gray-200">
-                    <button onClick={() => void mutateReport(report.id, { status: 'resolved', adminAction: 'Resolu par moderation' }, 'Signalement resolu')} className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-medium whitespace-nowrap">
+                    <button onClick={() => void mutateReport(report.id, { status: 'resolved', adminAction: 'Résolu par modération' }, 'Signalement résolu')} className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-medium whitespace-nowrap">
                       <i className="ri-check-line mr-1"></i>
-                      Marquer comme resolu
+                      Marquer comme résolu
                     </button>
-                    <button onClick={() => void mutateReport(report.id, { status: 'dismissed', adminAction: 'Sans fondement' }, 'Signalement rejete')} className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors text-sm font-medium whitespace-nowrap">
+                    <button onClick={() => void mutateReport(report.id, { status: 'dismissed', adminAction: 'Sans fondement' }, 'Signalement rejeté')} className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors text-sm font-medium whitespace-nowrap">
                       <i className="ri-close-line mr-1"></i>
                       Rejeter
                     </button>
                     <button onClick={() => { setPendingSuspend(report); setShowSuspendModal(true); }} className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors text-sm font-medium whitespace-nowrap">
                       <i className="ri-user-forbid-line mr-1"></i>
-                      Suspendre l utilisateur
+                      Suspendre l’utilisateur
                     </button>
                   </div>
                 )}
@@ -170,8 +171,8 @@ export default function AdminReportsPage() {
           <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-xl max-w-md w-full p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold text-gray-900">Suspendre l utilisateur</h3>
-                <button onClick={() => { setShowSuspendModal(false); setPendingSuspend(null); setSuspendReason(''); }} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
+                <h3 className="text-lg font-bold text-gray-900">Suspendre l’utilisateur</h3>
+                <button aria-label="Fermer" onClick={() => { setShowSuspendModal(false); setPendingSuspend(null); setSuspendReason(''); }} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
                   <i className="ri-close-line text-gray-500 text-xl"></i>
                 </button>
               </div>

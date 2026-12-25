@@ -91,7 +91,7 @@ export class MessagingService {
       : [actor.id, ...requestedParticipants];
     const normalized = sanitizeConversationParticipants(actor, participantPayload, findUserById);
     if (!normalized) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     const now = new Date().toISOString();
     await syncAppStoreFromDatabase(this.prisma);
@@ -215,7 +215,7 @@ export class MessagingService {
     await syncAppStoreFromDatabase(this.prisma);
     const conversation = this.findConversation(conversationId);
     if (!this.isParticipant(conversation, actor.id)) {
-      throw new ForbiddenException('Acces conversation refuse.');
+      throw new ForbiddenException('Accès conversation refusé.');
     }
   }
 

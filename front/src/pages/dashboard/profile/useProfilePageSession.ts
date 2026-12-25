@@ -181,7 +181,7 @@ export function useProfilePageSession() {
 
     try {
       await changeAccountPassword(user.id, passwordData.currentPassword, passwordData.newPassword);
-      success('Mot de passe mis à jour', 'Votre mot de passe a été change avec succès.');
+      success('Mot de passe mis à jour', 'Votre mot de passe a été changé avec succès.');
       setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
       await profileQuery.refetch();
     } catch (err) {

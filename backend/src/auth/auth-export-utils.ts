@@ -49,7 +49,7 @@ export function buildPersonalDataExport(input: {
     },
     retention: {
       accountDeletion: 'Suppression depuis /auth/profile/:id par le titulaire du compte.',
-      auditLogs: 'Conserves pour securite et obligations operationnelles selon la politique C2P.',
+      auditLogs: 'Conservés pour sécurité et obligations opérationnelles selon la politique C2P.',
     },
   };
 }

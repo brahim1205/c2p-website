@@ -79,12 +79,12 @@ function PublicSubmissionCard({ submission, session }: { submission: PublicConta
           <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-gray-500">
             <span><i className="ri-mail-line mr-1"></i>{submission.email}</span>
             <span><i className="ri-time-line mr-1"></i>{formatRelativeDate(submission.createdAt)}</span>
-            {submission.handledAt ? <span><i className="ri-check-line mr-1"></i>Traite le {formatRelativeDate(submission.handledAt)}</span> : null}
+            {submission.handledAt ? <span><i className="ri-check-line mr-1"></i>Traité le {formatRelativeDate(submission.handledAt)}</span> : null}
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
           <a href={`mailto:${submission.email}?subject=${encodeURIComponent(`Re: ${submission.subject}`)}`} className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">
-            Repondre par email
+            Répondre par email
           </a>
           {submission.status === 'new' ? (
             <button
@@ -93,7 +93,7 @@ function PublicSubmissionCard({ submission, session }: { submission: PublicConta
               onClick={() => void session.handleMarkHandled(submission)}
               className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-700"
             >
-              Marquer traite
+              Marquer traité
             </button>
           ) : null}
         </div>

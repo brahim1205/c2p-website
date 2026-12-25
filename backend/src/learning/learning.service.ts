@@ -154,12 +154,12 @@ export class LearningService {
   async submitApprenantExam(examId: string, payload: unknown, user: AuthUser | null) {
     const actor = this.requireLearningActor(user);
     if (actor.role !== 'apprenant') {
-      throw new ForbiddenException('Seul un apprenant peut soumettre une evaluation.');
+      throw new ForbiddenException('Seul un apprenant peut soumettre une évaluation.');
     }
     await syncAppStoreFromDatabase(this.prisma);
     const exam = this.getAccessibleExam(examId, actor);
     if (String(exam.status ?? 'ongoing') !== 'ongoing') {
-      throw new BadRequestException('Cette evaluation n est pas ouverte.');
+      throw new BadRequestException('Cette évaluation n’est pas ouverte.');
     }
     const existing = (store.submissions ?? []).find((submission) =>
       String(submission.exam_id) === String(exam.id) && String(submission.student_id) === String(actor.id),
@@ -167,7 +167,7 @@ export class LearningService {
     if (existing && !canRetry(existing, exam)) {
       throw new ConflictException(String(exam.type) === 'quiz' && String(existing.status) === 'graded'
         ? 'Vous avez utilise toutes vos tentatives pour ce quiz.'
-        : 'Cette evaluation a deja ete soumise.');
+        : 'Cette évaluation a déjà été soumise.');
     }
     if (!payload || typeof payload !== 'object') {
       throw new BadRequestException('Soumission invalide.');
@@ -210,7 +210,7 @@ export class LearningService {
       const notification = withId(prepareInsert('notifications', createAppNotificationRow({
         userId: String(exam.instructor_id),
         title: 'Nouvelle soumission a corriger',
-        message: `Un apprenant a soumis sa reponse pour "${this.text(exam.title, 'Evaluation')}"`,
+        message: `Un apprenant a soumis sa réponse pour "${this.text(exam.title, 'Evaluation')}"`,
         type: 'evaluation',
         link: '/dashboard/formateur/evaluations',
         metadata: {
@@ -320,8 +320,8 @@ export class LearningService {
     if (submission.student_id) {
       const notification = withId(prepareInsert('notifications', createAppNotificationRow({
         userId: String(submission.student_id),
-        title: 'Note publiee',
-        message: `Votre evaluation "${this.text(input.examTitle, 'Evaluation')}" a ete corrigee.`,
+        title: 'Note publiée',
+        message: `Votre évaluation "${this.text(input.examTitle, 'Evaluation')}" a été corrigée.`,
         type: 'evaluation',
         link: '/dashboard/apprenant/examens',
         metadata: {
@@ -348,10 +348,10 @@ export class LearningService {
     const input = this.requireObject(payload, 'Demande invalide.');
     const feedback = trimText(input.feedback);
     if (!feedback) {
-      throw new BadRequestException('Expliquez a l apprenant ce qu il doit ameliorer.');
+      throw new BadRequestException('Expliquez à l’apprenant ce qu’il doit améliorer.');
     }
     if (feedback.length > 500) {
-      throw new BadRequestException('Le commentaire ne peut pas depasser 500 caracteres.');
+      throw new BadRequestException('Le commentaire ne peut pas dépasser 500 caractères.');
     }
     await syncAppStoreFromDatabase(this.prisma);
     const submission = this.accessibleRows('submissions', actor).find((row) => String(row.id) === String(submissionId));
@@ -374,7 +374,7 @@ export class LearningService {
     if (submission.student_id) {
       const notification = withId(prepareInsert('notifications', createAppNotificationRow({
         userId: String(submission.student_id),
-        title: 'Nouvelle version demandee',
+        title: 'Nouvelle version demandée',
         message: `Votre formateur vous demande de reprendre "${this.text(exam.title, 'Evaluation')}" : ${feedback}`,
         type: 'evaluation',
         link: '/dashboard/apprenant/examens',
@@ -399,21 +399,21 @@ export class LearningService {
   private requireFormateurActor(user: AuthUser | null) {
     const actor = this.requireLearningActor(user);
     if (actor.role !== 'formateur' && !isAdminRole(actor)) {
-      throw new ForbiddenException('Seul un formateur peut acceder a ces donnees.');
+      throw new ForbiddenException('Seul un formateur peut accéder à ces données.');
     }
     return actor;
   }
   private requireApprenantReadActor(user: AuthUser | null) {
     const actor = this.requireLearningActor(user);
     if (actor.role !== 'apprenant' && !isAdminRole(actor)) {
-      throw new ForbiddenException('Seul un apprenant peut consulter ces donnees.');
+      throw new ForbiddenException('Seul un apprenant peut consulter ces données.');
     }
     return actor;
   }
   private requireParentActor(user: AuthUser | null) {
     const actor = this.requireLearningActor(user);
     if (actor.role !== 'parent' && !isAdminRole(actor)) {
-      throw new ForbiddenException('Seul un parent peut consulter ces donnees.');
+      throw new ForbiddenException('Seul un parent peut consulter ces données.');
     }
     return actor;
   }
@@ -438,7 +438,7 @@ export class LearningService {
       && (isAdminRole(user) || courseIds.has(String(row.course_id)) || String(row.instructor_id) === String(user.id))
     );
     if (!exam) {
-      throw new NotFoundException('Evaluation introuvable.');
+      throw new NotFoundException('Évaluation introuvable.');
     }
     return exam;
   }
@@ -458,7 +458,7 @@ export class LearningService {
   private getAccessibleExam(examId: string, user: AuthUser) {
     const exam = this.accessibleRows('exams', user).find((row) => String(row.id) === String(examId));
     if (!exam) {
-      throw new NotFoundException('Evaluation introuvable.');
+      throw new NotFoundException('Évaluation introuvable.');
     }
     if (user.role === 'apprenant') {
       const hasEnrollment = (store.course_enrollments ?? []).some((enrollment) =>
@@ -466,7 +466,7 @@ export class LearningService {
         && String(enrollment.student_id) === String(user.id),
       );
       if (!hasEnrollment) {
-        throw new NotFoundException('Evaluation introuvable.');
+        throw new NotFoundException('Évaluation introuvable.');
       }
     }
     return exam;
@@ -593,7 +593,7 @@ export class LearningService {
   private assertCanAccessLessonThread(lessonId: string, user: AuthUser) {
     const lesson = (store.course_lessons ?? []).find((row) => String(row.id) === String(lessonId));
     if (!lesson) {
-      throw new NotFoundException('Lecon introuvable.');
+      throw new NotFoundException('Leçon introuvable.');
     }
     if (isAdminRole(user)) return;
     if (user.role === 'formateur') {
@@ -607,7 +607,7 @@ export class LearningService {
       );
       if (hasEnrollment) return;
     }
-    throw new ForbiddenException('Acces a la discussion refuse.');
+    throw new ForbiddenException('Accès à la discussion refusé.');
   }
   private matchesCourse(row: Row, courseId: string) {
     return String(row.course_id) === String(courseId);

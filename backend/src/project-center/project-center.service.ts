@@ -243,7 +243,7 @@ export class ProjectCenterService {
     });
     const updatedProject = updatedRows.find((row) => String(row.id) === String(previousProject.id));
     if (!updatedProject) {
-      throw new BadRequestException('Projet non modifie.');
+      throw new BadRequestException('Projet non modifié.');
     }
     const trackingRows = clone(store.project_tracking ?? []).filter((row) => String(row.project_id) === String(updatedProject.id));
     const notifications = trackingRows.length
@@ -418,7 +418,7 @@ export class ProjectCenterService {
     );
     const updatedCollaboration = updatedRows.find((row) => String(row.id) === String(previousCollaboration.id));
     if (!updatedCollaboration) {
-      throw new BadRequestException('Collaboration non modifiee.');
+      throw new BadRequestException('Collaboration non modifiée.');
     }
     await this.platformPersistenceService.persistRows({ project_collaborations: [updatedCollaboration] }, {
       actorId: partner.id,
@@ -469,7 +469,7 @@ export class ProjectCenterService {
       throw new BadRequestException('CONVERSATION_NOT_CREATED');
     }
 
-    const content = `Bonjour C2P, je souhaite faire un point sur le projet "${input.projectTitle}" et coordonner les prochains echanges.`;
+    const content = `Bonjour C2P, je souhaite faire un point sur le projet "${input.projectTitle}" et coordonner les prochains échanges.`;
     const existingMessage = clone(store.messages ?? []).find((message) =>
       String(message.conversation_id) === String(conversationId)
       && String(message.sender_id) === String(partner.id)
@@ -611,7 +611,7 @@ export class ProjectCenterService {
       throw new UnauthorizedException('Connexion requise.');
     }
     if (!PROJECT_SUBMISSION_ALLOWED_ROLES.has(user.role)) {
-      throw new ForbiddenException('La soumission de projet est reservee aux comptes porteur et admin.');
+      throw new ForbiddenException('La soumission de projet est réservée aux comptes porteur et admin.');
     }
 
     const submission = parseProjectSubmissionPayload(payload);
@@ -660,7 +660,7 @@ export class ProjectCenterService {
       looking_for: buildPartnerNeeds(submission.partnerNeeds, submission.fundingType),
       image: '/images/home/venture.jpg',
       last_update: nowIso,
-      next_milestone: 'Etude de recevabilite',
+      next_milestone: 'Étude de recevabilité',
     }], rowsToPersist)[0];
 
     const projectIdValue = project.id;
@@ -668,14 +668,14 @@ export class ProjectCenterService {
     appendRows('project_milestones', [{
       project_id: projectIdValue,
       project_title: project.title,
-      title: 'Etude de recevabilite',
+      title: 'Étude de recevabilité',
       description: 'Analyse initiale du dossier et cadrage du projet.',
       due_date: dueDate,
       status: 'pending',
       progress: 0,
       tasks: [
-        { id: 1, title: 'Verification du dossier', completed: false },
-        { id: 2, title: 'Evaluation de la proposition de valeur', completed: false },
+        { id: 1, title: 'Vérification du dossier', completed: false },
+        { id: 2, title: 'Évaluation de la proposition de valeur', completed: false },
       ],
     }], rowsToPersist);
 

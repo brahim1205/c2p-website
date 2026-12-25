@@ -10,9 +10,9 @@ export const channelConfig = {
 
 export const statusConfig = {
   draft: { label: 'Brouillon', className: 'bg-gray-100 text-gray-700' },
-  scheduled: { label: 'Planifiee', className: 'bg-amber-100 text-amber-700' },
-  sent: { label: 'Envoyee', className: 'bg-emerald-100 text-emerald-700' },
-  cancelled: { label: 'Annulee', className: 'bg-red-100 text-red-700' },
+  scheduled: { label: 'Planifiée', className: 'bg-amber-100 text-amber-700' },
+  sent: { label: 'Envoyée', className: 'bg-emerald-100 text-emerald-700' },
+  cancelled: { label: 'Annulée', className: 'bg-red-100 text-red-700' },
 } satisfies Record<AdminCampaign['status'], { label: string; className: string }>;
 
 export const campaignAudienceOptions: Array<{ value: CampaignAudience; label: string }> = [

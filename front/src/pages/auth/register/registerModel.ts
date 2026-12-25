@@ -41,28 +41,28 @@ export const roleProfileFields: Record<string, { title: string; description: str
   },
   prestataire: {
     title: 'Profil professionnel',
-    description: 'Ces informations préparent votre profil public et vos futures demandes d’accreditation.',
+    description: 'Ces informations préparent votre profil public et vos futures demandes d’accréditation.',
     fields: [
       { key: 'publicTitle', label: 'Métier principal', placeholder: 'Ex: Électricien bâtiment', required: true },
       { key: 'location', label: 'Zone d’intervention', placeholder: 'Ex: Dakar, Thies, Rufisque', required: true },
       {
         key: 'skills',
-        label: 'Services proposes',
+        label: 'Services proposés',
         placeholder: 'Installation électrique, dépannage, maintenance',
         required: true,
         hint: 'Séparez les services par des virgules.',
       },
-      { key: 'bio', label: 'Experience', placeholder: 'Résumez votre expérience, vos certifications ou votre spécialité.', type: 'textarea' },
+      { key: 'bio', label: 'Expérience', placeholder: 'Résumez votre expérience, vos certifications ou votre spécialité.', type: 'textarea' },
     ],
   },
   formateur: {
     title: 'Profil formateur',
-    description: 'Ces informations servent à presenter votre expertise dans l’espace numérique.',
+    description: 'Ces informations servent à présenter votre expertise dans l’espace numérique.',
     fields: [
       { key: 'publicTitle', label: 'Titre professionnel', placeholder: 'Ex: Formatrice marketing digital', required: true },
-      { key: 'skills', label: 'Domaines enseignes', placeholder: 'Marketing digital, React, gestion de projet', required: true, hint: 'Séparez les domaines par des virgules.' },
+      { key: 'skills', label: 'Domaines enseignés', placeholder: 'Marketing digital, React, gestion de projet', required: true, hint: 'Séparez les domaines par des virgules.' },
       { key: 'preferredLanguage', label: 'Langue principale', placeholder: 'Ex: Français, Wolof, Anglais' },
-      { key: 'bio', label: 'Presentation', placeholder: 'Présentez votre approche pédagogique et votre expérience.', type: 'textarea' },
+      { key: 'bio', label: 'Présentation', placeholder: 'Présentez votre approche pédagogique et votre expérience.', type: 'textarea' },
     ],
   },
   apprenant: {

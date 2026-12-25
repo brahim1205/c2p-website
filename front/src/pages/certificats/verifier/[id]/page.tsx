@@ -52,7 +52,7 @@ export default function CertificateVerificationPage() {
           <dl className="mt-8 grid gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <div>
               <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">Apprenant</dt>
-              <dd className="mt-1 font-semibold text-slate-900">{certificate.studentName || 'Apprenant certifie'}</dd>
+              <dd className="mt-1 font-semibold text-slate-900">{certificate.studentName || 'Apprenant certifié'}</dd>
             </div>
             <div>
               <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">Formation</dt>
@@ -83,7 +83,7 @@ export default function CertificateVerificationPage() {
 
         <div className="mt-8 flex justify-center">
           <Link to="/" className="rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800">
-            Retour a C2P
+            Retour à C2P
           </Link>
         </div>
       </section>

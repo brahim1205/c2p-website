@@ -79,7 +79,7 @@ export default function NotificationBell() {
                     </span>
                   )}
                 </h3>
-                <button onClick={() => setIsOpen(false)} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100">
+                <button aria-label="Fermer" onClick={() => setIsOpen(false)} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100">
                   <div className="w-5 h-5 flex items-center justify-center">
                     <i className="ri-close-line text-gray-500"></i>
                   </div>

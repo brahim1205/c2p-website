@@ -80,7 +80,7 @@ export function useClientReservationsSession() {
 
   const handleDownloadSummary = (booking: Booking) => {
     downloadSimplePdf(`reservation-${booking.id}.pdf`, {
-      title: `Reservation #${booking.id}`,
+      title: `Réservation #${booking.id}`,
       lines: buildBookingSummaryLines(booking, providers),
     });
     success('Récapitulatif téléchargé', `Le PDF de la réservation #${booking.id} est prêt.`);

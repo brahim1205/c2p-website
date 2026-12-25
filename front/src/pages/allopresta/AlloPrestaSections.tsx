@@ -48,7 +48,7 @@ export function AlloPrestaCategoriesBar({ selectedCategory, onSelectCategory }: 
           <h2 className="text-2xl font-black text-[#08084f] sm:text-3xl">Catégories de services</h2>
           <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-[#ffb41f]" />
         </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5" role="group" aria-label="Filtrer les prestataires par categorie">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5" role="group" aria-label="Filtrer les prestataires par catégorie">
           {alloprestaCategories.map((category) => (
             <button
               key={category.id}

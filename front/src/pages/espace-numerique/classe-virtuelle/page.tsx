@@ -63,11 +63,14 @@ export default function ClasseVirtuellePage() {
           isLive={session.isLive}
           isReplayProcessing={session.isReplayProcessing}
           isScheduled={session.isScheduled}
+          nextLesson={session.nextLesson}
           notes={session.notes}
+          previousLesson={session.previousLesson}
           progressSaving={session.progressSaving}
           showNotes={session.showNotes}
           vclass={session.vclass}
           onChangeNotes={session.setNotes}
+          onSelectLesson={session.setCurrentLesson}
           onMarkLessonComplete={session.handleMarkLessonComplete}
           onToggleNotes={() => session.setShowNotes((value) => !value)}
         />

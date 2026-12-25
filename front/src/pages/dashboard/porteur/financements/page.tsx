@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { dateLabel } from '@/lib/formatters';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import DashboardLayout from '../../components/DashboardLayout';
@@ -53,7 +55,7 @@ export default function PorteurFinancementsPage() {
   useEffect(() => {
     if (fundingQuery.isError) {
       console.error(fundingQuery.error);
-      error('Erreur', 'Impossible de charger les levees de fonds.');
+      error('Erreur', 'Impossible de charger les levées de fonds.');
     }
   }, [error, fundingQuery.error, fundingQuery.isError]);
 
@@ -132,13 +134,13 @@ export default function PorteurFinancementsPage() {
 
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Mes financements</h1>
-          <p className="text-gray-600">Suivez les demandes de financement, les objectifs, les montants leves et les investisseurs rattaches a vos projets.</p>
+          <p className="text-gray-600">Suivez les demandes de financement, les objectifs, les montants levés et les investisseurs rattachés à vos projets.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-gray-900">{formatShortCurrency(stats.totalTarget)}</p><p className="text-sm text-gray-600">Objectif total</p></div>
-          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-green-600">{formatShortCurrency(stats.totalRaised)}</p><p className="text-sm text-gray-600">Montant leve</p></div>
-          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-blue-600">{stats.successRate}%</p><p className="text-sm text-gray-600">Taux d atteinte</p></div>
+          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-green-600">{formatShortCurrency(stats.totalRaised)}</p><p className="text-sm text-gray-600">Montant levé</p></div>
+          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-blue-600">{stats.successRate}%</p><p className="text-sm text-gray-600">Taux d’atteinte</p></div>
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-purple-600">{stats.investors}</p><p className="text-sm text-gray-600">{plural(stats.investors, 'Investisseur(s)', { withCount: false })}</p></div>
         </div>
 
@@ -150,7 +152,7 @@ export default function PorteurFinancementsPage() {
           <div className="grid gap-3 lg:grid-cols-2">
             {commitments.slice(0, 6).map((commitment) => (
               <article key={commitment.id} className="rounded-xl border border-gray-200 p-4">
-                <div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold text-gray-900">{commitment.project_title}</h3><p className="text-sm text-gray-500">{commitment.partner_name ?? commitment.partner_id} · badge {commitment.partner_badge}</p></div><span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold">{commitment.status.replaceAll('_', ' ')}</span></div>
+                <div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold text-gray-900">{commitment.project_title}</h3><p className="text-sm text-gray-500">{commitment.partner_name ?? commitment.partner_id} · badge {commitment.partner_badge}</p></div><span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold">{statusLabel(commitment.status)}</span></div>
                 <div className="mt-3 flex items-center justify-between"><strong className="text-emerald-700">{formatCurrency(commitment.amount)}</strong><span className="text-sm text-gray-500">{commitment.duration_months} mois</span></div>
               </article>
             ))}
@@ -170,7 +172,7 @@ export default function PorteurFinancementsPage() {
             <div className="flex gap-2 flex-wrap">
               {['tous', 'en_cours', 'termine'].map((status) => (
                 <button key={status} onClick={() => setStatusFilter(status)} className={`px-3 py-2 rounded-lg text-sm font-medium ${statusFilter === status ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
-                  {status === 'tous' ? 'Tous' : status}
+                  {status === 'tous' ? 'Tous' : statusLabel(status)}
                 </button>
               ))}
             </div>
@@ -191,7 +193,7 @@ export default function PorteurFinancementsPage() {
         </div>
 
         <div className="space-y-4">
-          {loading && <p className="text-sm text-gray-500">Chargement des levees...</p>}
+          {loading && <p className="text-sm text-gray-500">Chargement des levées...</p>}
           {!loading && filteredRounds.map((round) => {
             const progress = getProgress(round);
             return (
@@ -199,22 +201,22 @@ export default function PorteurFinancementsPage() {
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-4">
                 <div className="flex items-center gap-3 flex-wrap">
                   <h3 className="font-semibold text-gray-900">{round.project_title}</h3>
-                  <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">{round.type}</span>
+                  <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">{statusLabel(round.type)}</span>
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${round.status === 'termine' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
                     {formatStatus(round.status)}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-500">Echeance : {round.deadline}</span>
+                  <span className="text-sm text-gray-500">Échéance : {dateLabel(round.deadline)}</span>
                   <Link to={`/dashboard/porteur/financements/${round.id}`} className="px-3 py-1.5 bg-green-600 text-white rounded-lg text-xs font-medium hover:bg-green-700">
-                    Details
+                    Détails
                   </Link>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
                 <div><p className="text-xs text-gray-500">Objectif</p><p className="font-semibold text-gray-900">{formatCurrency(round.target_amount)}</p></div>
-                <div><p className="text-xs text-gray-500">Leve</p><p className="font-semibold text-gray-900">{formatCurrency(round.raised_amount)}</p></div>
+                <div><p className="text-xs text-gray-500">Levé</p><p className="font-semibold text-gray-900">{formatCurrency(round.raised_amount)}</p></div>
                 <div><p className="text-xs text-gray-500">Investisseurs</p><p className="font-semibold text-gray-900">{round.investors || 0}</p></div>
                 <div><p className="text-xs text-gray-500">Prochain jalon</p><p className="font-semibold text-gray-900">{round.next_milestone || '-'}</p></div>
               </div>
@@ -234,9 +236,9 @@ export default function PorteurFinancementsPage() {
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-50 text-green-600">
                 <i className="ri-funds-line text-2xl"></i>
               </div>
-              <h2 className="text-lg font-semibold text-gray-900">Aucun financement trouve</h2>
+              <h2 className="text-lg font-semibold text-gray-900">Aucun financement trouvé</h2>
               <p className="mx-auto mt-2 max-w-xl text-sm text-gray-600">
-                Creez une demande pour que C2P cadre l'objectif, les documents attendus et les prochaines etapes avec les partenaires financiers.
+                Créez une demande pour que C2P cadre l'objectif, les documents attendus et les prochaines étapes avec les partenaires financiers.
               </p>
               <button
                 type="button"

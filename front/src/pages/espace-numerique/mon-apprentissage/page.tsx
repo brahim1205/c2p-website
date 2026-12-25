@@ -76,14 +76,14 @@ export default function MonApprentissagePage() {
             Connectez-vous pour retrouver vos cours, votre progression et vos certificats.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-8 text-[#556274]">
-            Cet espace suit vos inscriptions reelles. Une fois connecte, vous retrouvez vos parcours en ligne, presentiels ou hybrides sans passer par des donnees de demonstration.
+            Cet espace suit vos inscriptions réelles. Une fois connecté, vous retrouvez vos parcours en ligne, présentiels ou hybrides sans passer par des données de démonstration.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/auth/login" state={{ from: '/espace-numerique/mon-apprentissage' }} className="c2p-btn-accent px-6 py-3">
               Se connecter
             </Link>
             <Link to="/auth/register" className="c2p-btn-secondary px-6 py-3">
-              Creer un compte
+              Créer un compte
             </Link>
             <Link to="/espace-numerique" className="c2p-link inline-flex items-center gap-2 px-2 py-3 text-sm font-medium">
               <span>Explorer le catalogue</span>
@@ -101,10 +101,10 @@ export default function MonApprentissagePage() {
         <div className="mx-auto max-w-4xl rounded-[28px] border border-[#dce3ec] bg-white p-8 shadow-[0_18px_45px_rgba(12,14,58,0.05)] sm:p-12">
           <p className="c2p-eyebrow mb-4">Mon apprentissage</p>
           <h1 className="text-3xl font-semibold text-[#162033] sm:text-4xl">
-            Cet espace est reserve aux comptes apprenant.
+            Cet espace est réservé aux comptes apprenant.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-8 text-[#556274]">
-            Le catalogue reste public, mais le suivi des parcours, des inscriptions et des certificats est rattache a un profil apprenant.
+            Le catalogue reste public, mais le suivi des parcours, des inscriptions et des certificats est rattaché à un profil apprenant.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/espace-numerique" className="c2p-btn-accent px-6 py-3">
@@ -124,7 +124,7 @@ export default function MonApprentissagePage() {
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Mon apprentissage</h1>
-          <p className="text-base text-gray-600">Retrouvez vos inscriptions, votre progression et vos certificats reels.</p>
+          <p className="text-base text-gray-600">Retrouvez vos inscriptions, votre progression et vos certificats réels.</p>
         </div>
       </div>
 

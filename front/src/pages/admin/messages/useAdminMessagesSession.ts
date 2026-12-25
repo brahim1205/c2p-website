@@ -11,6 +11,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useBackendMessaging } from '@/hooks/useBackendMessaging';
 import { useToast } from '@/hooks/useToast';
 import { queryKeys } from '@/lib/queryKeys';
+import { useMessageCallControls } from '@/pages/dashboard/messages/useMessageCallControls';
 import type { AdminMessagesTabKey, DirectoryEntry } from './adminMessagesModel';
 
 export function useAdminMessagesSession() {
@@ -133,6 +134,13 @@ export function useAdminMessagesSession() {
     };
   }, [directoryMap, user?.id]);
 
+  const { handleCall } = useMessageCallControls({
+    currentConversation: currentConversation ?? undefined,
+    sendMessage,
+    success,
+    error,
+  });
+
   const handleReply = async () => {
     if (!currentConversation || !replyText.trim()) return;
     try {
@@ -181,6 +189,7 @@ export function useAdminMessagesSession() {
     showConversationSidebar,
     setShowConversationSidebar,
     conversationDisplay,
+    handleCall,
     handleReply,
     handleMarkHandled,
   };

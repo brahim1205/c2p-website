@@ -103,7 +103,7 @@ export function holdFundsProjection(params: HoldFundsInput): WalletOperationResu
     amount: params.amount,
     type: 'payment',
     method: params.method ?? 'wallet',
-    description: `Sequestre C2P - ${params.serviceLabel}`,
+    description: `Séquestre C2P - ${params.serviceLabel}`,
     financialOperationId: operationId,
     hooks: params.hooks,
   });
@@ -122,7 +122,7 @@ export function releaseEscrowProjection(params: ReleaseEscrowInput): WalletOpera
     amount: params.providerAmount,
     type: 'deposit',
     method: 'wallet',
-    description: `Liberation sequestre - ${params.serviceLabel}`,
+    description: `Libération séquestre - ${params.serviceLabel}`,
     financialOperationId: operationId,
     hooks: params.hooks,
   });
@@ -152,7 +152,7 @@ export function refundProjection(params: RefundInput): WalletOperationResult {
     amount: params.amount,
     type: 'refund',
     method: 'wallet',
-    description: `Remboursement sequestre - ${params.serviceLabel}`,
+    description: `Remboursement séquestre - ${params.serviceLabel}`,
     financialOperationId: operationId,
     hooks: params.hooks,
   });

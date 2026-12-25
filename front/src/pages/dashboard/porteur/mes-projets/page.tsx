@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import DashboardLayout from '../../components/DashboardLayout';
@@ -97,10 +98,10 @@ export default function PorteurMesProjetsPage() {
     const labels: Record<string, string> = {
       'pre-incubation': 'Pre-incubation',
       incubation: 'Incubation',
-      acceleration: 'Acceleration',
+      acceleration: 'Accélération',
       termine: 'Termine',
     };
-    return <span className={`px-3 py-1 rounded-full text-xs font-medium ${styles[status] || 'bg-gray-100 text-gray-700'}`}>{labels[status] || status}</span>;
+    return <span className={`px-3 py-1 rounded-full text-xs font-medium ${styles[status] || 'bg-gray-100 text-gray-700'}`}>{labels[status] || statusLabel(status)}</span>;
   };
 
   return (
@@ -112,7 +113,7 @@ export default function PorteurMesProjetsPage() {
         <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Mes projets</h1>
-            <p className="text-gray-600">Suivi complet des projets, de l avancement et du besoin de financement.</p>
+            <p className="text-gray-600">Suivi complet des projets, de l’avancement et du besoin de financement.</p>
           </div>
           <Link
             to="/dashboard/porteur/mes-projets/soumettre"
@@ -126,8 +127,8 @@ export default function PorteurMesProjetsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-gray-900">{statusCounts.total}</p><p className="text-sm text-gray-600">Projets soumis</p></div>
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-blue-600">{statusCounts.incubation}</p><p className="text-sm text-gray-600">En incubation</p></div>
-          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-purple-600">{statusCounts.financement}</p><p className="text-sm text-gray-600">Avec levee active</p></div>
-          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-green-600">{statusCounts.termine}</p><p className="text-sm text-gray-600">Termines</p></div>
+          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-purple-600">{statusCounts.financement}</p><p className="text-sm text-gray-600">Avec levée active</p></div>
+          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-green-600">{statusCounts.termine}</p><p className="text-sm text-gray-600">Terminés</p></div>
         </div>
 
         <div className="bg-white rounded-xl border border-gray-200 p-4 mb-6">
@@ -148,7 +149,7 @@ export default function PorteurMesProjetsPage() {
                     statusFilter === status ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
-                  {status === 'tous' ? 'Tous' : status}
+                  {status === 'tous' ? 'Tous' : statusLabel(status)}
                 </button>
               ))}
             </div>
@@ -189,7 +190,7 @@ export default function PorteurMesProjetsPage() {
                     Modifier
                   </button>
                   <Link to={`/dashboard/porteur/mes-projets/${project.id}`} className="flex-1 px-3 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 text-center">
-                    Details
+                    Détails
                   </Link>
                 </div>
               </div>
@@ -204,7 +205,7 @@ export default function PorteurMesProjetsPage() {
             </div>
             <h2 className="text-lg font-bold text-gray-900">Aucun projet à afficher</h2>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-gray-500">
-              Soumettez votre premier projet pour lancer l analyse C2P, suivre son avancement et préparer le besoin de financement.
+              Soumettez votre premier projet pour lancer l’analyse C2P, suivre son avancement et préparer le besoin de financement.
             </p>
             <Link
               to="/dashboard/porteur/mes-projets/soumettre"
@@ -221,7 +222,7 @@ export default function PorteurMesProjetsPage() {
             <div className="bg-white rounded-xl max-w-lg w-full p-6">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-bold text-gray-900">Modifier le projet</h3>
-                <button onClick={() => setShowEditModal(false)} className="w-8 h-8 rounded-lg hover:bg-gray-100">
+                <button aria-label="Fermer" onClick={() => setShowEditModal(false)} className="w-8 h-8 rounded-lg hover:bg-gray-100">
                   <i className="ri-close-line text-xl text-gray-500"></i>
                 </button>
               </div>
@@ -257,7 +258,7 @@ export default function PorteurMesProjetsPage() {
                   >
                     <option value="pre-incubation">Pre-incubation</option>
                     <option value="incubation">Incubation</option>
-                    <option value="acceleration">Acceleration</option>
+                    <option value="acceleration">Accélération</option>
                     <option value="termine">Terminé</option>
                   </select>
                 </div>

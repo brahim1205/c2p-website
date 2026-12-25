@@ -1,3 +1,4 @@
+import { formatShortCurrency } from '@/lib/formatters';
 import type { computePrestataireServiceStats } from './servicePageModel';
 
 interface PrestataireServiceStatsProps {
@@ -11,7 +12,7 @@ export default function PrestataireServiceStats({ stats }: PrestataireServiceSta
         { label: 'Services actifs', value: String(stats.active), icon: 'ri-briefcase-line', color: 'bg-[#5fa6f3]' },
         { label: 'Réservations', value: String(stats.bookings), icon: 'ri-calendar-check-line', color: 'bg-blue-500' },
         { label: 'Note moyenne', value: stats.avgRating, icon: 'ri-star-line', color: 'bg-yellow-500' },
-        { label: 'Revenus estimés', value: `${(stats.revenue / 1000000).toFixed(1)}M FCFA`, icon: 'ri-coins-line', color: 'bg-green-500' },
+        { label: 'Revenus estimés', value: formatShortCurrency(stats.revenue), icon: 'ri-coins-line', color: 'bg-green-500' },
       ].map((stat) => (
         <div key={stat.label} className="bg-white rounded-xl shadow-xs border border-gray-200 p-4">
           <div className="flex items-center gap-3">

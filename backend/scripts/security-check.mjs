@@ -417,8 +417,8 @@ async function main() {
   });
   assert(resetAuditBefore.ok, `expected 200 on security payload before forgot-password checks, got ${resetAuditBefore.status}`);
   const resetAuditBeforePayload = await resetAuditBefore.json();
-  const resetRequestCountBefore = resetAuditBeforePayload.auditLogs.filter((entry) => entry.action === 'Demande de reinitialisation du mot de passe').length;
-  const resetCooldownCountBefore = resetAuditBeforePayload.auditLogs.filter((entry) => entry.action === 'Demande de reinitialisation du mot de passe ignoree (cooldown)').length;
+  const resetRequestCountBefore = resetAuditBeforePayload.auditLogs.filter((entry) => entry.action === 'Demande de réinitialisation du mot de passe').length;
+  const resetCooldownCountBefore = resetAuditBeforePayload.auditLogs.filter((entry) => entry.action === 'Demande de réinitialisation du mot de passe ignorée (cooldown)').length;
 
   const firstForgotPassword = await request('/auth/forgot-password', {
     method: 'POST',
@@ -439,8 +439,8 @@ async function main() {
   });
   assert(resetAuditAfterCooldown.ok, `expected 200 on security payload after forgot-password cooldown checks, got ${resetAuditAfterCooldown.status}`);
   const resetAuditAfterCooldownPayload = await resetAuditAfterCooldown.json();
-  const resetRequestCountAfter = resetAuditAfterCooldownPayload.auditLogs.filter((entry) => entry.action === 'Demande de reinitialisation du mot de passe').length;
-  const resetCooldownCountAfter = resetAuditAfterCooldownPayload.auditLogs.filter((entry) => entry.action === 'Demande de reinitialisation du mot de passe ignoree (cooldown)').length;
+  const resetRequestCountAfter = resetAuditAfterCooldownPayload.auditLogs.filter((entry) => entry.action === 'Demande de réinitialisation du mot de passe').length;
+  const resetCooldownCountAfter = resetAuditAfterCooldownPayload.auditLogs.filter((entry) => entry.action === 'Demande de réinitialisation du mot de passe ignorée (cooldown)').length;
   assert(resetRequestCountAfter === resetRequestCountBefore + 1, 'forgot-password cooldown must allow only one effective reset request in the window');
   assert(resetCooldownCountAfter === resetCooldownCountBefore + 1, 'forgot-password cooldown must audit the throttled second request');
 

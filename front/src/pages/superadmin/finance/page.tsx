@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import AdminLayout from '@/components/feature/AdminLayout';
 import Breadcrumb from '@/components/base/Breadcrumb';
 import { useToast } from '@/hooks/useToast';
@@ -23,7 +24,7 @@ function statusTone(status?: string | null) {
 }
 
 function StatusBadge({ status }: { status?: string | null }) {
-  return <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${statusTone(status)}`}>{status || 'unknown'}</span>;
+  return <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${statusTone(status)}`}>{statusLabel(status) || 'Inconnu'}</span>;
 }
 
 export default function SuperAdminFinancePage() {
@@ -123,7 +124,7 @@ export default function SuperAdminFinancePage() {
                 <p className="mt-2 font-semibold text-gray-900">{dexPayStatus?.configured ? 'Configurée' : 'Non configurée'}</p>
               </div>
               <div className="rounded-2xl bg-gray-50 p-4">
-                <p className="text-xs text-gray-500">Webhook verification</p>
+                <p className="text-xs text-gray-500">Vérification webhook</p>
                 <p className="mt-2 font-semibold text-gray-900">{dexPayStatus?.webhookVerification === 'strict' ? 'Signature stricte' : 'Sans secret'}</p>
               </div>
               <div className="rounded-2xl bg-gray-50 p-4">

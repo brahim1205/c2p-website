@@ -33,7 +33,7 @@ export function ClientProviderRequestModal({
             </h3>
             <p className="text-sm text-gray-600">C2P reçoit votre besoin, vérifie le cadre puis assigne le bon prestataire.</p>
           </div>
-          <button onClick={closeRequestModal} className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-gray-100">
+          <button aria-label="Fermer" onClick={closeRequestModal} className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-gray-100">
             <i className="ri-close-line text-gray-500"></i>
           </button>
         </div>

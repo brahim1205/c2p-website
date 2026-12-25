@@ -67,7 +67,7 @@ describe('évaluations', () => {
   ] as Exam[];
   const submission = (patch: Partial<Submission>) => ({
     id: 1, exam_id: 1, student_id: 's1', student_name: 'Awa Ndiaye', student_avatar: null,
-    submitted_at: '2026-12-20T10:00:00Z', grade: null, feedback: null, status: 'pending', file_name: 'Reponse texte', file_url: 'Mon rendu',
+    submitted_at: '2026-12-20T10:00:00Z', grade: null, feedback: null, status: 'pending', file_name: 'Réponse texte', file_url: 'Mon rendu',
     ...patch,
   }) as Submission;
 

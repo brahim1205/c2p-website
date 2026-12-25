@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import AdminLayout from '@/components/feature/AdminLayout';
 import Breadcrumb from '@/components/base/Breadcrumb';
@@ -427,5 +428,5 @@ function SmallFact({ label, value }: { label: string; value: string }) {
 }
 
 function StatusBadge({ status }: { status: string }) {
-  return <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusClasses[status] ?? 'bg-gray-100 text-gray-700'}`}>{statusLabels[status] ?? status}</span>;
+  return <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusClasses[status] ?? 'bg-gray-100 text-gray-700'}`}>{statusLabels[status] ?? statusLabel(status)}</span>;
 }

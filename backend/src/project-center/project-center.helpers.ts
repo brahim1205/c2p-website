@@ -121,7 +121,7 @@ export function requireProjectOwnerUser(user: AuthUser | null) {
     throw new UnauthorizedException('Connexion requise.');
   }
   if (!PROJECT_SUBMISSION_ALLOWED_ROLES.has(user.role)) {
-    throw new ForbiddenException('Acces projet refuse.');
+    throw new ForbiddenException('Accès projet refusé.');
   }
   return user;
 }
@@ -131,7 +131,7 @@ export function requireProjectPartnerUser(user: AuthUser | null) {
     throw new UnauthorizedException('Connexion requise.');
   }
   if (!PROJECT_PARTNER_ALLOWED_ROLES.has(user.role)) {
-    throw new ForbiddenException('Acces partenaire refuse.');
+    throw new ForbiddenException('Accès partenaire refusé.');
   }
   return user;
 }
@@ -141,7 +141,7 @@ export function requireProjectAdminUser(user: AuthUser | null) {
     throw new UnauthorizedException('Connexion requise.');
   }
   if (!PROJECT_ADMIN_ALLOWED_ROLES.has(user.role)) {
-    throw new ForbiddenException('Acces admin projet refuse.');
+    throw new ForbiddenException('Accès admin projet refusé.');
   }
   return user;
 }
@@ -178,7 +178,7 @@ export function parseTeamSize(value: string) {
 
 export function resolveProjectTier(fundingGoal: number, durationMonths: number) {
   if (!Number.isFinite(durationMonths) || durationMonths <= 0) {
-    throw new BadRequestException('La duree du projet doit etre positive.');
+    throw new BadRequestException('La durée du projet doit être positive.');
   }
   if (fundingGoal <= 1_000_000) {
     if (durationMonths > 12) throw new BadRequestException('Un projet Nano / Bronze est limite a 12 mois.');

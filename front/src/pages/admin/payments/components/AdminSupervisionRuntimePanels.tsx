@@ -166,7 +166,7 @@ function ProviderRuntimePanel({
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <ProviderRuntimeState label="API provider" value={dexPayStatus?.configured ? (dexPayStatus.reachable === false ? 'Config OK / ping KO' : 'Config OK') : 'Non configurée'} />
-            <ProviderRuntimeState label="Webhook verification" value={dexPayStatus?.webhookVerification === 'strict' ? 'Signature stricte' : 'Sans secret'} />
+            <ProviderRuntimeState label="Vérification webhook" value={dexPayStatus?.webhookVerification === 'strict' ? 'Signature stricte' : 'Sans secret'} />
             <ProviderRuntimeState label="Dernier contrôle" value={dexPayStatus?.lastCheckedAt ? new Date(dexPayStatus.lastCheckedAt).toLocaleTimeString('fr-FR') : '-'} />
           </div>
         </div>

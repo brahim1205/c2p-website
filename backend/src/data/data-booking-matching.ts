@@ -17,32 +17,32 @@ export function buildMatchingCandidates(booking: Row) {
 
       if (requestedProviderId && String(provider.id) === requestedProviderId) {
         score += 40;
-        reasons.push('Prestataire prefere par le client');
+        reasons.push('Prestataire préféré par le client');
       }
       if (requestedCategory && normalizeText(provider.category) === requestedCategory) {
         score += 25;
-        reasons.push('Categorie parfaitement alignee');
+        reasons.push('Catégorie parfaitement alignée');
       }
       const services = Array.isArray(provider.services) ? provider.services.map((entry) => normalizeText(entry)) : [];
       if (requestedService && services.some((entry) => entry.includes(requestedService) || requestedService.includes(entry))) {
         score += 22;
-        reasons.push('Service deja maitrise');
+        reasons.push('Service déjà maîtrisé');
       }
       if (Boolean(provider.verified)) {
         score += 8;
-        reasons.push('Profil verifie');
+        reasons.push('Profil vérifié');
       }
       const rating = requireNumberOrFallback(provider.rating, 0);
       score += Math.round(rating * 3);
       if (rating >= 4.6) {
-        reasons.push('Tres bonne note client');
+        reasons.push('Très bonne note client');
       }
       const completedJobs = requireNumberOrFallback(provider.completed_jobs, 0);
       score += Math.min(15, Math.round(completedJobs / 15));
       const distanceKm = requireNumberOrFallback(provider.distance_km, 99);
       score += Math.max(0, 10 - Math.round(distanceKm));
       if (distanceKm <= 5) {
-        reasons.push('Proximite logistique');
+        reasons.push('Proximité logistique');
       }
       const availability = String(provider.availability_status ?? '');
       if (availability === 'today') {

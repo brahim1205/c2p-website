@@ -318,6 +318,16 @@ export function mapPayoutRequest(row: PayoutRequest) {
   };
 }
 
+/** Older requests were saved without the recipient: read it from the payout account. */
+export function withPayoutAccount(request: ReturnType<typeof mapPayoutRequest>, account?: ReturnType<typeof mapPayoutAccount>) {
+  const row = request as Record<string, unknown>;
+  return {
+    ...request,
+    account_name: row.account_name || account?.account_name || '',
+    account_identifier: row.account_identifier || account?.account_identifier || '',
+  };
+}
+
 export function mapInvoice(row: Invoice) {
   const metadata = readFinanceMetadata(row.metadata);
   return {

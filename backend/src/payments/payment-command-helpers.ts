@@ -35,7 +35,7 @@ export function getLatestSubscription(userId: string) {
 
 export function assertMonetizedRole(actor: AuthUser) {
   if (!new Set(['prestataire', 'formateur', 'porteur', 'partenaire']).has(actor.role)) {
-    throw new ForbiddenException('Ce role ne peut pas utiliser cette commande.');
+    throw new ForbiddenException('Ce rôle ne peut pas utiliser cette commande.');
   }
 }
 
@@ -54,7 +54,7 @@ export function requireVisibilityPurchase(actor: AuthUser, productId: string) {
   }
   const subscription = getLatestSubscription(actor.id);
   if (!subscription || String(subscription.role ?? '') !== 'prestataire' || String(subscription.status ?? '') !== 'active') {
-    throw new BadRequestException('Un abonnement SenPresta complet est requis avant d acheter un billet de visibilite.');
+    throw new BadRequestException('Un abonnement SenPresta complet est requis avant d’acheter un billet de visibilité.');
   }
   const product = listAppRows('provider_visibility_products').find((row) => (
     String(row.id) === String(productId)

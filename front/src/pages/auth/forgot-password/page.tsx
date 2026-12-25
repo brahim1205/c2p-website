@@ -58,12 +58,12 @@ export default function ForgotPasswordPage() {
 
       <div className="relative z-10 mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center gap-8 sm:min-h-[calc(100vh-8rem)] lg:min-h-[calc(100vh-12rem)] lg:grid-cols-[1fr_460px] lg:gap-10">
         <section className="hidden max-w-2xl lg:block">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.36em] text-[#d5b46f]">Recuperation securisee</p>
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.36em] text-[#d5b46f]">Récupération sécurisée</p>
           <h1 className="text-5xl font-semibold leading-[0.98] text-[#172033] xl:text-7xl xl:leading-none">
-            Reprenez l&apos;acces a votre espace C2P.
+            Reprenez l&apos;accès à votre espace C2P.
           </h1>
           <p className="mt-6 text-lg leading-8 text-[#5b6778]">
-            Un code SMS protege maintenant la reinitialisation du mot de passe avant le retour a vos prestations, formations ou projets.
+            Un code SMS protège maintenant la réinitialisation du mot de passe avant le retour à vos prestations, formations ou projets.
           </p>
           <div className="mt-10 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-[#eadfce] bg-[#eadfce]">
             {[
@@ -84,9 +84,9 @@ export default function ForgotPasswordPage() {
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d5b46f]/25 bg-[#d5b46f]/10 text-[#d5b46f]">
               <i className="ri-lock-password-line text-2xl"></i>
             </div>
-            <h2 className="mt-5 text-2xl font-semibold text-[#172033] sm:text-3xl">Mot de passe oublie</h2>
+            <h2 className="mt-5 text-2xl font-semibold text-[#172033] sm:text-3xl">Mot de passe oublié</h2>
             <p className="mt-2 text-sm leading-6 text-[#5b6778]">
-              Saisissez l&apos;email associe a votre compte. Si le profil existe, un code SMS sera envoye sur le numero lie au compte.
+              Saisissez l&apos;email associé à votre compte. Si le profil existe, un code SMS sera envoyé sur le numéro lié au compte.
             </p>
           </div>
 
@@ -126,10 +126,10 @@ export default function ForgotPasswordPage() {
 
           <div className="mt-7 grid gap-3 text-center text-sm">
             <Link to="/auth/login" className="font-medium text-[#b68b3f] transition-colors hover:text-[#172033]">
-              Retour a la connexion
+              Retour à la connexion
             </Link>
             <Link to="/auth/register" className="text-[#7c8698] transition-colors hover:text-[#172033]">
-              Creer un compte
+              Créer un compte
             </Link>
           </div>
         </section>

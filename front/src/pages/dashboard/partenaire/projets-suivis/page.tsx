@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import DashboardLayout from '../../components/DashboardLayout';
@@ -49,7 +50,7 @@ export default function PartenaireProjetsSuivisPage() {
       termine: 'bg-green-100 text-green-700',
       en_risque: 'bg-red-100 text-red-700',
     };
-    return <span className={`px-3 py-1 rounded-full text-xs font-medium ${styles[status] || 'bg-gray-100 text-gray-700'}`}>{status}</span>;
+    return <span className={`px-3 py-1 rounded-full text-xs font-medium ${styles[status] || 'bg-gray-100 text-gray-700'}`}>{statusLabel(status)}</span>;
   };
 
   return (
@@ -59,13 +60,13 @@ export default function PartenaireProjetsSuivisPage() {
 
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Projets suivis</h1>
-          <p className="text-gray-600">Vue portefeuille des projets actuellement accompagnés ou finances.</p>
+          <p className="text-gray-600">Vue portefeuille des projets actuellement accompagnés ou financés.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-gray-900">{projects.length}</p><p className="text-sm text-gray-600">Projets suivis</p></div>
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-green-600">{projects.filter((project) => project.status === 'actif').length}</p><p className="text-sm text-gray-600">Actifs</p></div>
-          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-blue-600">{projects.filter((project) => project.progress === 100).length}</p><p className="text-sm text-gray-600">Acheves</p></div>
+          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-blue-600">{projects.filter((project) => project.progress === 100).length}</p><p className="text-sm text-gray-600">Achevés</p></div>
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-red-600">{projects.filter((project) => project.status === 'en_risque').length}</p><p className="text-sm text-gray-600">En risque</p></div>
         </div>
 
@@ -75,7 +76,7 @@ export default function PartenaireProjetsSuivisPage() {
             <div className="flex gap-2">
               {['tous', 'actif', 'en_risque'].map((status) => (
                 <button key={status} onClick={() => setStatusFilter(status)} className={`px-3 py-2 rounded-lg text-sm font-medium ${statusFilter === status ? 'bg-[#5fa6f3] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
-                  {status === 'tous' ? 'Tous' : status}
+                  {status === 'tous' ? 'Tous' : statusLabel(status)}
                 </button>
               ))}
             </div>
@@ -111,7 +112,7 @@ export default function PartenaireProjetsSuivisPage() {
               <div className="flex items-center justify-between text-sm text-gray-600">
                 <span>{project.next_milestone}</span>
                 <Link to={`/dashboard/partenaire/projets-suivis/${project.project_id}`} className="text-[#5fa6f3] font-medium hover:text-[#27346b]">
-                  Voir le detail
+                  Voir le détail
                 </Link>
               </div>
             </div>

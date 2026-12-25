@@ -120,7 +120,7 @@ export default function AdminProfilePage() {
     try {
       await changeAccountPassword(user.id, passwordForm.currentPassword, passwordForm.newPassword);
       setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
-      success('Mot de passe mis à jour', 'Le mot de passe administrateur a été change.');
+      success('Mot de passe mis à jour', 'Le mot de passe administrateur a été changé.');
       void profileQuery.refetch();
     } catch (err) {
       console.error(err);

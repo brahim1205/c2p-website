@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { dateLabel } from '@/lib/formatters';
 import { formatCurrency, plural } from '@/lib/formatters';
 import {
   BOOKING_STATUS_META,
@@ -171,7 +172,7 @@ function ReservationCard({ reservation }: { reservation: ClientDashboardBooking 
         <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${status.color}`}>{status.label}</span>
       </div>
       <p className="text-sm text-gray-500">
-        {reservation.provider?.name || reservation.requested_provider?.name || reservation.requested_provider_name || 'Équipe C2P'} · {reservation.booking_date}
+        {reservation.provider?.name || reservation.requested_provider?.name || reservation.requested_provider_name || 'Équipe C2P'} · {dateLabel(reservation.booking_date)}
         {reservation.booking_time ? ` · ${reservation.booking_time}` : ''}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-gray-500">

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { dateLabel } from '@/lib/formatters';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery } from '@tanstack/react-query';
 import DashboardLayout from '../../components/DashboardLayout';
 import Breadcrumb from '@/components/base/Breadcrumb';
@@ -71,7 +73,7 @@ export default function PorteurPartenariatsPage() {
 
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Mes partenariats</h1>
-          <p className="text-gray-600">Mentors, partenaires techniques et soutiens financiers rattaches a vos projets.</p>
+          <p className="text-gray-600">Mentors, partenaires techniques et soutiens financiers rattachés à vos projets.</p>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 mb-8">
@@ -93,7 +95,7 @@ export default function PorteurPartenariatsPage() {
             <div className="flex gap-2 flex-wrap">
               {['tous', 'mentor', 'technique', 'financier'].map((type) => (
                 <button key={type} onClick={() => setTypeFilter(type)} className={`px-3 py-2 rounded-lg text-sm font-medium ${typeFilter === type ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
-                  {type === 'tous' ? 'Tous' : type}
+                  {type === 'tous' ? 'Tous' : statusLabel(type)}
                 </button>
               ))}
             </div>
@@ -124,10 +126,10 @@ export default function PorteurPartenariatsPage() {
                   <p className="text-sm text-gray-500">{partner.role}</p>
                   <div className="flex gap-2 mt-2 flex-wrap">
                     <span className={`px-3 py-1 rounded-full text-xs font-medium ${partner.type === 'mentor' ? 'bg-blue-100 text-blue-700' : partner.type === 'financier' ? 'bg-green-100 text-green-700' : 'bg-[#5fa6f3]/10 text-[#5fa6f3]'}`}>
-                      {partner.type}
+                      {statusLabel(partner.type)}
                     </span>
                     <span className={`px-3 py-1 rounded-full text-xs font-medium ${partner.status === 'actif' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
-                      {partner.status}
+                      {statusLabel(partner.status)}
                     </span>
                   </div>
                 </div>
@@ -144,7 +146,7 @@ export default function PorteurPartenariatsPage() {
 
               <div className="mt-auto mb-4 flex items-center justify-between gap-3 text-sm text-gray-600">
                 <span className="min-w-0 truncate">Projet: {partner.project_title}</span>
-                <span className="shrink-0">{partner.last_activity}</span>
+                <span className="shrink-0">{dateLabel(partner.last_activity)}</span>
               </div>
 
               <button
@@ -175,10 +177,10 @@ export default function PorteurPartenariatsPage() {
                   <p className="mt-1 text-gray-600">{previewPartner.role}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <span className={`rounded-full px-3 py-1 text-xs font-medium ${previewPartner.type === 'mentor' ? 'bg-blue-100 text-blue-700' : previewPartner.type === 'financier' ? 'bg-green-100 text-green-700' : 'bg-[#5fa6f3]/10 text-[#5fa6f3]'}`}>
-                      {previewPartner.type}
+                      {statusLabel(previewPartner.type)}
                     </span>
                     <span className={`rounded-full px-3 py-1 text-xs font-medium ${previewPartner.status === 'actif' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
-                      {previewPartner.status}
+                      {statusLabel(previewPartner.status)}
                     </span>
                   </div>
                 </div>
@@ -195,9 +197,9 @@ export default function PorteurPartenariatsPage() {
 
             <div className="grid gap-5 p-6 md:grid-cols-2">
               <div className="rounded-xl border border-gray-200 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Projet rattache</p>
-                <p className="mt-2 text-lg font-semibold text-gray-900">{previewPartner.project_title || 'Projet non renseigne'}</p>
-                <p className="mt-1 text-sm text-gray-500">Derniere activite : {previewPartner.last_activity}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Projet rattaché</p>
+                <p className="mt-2 text-lg font-semibold text-gray-900">{previewPartner.project_title || 'Projet non renseigné'}</p>
+                <p className="mt-1 text-sm text-gray-500">Dernière activité : {dateLabel(previewPartner.last_activity)}</p>
               </div>
 
               <div className="rounded-xl border border-gray-200 p-4">
@@ -205,7 +207,7 @@ export default function PorteurPartenariatsPage() {
                 <p className="mt-2 text-lg font-semibold text-gray-900">
                   {previewPartner.type === 'financier' ? 'Partenaire financier' : previewPartner.type === 'mentor' ? 'Mentor' : 'Partenaire technique'}
                 </p>
-                <p className="mt-1 text-sm text-gray-500">Suivi coordonne par C2P.</p>
+                <p className="mt-1 text-sm text-gray-500">Suivi coordonné par C2P.</p>
               </div>
 
               <div className="rounded-xl border border-gray-200 p-4 md:col-span-2">
@@ -249,11 +251,11 @@ export default function PorteurPartenariatsPage() {
           <div className="bg-white rounded-xl max-w-lg w-full p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-bold text-gray-900">Contacter C2P a propos de {selectedPartner.name}</h3>
-              <button onClick={() => setShowContactModal(false)} className="w-8 h-8 rounded-lg hover:bg-gray-100">
+              <button aria-label="Fermer" onClick={() => setShowContactModal(false)} className="w-8 h-8 rounded-lg hover:bg-gray-100">
                 <i className="ri-close-line text-xl text-gray-500"></i>
               </button>
             </div>
-            <p className="mb-3 text-sm text-gray-500">C2P recoit votre demande puis coordonne la suite avec le partenaire concerne.</p>
+            <p className="mb-3 text-sm text-gray-500">C2P reçoit votre demande puis coordonne la suite avec le partenaire concerné.</p>
             <label htmlFor="porteur-partnership-message" className="mb-2 block text-sm font-medium text-gray-700">
               Message
             </label>
@@ -267,7 +269,7 @@ export default function PorteurPartenariatsPage() {
             />
             <div className="mt-5 flex justify-end gap-3">
               <button onClick={() => setShowContactModal(false)} className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Annuler</button>
-              <button onClick={handleContact} className="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700">Envoyer a C2P</button>
+              <button onClick={handleContact} className="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700">Envoyer à C2P</button>
             </div>
           </div>
         </div>

@@ -61,7 +61,7 @@ export const dexpayWebhookSchema = z.record(z.string(), z.unknown()).superRefine
   if (!providerReference || String(providerReference).trim().length < 3) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
-      message: 'orderId, reference ou id est requis pour traiter le webhook DexPay.',
+      message: 'orderId, référence ou id est requis pour traiter le webhook DexPay.',
       path: ['orderId'],
     });
   }

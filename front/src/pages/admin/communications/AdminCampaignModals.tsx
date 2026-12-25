@@ -34,7 +34,7 @@ export function ComposeCampaignModal({
       <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6" role="dialog" aria-modal="true" aria-labelledby="admin-communications-compose-title">
         <div className="flex items-center justify-between mb-6">
           <h3 id="admin-communications-compose-title" className="text-lg font-bold text-gray-900">Nouvelle campagne</h3>
-          <button type="button" onClick={onClose} aria-label="Fermer la creation de campagne" className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
+          <button type="button" onClick={onClose} aria-label="Fermer la création de campagne" className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
             <i className="ri-close-line text-gray-500 text-xl"></i>
           </button>
         </div>
@@ -64,14 +64,14 @@ export function ComposeCampaignModal({
           </div>
           <div>
             <label htmlFor="admin-campaign-content" className="mb-1 block text-sm font-medium text-gray-700">Contenu du message</label>
-            <textarea id="admin-campaign-content" value={composeForm.content} onChange={(e) => setComposeForm({ ...composeForm, content: e.target.value })} rows={6} maxLength={500} placeholder="Redigez votre message ici..." className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500 resize-none" />
+            <textarea id="admin-campaign-content" value={composeForm.content} onChange={(e) => setComposeForm({ ...composeForm, content: e.target.value })} rows={6} maxLength={500} placeholder="Rédigez votre message ici..." className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500 resize-none" />
           </div>
           <label htmlFor="admin-campaign-schedule-toggle" className="flex items-center gap-3 text-sm text-gray-700">
             <input id="admin-campaign-schedule-toggle" type="checkbox" checked={composeForm.schedule} onChange={(e) => setComposeForm({ ...composeForm, schedule: e.target.checked })} />
-            Planifier l envoi
+            Planifier l’envoi
           </label>
           {composeForm.schedule && <div>
-            <label htmlFor="admin-campaign-schedule-date" className="mb-1 block text-sm font-medium text-gray-700">Date et heure d envoi</label>
+            <label htmlFor="admin-campaign-schedule-date" className="mb-1 block text-sm font-medium text-gray-700">Date et heure d’envoi</label>
             <input id="admin-campaign-schedule-date" type="datetime-local" value={composeForm.scheduleDate} onChange={(e) => setComposeForm({ ...composeForm, scheduleDate: e.target.value })} className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500" />
           </div>}
         </div>
@@ -91,8 +91,8 @@ export function PreviewCampaignModal({ campaign, onClose }: PreviewCampaignModal
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl max-w-lg w-full p-6" role="dialog" aria-modal="true" aria-labelledby="admin-communications-preview-title">
         <div className="flex items-center justify-between mb-6">
-          <h3 id="admin-communications-preview-title" className="text-lg font-bold text-gray-900">Apercu de la campagne</h3>
-          <button type="button" onClick={onClose} aria-label="Fermer l apercu de campagne" className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
+          <h3 id="admin-communications-preview-title" className="text-lg font-bold text-gray-900">Aperçu de la campagne</h3>
+          <button type="button" onClick={onClose} aria-label="Fermer l’aperçu de campagne" className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
             <i className="ri-close-line text-gray-500 text-xl"></i>
           </button>
         </div>

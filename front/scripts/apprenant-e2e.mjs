@@ -14,7 +14,7 @@ const ARTIFACTS = process.env.C2P_E2E_ARTIFACTS ?? 'test-results/apprenant-e2e';
 const ONLY = process.env.C2P_E2E_ONLY ?? '';
 const TIMEOUT = 15_000;
 // Formation de demonstration : 2 sections, 4 lecons (dont un quiz de chapitre) et un quiz note.
-const COURSE = { id: '201', title: 'Marketing digital avance', firstLesson: 'Choisir son positionnement', chapterQuiz: 'Pilotage hebdomadaire', exam: 'Quiz acquisition S1' };
+const COURSE = { id: '201', title: 'Marketing digital avancé', firstLesson: 'Choisir son positionnement', chapterQuiz: 'Pilotage hebdomadaire', exam: 'Quiz acquisition S1' };
 
 const stamp = Date.now().toString(36);
 const learner = { email: `apprenant.e2e.${stamp}@example.com`, firstName: 'Moussa', lastName: `E2E ${stamp}` };

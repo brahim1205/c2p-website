@@ -125,7 +125,7 @@ export function useAdminPaymentsData(isSuperAdmin: boolean) {
         escrowRows: (overview.escrowCases || []).map((item) => ({
           ...item,
           client: item.client_name || usersById.get(item.client_id)?.firstName || item.client_id,
-          provider: item.provider_name || (item.provider_user_id ? `${usersById.get(item.provider_user_id)?.firstName || ''} ${usersById.get(item.provider_user_id)?.lastName || ''}`.trim() : 'Non assigne'),
+          provider: item.provider_name || (item.provider_user_id ? `${usersById.get(item.provider_user_id)?.firstName || ''} ${usersById.get(item.provider_user_id)?.lastName || ''}`.trim() : 'Non assigné'),
         })),
         payoutRows: (overview.payoutRequests || []).map((item) => {
           const linkedUser = usersById.get(item.user_id);

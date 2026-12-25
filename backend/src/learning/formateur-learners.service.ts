@@ -171,7 +171,7 @@ export class FormateurLearnersService {
       throw new ForbiddenException('Authentification requise.');
     }
     if (user.role !== 'formateur' && !isAdminRole(user)) {
-      throw new ForbiddenException('Seul un formateur peut acceder a ces donnees.');
+      throw new ForbiddenException('Seul un formateur peut accéder à ces données.');
     }
     return user;
   }

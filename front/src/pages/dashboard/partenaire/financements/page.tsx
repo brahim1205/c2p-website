@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery } from '@tanstack/react-query';
 import Breadcrumb from '@/components/base/Breadcrumb';
 import { useAuth } from '@/hooks/useAuth';
@@ -50,7 +51,7 @@ export default function PartenaireFinancementsPage() {
               <button key={commitment.id} type="button" onClick={() => setSelected(commitment)} className={`w-full rounded-2xl border bg-white p-5 text-left transition ${selected?.id === commitment.id ? 'border-emerald-500 ring-2 ring-emerald-100' : 'border-gray-200 hover:border-emerald-300'}`}>
                 <div className="flex items-start justify-between gap-3">
                   <div><h2 className="font-bold text-gray-900">{commitment.project_title}</h2><p className="mt-1 text-sm text-gray-500">{typeLabels[commitment.funding_type]}</p></div>
-                  <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">{commitment.status.replaceAll('_', ' ')}</span>
+                  <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">{statusLabel(commitment.status)}</span>
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                   <div><p className="text-gray-500">Montant</p><p className="font-semibold">{formatCurrency(commitment.amount)}</p></div>

@@ -524,7 +524,7 @@ export class PaymentCommandsService {
       purchasedAt,
     }, rowsToPersist, visibilityContext);
     if (!createdPass) {
-      throw new BadRequestException('Impossible d emettre le billet SenPresta.');
+      throw new BadRequestException('Impossible d’émettre le billet SenPresta.');
     }
 
     const createdOrder = withId(prepareInsert('provider_visibility_orders', {
@@ -561,7 +561,7 @@ export class PaymentCommandsService {
         createAppNotificationRow({
           id: `notif-visibility-${String(createdOrder.id)}-user`,
           userId: actor.id,
-          title: 'Billet SenPresta active',
+          title: 'Billet SenPresta activé',
           message: `${String(product.name ?? 'Votre billet SenPresta')} est actif. Code ${String(createdPass.code ?? '')}.`,
           type: 'finance',
           link: '/dashboard/paiements?view=wallet',
@@ -575,7 +575,7 @@ export class PaymentCommandsService {
           id: `notif-visibility-${String(createdOrder.id)}-admin`,
           userId: 'usr-admin',
           title: 'Nouveau billet SenPresta',
-          message: `${actor.firstName} ${actor.lastName}`.trim() + ` a active ${String(product.name ?? 'un billet SenPresta')}.`,
+          message: `${actor.firstName} ${actor.lastName}`.trim() + ` a activé ${String(product.name ?? 'un billet SenPresta')}.`,
           type: 'finance',
           link: '/admin/payments',
           metadata: {

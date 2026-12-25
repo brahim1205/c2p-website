@@ -32,7 +32,7 @@ export function ClientProviderCard({
             </span>
           ) : null}
         </div>
-        <button
+        <button aria-label={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
           type="button"
           onClick={() => void toggleFavorite(provider)}
           className={`absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${

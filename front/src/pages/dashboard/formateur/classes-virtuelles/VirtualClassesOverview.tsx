@@ -69,11 +69,11 @@ function ClassActions({
         <>
           <button onClick={() => onStartLive(virtualClass)} className="whitespace-nowrap rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-700">Démarrer</button>
           <button onClick={() => onCopyRoomLink(virtualClass)} className="whitespace-nowrap rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">Copier le lien</button>
-          <button onClick={() => onEdit(virtualClass)} className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-gray-100"><i className="ri-edit-line text-gray-600" /></button>
+          <button aria-label="Modifier la classe" onClick={() => onEdit(virtualClass)} className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-gray-100"><i className="ri-edit-line text-gray-600" /></button>
         </>
       )}
       {virtualClass.status === 'ended' && (
-        <button onClick={() => onEdit(virtualClass)} className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-gray-100" title="Modifier le replay"><i className="ri-edit-line text-gray-600" /></button>
+        <button aria-label="Modifier le replay" onClick={() => onEdit(virtualClass)} className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-gray-100" title="Modifier le replay"><i className="ri-edit-line text-gray-600" /></button>
       )}
       {virtualClass.status === 'ended' && virtualClass.recording_url && (
         <button onClick={() => window.open(virtualClass.recording_url!, '_blank', 'noopener,noreferrer')} className="flex items-center gap-2 whitespace-nowrap rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200"><i className="ri-play-circle-line text-sm" />Replay</button>

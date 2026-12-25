@@ -177,7 +177,7 @@ export function useAdminPaymentsPageSession() {
     try {
       await refundAdminTransaction(selectedTransaction.id);
       setShowRefundModal(false);
-      success('Remboursement initie', selectedTransaction.user);
+      success('Remboursement initié', selectedTransaction.user);
       void refetchPayments();
     } catch (err) {
       console.error(err);

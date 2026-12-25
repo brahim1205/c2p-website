@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { dateLabel } from '@/lib/formatters';
 import { formatShortCurrency } from '@/lib/formatters';
 import type {
   Booking,
@@ -53,7 +54,7 @@ export function C2PRequestsPanel({
               <div>
                 <p className="text-base font-black text-gray-950">{booking.service || 'Mission client'}</p>
                 <p className="mt-1 text-sm text-gray-600">
-                  {booking.client_name || 'Client'} · {booking.booking_date || 'Date à confirmer'}
+                  {booking.client_name || 'Client'} · {dateLabel(booking.booking_date) || 'Date à confirmer'}
                 </p>
                 <p className="mt-1 text-xs text-gray-500">
                   Préférence client : {getRequestedProviderLabel(booking)}

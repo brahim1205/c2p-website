@@ -10,7 +10,7 @@ export function getCourseReadinessIssues(course: Row) {
     issues.push('une description');
   }
   if (!trimText(course.duration)) {
-    issues.push('une duree');
+    issues.push('une durée');
   }
   if (!trimText(course.thumbnail)) {
     issues.push('une miniature');
@@ -25,7 +25,7 @@ export function getCourseReadinessIssues(course: Row) {
       issues.push('au moins une section');
     }
     if (lessons.length === 0) {
-      issues.push('au moins une lecon');
+      issues.push('au moins une leçon');
     }
   }
 
@@ -39,7 +39,7 @@ export function assertCourseStatusChangeAllowed(currentStatus: string | null, ne
 
   if (currentStatus === null) {
     if (!new Set(['draft', 'review']).has(nextStatus)) {
-      throw new ForbiddenException('Le formateur ne peut creer une formation qu en brouillon ou en revision.');
+      throw new ForbiddenException('Le formateur ne peut créer une formation qu’en brouillon ou en révision.');
     }
     return;
   }

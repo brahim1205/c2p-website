@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getMessagingAudienceHint } from '@/lib/messagingPolicy';
 import { isUserRole } from '@/lib/roles';
-import ActiveCallOverlay from './ActiveCallOverlay';
 import ChatConversationPanel from './ChatConversationPanel';
 import ConversationListPanel from './ConversationListPanel';
 import MessagesComposeModal from './MessagesComposeModal';
@@ -22,15 +21,6 @@ export default function MessagesPageShell({ session }: MessagesPageShellProps) {
 
   return (
     <>
-      {session.isInCall && session.currentConversation ? (
-        <ActiveCallOverlay
-          conversation={session.currentConversation}
-          callType={session.callType ?? 'audio'}
-          callDuration={session.callDuration}
-          onEndCall={session.handleEndCall}
-        />
-      ) : null}
-
       <div className="flex h-[calc(100dvh-5rem)] min-h-136 flex-col overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-xs lg:h-[calc(100dvh-6rem)] lg:flex-row">
         <div className={`${isMobileConversationOpen ? 'hidden lg:flex' : 'flex'} min-h-0 w-full flex-none overflow-hidden lg:w-[424px]`}>
           <ConversationListPanel

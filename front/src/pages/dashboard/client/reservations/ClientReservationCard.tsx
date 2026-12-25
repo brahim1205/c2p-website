@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { dateLabel } from '@/lib/formatters';
 import { BOOKING_STATUS_META, REQUEST_TYPE_META, getPaymentMethodLabel } from '@/lib/clientDashboard';
 import {
   getAssignedProvider,
@@ -65,7 +66,7 @@ export function ReservationCard({
             </div>
             <p className="mb-2 text-sm text-gray-600">{getBookingProviderLabel(booking, providers)}</p>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
-              <span className="flex items-center gap-1"><i className="ri-calendar-line"></i>{booking.booking_date}</span>
+              <span className="flex items-center gap-1"><i className="ri-calendar-line"></i>{dateLabel(booking.booking_date)}</span>
               <span className="flex items-center gap-1"><i className="ri-time-line"></i>{booking.booking_time}</span>
               <span className="flex items-center gap-1"><i className="ri-map-pin-line"></i>{booking.address}</span>
               <span className="flex items-center gap-1"><i className="ri-wallet-3-line"></i>{getPaymentMethodLabel(booking.payment_method)}</span>

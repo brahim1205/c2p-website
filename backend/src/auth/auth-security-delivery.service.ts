@@ -23,8 +23,8 @@ export class AuthSecurityDeliveryService {
     purpose: 'two-factor' | 'password-reset',
   ) {
     const message = purpose === 'password-reset'
-      ? `Votre code de reinitialisation C2P est ${code}. Il expire dans 10 minutes.`
-      : `Votre code de verification C2P est ${code}. Il expire dans 10 minutes.`;
+      ? `Votre code de réinitialisation C2P est ${code}. Il expire dans 10 minutes.`
+      : `Votre code de vérification C2P est ${code}. Il expire dans 10 minutes.`;
     const deliveries: Array<Promise<unknown>> = [];
 
     if (user.phone) {
@@ -40,8 +40,8 @@ export class AuthSecurityDeliveryService {
       deliveries.push(this.emailService.send({
         to: user.email,
         subject: purpose === 'password-reset'
-          ? 'Code de reinitialisation C2P'
-          : 'Code de verification C2P',
+          ? 'Code de réinitialisation C2P'
+          : 'Code de vérification C2P',
         text: message,
         html: `<p>${message}</p>`,
         purpose,
@@ -50,7 +50,7 @@ export class AuthSecurityDeliveryService {
     }
 
     if (deliveries.length === 0) {
-      throw new BadRequestException('Aucun canal de verification n est associe a ce compte.');
+      throw new BadRequestException('Aucun canal de vérification n’est associé à ce compte.');
     }
 
     const results = await Promise.allSettled(deliveries);
@@ -63,6 +63,6 @@ export class AuthSecurityDeliveryService {
       return;
     }
 
-    throw new ServiceUnavailableException('Aucun canal de verification disponible.');
+    throw new ServiceUnavailableException('Aucun canal de vérification disponible.');
   }
 }

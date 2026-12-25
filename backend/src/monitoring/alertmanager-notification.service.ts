@@ -20,21 +20,21 @@ export class AlertmanagerNotificationService {
   async notify(payload: unknown) {
     const recipient = this.configService.emailReplyTo ?? this.configService.emailFrom;
     if (!recipient) {
-      throw new ServiceUnavailableException('Destinataire des alertes non configure.');
+      throw new ServiceUnavailableException('Destinataire des alertes non configuré.');
     }
 
     const record = this.asRecord(payload);
     const status = this.text(record.status, 'unknown');
     const alerts = Array.isArray(record.alerts)
       ? record.alerts.slice(0, 20).map((alert) => this.formatAlert(this.asRecord(alert)))
-      : ['Aucun detail d alerte fourni.'];
+      : ['Aucun détail d’alerte fourni.'];
 
     await this.emailService.send({
       to: recipient,
       subject: `[C2P][${status.toUpperCase()}] Alerte infrastructure`,
       text: [
         `Statut: ${status}`,
-        `Groupe: ${this.text(record.groupKey, 'non renseigne')}`,
+        `Groupe: ${this.text(record.groupKey, 'non renseigné')}`,
         '',
         ...alerts,
       ].join('\n'),
@@ -47,13 +47,13 @@ export class AlertmanagerNotificationService {
     const annotations = this.asRecord(alert.annotations);
     const name = this.text(labels.alertname, 'Alerte sans nom');
     const severity = this.text(labels.severity, 'unknown');
-    const summary = this.text(annotations.summary ?? annotations.description, 'Aucun resume');
+    const summary = this.text(annotations.summary ?? annotations.description, 'Aucun résumé');
     return [
       `- ${name} (${severity})`,
       `  Statut: ${this.text(alert.status, 'unknown')}`,
-      `  Resume: ${summary}`,
-      `  Debut: ${this.text(alert.startsAt, 'non renseigne')}`,
-      `  Fin: ${this.text(alert.endsAt, 'non renseigne')}`,
+      `  Résumé: ${summary}`,
+      `  Début: ${this.text(alert.startsAt, 'non renseigné')}`,
+      `  Fin: ${this.text(alert.endsAt, 'non renseigné')}`,
     ].join('\n');
   }
 

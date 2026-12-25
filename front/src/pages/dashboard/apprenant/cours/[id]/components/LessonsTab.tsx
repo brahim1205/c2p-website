@@ -149,14 +149,14 @@ export default function LessonsTab({
                 <i className="ri-sticky-note-fill text-sm"></i>
               </div>
             )}
-            <button
+            <button aria-label="Ajouter / éditer mes notes"
               onClick={() => onOpenNotes(activeLesson)}
               className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400 transition-colors cursor-pointer"
               title="Ajouter / éditer mes notes"
             >
               <i className="ri-sticky-note-line text-sm"></i>
             </button>
-            <button
+            <button aria-label={isBookmarked ? 'Retirer des favoris' : 'Ajouter aux favoris'}
               onClick={() => onToggleBookmark(activeLesson.id)}
               className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
                 isBookmarked ? 'bg-amber-100 text-amber-600' : 'hover:bg-gray-100 text-gray-400'
@@ -178,7 +178,7 @@ export default function LessonsTab({
           <LessonArticle blocks={articleBlocks} />
         ) : (
           <div className="mx-auto max-w-4xl rounded-2xl border border-gray-200 bg-gray-50 p-6 text-sm text-gray-500">
-            Aucun contenu textuel n'a encore ete publie pour cette lecon.
+            Aucun contenu textuel n'a encore été publié pour cette leçon.
           </div>
         )}
           </div>

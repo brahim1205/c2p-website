@@ -30,7 +30,7 @@ export const PUBLIC_NAV_ITEMS: PublicNavItem[] = [
 export const FOOTER_CONTACT_LINKS: FooterContactLink[] = [
   { href: 'https://wa.me/221784444346', label: 'WhatsApp', icon: 'ri-whatsapp-line' },
   { href: 'mailto:c2psenegal@gmail.com', label: 'Email', icon: 'ri-mail-line' },
-  { href: 'tel:+221784444346', label: 'Telephone', icon: 'ri-phone-line' },
+  { href: 'tel:+221784444346', label: 'Téléphone', icon: 'ri-phone-line' },
   { href: '/contact', label: 'Contact', icon: 'ri-map-pin-line', internal: true },
 ];
 

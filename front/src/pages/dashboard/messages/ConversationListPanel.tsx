@@ -41,7 +41,7 @@ export default function ConversationListPanel({
     <aside className="max-h-none w-full border-b border-slate-200 bg-white lg:flex lg:h-full lg:w-[380px] lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r xl:w-[424px]">
       <div className="border-b border-slate-100 p-4 sm:p-5">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-slate-950 sm:text-xl">Messages</h2>
+          <h1 className="text-lg font-bold text-slate-950 sm:text-xl">Messages</h1>
           {totalUnread > 0 ? <span className="rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">{totalUnread}</span> : null}
         </div>
         <div className="relative">

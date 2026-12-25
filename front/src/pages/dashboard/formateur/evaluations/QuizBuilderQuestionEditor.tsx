@@ -159,7 +159,7 @@ export function QuizQuestionEditor({
 
       {questionDraft.type === 'open' ? (
         <div className="mt-5 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">
-          Cette question sera repondue en texte libre par l apprenant.
+          Cette question sera répondue en texte libre par l’apprenant.
         </div>
       ) : (
         <QuizChoicesEditor

@@ -58,14 +58,12 @@ export function useMessagesPageSession() {
   const allowedContacts = useMemo(() => filterAllowedContacts(user?.role, contacts), [contacts, user?.role]);
   const currentConversation = conversations.find((conversation) => conversation.id === activeConversationId);
   const {
-    callDuration,
-    callType,
     handleCall,
-    handleEndCall,
-    isInCall,
   } = useMessageCallControls({
     currentConversation,
+    sendMessage,
     success,
+    error,
   });
   const currentMessages = activeConversationId ? getConversationMessages(activeConversationId) : [];
   const filteredConversations = useMemo(
@@ -146,7 +144,7 @@ export function useMessagesPageSession() {
       }
       if (!canMessageDirectoryUser(user.role, targetContact)) {
         participantBootstrapDoneRef.current = true;
-        error('Conversation indisponible', 'Ce rôle ne peut pas être contacte directement.');
+        error('Conversation indisponible', 'Ce rôle ne peut pas être contacté directement.');
         return;
       }
     }
@@ -280,12 +278,8 @@ export function useMessagesPageSession() {
     archivedConversationIds,
     filteredConversations,
     filteredComposeContacts,
-    isInCall,
-    callType,
-    callDuration,
     closeComposeModal,
     handleCall,
-    handleEndCall,
     handleCreateConversation,
     archiveConversation,
   };

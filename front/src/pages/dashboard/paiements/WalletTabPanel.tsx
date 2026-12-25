@@ -110,7 +110,7 @@ export default function WalletTabPanel({
           </div>
           {activeSubscription ? (
             <div className="mt-4 inline-flex rounded-full bg-white px-3 py-1 text-xs font-medium text-teal-700">
-              {activeSubscription.plan_name} • {activeSubscription.status === 'trialing' ? 'essai jusqu au' : 'renouvellement'} {new Date(activeSubscription.renews_at).toLocaleDateString('fr-FR')}
+              {activeSubscription.plan_name} • {activeSubscription.status === 'trialing' ? 'essai jusqu’au' : 'renouvellement'} {new Date(activeSubscription.renews_at).toLocaleDateString('fr-FR')}
             </div>
           ) : null}
         </div>

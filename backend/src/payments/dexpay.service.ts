@@ -147,7 +147,7 @@ export class DexPayService {
     this.assertConfigured();
     const response = await this.request<DexPayOrder>(`/order/${encodeURIComponent(orderId)}`, { method: 'GET' });
     if (!response.data?.id) {
-      throw new BadGatewayException('Reponse DexPay incomplete.');
+      throw new BadGatewayException('Réponse DexPay incomplète.');
     }
     return response.data;
   }
@@ -178,7 +178,7 @@ export class DexPayService {
     });
 
     if (!quoteResponse.data?.id) {
-      throw new BadGatewayException('Reponse de devis DexPay incomplete.');
+      throw new BadGatewayException('Réponse de devis DexPay incomplète.');
     }
 
     const orderPayload = payload.direction === 'onramp'
@@ -195,7 +195,7 @@ export class DexPayService {
     });
 
     if (!orderResponse.data?.id) {
-      throw new BadGatewayException('Reponse de commande DexPay incomplete.');
+      throw new BadGatewayException('Réponse de commande DexPay incomplète.');
     }
 
     return {
@@ -230,7 +230,7 @@ export class DexPayService {
 
   private assertConfigured() {
     if (!this.isConfigured()) {
-      throw new ServiceUnavailableException('Integration DexPay indisponible ou incomplete.');
+      throw new ServiceUnavailableException('Intégration DexPay indisponible ou incomplète.');
     }
   }
 
@@ -261,7 +261,7 @@ export class DexPayService {
 
       const body = await this.safeJson(response) as DexPayEnvelope<T>;
       if (!response.ok) {
-        throw new BadGatewayException('DexPay a refuse la requete.');
+        throw new BadGatewayException('DexPay a refusé la requête.');
       }
       return body;
     } catch (error) {

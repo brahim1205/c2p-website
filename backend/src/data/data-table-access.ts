@@ -45,14 +45,14 @@ export async function assertTableAccess(
     return;
   }
   if (!isAdminRole(user) && ADMIN_ONLY_TABLES.has(table)) {
-    throw new ForbiddenException('Acces refuse.');
+    throw new ForbiddenException('Accès refusé.');
   }
   if (!user && method !== 'GET') {
     throw new UnauthorizedException('Authentification requise.');
   }
   if (method !== 'GET' && COMMAND_ONLY_WRITE_TABLES.has(table)) {
     throw new BadRequestException(
-      `La table ${table} se modifie via un endpoint metier dedie, pas via /data.`,
+      `La table ${table} se modifie via un endpoint métier dédié, pas via /data.`,
     );
   }
   if (!user) {
@@ -76,7 +76,7 @@ export function assertScopedMutationQuery(
 
   if (!hasScopedFilter) {
     throw new BadRequestException(
-      `${method} sur /data exige un filtre eq_ ou in_ explicite pour eviter une mutation de masse.`,
+      `${method} sur /data exige un filtre eq_ ou in_ explicite pour éviter une mutation de masse.`,
     );
   }
 
@@ -102,7 +102,7 @@ export function resolveDataReadLimit(value: string | string[] | undefined) {
   const firstValue = Array.isArray(value) ? value[0] : value;
   const parsed = Number(firstValue);
   if (!Number.isInteger(parsed) || parsed < 1) {
-    throw new BadRequestException('Le parametre limit doit etre un entier positif.');
+    throw new BadRequestException('Le paramètre limit doit être un entier positif.');
   }
   return Math.min(parsed, MAX_READ_LIMIT);
 }
@@ -110,7 +110,7 @@ export function resolveDataReadLimit(value: string | string[] | undefined) {
 export function assertMutationRowBudget(method: 'PATCH' | 'DELETE', count: number) {
   if (count > MAX_MUTATION_ROWS) {
     throw new BadRequestException(
-      `${method} sur /data est limite a ${MAX_MUTATION_ROWS} lignes par requete.`,
+      `${method} sur /data est limite a ${MAX_MUTATION_ROWS} lignes par requête.`,
     );
   }
 }

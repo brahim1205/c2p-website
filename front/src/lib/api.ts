@@ -182,7 +182,7 @@ export async function apiRequest<T>(
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') {
         throw {
-          message: 'La requête a expire. Veuillez réessayer.',
+          message: 'La requête a expiré. Veuillez réessayer.',
           status: 408,
           code: 'REQUEST_TIMEOUT',
           requestId: lastRequestId,

@@ -131,7 +131,7 @@ export default function AvatarUpload({
             onChange={handleFileChange}
           />
           {preview && (
-            <button
+            <button aria-label="Changer l'avatar"
               onClick={triggerFileInput}
               disabled={isUploading}
               className="absolute -bottom-1 -right-1 w-7 h-7 bg-teal-600 text-white rounded-full flex items-center justify-center hover:bg-teal-700 transition-colors shadow-xs disabled:bg-gray-400"

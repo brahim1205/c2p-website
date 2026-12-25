@@ -43,7 +43,7 @@ export function computePrestataireServiceStats(services: Service[]) {
   const ratedServices = services.filter((service) => Number(service.rating) > 0);
   const avgRating = ratedServices.length
     ? (ratedServices.reduce((sum, service) => sum + Number(service.rating), 0) / ratedServices.length).toFixed(1)
-    : '0.0';
+    : '—';
 
   return {
     active: services.filter((service) => service.status === 'active').length,

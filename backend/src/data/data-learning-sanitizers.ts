@@ -41,32 +41,32 @@ function isValidLearningAssetUrl(value: string) {
 export function sanitizeLessonCommentRecord(row: Row, user: AuthUser) {
   const normalized = clone(row);
   const existing = normalized.id !== undefined && normalized.id !== null ? findRow('lesson_comments', normalized.id) : null;
-  const parsedLessonId = requireIdentifier(normalized.lesson_id ?? existing?.lesson_id, 'La lecon associee est invalide.');
+  const parsedLessonId = requireIdentifier(normalized.lesson_id ?? existing?.lesson_id, 'La leçon associée est invalide.');
   const lesson = findRow('course_lessons', parsedLessonId);
   if (!lesson) {
-    throw new BadRequestException('La lecon associee est introuvable.');
+    throw new BadRequestException('La leçon associée est introuvable.');
   }
-  const parsedSectionId = requireIdentifier(lesson.section_id, 'La section associee est invalide.');
+  const parsedSectionId = requireIdentifier(lesson.section_id, 'La section associée est invalide.');
   const section = findRow('course_sections', parsedSectionId);
   if (!section) {
-    throw new BadRequestException('La section associee est introuvable.');
+    throw new BadRequestException('La section associée est introuvable.');
   }
-  const parsedCourseId = requireIdentifier(lesson.course_id, 'La formation associee est invalide.');
+  const parsedCourseId = requireIdentifier(lesson.course_id, 'La formation associée est invalide.');
   const course = findRow('courses', parsedCourseId);
   if (!course) {
-    throw new BadRequestException('La formation associee est introuvable.');
+    throw new BadRequestException('La formation associée est introuvable.');
   }
 
   const isModerator = isAdminRole(user) || (user.role === 'formateur' && String(course.instructor_id) === user.id);
   const isStudentOnCourse = user.role === 'apprenant' && getStudentCourseIds(user.id).includes(String(parsedCourseId));
   if (!isModerator && !isStudentOnCourse && !(existing && String(existing.user_id) === user.id)) {
-    throw new ForbiddenException('Acces refuse.');
+    throw new ForbiddenException('Accès refusé.');
   }
 
   if (existing) {
     const isOwner = String(existing.user_id) === user.id;
     if (!isOwner && !isModerator) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
   }
 
@@ -104,25 +104,25 @@ export function sanitizeLessonCommentRecord(row: Row, user: AuthUser) {
 export function sanitizeLessonProgressRecord(row: Row, user: AuthUser) {
   const normalized = clone(row);
   const existing = normalized.id !== undefined && normalized.id !== null ? findRow('lesson_progress', normalized.id) : null;
-  const parsedLessonId = requireIdentifier(normalized.lesson_id ?? existing?.lesson_id, 'La lecon associee est invalide.');
+  const parsedLessonId = requireIdentifier(normalized.lesson_id ?? existing?.lesson_id, 'La leçon associée est invalide.');
   const lesson = findRow('course_lessons', parsedLessonId);
   if (!lesson) {
-    throw new BadRequestException('La lecon associee est introuvable.');
+    throw new BadRequestException('La leçon associée est introuvable.');
   }
-  const parsedSectionId = requireIdentifier(lesson.section_id, 'La section associee est invalide.');
-  const parsedCourseId = requireIdentifier(lesson.course_id, 'La formation associee est invalide.');
+  const parsedSectionId = requireIdentifier(lesson.section_id, 'La section associée est invalide.');
+  const parsedCourseId = requireIdentifier(lesson.course_id, 'La formation associée est invalide.');
   const course = findRow('courses', parsedCourseId);
   if (!course) {
-    throw new BadRequestException('La formation associee est introuvable.');
+    throw new BadRequestException('La formation associée est introuvable.');
   }
 
-  const targetStudentId = requireIdentifier(normalized.student_id ?? existing?.student_id ?? user.id, 'L apprenant associe est invalide.');
+  const targetStudentId = requireIdentifier(normalized.student_id ?? existing?.student_id ?? user.id, 'L’apprenant associé est invalide.');
   if (!isAdminRole(user)) {
     if (user.role !== 'apprenant') {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     if (targetStudentId !== user.id) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     if (!getStudentCourseIds(user.id).includes(parsedCourseId)) {
       throw new UnauthorizedException('Inscription requise.');
@@ -131,7 +131,7 @@ export function sanitizeLessonProgressRecord(row: Row, user: AuthUser) {
 
   const requestedProgress = toNumber(normalized.progress);
   if (requestedProgress !== null && (requestedProgress < 0 || requestedProgress > 100)) {
-    throw new BadRequestException('La progression de la lecon est invalide.');
+    throw new BadRequestException('La progression de la leçon est invalide.');
   }
 
   const completed = parseBoolean(
@@ -161,22 +161,22 @@ export function sanitizeLessonProgressRecord(row: Row, user: AuthUser) {
 export function sanitizeCourseReviewRecord(row: Row, user: AuthUser) {
   const normalized = clone(row);
   const existing = normalized.id !== undefined && normalized.id !== null ? findRow('course_reviews', normalized.id) : null;
-  const parsedCourseId = requireIdentifier(normalized.course_id ?? existing?.course_id, 'La formation associee est invalide.');
+  const parsedCourseId = requireIdentifier(normalized.course_id ?? existing?.course_id, 'La formation associée est invalide.');
   const course = findRow('courses', parsedCourseId);
   if (!course) {
-    throw new BadRequestException('La formation associee est introuvable.');
+    throw new BadRequestException('La formation associée est introuvable.');
   }
 
-  const targetStudentId = requireIdentifier(normalized.student_id ?? existing?.student_id ?? user.id, 'L apprenant associe est invalide.');
+  const targetStudentId = requireIdentifier(normalized.student_id ?? existing?.student_id ?? user.id, 'L’apprenant associé est invalide.');
   if (!isAdminRole(user)) {
     if (user.role !== 'apprenant') {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     if (targetStudentId !== user.id) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     if (existing && String(existing.student_id) !== user.id) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
     const enrollment = (store.course_enrollments ?? []).find(
       (entry) =>
@@ -188,7 +188,7 @@ export function sanitizeCourseReviewRecord(row: Row, user: AuthUser) {
     }
     const progress = toNumber(enrollment.progress) ?? 0;
     if (progress <= 0 && String(enrollment.status) !== 'completed') {
-      throw new BadRequestException('Suivez au moins une lecon avant de publier un avis.');
+      throw new BadRequestException('Suivez au moins une leçon avant de publier un avis.');
     }
   }
 
@@ -197,11 +197,11 @@ export function sanitizeCourseReviewRecord(row: Row, user: AuthUser) {
   normalized.student_id = targetStudentId;
   normalized.student_name = existing?.student_name ?? `${user.firstName} ${user.lastName}`.trim();
   normalized.student_avatar = trimText(existing?.student_avatar) ?? trimText(user.avatar);
-  normalized.rating = requireInteger(normalized.rating ?? existing?.rating, 1, 5, 'La note doit etre comprise entre 1 et 5.');
-  normalized.comment = requireText(normalized.comment ?? existing?.comment, 'Le commentaire de l avis est obligatoire.');
+  normalized.rating = requireInteger(normalized.rating ?? existing?.rating, 1, 5, 'La note doit être comprise entre 1 et 5.');
+  normalized.comment = requireText(normalized.comment ?? existing?.comment, 'Le commentaire de l’avis est obligatoire.');
   normalized.status = trimText(normalized.status) ?? trimText(existing?.status) ?? 'published';
   if (!new Set(['published', 'hidden']).has(String(normalized.status))) {
-    throw new BadRequestException('Le statut de l avis est invalide.');
+    throw new BadRequestException('Le statut de l’avis est invalide.');
   }
   if (!isAdminRole(user)) {
     normalized.status = 'published';
@@ -215,7 +215,7 @@ export function sanitizeCourseFaqRecord(row: Row, user: AuthUser) {
   normalized.course_id = parsedCourseId;
   normalized.instructor_id = course.instructor_id;
   normalized.question = requireText(normalized.question, 'La question FAQ est obligatoire.');
-  normalized.answer = requireText(normalized.answer, 'La reponse FAQ est obligatoire.');
+  normalized.answer = requireText(normalized.answer, 'La réponse FAQ est obligatoire.');
   if (normalized.position === undefined || normalized.position === null || normalized.position === '') {
     normalized.position = (store.course_faq_items ?? []).filter((item) => String(item.course_id) === parsedCourseId).length + 1;
   } else {
@@ -246,15 +246,15 @@ export function sanitizeLessonAssetRecord(row: Row, user: AuthUser) {
   }
   normalized.asset_type = assetType;
 
-  const url = requireText(normalized.url, 'L URL du contenu est obligatoire.');
+  const url = requireText(normalized.url, 'L’URL du contenu est obligatoire.');
   if (!isValidLearningAssetUrl(url)) {
-    throw new BadRequestException('L URL du contenu doit etre valide.');
+    throw new BadRequestException('L’URL du contenu doit être valide.');
   }
   normalized.url = url;
 
   const thumbnailUrl = trimText(normalized.thumbnail_url);
   if (thumbnailUrl && !isValidLearningAssetUrl(thumbnailUrl)) {
-    throw new BadRequestException('La miniature doit etre une URL valide.');
+    throw new BadRequestException('La miniature doit être une URL valide.');
   }
   normalized.thumbnail_url = thumbnailUrl;
   normalized.mime_type = trimText(normalized.mime_type);
@@ -287,13 +287,13 @@ export function sanitizeVirtualClassRecord(row: Row, user: AuthUser) {
   normalized.instructor_id = course.instructor_id;
   normalized.title = requireText(normalized.title, 'Le titre de la classe est obligatoire.');
   const classDate = requireText(normalized.class_date, 'La date de la classe est obligatoire.');
-  const classTime = requireText(normalized.class_time, 'L heure de la classe est obligatoire.');
+  const classTime = requireText(normalized.class_time, 'L’heure de la classe est obligatoire.');
   normalized.class_date = classDate;
   normalized.class_time = classTime;
   normalized.duration = trimText(normalized.duration);
   normalized.provider = normalizeLiveProvider(normalized.provider);
   normalized.meeting_slug = normalizeMeetingSlug(normalized.meeting_slug, [course.title, normalized.title, classDate, classTime]);
-  normalized.max_students = requireInteger(normalized.max_students ?? 30, 1, 500, 'Le nombre maximal de participants doit etre compris entre 1 et 500.');
+  normalized.max_students = requireInteger(normalized.max_students ?? 30, 1, 500, 'Le nombre maximal de participants doit être compris entre 1 et 500.');
   normalized.students_count = requireInteger(normalized.students_count ?? 0, 0, 500, 'Le nombre de participants est invalide.');
   let roomLink = trimText(normalized.room_link);
   const recordingUrl = trimText(normalized.recording_url);
@@ -315,10 +315,10 @@ export function sanitizeVirtualClassRecord(row: Row, user: AuthUser) {
   }
 
   if (roomLink && !isValidAbsoluteUrl(roomLink)) {
-    throw new BadRequestException('Le lien de la salle doit etre une URL valide.');
+    throw new BadRequestException('Le lien de la salle doit être une URL valide.');
   }
   if (recordingUrl && !isValidAbsoluteUrl(recordingUrl)) {
-    throw new BadRequestException('Le lien d enregistrement doit etre une URL valide.');
+    throw new BadRequestException('Le lien d’enregistrement doit être une URL valide.');
   }
 
   const status = trimText(normalized.status) ?? 'scheduled';
@@ -328,7 +328,7 @@ export function sanitizeVirtualClassRecord(row: Row, user: AuthUser) {
   normalized.status = status;
 
   if (!roomLink && normalized.provider === 'custom' && status !== 'cancelled') {
-    throw new BadRequestException('Le lien de la salle est obligatoire pour un live personnalise.');
+    throw new BadRequestException('Le lien de la salle est obligatoire pour un live personnalisé.');
   }
 
   const recordingStatus = trimText(normalized.recording_status);
@@ -337,7 +337,7 @@ export function sanitizeVirtualClassRecord(row: Row, user: AuthUser) {
   }
 
   if (status === 'scheduled') {
-    ensureFutureDateTime(classDate, classTime, 'La classe doit etre programmee sur un horaire futur.');
+    ensureFutureDateTime(classDate, classTime, 'La classe doit être programmée sur un horaire futur.');
     normalized.started_at = null;
     normalized.ended_at = null;
   }
@@ -373,22 +373,22 @@ export function sanitizeExamRecord(row: Row, user: AuthUser) {
   normalized.course_id = parsedCourseId;
   normalized.course_name = String(course.title);
   normalized.instructor_id = course.instructor_id;
-  normalized.title = requireText(normalized.title, 'Le titre de l examen est obligatoire.');
-  const examDate = requireText(normalized.exam_date, 'La date de l examen est obligatoire.');
+  normalized.title = requireText(normalized.title, 'Le titre de l’examen est obligatoire.');
+  const examDate = requireText(normalized.exam_date, 'La date de l’examen est obligatoire.');
   const participants = requireInteger(normalized.participants ?? 0, 0, 10000, 'Le nombre de participants est invalide.');
   const submitted = requireInteger(normalized.submitted ?? 0, 0, 10000, 'Le nombre de soumissions est invalide.');
   normalized.exam_date = examDate;
   normalized.participants = participants;
   normalized.submitted = submitted;
-  normalized.max_grade = requireNumberInRange(normalized.max_grade ?? 20, 1, 100, 'La note maximale doit etre comprise entre 1 et 100.');
+  normalized.max_grade = requireNumberInRange(normalized.max_grade ?? 20, 1, 100, 'La note maximale doit être comprise entre 1 et 100.');
   // Certificate pass mark (empty = course %), quiz attempts and time limit in minutes (0 = none).
   const pass = normalized.passing_grade;
-  normalized.passing_grade = pass === undefined || pass === null || pass === '' ? null : requireNumberInRange(pass, 0, Number(normalized.max_grade), 'La note de passage doit etre comprise entre 0 et la note maximale.');
-  normalized.max_attempts = requireNumberInRange(normalized.max_attempts ?? 3, 1, 10, 'Le nombre de tentatives doit etre compris entre 1 et 10.');
-  normalized.timer_minutes = requireNumberInRange(normalized.timer_minutes ?? 0, 0, 300, 'La duree du quiz doit etre comprise entre 0 et 300 minutes.');
+  normalized.passing_grade = pass === undefined || pass === null || pass === '' ? null : requireNumberInRange(pass, 0, Number(normalized.max_grade), 'La note de passage doit être comprise entre 0 et la note maximale.');
+  normalized.max_attempts = requireNumberInRange(normalized.max_attempts ?? 3, 1, 10, 'Le nombre de tentatives doit être compris entre 1 et 10.');
+  normalized.timer_minutes = requireNumberInRange(normalized.timer_minutes ?? 0, 0, 300, 'La durée du quiz doit être comprise entre 0 et 300 minutes.');
   normalized.instructions = trimText(normalized.instructions);
   if (normalized.instructions && String(normalized.instructions).length > 1500) {
-    throw new BadRequestException('La consigne ne peut pas depasser 1500 caracteres.');
+    throw new BadRequestException('La consigne ne peut pas dépasser 1500 caractères.');
   }
   const attachments = Array.isArray(normalized.attachments) ? normalized.attachments : [];
   if (attachments.length > 8) {
@@ -400,7 +400,7 @@ export function sanitizeExamRecord(row: Row, user: AuthUser) {
     }
     const record = attachment as Record<string, unknown>;
     const name = requireText(record.name, 'Le nom du fichier joint est obligatoire.');
-    const url = requireText(record.url, 'L url du fichier joint est obligatoire.');
+    const url = requireText(record.url, 'L’url du fichier joint est obligatoire.');
     const mimeType = trimText(record.mimeType) ?? 'application/octet-stream';
     const resourceType = trimText(record.resourceType) ?? 'raw';
     if (!['image', 'video', 'raw'].includes(resourceType)) {
@@ -417,18 +417,18 @@ export function sanitizeExamRecord(row: Row, user: AuthUser) {
 
   const type = trimText(normalized.type) ?? 'quiz';
   if (!new Set(['quiz', 'assignment', 'project']).has(type)) {
-    throw new BadRequestException('Le type d examen est invalide.');
+    throw new BadRequestException('Le type d’examen est invalide.');
   }
   normalized.type = type;
 
   const courseDeliveryMode = String(course.delivery_mode ?? 'online');
   if (new Set(['assignment', 'project']).has(type) && !new Set(['hybrid', 'onsite']).has(courseDeliveryMode)) {
-    throw new BadRequestException('Les devoirs et projets sont reserves aux formations hybrides ou presentielles.');
+    throw new BadRequestException('Les devoirs et projets sont réservés aux formations hybrides ou présentielles.');
   }
 
   const status = trimText(normalized.status) ?? 'upcoming';
   if (!new Set(['upcoming', 'ongoing', 'graded', 'closed']).has(status)) {
-    throw new BadRequestException('Le statut de l examen est invalide.');
+    throw new BadRequestException('Le statut de l’examen est invalide.');
   }
   normalized.status = status;
 
@@ -437,7 +437,7 @@ export function sanitizeExamRecord(row: Row, user: AuthUser) {
   }
 
   if (status === 'upcoming') {
-    ensureFutureDateString(examDate, 'Un examen a venir doit avoir une date valide et non depassee.');
+    ensureFutureDateString(examDate, 'Un examen à venir doit avoir une date valide et non dépassée.');
   }
 
   return normalized;
@@ -448,7 +448,7 @@ export function sanitizeQuizQuestionRecord(row: Row, user: AuthUser) {
   const { exam, course, parsedExamId, parsedCourseId } = resolveInstructorExam(normalized.exam_id, user);
 
   if (String(exam.type) !== 'quiz') {
-    throw new BadRequestException('Les questions structurees sont reservees aux examens de type quiz.');
+    throw new BadRequestException('Les questions structurées sont réservées aux examens de type quiz.');
   }
 
   normalized.exam_id = parsedExamId;
@@ -456,7 +456,7 @@ export function sanitizeQuizQuestionRecord(row: Row, user: AuthUser) {
   normalized.course_id = parsedCourseId;
   normalized.course_name = String(course.title);
   normalized.instructor_id = course.instructor_id;
-  normalized.prompt = requireText(normalized.prompt, 'L intitule de la question est obligatoire.');
+  normalized.prompt = requireText(normalized.prompt, 'L’intitulé de la question est obligatoire.');
   normalized.explanation = trimText(normalized.explanation) ?? '';
   normalized.points = requireInteger(normalized.points ?? 1, 1, 100, 'Le nombre de points de la question est invalide.');
   normalized.required = parseBoolean(normalized.required, true);
@@ -492,7 +492,7 @@ export function sanitizeQuizChoiceRecord(row: Row, user: AuthUser) {
   normalized.course_id = parsedCourseId;
   normalized.course_name = String(course.title);
   normalized.instructor_id = course.instructor_id;
-  normalized.label = requireText(normalized.label, 'Le libelle du choix est obligatoire.');
+  normalized.label = requireText(normalized.label, 'Le libellé du choix est obligatoire.');
   normalized.value = trimText(normalized.value) ?? normalized.label;
   normalized.is_correct = parseBoolean(normalized.is_correct, false);
 
@@ -508,7 +508,7 @@ export function sanitizeQuizChoiceRecord(row: Row, user: AuthUser) {
   );
 
   if (normalized.is_correct && new Set(['single_choice', 'true_false']).has(String(question.type)) && otherCorrectChoices.length > 0) {
-    throw new BadRequestException('Une seule bonne reponse est autorisee pour cette question.');
+    throw new BadRequestException('Une seule bonne réponse est autorisée pour cette question.');
   }
 
   if (String(question.type) === 'true_false' && siblingChoices.filter((choice) => String(choice.id) !== String(normalized.id)).length >= 2) {
@@ -520,18 +520,18 @@ export function sanitizeQuizChoiceRecord(row: Row, user: AuthUser) {
 
 export function sanitizeSubmissionRecord(row: Row, user: AuthUser) {
   const normalized = clone(row);
-  const examId = requireIdentifier(normalized.exam_id, 'L examen associe est invalide.');
+  const examId = requireIdentifier(normalized.exam_id, 'L’examen associé est invalide.');
   const exam = findRow('exams', examId);
 
   if (!exam) {
-    throw new BadRequestException('L examen associe est introuvable.');
+    throw new BadRequestException('L’examen associé est introuvable.');
   }
 
   const enrolled = (store.course_enrollments ?? []).some(
     (enrollment) => String(enrollment.course_id) === String(exam.course_id) && String(enrollment.student_id) === String(user.id),
   );
   if (!enrolled) {
-    throw new ForbiddenException('Acces refuse.');
+    throw new ForbiddenException('Accès refusé.');
   }
 
   normalized.exam_id = examId;
@@ -560,7 +560,7 @@ export function sanitizeSubmissionRecord(row: Row, user: AuthUser) {
     let autoTotalPoints = 0;
 
     if (questions.length === 0) {
-      throw new BadRequestException('Ce quiz n a pas encore de questions configurees.');
+      throw new BadRequestException('Ce quiz n’a pas encore de questions configurées.');
     }
 
     const rawAnswers = Array.isArray(normalized.answers) ? normalized.answers : [];
@@ -572,7 +572,7 @@ export function sanitizeSubmissionRecord(row: Row, user: AuthUser) {
       if (questionType === 'open') {
         const answerText = trimText(rawAnswer?.answer_text);
         if (required && !answerText && !timedOut) {
-          throw new BadRequestException('Toutes les questions obligatoires du quiz doivent etre renseignees.');
+          throw new BadRequestException('Toutes les questions obligatoires du quiz doivent être renseignées.');
         }
         return {
           question_id: question.id,
@@ -595,16 +595,16 @@ export function sanitizeSubmissionRecord(row: Row, user: AuthUser) {
           : [];
 
       if (required && selectedChoiceIds.length === 0 && !timedOut) {
-        throw new BadRequestException('Toutes les questions obligatoires du quiz doivent etre renseignees.');
+        throw new BadRequestException('Toutes les questions obligatoires du quiz doivent être renseignées.');
       }
 
       const validChoiceIds = new Set(questionChoices.map((choice) => String(choice.id)));
       if (selectedChoiceIds.some((choiceId) => !validChoiceIds.has(choiceId))) {
-        throw new BadRequestException('Une reponse de quiz est invalide.');
+        throw new BadRequestException('Une réponse de quiz est invalide.');
       }
 
       if (new Set(['single_choice', 'true_false']).has(questionType) && selectedChoiceIds.length > 1) {
-        throw new BadRequestException('Une question a choix unique ne peut recevoir qu une reponse.');
+        throw new BadRequestException('Une question à choix unique ne peut recevoir qu’une réponse.');
       }
 
       const correctChoiceIds = questionChoices
@@ -657,7 +657,7 @@ export function sanitizeSubmissionRecord(row: Row, user: AuthUser) {
     }
   } else {
     normalized.file_name = trimText(normalized.file_name) ?? 'Reponse';
-    normalized.file_url = requireText(normalized.file_url, 'La reponse de la soumission est obligatoire.');
+    normalized.file_url = requireText(normalized.file_url, 'La réponse de la soumission est obligatoire.');
   }
 
   return normalized;
@@ -665,27 +665,27 @@ export function sanitizeSubmissionRecord(row: Row, user: AuthUser) {
 
 export function sanitizeSubmissionUpdateRecord(existingRow: Row, payload: Row, user: AuthUser) {
   if (user.role !== 'formateur' && !isAdminRole(user)) {
-    throw new ForbiddenException('Acces refuse.');
+    throw new ForbiddenException('Accès refusé.');
   }
 
   const exam = findRow('exams', existingRow.exam_id);
   if (!exam) {
-    throw new BadRequestException('L examen associe est introuvable.');
+    throw new BadRequestException('L’examen associé est introuvable.');
   }
 
   if (!isAdminRole(user)) {
     const courseIds = getInstructorCourseIds(user.id);
     const ownsExam = String(exam.instructor_id) === user.id || courseIds.includes(String(exam.course_id));
     if (!ownsExam) {
-      throw new ForbiddenException('Acces refuse.');
+      throw new ForbiddenException('Accès refusé.');
     }
   }
 
   const maxGrade = requireNumberInRange(exam.max_grade ?? 20, 1, 100, 'La note maximale est invalide.');
-  const grade = requireNumberInRange(payload.grade, 0, maxGrade, `La note doit etre comprise entre 0 et ${maxGrade}.`);
+  const grade = requireNumberInRange(payload.grade, 0, maxGrade, `La note doit être comprise entre 0 et ${maxGrade}.`);
   const feedback = trimText(payload.feedback) ?? '';
   if (feedback.length > 500) {
-    throw new BadRequestException('Le commentaire ne peut pas depasser 500 caracteres.');
+    throw new BadRequestException('Le commentaire ne peut pas dépasser 500 caractères.');
   }
 
   return {

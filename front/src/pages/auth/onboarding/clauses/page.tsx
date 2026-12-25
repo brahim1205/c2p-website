@@ -58,8 +58,8 @@ export default function OnboardingClausesPage() {
               <span>Clauses {content.shortLabel.toLowerCase()}</span>
             </div>
           </div>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">Avant l abonnement</p>
-          <h1 className="mt-3 text-3xl font-black leading-tight sm:text-[34px]">Clauses de confidentialité et d usage</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">Avant l’abonnement</p>
+          <h1 className="mt-3 text-3xl font-black leading-tight sm:text-[34px]">Clauses de confidentialité et d’usage</h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-accent-light">
             Votre compte {content.shortLabel.toLowerCase()} utilise des fonctions professionnelles. Lisez et acceptez ces clauses avant de choisir un plan ou un essai gratuit.
           </p>
@@ -84,7 +84,7 @@ export default function OnboardingClausesPage() {
               className="mt-1 h-4 w-4 rounded-sm border-[#d6dbe1] text-primary focus:ring-primary"
             />
             <span className="text-sm leading-6 text-[#475569]">
-              J accepte les clauses de confidentialité, les conditions d utilisation et les limites de l essai gratuit applicables à mon rôle.
+              J’accepte les clauses de confidentialité, les conditions d’utilisation et les limites de l’essai gratuit applicables à mon rôle.
             </span>
           </label>
 

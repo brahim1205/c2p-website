@@ -86,10 +86,10 @@ export class OutboxProcessorService {
   }) {
     const event = await this.prisma.outboxEvent.findUnique({ where: { id: input.eventId } });
     if (!event) {
-      throw new NotFoundException('Evenement outbox introuvable.');
+      throw new NotFoundException('Événement outbox introuvable.');
     }
     if (!['dead', 'failed'].includes(event.status)) {
-      throw new BadRequestException('Seuls les evenements dead ou failed peuvent etre relances.');
+      throw new BadRequestException('Seuls les événements dead ou failed peuvent être relancés.');
     }
 
     const metadata = this.toPayload(event.metadata);
@@ -156,10 +156,10 @@ export class OutboxProcessorService {
   }) {
     const event = await this.prisma.outboxEvent.findUnique({ where: { id: input.eventId } });
     if (!event) {
-      throw new NotFoundException('Evenement outbox introuvable.');
+      throw new NotFoundException('Événement outbox introuvable.');
     }
     if (!['dead', 'failed'].includes(event.status)) {
-      throw new BadRequestException('Seuls les evenements dead ou failed peuvent etre ignores.');
+      throw new BadRequestException('Seuls les événements dead ou failed peuvent être ignorés.');
     }
 
     const metadata = this.toPayload(event.metadata);
@@ -220,10 +220,10 @@ export class OutboxProcessorService {
   }) {
     const event = await this.prisma.outboxEvent.findUnique({ where: { id: input.eventId } });
     if (!event) {
-      throw new NotFoundException('Evenement outbox introuvable.');
+      throw new NotFoundException('Événement outbox introuvable.');
     }
     if (!REPLAYABLE_EVENT_TYPES.has(event.eventType)) {
-      throw new BadRequestException('Ce type d evenement ne peut pas etre rejoue manuellement.');
+      throw new BadRequestException('Ce type d’événement ne peut pas être rejoué manuellement.');
     }
 
     const replayId = randomUUID();

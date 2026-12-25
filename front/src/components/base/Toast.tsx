@@ -70,7 +70,7 @@ export default function Toast({ toast, onRemove }: ToastProps) {
           <p className="text-xs text-gray-500 mt-0.5">{toast.message}</p>
         )}
       </div>
-      <button
+      <button aria-label="Fermer la notification"
         onClick={() => onRemove(toast.id)}
         className="pointer-events-auto w-6 h-6 flex items-center justify-center rounded-sm hover:bg-gray-100 shrink-0 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
       >

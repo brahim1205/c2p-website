@@ -185,25 +185,25 @@ export class LearningAssessmentsReadService {
   async assertExamDeleted(examId: string) {
     if (!(await this.hasProjection())) return;
     const count = await this.prisma.learningExam.count({ where: { source: 'app_row', id: String(examId) } });
-    if (count > 0) throw new Error('Projection evaluation incoherente apres suppression.');
+    if (count > 0) throw new Error('Projection évaluation incohérente après suppression.');
   }
 
   async assertQuestionDeleted(questionId: string) {
     if (!(await this.hasProjection())) return;
     const count = await this.prisma.learningQuizQuestion.count({ where: { source: 'app_row', id: String(questionId) } });
-    if (count > 0) throw new Error('Projection question incoherente apres suppression.');
+    if (count > 0) throw new Error('Projection question incohérente après suppression.');
   }
 
   async assertChoiceDeleted(choiceId: string) {
     if (!(await this.hasProjection())) return;
     const count = await this.prisma.learningQuizChoice.count({ where: { source: 'app_row', id: String(choiceId) } });
-    if (count > 0) throw new Error('Projection choix incoherente apres suppression.');
+    if (count > 0) throw new Error('Projection choix incohérente après suppression.');
   }
 
   async assertCertificateDeleted(certificateId: string) {
     if (!(await this.hasProjection())) return;
     const count = await this.prisma.learningCertificate.count({ where: { source: 'app_row', id: String(certificateId) } });
-    if (count > 0) throw new Error('Projection certificat incoherente apres suppression.');
+    if (count > 0) throw new Error('Projection certificat incohérente après suppression.');
   }
 
   private async hasProjection() {

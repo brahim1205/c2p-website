@@ -57,16 +57,16 @@ export class VirtualClassEngagementService implements OnApplicationBootstrap, On
 
   /** Learner check-in, recorded when they open the room of a live (or about to start) session. */
   async checkIn(classId: string, user: AuthUser | null) {
-    if (!user || user.role !== 'apprenant') throw new ForbiddenException('Seul un apprenant enregistre sa presence.');
+    if (!user || user.role !== 'apprenant') throw new ForbiddenException('Seul un apprenant enregistre sa présence.');
     await syncAppStoreFromDatabase(this.prisma);
     const vclass = this.findClass(classId);
     const enrolled = (store.course_enrollments ?? []).some((row) =>
       String(row.course_id) === String(vclass.course_id) && String(row.student_id) === String(user.id));
-    if (!enrolled) throw new ForbiddenException('Vous n etes pas inscrit a cette formation.');
+    if (!enrolled) throw new ForbiddenException('Vous n’êtes pas inscrit à cette formation.');
     const start = sessionStart(vclass);
     const opensAt = start ? start.getTime() - 15 * 60 * 1000 : 0;
     if (String(vclass.status) !== 'live' && !(String(vclass.status) === 'scheduled' && Date.now() >= opensAt)) {
-      return { recorded: false, reason: 'La presence est enregistree a partir de 15 minutes avant le debut.' };
+      return { recorded: false, reason: 'La présence est enregistrée à partir de 15 minutes avant le début.' };
     }
     return this.setAttendance(vclass, String(user.id), true, user, 'self');
   }
@@ -98,11 +98,11 @@ export class VirtualClassEngagementService implements OnApplicationBootstrap, On
     const actor = this.requireInstructor(user);
     const input = (payload && typeof payload === 'object' ? payload : {}) as Row;
     const studentId = String(input.student_id ?? '');
-    if (!studentId || typeof input.present !== 'boolean') throw new BadRequestException('Apprenant et presence obligatoires.');
+    if (!studentId || typeof input.present !== 'boolean') throw new BadRequestException('Apprenant et présence obligatoires.');
     await syncAppStoreFromDatabase(this.prisma);
     const vclass = this.findInstructorClass(classId, actor);
     const enrolled = (store.course_enrollments ?? []).some((row) => String(row.course_id) === String(vclass.course_id) && String(row.student_id) === studentId);
-    if (!enrolled) throw new BadRequestException('Cet apprenant n est pas inscrit a cette formation.');
+    if (!enrolled) throw new BadRequestException('Cet apprenant n’est pas inscrit à cette formation.');
     return this.setAttendance(vclass, studentId, input.present, actor, 'instructor');
   }
 
@@ -203,7 +203,7 @@ export class VirtualClassEngagementService implements OnApplicationBootstrap, On
   }
 
   private requireInstructor(user: AuthUser | null) {
-    if (!user || (user.role !== 'formateur' && !isAdminRole(user))) throw new ForbiddenException('Reserve au formateur.');
+    if (!user || (user.role !== 'formateur' && !isAdminRole(user))) throw new ForbiddenException('Réservé au formateur.');
     return user;
   }
 }

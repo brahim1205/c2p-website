@@ -67,11 +67,11 @@ export class EmailService {
   async send(payload: EmailSendPayload): Promise<EmailSendResult> {
     const email = this.normalizeEmail(payload.to);
     if (!email) {
-      throw new ServiceUnavailableException('Adresse email invalide pour l envoi.');
+      throw new ServiceUnavailableException('Adresse email invalide pour l’envoi.');
     }
 
     if (this.config.emailProvider === 'disabled') {
-      throw new ServiceUnavailableException('Passerelle email desactivee.');
+      throw new ServiceUnavailableException('Passerelle email désactivée.');
     }
 
     if (this.config.emailProvider === 'mock') {
@@ -93,7 +93,7 @@ export class EmailService {
     }
 
     if (!this.isConfigured()) {
-      throw new ServiceUnavailableException('Configuration email incomplete.');
+      throw new ServiceUnavailableException('Configuration email incomplète.');
     }
 
     if (this.config.emailProvider === 'brevo') {
@@ -128,7 +128,7 @@ export class EmailService {
 
       const body = await this.safeJson(response);
       if (!response.ok) {
-        throw new BadGatewayException('Echec de remise email chez Resend.');
+        throw new BadGatewayException('Échec de remise email chez Resend.');
       }
 
       return {
@@ -179,7 +179,7 @@ export class EmailService {
 
       const responseBody = await this.safeJson(response);
       if (!response.ok) {
-        throw new BadGatewayException('Echec de remise email chez Brevo.');
+        throw new BadGatewayException('Échec de remise email chez Brevo.');
       }
 
       return {

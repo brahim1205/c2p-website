@@ -1,4 +1,5 @@
 import type { AdminBackup, AdminFeatureFlag, AdminIntegration, AdminSecurityAlert } from '@/lib/adminApi';
+import { statusLabel } from '@/lib/statusLabels';
 import type { AuditLogEntry, SecuritySession } from '@/lib/accountApi';
 import { ROLE_LABELS, type AuthUser } from '@/lib/roles';
 import { riskTone, statusTone, type ManagedUser } from './superAdminGovernanceModel';
@@ -98,7 +99,7 @@ function GovernanceAccessCard({
           <p className="font-semibold text-gray-900">{entry.firstName} {entry.lastName}</p>
           <p className="text-sm text-gray-500">{entry.email} · {ROLE_LABELS[entry.role]}</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <span className={`rounded-full px-3 py-1 text-xs font-medium ${statusTone(entry.status)}`}>{entry.status}</span>
+            <span className={`rounded-full px-3 py-1 text-xs font-medium ${statusTone(entry.status)}`}>{statusLabel(entry.status)}</span>
             <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">{entry.is2FAEnabled ? 'MFA actif' : 'MFA non actif'}</span>
           </div>
         </div>
@@ -149,13 +150,13 @@ export function FeatureFlagsPanel({ busy, flags, onToggle }: { busy: string | nu
                 <p className="font-semibold text-gray-900">{flag.label}</p>
                 <p className="mt-1 text-sm text-gray-500">{flag.description}</p>
               </div>
-              <button type="button" disabled={busy !== null} onClick={() => onToggle(flag)} className={`relative h-6 w-11 rounded-full transition-colors disabled:opacity-50 ${flag.enabled ? 'bg-teal-500' : 'bg-gray-300'}`} aria-pressed={flag.enabled}>
+              <button aria-label={flag.name} type="button" disabled={busy !== null} onClick={() => onToggle(flag)} className={`relative h-6 w-11 rounded-full transition-colors disabled:opacity-50 ${flag.enabled ? 'bg-teal-500' : 'bg-gray-300'}`} aria-pressed={flag.enabled}>
                 <span className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${flag.enabled ? 'left-6' : 'left-1'}`} />
               </button>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">{flag.scope}</span>
-              <span className={`rounded-full px-3 py-1 text-xs font-medium ${riskTone(flag.risk)}`}>{flag.risk}</span>
+              <span className={`rounded-full px-3 py-1 text-xs font-medium ${riskTone(flag.risk)}`}>{statusLabel(flag.risk)}</span>
             </div>
           </div>
         ))}
@@ -195,7 +196,7 @@ export function SecurityAlertsPanel({ alerts, onReviewed }: { alerts: AdminSecur
             <p className="font-semibold text-gray-900">{alert.title}</p>
             <p className="mt-1 text-sm text-gray-500">{alert.description}</p>
             <div className="mt-3 flex items-center justify-between gap-3">
-              <span className={`rounded-full px-3 py-1 text-xs font-medium ${statusTone(alert.status)}`}>{alert.status}</span>
+              <span className={`rounded-full px-3 py-1 text-xs font-medium ${statusTone(alert.status)}`}>{statusLabel(alert.status)}</span>
               {alert.status === 'active' ? (
                 <button type="button" onClick={() => onReviewed(alert.id)} className="text-xs font-medium text-teal-700 hover:text-teal-900">
                   Marquer traité
@@ -221,7 +222,7 @@ export function BackupsPanel({ backups, busy, onCreateBackup }: { backups: Admin
       <div className="mt-4 space-y-3">
         {backups.slice(0, 5).map((backup) => (
           <div key={backup.id} className="rounded-2xl border border-gray-200 p-4">
-            <p className="font-semibold text-gray-900">{backup.type} · {backup.size}</p>
+            <p className="font-semibold text-gray-900">{statusLabel(backup.type)} · {backup.size}</p>
             <p className="mt-1 text-xs text-gray-500">{new Date(backup.date).toLocaleString('fr-FR')} · {backup.location}</p>
           </div>
         ))}
@@ -239,7 +240,7 @@ export function AuditLogPanel({ logs }: { logs: (AuditLogEntry & { admin?: strin
           <div key={log.id} className="rounded-2xl border border-gray-200 p-4">
             <p className="font-semibold text-gray-900">{log.action}</p>
             <p className="mt-1 text-xs text-gray-500">{log.admin ?? log.userId} · {new Date(log.timestamp).toLocaleString('fr-FR')}</p>
-            <span className={`mt-3 inline-flex rounded-full px-3 py-1 text-xs font-medium ${statusTone(log.status)}`}>{log.status}</span>
+            <span className={`mt-3 inline-flex rounded-full px-3 py-1 text-xs font-medium ${statusTone(log.status)}`}>{statusLabel(log.status)}</span>
           </div>
         ))}
       </div>

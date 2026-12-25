@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import DashboardLayout from '../../../components/DashboardLayout';
@@ -90,7 +91,7 @@ export default function PorteurProjetDetailPage() {
                 <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between mb-6">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">{project.status}</span>
+                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">{statusLabel(project.status)}</span>
                       <span className="px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">{project.sector || project.category}</span>
                     </div>
                     <h1 className="text-3xl font-bold text-gray-900">{project.title}</h1>
@@ -102,7 +103,7 @@ export default function PorteurProjetDetailPage() {
                 </div>
 
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Equipe</p><p className="text-lg font-semibold text-gray-900">{project.team_size}</p></div>
+                  <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Équipe</p><p className="text-lg font-semibold text-gray-900">{project.team_size}</p></div>
                   <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Mentors</p><p className="text-lg font-semibold text-gray-900">{project.mentors}</p></div>
                   <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Valorisation</p><p className="text-lg font-semibold text-gray-900">{formatCurrency(project.valuation)}</p></div>
                   <div className="rounded-xl bg-gray-50 p-4"><p className="text-xs text-gray-500">Revenus</p><p className="text-lg font-semibold text-gray-900">{formatCurrency(project.revenue)}</p></div>
@@ -118,12 +119,12 @@ export default function PorteurProjetDetailPage() {
                 <div className="w-full h-3 rounded-full bg-gray-200 mb-4">
                   <div className="h-3 rounded-full bg-green-500" style={{ width: `${fundingPercent}%` }}></div>
                 </div>
-                <p className="text-sm text-gray-700 mb-3">{formatCurrency(project.funding)} leves sur {formatCurrency(project.funding_goal)}</p>
+                <p className="text-sm text-gray-700 mb-3">{formatCurrency(project.funding)} levés sur {formatCurrency(project.funding_goal)}</p>
                 <p className="text-sm text-gray-600">Prochain jalon: {project.next_milestone || '-'}</p>
-                <p className="text-sm text-gray-600 mt-1">Derniere mise a jour: {formatDate(project.last_update)}</p>
+                <p className="text-sm text-gray-600 mt-1">Dernière mise à jour: {formatDate(project.last_update)}</p>
                 <div className="mt-5 rounded-xl border border-gray-200 p-4">
                   <p className="text-xs text-gray-500 uppercase mb-1">Impact</p>
-                  <p className="text-sm text-gray-700">{project.impact || 'Impact non renseigne.'}</p>
+                  <p className="text-sm text-gray-700">{project.impact || 'Impact non renseigné.'}</p>
                 </div>
               </section>
             </div>
@@ -151,7 +152,7 @@ export default function PorteurProjetDetailPage() {
                 {activeTab === 'overview' && (
                   <div className="grid gap-6 lg:grid-cols-2">
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900 mb-4">Partenaires rattaches</h3>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4">Partenaires rattachés</h3>
                       <div className="space-y-3">
                         {partnerships.map((partner) => (
                           <div key={partner.id} className="rounded-xl border border-gray-200 p-4 flex items-center justify-between">
@@ -163,7 +164,7 @@ export default function PorteurProjetDetailPage() {
                               </div>
                             </div>
                             <span className={`px-3 py-1 rounded-full text-xs font-medium ${partner.status === 'actif' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
-                              {partner.status}
+                              {statusLabel(partner.status)}
                             </span>
                           </div>
                         ))}
@@ -176,13 +177,13 @@ export default function PorteurProjetDetailPage() {
                         {rounds.map((round) => (
                           <div key={round.id} className="rounded-xl border border-gray-200 p-4">
                             <div className="flex items-center justify-between mb-2">
-                              <p className="font-medium text-gray-900">{round.type}</p>
+                              <p className="font-medium text-gray-900">{statusLabel(round.type)}</p>
                               <span className={`px-3 py-1 rounded-full text-xs font-medium ${round.status === 'termine' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
-                                {round.status}
+                                {statusLabel(round.status)}
                               </span>
                             </div>
                             <p className="text-sm text-gray-700">{formatCurrency(round.raised_amount)} / {formatCurrency(round.target_amount)}</p>
-                            <p className="text-xs text-gray-500 mt-1">Echeance: {formatDate(round.deadline)}</p>
+                            <p className="text-xs text-gray-500 mt-1">Échéance: {formatDate(round.deadline)}</p>
                           </div>
                         ))}
                       </div>
@@ -201,7 +202,7 @@ export default function PorteurProjetDetailPage() {
                           </div>
                           <div className="text-right">
                             <span className={`px-3 py-1 rounded-full text-xs font-medium ${milestone.status === 'completed' ? 'bg-green-100 text-green-700' : milestone.status === 'in_progress' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}>
-                              {milestone.status}
+                              {statusLabel(milestone.status)}
                             </span>
                             <p className="text-xs text-gray-500 mt-2">{formatDate(milestone.due_date)}</p>
                           </div>
@@ -217,7 +218,7 @@ export default function PorteurProjetDetailPage() {
                             </div>
                           ))}
                           {(milestone.tasks ?? []).length === 0 && (
-                            <p className="text-sm text-gray-500">Aucune tache detaillee pour ce jalon.</p>
+                            <p className="text-sm text-gray-500">Aucune tâche détaillée pour ce jalon.</p>
                           )}
                         </div>
                       </div>
@@ -231,11 +232,11 @@ export default function PorteurProjetDetailPage() {
                       <div key={round.id} className="rounded-xl border border-gray-200 p-5">
                         <div className="mb-3 flex items-center justify-between gap-3">
                           <div>
-                            <p className="font-semibold text-gray-900">{round.type}</p>
+                            <p className="font-semibold text-gray-900">{statusLabel(round.type)}</p>
                             <p className="text-sm text-gray-600">{round.description || 'Tour de financement en cours de structuration.'}</p>
                           </div>
                           <span className={`px-3 py-1 rounded-full text-xs font-medium ${round.status === 'termine' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
-                            {round.status}
+                            {statusLabel(round.status)}
                           </span>
                         </div>
                         <div className="mb-3 grid grid-cols-2 gap-3">
@@ -244,15 +245,15 @@ export default function PorteurProjetDetailPage() {
                             <p className="font-semibold text-gray-900">{formatCurrency(round.target_amount)}</p>
                           </div>
                           <div className="rounded-lg bg-gray-50 p-3">
-                            <p className="text-xs text-gray-500">Leve</p>
+                            <p className="text-xs text-gray-500">Levé</p>
                             <p className="font-semibold text-gray-900">{formatCurrency(round.raised_amount)}</p>
                           </div>
                         </div>
-                        <p className="text-xs text-gray-500">Echeance : {formatDate(round.deadline)}</p>
+                        <p className="text-xs text-gray-500">Échéance : {formatDate(round.deadline)}</p>
                       </div>
                     )) : (
                       <div className="rounded-xl border border-dashed border-gray-300 p-6 text-sm text-gray-500 lg:col-span-2">
-                        Aucun tour de financement n’est encore rattache a ce projet.
+                        Aucun tour de financement n’est encore rattaché à ce projet.
                       </div>
                     )}
                   </div>

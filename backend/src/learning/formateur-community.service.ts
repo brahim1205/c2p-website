@@ -52,7 +52,7 @@ export class FormateurCommunityService {
 
   async moderateComment(commentId: string, payload: unknown, user: AuthUser | null) {
     const actor = this.requireFormateurActor(user);
-    const input = this.requireObject(payload, 'Moderation de commentaire invalide.');
+    const input = this.requireObject(payload, 'Modération de commentaire invalide.');
     await syncAppStoreFromDatabase(this.prisma);
     const comment = this.getInstructorComment(commentId, actor);
     const previous = clone(comment);
@@ -69,7 +69,7 @@ export class FormateurCommunityService {
 
   async replyToComment(commentId: string, payload: unknown, user: AuthUser | null) {
     const actor = this.requireFormateurActor(user);
-    const input = this.requireObject(payload, 'Reponse de commentaire invalide.');
+    const input = this.requireObject(payload, 'Réponse de commentaire invalide.');
     await syncAppStoreFromDatabase(this.prisma);
     const parent = this.getInstructorComment(commentId, actor);
     const sanitized = sanitizeLessonCommentRecord({
@@ -164,7 +164,7 @@ export class FormateurCommunityService {
       throw new ForbiddenException('Authentification requise.');
     }
     if (user.role !== 'formateur' && !isAdminRole(user)) {
-      throw new ForbiddenException('Seul un formateur peut acceder a ces donnees.');
+      throw new ForbiddenException('Seul un formateur peut accéder à ces données.');
     }
     return user;
   }

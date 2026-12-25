@@ -34,7 +34,7 @@ export function requireLearningActor(user: AuthUser | null) {
 export function requireApprenantReadActor(user: AuthUser | null) {
   const actor = requireLearningActor(user);
   if (actor.role !== 'apprenant' && !isAdminRole(actor)) {
-    throw new ForbiddenException('Seul un apprenant peut consulter ces donnees.');
+    throw new ForbiddenException('Seul un apprenant peut consulter ces données.');
   }
   return actor;
 }
@@ -152,7 +152,7 @@ export function syncLessonProgressRows(courseId: string, user: AuthUser, rawComp
 export function assertCanAccessLessonThread(lessonId: string, user: AuthUser) {
   const lesson = (store.course_lessons ?? []).find((row) => String(row.id) === String(lessonId));
   if (!lesson) {
-    throw new NotFoundException('Lecon introuvable.');
+    throw new NotFoundException('Leçon introuvable.');
   }
   if (isAdminRole(user)) return;
   if (user.role === 'formateur') {
@@ -166,7 +166,7 @@ export function assertCanAccessLessonThread(lessonId: string, user: AuthUser) {
     );
     if (hasEnrollment) return;
   }
-  throw new ForbiddenException('Acces a la discussion refuse.');
+  throw new ForbiddenException('Accès à la discussion refusé.');
 }
 
 export function matchesCourse(row: Row, courseId: string) {

@@ -192,7 +192,7 @@ export function ProfileSecurityTab({
               onChange={(event) => onPasswordDataChange({ ...passwordData, newPassword: event.target.value })}
               className="block w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-hidden transition-all"
             />
-            <p className="text-xs text-gray-500 mt-1">Minimum 10 caracteres avec majuscule, minuscule, chiffre et caractere special</p>
+            <p className="text-xs text-gray-500 mt-1">Minimum 10 caractères avec majuscule, minuscule, chiffre et caractère spécial</p>
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Confirmer le nouveau mot de passe</label>
@@ -214,9 +214,9 @@ export function ProfileSecurityTab({
 
       <div className="border-t border-gray-200 pt-6">
         <div className="rounded-xl border border-teal-100 bg-teal-50/70 p-5">
-          <h3 className="text-lg font-bold text-gray-900 mb-2">Reinitialisation securisee</h3>
+          <h3 className="text-lg font-bold text-gray-900 mb-2">Réinitialisation sécurisée</h3>
           <p className="text-sm text-gray-600">
-            La verification par code SMS est reservee a la procedure "mot de passe oublie". La connexion normale au dashboard ne demande plus de code supplementaire.
+            La vérification par code SMS est réservée à la procédure "mot de passe oublié". La connexion normale au dashboard ne demande plus de code supplémentaire.
           </p>
         </div>
       </div>

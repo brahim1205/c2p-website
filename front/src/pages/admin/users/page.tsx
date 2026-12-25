@@ -69,7 +69,7 @@ export default function AdminUsersPage() {
       success('Utilisateur mis à jour', `Le compte a été passe au statut "${statusLabels[status]}".`);
     } catch (err) {
       console.error(err);
-      error('Erreur', 'La mise à jour du compte a echoue.');
+      error('Erreur', 'La mise à jour du compte a échoué.');
     }
   };
 
@@ -92,7 +92,7 @@ export default function AdminUsersPage() {
       setSelectedUsers([]);
     } catch (err) {
       console.error(err);
-      error('Erreur', 'Le traitement en masse a echoue.');
+      error('Erreur', 'Le traitement en masse a échoué.');
     }
   };
 

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { Link } from 'react-router-dom';
 import AdminLayout from '@/components/feature/AdminLayout';
 import Breadcrumb from '@/components/base/Breadcrumb';
@@ -195,7 +196,7 @@ export default function AdminNotificationsPage() {
                       </div>
                       <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
                         <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ${getTone(notification.type)}`}>
-                          {notification.type}
+                          {statusLabel(notification.type)}
                         </span>
                         {!notification.read && (
                           <button

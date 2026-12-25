@@ -95,7 +95,7 @@ export function PrivacyPanel({ role, onNavigate }: { role?: AuthUser['role']; on
         <div className="rounded-xl border border-gray-200 p-5">
           <h3 className="font-semibold text-gray-900">Profil public</h3>
           <p className="mt-2 text-sm text-gray-500">
-            Votre profil public presente uniquement les informations visibles par les autres utilisateurs selon votre role.
+            Votre profil public présente uniquement les informations visibles par les autres utilisateurs selon votre rôle.
           </p>
           <button
             type="button"

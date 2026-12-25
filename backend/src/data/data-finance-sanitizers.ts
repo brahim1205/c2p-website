@@ -37,10 +37,10 @@ function getWalletAvailableBalance(userId: string) {
 }
 
 function findSubscriptionPlan(planId: unknown) {
-  const parsedPlanId = requireIdentifier(planId, 'Le plan d abonnement est invalide.');
+  const parsedPlanId = requireIdentifier(planId, 'Le plan d’abonnement est invalide.');
   const plan = findRow('subscription_plans', parsedPlanId);
   if (!plan) {
-    throw new BadRequestException('Le plan d abonnement est introuvable.');
+    throw new BadRequestException('Le plan d’abonnement est introuvable.');
   }
   return { plan, parsedPlanId };
 }
@@ -53,18 +53,18 @@ export function sanitizePayoutAccountRecord(row: Row, user: AuthUser) {
     : user.id;
 
   if (!isAdminRole(user) && existing && String(existing.user_id) !== user.id) {
-    throw new ForbiddenException('Acces refuse.');
+    throw new ForbiddenException('Accès refusé.');
   }
 
   normalized.user_id = targetUserId;
   normalized.method = trimText(normalized.method) ?? 'bank';
   if (!new Set(['bank', 'paypal', 'orange_money', 'wave', 'free_money', 'mtn_money']).has(String(normalized.method))) {
-    throw new BadRequestException('La methode de retrait est invalide.');
+    throw new BadRequestException('La méthode de retrait est invalide.');
   }
 
-  normalized.account_name = requireText(normalized.account_name, 'Le nom du beneficiaire est obligatoire.');
-  normalized.account_identifier = requireText(normalized.account_identifier, 'La reference du compte est obligatoire.');
-  normalized.label = requireText(normalized.label, 'Le libelle du compte est obligatoire.');
+  normalized.account_name = requireText(normalized.account_name, 'Le nom du bénéficiaire est obligatoire.');
+  normalized.account_identifier = requireText(normalized.account_identifier, 'La référence du compte est obligatoire.');
+  normalized.label = requireText(normalized.label, 'Le libellé du compte est obligatoire.');
   normalized.is_default = parseBoolean(normalized.is_default, false);
   normalized.status = trimText(normalized.status) ?? 'active';
   if (!new Set(['active', 'archived']).has(String(normalized.status))) {
@@ -82,7 +82,7 @@ export function sanitizePayoutRequestRecord(row: Row, user: AuthUser) {
     : user.id;
 
   if (!isAdminRole(user) && existing && String(existing.user_id) !== user.id) {
-    throw new ForbiddenException('Acces refuse.');
+    throw new ForbiddenException('Accès refusé.');
   }
 
   normalized.user_id = targetUserId;
@@ -99,7 +99,7 @@ export function sanitizePayoutRequestRecord(row: Row, user: AuthUser) {
   normalized.account_name = account.account_name ?? null;
   normalized.amount = requireNumberInRange(normalized.amount, 1000, 1000000000, 'Le montant du retrait est invalide.');
   if (!existing && !isAdminRole(user) && requireNumberOrFallback(normalized.amount, 0) > getWalletAvailableBalance(targetUserId)) {
-    throw new BadRequestException('Le montant demande depasse le solde disponible pour retrait.');
+    throw new BadRequestException('Le montant demandé dépasse le solde disponible pour retrait.');
   }
   normalized.currency = trimText(normalized.currency) ?? 'XAF';
   normalized.note = trimText(normalized.note) ?? '';
@@ -134,28 +134,28 @@ export function sanitizeUserSubscriptionRecord(row: Row, user: AuthUser) {
   const normalized = clone(row);
   const existing = normalized.id !== undefined && normalized.id !== null ? findRow('user_subscriptions', normalized.id) : null;
   const targetUserId = isAdminRole(user)
-    ? requireIdentifier(normalized.user_id ?? existing?.user_id, 'Le titulaire de l abonnement est invalide.')
+    ? requireIdentifier(normalized.user_id ?? existing?.user_id, 'Le titulaire de l’abonnement est invalide.')
     : user.id;
 
   if (!isAdminRole(user) && existing && String(existing.user_id) !== user.id) {
-    throw new ForbiddenException('Acces refuse.');
+    throw new ForbiddenException('Accès refusé.');
   }
 
   const targetUser = findUserById(String(targetUserId)) ?? findRow('auth_users', targetUserId);
   if (!targetUser) {
-    throw new BadRequestException('Le titulaire de l abonnement est introuvable.');
+    throw new BadRequestException('Le titulaire de l’abonnement est introuvable.');
   }
   if (!new Set(['prestataire', 'formateur', 'porteur', 'partenaire']).has(String(targetUser.role))) {
-    throw new BadRequestException('Ce role ne peut pas souscrire a un abonnement SaaS.');
+    throw new BadRequestException('Ce rôle ne peut pas souscrire à un abonnement SaaS.');
   }
 
   const { plan, parsedPlanId } = findSubscriptionPlan(normalized.plan_id ?? existing?.plan_id);
   if (!Boolean(plan.active ?? true)) {
-    throw new BadRequestException('Ce plan d abonnement n est plus disponible.');
+    throw new BadRequestException('Ce plan d’abonnement n’est plus disponible.');
   }
 
   if (!isAdminRole(user) && String(plan.role) !== targetUser.role) {
-    throw new ForbiddenException('Ce plan ne correspond pas a votre role.');
+    throw new ForbiddenException('Ce plan ne correspond pas à votre rôle.');
   }
 
   const nowIso = new Date().toISOString();
@@ -165,7 +165,7 @@ export function sanitizeUserSubscriptionRecord(row: Row, user: AuthUser) {
   const requestedStatus = trimText(normalized.status) ?? trimText(existing?.status) ?? 'active';
   const requiresCharge = !isAdminRole(user) && requestedStatus !== 'cancelled' && requestedStatus !== 'trialing' && (!existing || renewNow || planChanged);
   if (!allowedStatuses.has(requestedStatus)) {
-    throw new BadRequestException('Le statut de l abonnement est invalide.');
+    throw new BadRequestException('Le statut de l’abonnement est invalide.');
   }
 
   normalized.user_id = targetUserId;

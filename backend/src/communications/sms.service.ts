@@ -64,11 +64,11 @@ export class SmsService {
   async send(payload: SmsSendPayload): Promise<SmsSendResult> {
     const phone = this.normalizePhone(payload.phone);
     if (!phone) {
-      throw new ServiceUnavailableException('Numero de telephone invalide pour l envoi SMS.');
+      throw new ServiceUnavailableException('Numéro de téléphone invalide pour l’envoi SMS.');
     }
 
     if (this.config.smsProvider === 'disabled') {
-      throw new ServiceUnavailableException('Passerelle SMS desactivee.');
+      throw new ServiceUnavailableException('Passerelle SMS désactivée.');
     }
 
     if (this.config.smsProvider === 'mock') {
@@ -89,7 +89,7 @@ export class SmsService {
     }
 
     if (!this.isConfigured()) {
-      throw new ServiceUnavailableException('Configuration SMS incomplete.');
+      throw new ServiceUnavailableException('Configuration SMS incomplète.');
     }
 
     if (this.config.smsProvider === 'brevo') {
@@ -123,7 +123,7 @@ export class SmsService {
 
       const body = await this.safeJson(response);
       if (!response.ok) {
-        throw new BadGatewayException('Echec de remise SMS chez SendText.');
+        throw new BadGatewayException('Échec de remise SMS chez SendText.');
       }
 
       return {
@@ -167,7 +167,7 @@ export class SmsService {
 
       const body = await this.safeJson(response);
       if (!response.ok) {
-        throw new BadGatewayException('Echec de remise SMS chez Brevo.');
+        throw new BadGatewayException('Échec de remise SMS chez Brevo.');
       }
 
       return {

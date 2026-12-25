@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { statusLabel } from '@/lib/statusLabels';
 import {
   getCourseDeliveryIcon,
   getCourseDeliveryLabel,
@@ -39,7 +40,7 @@ export function FormationContextSidebar({
 
           {relatedClasses.length > 0 ? (
             <div className="border-t border-gray-200 pt-4">
-              <p className="mb-3 text-sm font-semibold text-gray-900">Sessions liees</p>
+              <p className="mb-3 text-sm font-semibold text-gray-900">Sessions liées</p>
               <div className="space-y-3">
                 {relatedClasses.slice(0, 2).map((entry) => (
                   <Link
@@ -49,7 +50,7 @@ export function FormationContextSidebar({
                   >
                     <div className="flex items-center justify-between gap-3">
                       <p className="text-sm font-medium text-gray-900">{entry.title}</p>
-                      <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-gray-600">{entry.status}</span>
+                      <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-gray-600">{statusLabel(entry.status)}</span>
                     </div>
                     <p className="mt-1 text-xs text-gray-500">
                       {new Date(entry.class_date).toLocaleDateString('fr-FR')} • {entry.class_time}

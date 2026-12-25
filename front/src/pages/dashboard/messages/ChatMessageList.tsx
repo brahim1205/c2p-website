@@ -1,3 +1,4 @@
+import LinkifiedText from '@/components/base/LinkifiedText';
 import { formatTimestamp } from './chatConversationModel';
 import type { ChatConversationSession } from './ChatConversationSections';
 import type { Attachment } from '@/hooks/useBackendMessaging';
@@ -12,7 +13,7 @@ export function ChatMessageList({ currentUserId, session }: { currentUserId?: st
               <i className="ri-message-3-line text-3xl text-teal-600"></i>
             </div>
             <p className="text-lg font-bold text-slate-950">
-              {session.messageSearchQuery.trim() ? 'Aucun resultat pour cette recherche.' : 'Aucun message pour le moment'}
+              {session.messageSearchQuery.trim() ? 'Aucun résultat pour cette recherche.' : 'Aucun message pour le moment'}
             </p>
             {!session.messageSearchQuery.trim() ? (
               <p className="mt-3 leading-7 text-slate-500">Rédigez une réponse en bas pour démarrer l&apos;échange support.</p>
@@ -27,7 +28,7 @@ export function ChatMessageList({ currentUserId, session }: { currentUserId?: st
             <div className={`max-w-[min(34rem,calc(100%-1rem))] min-w-0 ${isMe ? 'order-2' : 'order-1'}`}>
               {!isMe && message.senderName && <p className="text-xs text-gray-500 mb-1 ml-1">{message.senderName}</p>}
               <div className={`min-w-0 overflow-hidden rounded-2xl px-4 py-3 ${isMe ? 'bg-[#5fa6f3] text-white' : 'bg-gray-100 text-gray-900'}`}>
-                {message.content && <p className="whitespace-pre-wrap wrap-break-word text-sm leading-relaxed">{message.content}</p>}
+                {message.content && <p className="whitespace-pre-wrap wrap-break-word text-sm leading-relaxed"><LinkifiedText text={message.content} /></p>}
                 {message.attachments && message.attachments.length > 0 ? (
                   <div className="mt-2 max-w-full space-y-2">
                     {message.attachments.map((attachment, index) => (

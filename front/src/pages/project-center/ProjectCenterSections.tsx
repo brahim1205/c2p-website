@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { statusLabel } from '@/lib/statusLabels';
 import type { PublicProject } from '@/lib/projectCenterApi';
 import {
   getProgressColor,
@@ -107,7 +108,7 @@ export function ProjectCenterCategoryBar({ selectedCategory, onSelectCategory }:
   return (
     <section className="bg-white px-4 py-5 sm:px-6 lg:px-20">
       <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:overflow-visible sm:pb-0 overflow-x-auto pb-2" role="group" aria-label="Filtrer les projets par categorie">
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:overflow-visible sm:pb-0 overflow-x-auto pb-2" role="group" aria-label="Filtrer les projets par catégorie">
           {projectCenterCategories.map((category) => (
             <button
               key={category.id}
@@ -235,7 +236,7 @@ function ProjectCard({ project }: { project: PublicProject }) {
         />
         <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/30 to-transparent" />
         <div className="absolute right-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[11px] font-semibold text-white sm:right-4 sm:top-4 sm:px-3 sm:text-xs">
-          {project.status}
+          {statusLabel(project.status)}
         </div>
         {project.project_tier ? (
           <div className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold uppercase text-primary">
@@ -266,7 +267,7 @@ function ProjectCard({ project }: { project: PublicProject }) {
           </div>
           <span>{project.mentors} mentor{project.mentors > 1 ? 's' : ''}</span>
           <span className="mx-2">•</span>
-          <span>Phase : {project.phase}</span>
+          <span>Phase : {statusLabel(project.phase)}</span>
           {project.duration_months ? <span>· {project.duration_months} mois</span> : null}
         </div>
 

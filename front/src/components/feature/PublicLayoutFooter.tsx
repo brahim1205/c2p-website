@@ -113,7 +113,7 @@ export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayout
               <BrandLogo to="/" className="inline-flex items-center" imageClassName="h-12 w-auto object-contain" />
             </div>
             <p className="mb-7 max-w-sm text-[14px] leading-relaxed text-accent-light">
-              C2P opere une plateforme SaaS qui centralise les demandes, attribue les missions, supervise les parcours de formation et structure l&apos;accompagnement projet.
+              C2P opère une plateforme SaaS qui centralise les demandes, attribue les missions, supervise les parcours de formation et structure l&apos;accompagnement projet.
             </p>
             <FooterContactLinks onInternalLinkClick={onInternalLinkClick} />
           </div>
@@ -122,7 +122,7 @@ export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayout
             <h4 className="c2p-eyebrow mb-6 tracking-[0.28em]">Modules</h4>
             <ul className="space-y-3">
               <li><Link to="/allopresta" onClick={onInternalLinkClick('/allopresta')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">AlloPresta</Link></li>
-              <li><Link to="/espace-numerique" onClick={onInternalLinkClick('/espace-numerique')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Espace Numerique</Link></li>
+              <li><Link to="/espace-numerique" onClick={onInternalLinkClick('/espace-numerique')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Espace Numérique</Link></li>
               <li><Link to="/project-center" onClick={onInternalLinkClick('/project-center')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">ProjectCenter</Link></li>
               <li><Link to="/tarifs" onClick={onInternalLinkClick('/tarifs')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Tarifs</Link></li>
               <li><Link to="/auth/login" onClick={onInternalLinkClick('/auth/login')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Mon espace</Link></li>
@@ -130,15 +130,15 @@ export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayout
           </div>
 
           <div>
-            <h4 className="c2p-eyebrow mb-6 tracking-[0.28em]">Acces</h4>
+            <h4 className="c2p-eyebrow mb-6 tracking-[0.28em]">Accès</h4>
             <ul className="space-y-3">
               <li><Link to="/a-propos" onClick={onInternalLinkClick('/a-propos')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">A propos</Link></li>
               <li><Link to="/contact" onClick={onInternalLinkClick('/contact')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Contact</Link></li>
-              <li><Link to="/auth/register" onClick={onInternalLinkClick('/auth/register')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Creer un compte</Link></li>
+              <li><Link to="/auth/register" onClick={onInternalLinkClick('/auth/register')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Créer un compte</Link></li>
               <li><Link to="/auth/login" onClick={onInternalLinkClick('/auth/login')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Espace C2P</Link></li>
-              <li><Link to="/contact" onClick={onInternalLinkClick('/contact')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Parler a C2P</Link></li>
-              <li><Link to="/mentions-legales" onClick={onInternalLinkClick('/mentions-legales')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Mentions legales</Link></li>
-              <li><Link to="/confidentialite" onClick={onInternalLinkClick('/confidentialite')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Confidentialite</Link></li>
+              <li><Link to="/contact" onClick={onInternalLinkClick('/contact')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Parler à C2P</Link></li>
+              <li><Link to="/mentions-legales" onClick={onInternalLinkClick('/mentions-legales')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Mentions légales</Link></li>
+              <li><Link to="/confidentialite" onClick={onInternalLinkClick('/confidentialite')} className="text-[14px] text-accent-light transition-colors duration-200 hover:text-accent">Confidentialité</Link></li>
             </ul>
           </div>
 
@@ -147,7 +147,7 @@ export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayout
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <div className="w-5 h-5 flex items-center justify-center mt-0.5 shrink-0"><i className="ri-map-pin-line text-accent-light text-sm"></i></div>
-                <span className="text-[14px] leading-relaxed text-accent-light">Almadies 2 - Villa n° 39<br />Route des Emetteurs, Keur Massar</span>
+                <span className="text-[14px] leading-relaxed text-accent-light">Almadies 2 - Villa n° 39<br />Route des Émetteurs, Keur Massar</span>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-5 h-5 flex items-center justify-center mt-0.5 shrink-0"><i className="ri-phone-line text-accent-light text-sm"></i></div>
@@ -164,7 +164,7 @@ export default function PublicLayoutFooter({ onInternalLinkClick }: PublicLayout
 
       <div className="border-t border-[#d6dbe1]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row sm:px-6 lg:px-8">
-          <div className="text-sm text-primary">© 2026 Groupe C2P Consulting L&amp;M. Tous droits reserves.</div>
+          <div className="text-sm text-primary">© 2026 Groupe C2P Consulting L&amp;M. Tous droits réservés.</div>
           <a href="https://techdeeg.com/" target="_blank" rel="noreferrer" aria-label="Voir le site de techdeeg" className="text-[11px] text-accent-light transition-colors hover:text-accent">
             Développé par techdeeg
           </a>

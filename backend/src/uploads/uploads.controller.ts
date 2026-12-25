@@ -87,7 +87,7 @@ export class UploadsController {
 
     const file = (request as AuthenticatedRequest & { file?: StoredUploadFile }).file;
     if (!file) {
-      throw new BadRequestException('Aucun fichier recu.');
+      throw new BadRequestException('Aucun fichier reçu.');
     }
 
     const stored = await this.uploadsService.storeFile(file, {

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import type { Lesson, VirtualClass } from './classeVirtuelleTypes';
 
 interface VirtualClassMainViewerProps {
@@ -6,12 +7,15 @@ interface VirtualClassMainViewerProps {
   isLive: boolean;
   isReplayProcessing: boolean;
   isScheduled: boolean;
+  nextLesson: Lesson | null;
   notes: string;
+  previousLesson: Lesson | null;
   progressSaving: boolean;
   showNotes: boolean;
   vclass: VirtualClass;
   onChangeNotes: (value: string) => void;
   onMarkLessonComplete: () => void;
+  onSelectLesson: (lesson: Lesson) => void;
   onToggleNotes: () => void;
 }
 
@@ -21,12 +25,15 @@ export default function VirtualClassMainViewer({
   isLive,
   isReplayProcessing,
   isScheduled,
+  nextLesson,
   notes,
+  previousLesson,
   progressSaving,
   showNotes,
   vclass,
   onChangeNotes,
   onMarkLessonComplete,
+  onSelectLesson,
   onToggleNotes,
 }: VirtualClassMainViewerProps) {
   return (
@@ -65,16 +72,11 @@ export default function VirtualClassMainViewer({
       <div className="bg-gray-800 border-t border-gray-700 p-4">
         <div className="max-w-5xl mx-auto">
           <div className="flex items-center justify-between mb-4">
-            <button className="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-colors whitespace-nowrap">
+            <button type="button" onClick={() => previousLesson && onSelectLesson(previousLesson)} disabled={!previousLesson} className="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-colors whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-40">
               <i className="ri-skip-back-line mr-2"></i>
               Leçon précédente
             </button>
-            <div className="flex items-center gap-4">
-              <button className="w-10 h-10 flex items-center justify-center bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors"><i className="ri-speed-line text-lg"></i></button>
-              <button className="w-10 h-10 flex items-center justify-center bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors"><i className="ri-volume-up-line text-lg"></i></button>
-              <button className="w-10 h-10 flex items-center justify-center bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors"><i className="ri-fullscreen-line text-lg"></i></button>
-            </div>
-            <button className="px-4 py-2 bg-teal-600 text-white text-sm font-medium rounded-lg hover:bg-teal-700 transition-colors whitespace-nowrap">
+            <button type="button" onClick={() => nextLesson && onSelectLesson(nextLesson)} disabled={!nextLesson} className="px-4 py-2 bg-teal-600 text-white text-sm font-medium rounded-lg hover:bg-teal-700 transition-colors whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-40">
               Leçon suivante
               <i className="ri-skip-forward-line ml-2"></i>
             </button>
@@ -82,14 +84,13 @@ export default function VirtualClassMainViewer({
 
           <div className="flex items-center gap-4 overflow-x-auto">
             <button onClick={onToggleNotes} className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${showNotes ? 'bg-teal-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'}`}>
-              <i className="ri-file-text-line mr-2"></i>Notes locales
+              <i className="ri-file-text-line mr-2"></i>Mes notes
             </button>
-            <button className="px-4 py-2 bg-gray-700 text-gray-300 text-sm font-medium rounded-lg hover:bg-gray-600 transition-colors whitespace-nowrap">
-              <i className="ri-download-line mr-2"></i>Ressources
-            </button>
-            <button className="px-4 py-2 bg-gray-700 text-gray-300 text-sm font-medium rounded-lg whitespace-nowrap">
-              <i className="ri-question-line mr-2"></i>Questions async
-            </button>
+            {canTrackProgress && vclass.course_id ? (
+              <Link to={`/dashboard/apprenant/cours/${vclass.course_id}`} className="px-4 py-2 bg-gray-700 text-gray-300 text-sm font-medium rounded-lg hover:bg-gray-600 transition-colors whitespace-nowrap">
+                <i className="ri-book-open-line mr-2"></i>Ouvrir le cours et ses ressources
+              </Link>
+            ) : null}
             <button
               onClick={onMarkLessonComplete}
               disabled={!canTrackProgress || !currentLesson || progressSaving || currentLesson.completed}
@@ -106,7 +107,7 @@ export default function VirtualClassMainViewer({
         <div className="bg-gray-800 border-t border-gray-700 p-4">
           <div className="max-w-5xl mx-auto">
             <h3 className="text-base font-bold text-white mb-1">Mes notes</h3>
-            <p className="mb-3 text-xs text-gray-400">Brouillon local a cette session. Rien n est encore synchronise cote serveur.</p>
+            <p className="mb-3 text-xs text-gray-400">Vos notes sont privées et conservées sur cet appareil.</p>
             <textarea
               value={notes}
               onChange={(event) => onChangeNotes(event.target.value)}
@@ -116,9 +117,7 @@ export default function VirtualClassMainViewer({
             />
             <div className="flex items-center justify-between mt-2">
               <span className="text-xs text-gray-400">{notes.length}/500 caractères</span>
-              <button className="px-4 py-2 bg-gray-700 text-gray-300 text-sm font-medium rounded-lg whitespace-nowrap">
-                Conserver localement
-              </button>
+              <span className="text-xs text-gray-400">Enregistrement automatique</span>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import type { PrestataireBooking as Booking } from '@/lib/prestataireDashboardApi';
+import { dateLabel } from '@/lib/formatters';
 import { PrestataireStatusBadge } from './PrestataireDemandesPanels';
 
 export function PrestataireBookingDetailModal(props: {
@@ -37,7 +38,7 @@ export function PrestataireBookingDetailModal(props: {
             </div>
             <div className="bg-gray-50 rounded-lg p-3">
               <p className="text-xs text-gray-500 mb-1">Date de demande</p>
-              <p className="text-sm font-medium text-gray-900">{request.booking_date} à {request.booking_time}</p>
+              <p className="text-sm font-medium text-gray-900">{dateLabel(request.booking_date)} à {request.booking_time}</p>
             </div>
             <div className="bg-gray-50 rounded-lg p-3">
               <p className="text-xs text-gray-500 mb-1">Contact</p>

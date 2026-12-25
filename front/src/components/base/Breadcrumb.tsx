@@ -22,7 +22,7 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
 
   return (
     <nav className="flex items-center space-x-2 text-sm text-gray-500 mb-6" aria-label="Breadcrumb">
-      <Link to="/" className="hover:text-teal-600 transition-colors flex items-center">
+      <Link aria-label="Accueil" to="/" className="hover:text-teal-600 transition-colors flex items-center">
         <div className="w-4 h-4 flex items-center justify-center">
           <i className="ri-home-line text-sm"></i>
         </div>

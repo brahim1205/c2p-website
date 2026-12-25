@@ -1,4 +1,5 @@
 import DashboardLayout from '../../components/DashboardLayout';
+import { statusLabel } from '@/lib/statusLabels';
 import AvatarUpload from '@/components/base/AvatarUpload';
 import type { AuthUser } from '@/lib/roles';
 import type { ProjectPartnership, ProjectRecord } from '@/lib/projectApi';
@@ -47,7 +48,7 @@ export default function PorteurPublicProfileView({
           <p className="text-sm font-medium text-teal-600">Profil public porteur</p>
           <h1 className="mt-1 text-3xl font-bold text-gray-900">Votre fiche de confiance</h1>
           <p className="mt-2 max-w-3xl text-gray-600">
-            Cette page presente votre identite publique, vos projets et votre credibilite aux partenaires, mentors et investisseurs. Les informations privees restent dans Parametres.
+            Cette page présente votre identité publique, vos projets et votre crédibilité aux partenaires, mentors et investisseurs. Les informations privées restent dans Paramètres.
           </p>
         </div>
 
@@ -65,11 +66,11 @@ export default function PorteurPublicProfileView({
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-2xl font-bold text-gray-900">{publicName}</h2>
                   {user?.expertVerified ? (
-                    <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">Verifie C2P</span>
+                    <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">Vérifié C2P</span>
                   ) : null}
                 </div>
                 <p className="mt-2 text-gray-600">{formData.profession || 'Porteur de projet'}</p>
-                <p className="mt-1 text-sm text-gray-500">{formData.location || 'Localisation non renseignee'}</p>
+                <p className="mt-1 text-sm text-gray-500">{formData.location || 'Localisation non renseignée'}</p>
                 <p className="mt-4 max-w-3xl text-gray-700">
                   {formData.bio || 'Ajoutez une présentation courte pour expliquer votre parcours, votre vision et la valeur de vos projets.'}
                 </p>
@@ -87,7 +88,7 @@ export default function PorteurPublicProfileView({
               onClick={onToggleEdit}
               className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700"
             >
-              {isEditing ? 'Fermer edition' : 'Modifier la fiche'}
+              {isEditing ? 'Fermer l’édition' : 'Modifier la fiche'}
             </button>
           </div>
         </section>
@@ -95,22 +96,22 @@ export default function PorteurPublicProfileView({
         <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <MetricCard value={porteurProjects.length} label={plural(porteurProjects.length, 'Projet(s) porté(s)', { withCount: false })} />
           <MetricCard value={porteurPartnerships.length} label={plural(porteurPartnerships.length, 'Partenaire(s) rattaché(s)', { withCount: false })} tone="teal" />
-          <MetricCard value={`${totalRaised.toLocaleString('fr-FR')} FCFA`} label="Financement leve" tone="green" />
+          <MetricCard value={`${totalRaised.toLocaleString('fr-FR')} FCFA`} label="Financement levé" tone="green" />
           <MetricCard value={`${totalFundingTarget.toLocaleString('fr-FR')} FCFA`} label="Objectif suivi" tone="blue" />
         </div>
 
         {isEditing && (
           <section className="mb-6 rounded-2xl border border-gray-200 bg-white p-6">
             <h2 className="text-xl font-bold text-gray-900">Informations publiques</h2>
-            <p className="mt-1 text-sm text-gray-500">Ces champs alimentent votre fiche publique. Email, telephone, securite et suppression de compte restent dans Parametres.</p>
+            <p className="mt-1 text-sm text-gray-500">Ces champs alimentent votre fiche publique. Email, téléphone, sécurité et suppression de compte restent dans Paramètres.</p>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <PublicField label="Prenom" value={formData.firstName} onChange={(value) => onFormDataChange({ ...formData, firstName: value })} />
+              <PublicField label="Prénom" value={formData.firstName} onChange={(value) => onFormDataChange({ ...formData, firstName: value })} />
               <PublicField label="Nom" value={formData.lastName} onChange={(value) => onFormDataChange({ ...formData, lastName: value })} />
               <PublicField label="Titre public" value={formData.profession} placeholder="Ex: Fondateur, Porteur de projet, CEO" onChange={(value) => onFormDataChange({ ...formData, profession: value })} />
               <PublicField label="Localisation publique" value={formData.location} onChange={(value) => onFormDataChange({ ...formData, location: value })} />
               <PublicField label="LinkedIn ou site public" value={formData.linkedin || formData.website} onChange={(value) => onFormDataChange({ ...formData, linkedin: value })} />
               <div className="md:col-span-2">
-                <label className="mb-2 block text-sm font-medium text-gray-700">Presentation publique</label>
+                <label className="mb-2 block text-sm font-medium text-gray-700">Présentation publique</label>
                 <textarea
                   value={formData.bio}
                   onChange={(event) => onFormDataChange({ ...formData, bio: event.target.value })}
@@ -118,7 +119,7 @@ export default function PorteurPublicProfileView({
                   maxLength={500}
                   className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 text-sm outline-hidden focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
                 />
-                <p className="mt-1 text-xs text-gray-500">{formData.bio.length}/500 caracteres</p>
+                <p className="mt-1 text-xs text-gray-500">{formData.bio.length}/500 caractères</p>
               </div>
             </div>
             <div className="mt-5 flex justify-end gap-3">
@@ -130,7 +131,7 @@ export default function PorteurPublicProfileView({
 
         <section className="rounded-2xl border border-gray-200 bg-white p-6">
           <div className="mb-5">
-            <h2 className="text-xl font-bold text-gray-900">Projets publics rattaches</h2>
+            <h2 className="text-xl font-bold text-gray-900">Projets publics rattachés</h2>
             <p className="text-sm text-gray-500">Les partenaires voient les projets suivis par C2P, sans les documents sensibles.</p>
           </div>
           {porteurProjects.length === 0 ? (
@@ -144,9 +145,9 @@ export default function PorteurPublicProfileView({
                 <article key={project.id} className="rounded-xl border border-gray-200 p-5">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <h3 className="font-semibold text-gray-900">{project.title}</h3>
-                    <span className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-700">{project.status}</span>
+                    <span className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-700">{statusLabel(project.status)}</span>
                   </div>
-                  <p className="line-clamp-3 text-sm text-gray-600">{project.description || project.impact || 'Description en cours de preparation.'}</p>
+                  <p className="line-clamp-3 text-sm text-gray-600">{project.description || project.impact || 'Description en cours de préparation.'}</p>
                   <div className="mt-4 flex flex-wrap gap-2 text-xs text-gray-500">
                     <span className="rounded-full bg-gray-100 px-2.5 py-1">{project.sector || project.category}</span>
                     <span className="rounded-full bg-gray-100 px-2.5 py-1">{project.location || 'Localisation C2P'}</span>

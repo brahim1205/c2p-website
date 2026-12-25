@@ -1,4 +1,5 @@
 import type { AdminCampaign } from '@/lib/adminApi';
+import { dateLabel } from '@/lib/formatters';
 import { channelConfig, resolveCampaignAudience, statusConfig } from './adminCommunicationsModel';
 
 interface AdminCampaignCardProps {
@@ -34,15 +35,15 @@ export function AdminCampaignCard({
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${status.className}`}>{status.label}</span>
             </div>
             <p className="text-xs text-gray-500 mb-2">
-              Canal : {channel.label} · Cible : {campaign.target} · Creee le {campaign.createdAt}
-              {campaign.scheduledDate ? ` · Planifiée le ${campaign.scheduledDate}` : ''}
+              Canal : {channel.label} · Cible : {campaign.target} · Créée le {dateLabel(campaign.createdAt)}
+              {campaign.scheduledDate ? ` · Planifiée le ${dateLabel(campaign.scheduledDate)}` : ''}
             </p>
             <p className="text-sm text-gray-700 line-clamp-2">{campaign.content}</p>
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <button type="button" onClick={() => onPreview(campaign)} className="px-3 py-2 border border-gray-200 text-gray-700 rounded-lg text-xs font-medium hover:bg-gray-50 transition-colors whitespace-nowrap">
-            Apercu
+            Aperçu
           </button>
           {campaign.status === 'draft' && (
             <button

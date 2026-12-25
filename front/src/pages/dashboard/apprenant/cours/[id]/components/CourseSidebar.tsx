@@ -49,7 +49,7 @@ export default function CourseSidebar({
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold text-gray-900">Contenu du cours</h3>
           {showMobile && onCloseMobile && (
-            <button
+            <button aria-label="Fermer"
               onClick={onCloseMobile}
               className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200 text-gray-500 transition-colors cursor-pointer"
             >
@@ -102,7 +102,7 @@ export default function CourseSidebar({
                         isActive ? 'bg-teal-50 border-l-2 border-l-teal-500' : 'border-l-2 border-l-transparent'
                       }`}
                     >
-                      <button
+                      <button aria-label={isCompleted ? 'Marquer la leçon non terminée' : 'Marquer la leçon terminée'}
                         onClick={(e) => {
                           e.stopPropagation();
                           onToggleComplete(lesson.id);
@@ -152,7 +152,7 @@ export default function CourseSidebar({
                             <i className="ri-sticky-note-fill text-[10px]"></i>
                           </div>
                         )}
-                        <button
+                        <button aria-label="Notes"
                           onClick={(e) => {
                             e.stopPropagation();
                             onOpenNotes(lesson);
@@ -162,7 +162,7 @@ export default function CourseSidebar({
                         >
                           <i className="ri-sticky-note-line text-[10px]"></i>
                         </button>
-                        <button
+                        <button aria-label={isBookmarked ? 'Retirer des favoris' : 'Ajouter aux favoris'}
                           onClick={(e) => {
                             e.stopPropagation();
                             onToggleBookmark(lesson.id);

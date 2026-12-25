@@ -1,4 +1,5 @@
 import type { PublicProject } from '@/lib/projectCenterApi';
+import { statusLabel } from '@/lib/statusLabels';
 import type { FundingInvestor, FundingRound } from '@/lib/projectApi';
 import { formatCompactCurrency, formatCurrency, formatDate } from './projectDetailModel';
 
@@ -57,7 +58,7 @@ function ProjectFundingRoundCard({ investors, project, round }: { investors: Fun
     <article className="rounded-[24px] border border-[#80bfdf] bg-white p-4 shadow-[0_18px_45px_rgba(39,52,107,0.08)] sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#27346b]">{round.type}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#27346b]">{statusLabel(round.type)}</p>
           <h3 className="mt-2 text-xl font-semibold text-[#06053a]">{round.project_title || project.title}</h3>
           <p className="mt-3 text-sm leading-7 text-[#27346b]">{round.description || 'Tour de financement en cours de structuration.'}</p>
         </div>
@@ -86,11 +87,11 @@ function ProjectFundingRoundCard({ investors, project, round }: { investors: Fun
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-semibold text-[#06053a]">{investor.name}</p>
-                    <p className="mt-1 text-sm text-[#27346b]">{investor.type}</p>
+                    <p className="mt-1 text-sm text-[#27346b]">{statusLabel(investor.type)}</p>
                   </div>
                   <span className="text-sm font-semibold text-[#27346b]">{formatCompactCurrency(investor.amount)}</span>
                 </div>
-                <p className="mt-3 text-xs text-[#5fa6f3]">{formatDate(investor.date)} • statut : {investor.status}</p>
+                <p className="mt-3 text-xs text-[#5fa6f3]">{formatDate(investor.date)} • statut : {statusLabel(investor.status)}</p>
               </div>
             ))}
           </div>

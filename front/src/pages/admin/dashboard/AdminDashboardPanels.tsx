@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { dateLabel } from '@/lib/formatters';
 import type { ReactNode } from 'react';
 import { formatShortCurrency, plural } from '@/lib/formatters';
 import { AdminKpiHighlight } from './AdminKpiHighlight';
@@ -366,7 +367,7 @@ export function RecentActivityPanel({
             <div className="min-w-0">
               <p className="text-sm font-medium text-gray-900">{entry.action}</p>
               <p className="mt-1 text-sm text-gray-600">{entry.user}</p>
-              <p className="mt-1 text-xs text-gray-500">{entry.date}</p>
+              <p className="mt-1 text-xs text-gray-500">{dateLabel(entry.date)}</p>
             </div>
           </div>
         ))}

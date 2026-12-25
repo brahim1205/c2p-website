@@ -133,7 +133,7 @@ const users: StoredUser[] = [
     avatar: avatar('learn-ibrahim'),
     bio: 'Apprenant en marketing et front-end.',
     location: 'Dakar, Senegal',
-    publicTitle: 'Apprenant en marketing digital et developpement web',
+    publicTitle: 'Apprenant en marketing digital et développement web',
     skills: ['Marketing digital', 'React'],
     is2FAEnabled: false,
     backupCodes: [],
@@ -155,11 +155,11 @@ const users: StoredUser[] = [
     avatar: avatar('trainer-aminata'),
     bio: 'Formatrice en transformation digitale.',
     location: 'Dakar, Senegal',
-    publicTitle: 'Experte en marketing digital et produits educatifs',
+    publicTitle: 'Experte en marketing digital et produits éducatifs',
     website: 'https://c2p.sn/formateurs/aminata-diop',
-    preferredLanguage: 'Francais',
-    languages: ['Francais', 'Anglais', 'Wolof'],
-    skills: ['Marketing digital', 'Growth', 'React', 'Pedagogie produit'],
+    preferredLanguage: 'Français',
+    languages: ['Français', 'Anglais', 'Wolof'],
+    skills: ['Marketing digital', 'Growth', 'React', 'Pédagogie produit'],
     socialLinks: {
       linkedin: 'https://linkedin.com/in/aminata-diop-c2p',
       twitter: 'https://x.com/aminatadiop',
@@ -226,7 +226,10 @@ const users: StoredUser[] = [
     passwordHash: DEFAULT_TEST_PASSWORD_HASH,
     phone: '+221 77 410 50 60',
     avatar: avatar('provider-moussa'),
-    bio: 'Prestataire batiment et maintenance.',
+    bio: 'Prestataire bâtiment et maintenance.',
+    publicTitle: 'Électricité résidentielle',
+    skills: ['Installation électrique', 'Maintenance'],
+    publicProfileEnabled: true,
     location: 'Dakar, Senegal',
     is2FAEnabled: false,
     backupCodes: [],
@@ -246,9 +249,9 @@ const users: StoredUser[] = [
     passwordHash: DEFAULT_TEST_PASSWORD_HASH,
     phone: '+221 77 490 51 61',
     avatar: avatar('parent-khadija'),
-    bio: 'Parent accompagne le suivi d apprentissage de son enfant sur l espace numerique C2P.',
+    bio: 'Parent accompagne le suivi d’apprentissage de son enfant sur l’espace numérique C2P.',
     location: 'Dakar, Senegal',
-    publicTitle: 'Parent referent',
+    publicTitle: 'Parent référent',
     is2FAEnabled: false,
     backupCodes: [],
     passwordHistory: [DEFAULT_TEST_PASSWORD_HASH],
@@ -288,6 +291,9 @@ const users: StoredUser[] = [
     phone: '+221 77 610 70 80',
     avatar: avatar('founder-cheikh'),
     bio: 'Porteur du projet AgroLink.',
+    publicTitle: 'Fondateur d’AgroLink',
+    skills: ['Agriculture', 'Gestion de projet'],
+    publicProfileEnabled: true,
     location: 'Dakar, Senegal',
     is2FAEnabled: false,
     backupCodes: [],
@@ -308,6 +314,9 @@ const users: StoredUser[] = [
     phone: '+221 77 710 80 90',
     avatar: avatar('partner-marieme'),
     bio: 'Partenaire investissement et croissance.',
+    publicTitle: 'Partenaire financier',
+    skills: ['Partenaire financier', 'Financement', 'Djambars'],
+    publicProfileEnabled: true,
     location: 'Dakar, Senegal',
     is2FAEnabled: false,
     backupCodes: [],
@@ -461,24 +470,24 @@ const users: StoredUser[] = [
 ];
 
 const sessions: UserSession[] = [
-  { id: 'sess-admin-1', userId: 'usr-admin', device: 'Chrome sur Windows', location: 'Dakar, Senegal', ip: 'Adresse masquee', lastActive: '2026-05-06T11:55:00.000Z', current: true },
-  { id: 'sess-admin-2', userId: 'usr-admin', device: 'Safari sur iPhone 14', location: 'Dakar, Senegal', ip: 'Adresse masquee', lastActive: '2026-05-06T09:20:00.000Z', current: false },
-  { id: 'sess-client-1', userId: 'usr-client', device: 'Chrome sur MacOS', location: 'Dakar, Senegal', ip: 'Adresse masquee', lastActive: '2026-05-05T18:10:00.000Z', current: true },
-  { id: 'sess-prest-1', userId: 'usr-prestataire', device: 'Chrome sur Android', location: 'Dakar, Senegal', ip: 'Adresse masquee', lastActive: '2026-05-05T16:45:00.000Z', current: true },
-  { id: 'sess-parent-1', userId: 'usr-parent', device: 'Safari sur iPhone', location: 'Dakar, Senegal', ip: 'Adresse masquee', lastActive: '2026-05-05T12:30:00.000Z', current: true },
-  { id: 'sess-porteur-1', userId: 'usr-porteur', device: 'Firefox sur MacOS', location: 'Dakar, Senegal', ip: 'Adresse masquee', lastActive: '2026-05-04T12:00:00.000Z', current: true },
-  { id: 'sess-porteur-2', userId: 'usr-porteur', device: 'Safari sur iPad', location: 'Thies, Senegal', ip: 'Adresse masquee', lastActive: '2026-05-03T09:15:00.000Z', current: false },
-  { id: 'sess-partner-1', userId: 'usr-partenaire', device: 'Chrome sur Windows', location: 'Dakar, Senegal', ip: 'Adresse masquee', lastActive: '2026-05-05T14:30:00.000Z', current: true },
+  { id: 'sess-admin-1', userId: 'usr-admin', device: 'Chrome sur Windows', location: 'Dakar, Senegal', ip: 'Adresse masquée', lastActive: '2026-05-06T11:55:00.000Z', current: true },
+  { id: 'sess-admin-2', userId: 'usr-admin', device: 'Safari sur iPhone 14', location: 'Dakar, Senegal', ip: 'Adresse masquée', lastActive: '2026-05-06T09:20:00.000Z', current: false },
+  { id: 'sess-client-1', userId: 'usr-client', device: 'Chrome sur MacOS', location: 'Dakar, Senegal', ip: 'Adresse masquée', lastActive: '2026-05-05T18:10:00.000Z', current: true },
+  { id: 'sess-prest-1', userId: 'usr-prestataire', device: 'Chrome sur Android', location: 'Dakar, Senegal', ip: 'Adresse masquée', lastActive: '2026-05-05T16:45:00.000Z', current: true },
+  { id: 'sess-parent-1', userId: 'usr-parent', device: 'Safari sur iPhone', location: 'Dakar, Senegal', ip: 'Adresse masquée', lastActive: '2026-05-05T12:30:00.000Z', current: true },
+  { id: 'sess-porteur-1', userId: 'usr-porteur', device: 'Firefox sur MacOS', location: 'Dakar, Senegal', ip: 'Adresse masquée', lastActive: '2026-05-04T12:00:00.000Z', current: true },
+  { id: 'sess-porteur-2', userId: 'usr-porteur', device: 'Safari sur iPad', location: 'Thies, Senegal', ip: 'Adresse masquée', lastActive: '2026-05-03T09:15:00.000Z', current: false },
+  { id: 'sess-partner-1', userId: 'usr-partenaire', device: 'Chrome sur Windows', location: 'Dakar, Senegal', ip: 'Adresse masquée', lastActive: '2026-05-05T14:30:00.000Z', current: true },
 ];
 
 const auditLogs: AuditLog[] = [
-  { id: 'audit-1', userId: 'usr-admin', action: 'Connexion reussie', timestamp: '2026-05-06T11:55:00.000Z', ip: 'Adresse masquee', device: 'Chrome sur Windows', status: 'success' },
-  { id: 'audit-2', userId: 'usr-admin', action: 'Modification du profil', timestamp: '2026-05-05T16:30:00.000Z', ip: 'Adresse masquee', device: 'Chrome sur Windows', status: 'success' },
-  { id: 'audit-3', userId: 'usr-admin', action: 'Tentative de connexion echouee', timestamp: '2026-05-04T22:15:00.000Z', ip: 'Adresse masquee', device: 'Chrome sur Android', status: 'failed' },
-  { id: 'audit-4', userId: 'usr-porteur', action: 'Connexion reussie', timestamp: '2026-05-05T14:15:00.000Z', ip: 'Adresse masquee', device: 'Firefox sur MacOS', status: 'success' },
-  { id: 'audit-5', userId: 'usr-porteur', action: 'Changement de mot de passe', timestamp: '2026-05-01T08:20:00.000Z', ip: 'Adresse masquee', device: 'Firefox sur MacOS', status: 'success' },
-  { id: 'audit-6', userId: 'usr-prestataire', action: 'Connexion reussie', timestamp: '2026-05-05T16:45:00.000Z', ip: 'Adresse masquee', device: 'Chrome sur Android', status: 'success' },
-  { id: 'audit-7', userId: 'usr-parent', action: 'Connexion reussie', timestamp: '2026-05-05T12:30:00.000Z', ip: 'Adresse masquee', device: 'Safari sur iPhone', status: 'success' },
+  { id: 'audit-1', userId: 'usr-admin', action: 'Connexion réussie', timestamp: '2026-05-06T11:55:00.000Z', ip: 'Adresse masquée', device: 'Chrome sur Windows', status: 'success' },
+  { id: 'audit-2', userId: 'usr-admin', action: 'Modification du profil', timestamp: '2026-05-05T16:30:00.000Z', ip: 'Adresse masquée', device: 'Chrome sur Windows', status: 'success' },
+  { id: 'audit-3', userId: 'usr-admin', action: 'Tentative de connexion échouée', timestamp: '2026-05-04T22:15:00.000Z', ip: 'Adresse masquée', device: 'Chrome sur Android', status: 'failed' },
+  { id: 'audit-4', userId: 'usr-porteur', action: 'Connexion réussie', timestamp: '2026-05-05T14:15:00.000Z', ip: 'Adresse masquée', device: 'Firefox sur MacOS', status: 'success' },
+  { id: 'audit-5', userId: 'usr-porteur', action: 'Changement de mot de passe', timestamp: '2026-05-01T08:20:00.000Z', ip: 'Adresse masquée', device: 'Firefox sur MacOS', status: 'success' },
+  { id: 'audit-6', userId: 'usr-prestataire', action: 'Connexion réussie', timestamp: '2026-05-05T16:45:00.000Z', ip: 'Adresse masquée', device: 'Chrome sur Android', status: 'success' },
+  { id: 'audit-7', userId: 'usr-parent', action: 'Connexion réussie', timestamp: '2026-05-05T12:30:00.000Z', ip: 'Adresse masquée', device: 'Safari sur iPhone', status: 'success' },
 ];
 
 function randomCode(prefix: string) {
@@ -632,7 +641,7 @@ export function revokeSession(userId: string, sessionId: string) {
   const index = sessions.findIndex((session) => session.userId === userId && session.id === sessionId && !session.current);
   if (index === -1) return false;
   sessions.splice(index, 1);
-  addAuditLog(userId, 'Revocation de session', 'success');
+  addAuditLog(userId, 'Révocation de session', 'success');
   return true;
 }
 
@@ -641,7 +650,7 @@ export function revokeOtherSessions(userId: string) {
   const removed = sessions.length - kept.length;
   sessions.splice(0, sessions.length, ...kept);
   if (removed > 0) {
-    addAuditLog(userId, 'Revocation des autres sessions', 'success');
+    addAuditLog(userId, 'Révocation des autres sessions', 'success');
   }
   return removed;
 }

@@ -44,7 +44,7 @@ export class OwnerProjectCommandsService {
       throw new UnauthorizedException('Connexion requise.');
     }
     if (!PROJECT_SUBMISSION_ALLOWED_ROLES.has(user.role)) {
-      throw new ForbiddenException('Acces projet refuse.');
+      throw new ForbiddenException('Accès projet refusé.');
     }
     return user;
   }

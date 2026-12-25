@@ -124,7 +124,7 @@ export class AuthOAuthService {
         };
 
     if (!config.clientId || !config.clientSecret || !this.config.oauthStateSecret) {
-      throw new ServiceUnavailableException('Connexion sociale non configuree.');
+      throw new ServiceUnavailableException('Connexion sociale non configurée.');
     }
 
     return {
@@ -162,7 +162,7 @@ export class AuthOAuthService {
 
   private encodeState(payload: OAuthStatePayload) {
     const secret = this.config.oauthStateSecret;
-    if (!secret) throw new ServiceUnavailableException('Connexion sociale non configuree.');
+    if (!secret) throw new ServiceUnavailableException('Connexion sociale non configurée.');
     const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
     const signature = createHmac('sha256', secret).update(body).digest('base64url');
     return `${body}.${signature}`;
@@ -170,23 +170,23 @@ export class AuthOAuthService {
 
   private decodeState(value?: string): OAuthStatePayload {
     const secret = this.config.oauthStateSecret;
-    if (!secret || !value) throw new BadRequestException('Etat OAuth invalide.');
+    if (!secret || !value) throw new BadRequestException('État OAuth invalide.');
     const [body, signature] = value.split('.');
-    if (!body || !signature) throw new BadRequestException('Etat OAuth invalide.');
+    if (!body || !signature) throw new BadRequestException('État OAuth invalide.');
     const expected = createHmac('sha256', secret).update(body).digest('base64url');
     const providedBuffer = Buffer.from(signature);
     const expectedBuffer = Buffer.from(expected);
     if (providedBuffer.length !== expectedBuffer.length || !timingSafeEqual(providedBuffer, expectedBuffer)) {
-      throw new BadRequestException('Etat OAuth invalide.');
+      throw new BadRequestException('État OAuth invalide.');
     }
     let payload: OAuthStatePayload;
     try {
       payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as OAuthStatePayload;
     } catch {
-      throw new BadRequestException('Etat OAuth invalide.');
+      throw new BadRequestException('État OAuth invalide.');
     }
     if (!payload.createdAt || Date.now() - payload.createdAt > 10 * 60_000) {
-      throw new BadRequestException('Session OAuth expiree.');
+      throw new BadRequestException('Session OAuth expirée.');
     }
     return {
       role: this.normalizeRole(payload.role),
@@ -210,7 +210,7 @@ export class AuthOAuthService {
       body,
     });
     if (!response.ok) {
-      throw new UnauthorizedException('Connexion sociale refusee.');
+      throw new UnauthorizedException('Connexion sociale refusée.');
     }
     return response.json() as Promise<{ access_token?: string }>;
   }
@@ -237,7 +237,7 @@ export class AuthOAuthService {
     };
     const email = profile.email?.trim().toLowerCase();
     if (!email || !isBasicEmail(email)) {
-      throw new BadRequestException('Le provider social ne fournit pas d email verifie.');
+      throw new BadRequestException('Le provider social ne fournit pas d’email vérifié.');
     }
     const fallbackName = String(profile.name ?? email.split('@')[0] ?? 'Utilisateur').trim();
     const firstName = String(profile.given_name ?? profile.first_name ?? fallbackName.split(' ')[0] ?? 'Utilisateur').trim();

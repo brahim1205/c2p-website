@@ -58,7 +58,7 @@ export default function AlloPrestaProviderReviews({
       ) : null}
 
       {showReviewForm && profileUnlocked && (
-        <div className="mb-6 rounded-xl bg-gray-50 p-4 sm:p-6" role="group" aria-label="Formulaire d avis client">
+        <div className="mb-6 rounded-xl bg-gray-50 p-4 sm:p-6" role="group" aria-label="Formulaire d’avis client">
           <h4 className="text-sm font-semibold text-gray-900 mb-3">Noter {displayName}</h4>
           <div className="mb-3 flex gap-1" role="radiogroup" aria-label={`Attribuer une note à ${displayName}`}>
             {[1, 2, 3, 4, 5].map((star) => (
@@ -119,9 +119,9 @@ export default function AlloPrestaProviderReviews({
               <p className="text-gray-700 text-sm leading-relaxed mb-2">{review.comment}</p>
               <span className="text-gray-500 text-xs">Service: {review.service}</span>
               <div className="mt-2 flex items-center gap-2 text-sm text-gray-500">
-                <button type="button" aria-label={`Marquer l avis de ${review.client_name} comme utile`} className="flex items-center gap-1 hover:text-gray-700 transition-colors">
+                <span className="flex items-center gap-1">
                   <i className="ri-thumb-up-line"></i> Utile ({review.helpful})
-                </button>
+                </span>
               </div>
             </div>
           ))}

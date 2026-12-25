@@ -1,3 +1,4 @@
+import LinkifiedText from '@/components/base/LinkifiedText';
 import { formatMessageTime, formatRelativeDate, getInitials } from './adminMessagesModel';
 import type { useAdminMessagesSession } from './useAdminMessagesSession';
 
@@ -121,10 +122,10 @@ function ConversationThread({ session }: { session: AdminMessagesSession }) {
             </div>
           </button>
           <div className="flex items-center gap-2 text-teal-700">
-            <button type="button" className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-teal-50" aria-label="Appel audio">
+            <button type="button" onClick={() => void session.handleCall('audio')} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-teal-50" aria-label="Appel audio">
               <i className="ri-phone-line text-sm"></i>
             </button>
-            <button type="button" className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-teal-50" aria-label="Appel vidéo">
+            <button type="button" onClick={() => void session.handleCall('video')} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-teal-50" aria-label="Appel vidéo">
               <i className="ri-vidicon-line text-sm"></i>
             </button>
           </div>
@@ -173,7 +174,7 @@ function MessageBubble({ message, session }: { message: Message; session: AdminM
         <div className={`mb-1 text-xs font-semibold ${isMine ? 'text-teal-50' : 'text-gray-500'}`}>
           {isMine ? 'Vous' : message.senderName}
         </div>
-        {message.content ? <p className="whitespace-pre-wrap text-[13px] leading-5">{message.content}</p> : null}
+        {message.content ? <p className="whitespace-pre-wrap text-[13px] leading-5"><LinkifiedText text={message.content} /></p> : null}
 
         {imageAttachments.length ? (
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -228,13 +229,6 @@ function ReplyBox({ session, displayName }: { session: AdminMessagesSession; dis
   return (
     <div className="border-t border-gray-200 bg-white px-3.5 py-3">
       <div className="flex items-end gap-3">
-        <button
-          type="button"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:bg-gray-50"
-          aria-label="Joindre un fichier"
-        >
-          <i className="ri-attachment-2 text-base"></i>
-        </button>
         <textarea
           aria-label={`Répondre à ${displayName}`}
           value={session.replyText}

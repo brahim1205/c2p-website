@@ -13,7 +13,7 @@ export class MonitoringService {
 
   private readonly httpRequestDuration = new Histogram({
     name: 'c2p_http_request_duration_ms',
-    help: 'Duree des requetes HTTP en millisecondes',
+    help: 'Durée des requêtes HTTP en millisecondes',
     labelNames: ['method', 'route', 'status_code'] as const,
     buckets: [25, 50, 100, 250, 500, 1000, 2500, 5000],
     registers: [this.registry],
@@ -21,49 +21,49 @@ export class MonitoringService {
 
   private readonly httpRequestsTotal = new Counter({
     name: 'c2p_http_requests_total',
-    help: 'Nombre total de requetes HTTP',
+    help: 'Nombre total de requêtes HTTP',
     labelNames: ['method', 'route', 'status_code'] as const,
     registers: [this.registry],
   });
 
   private readonly frontendErrorsTotal = new Counter({
     name: 'c2p_frontend_errors_total',
-    help: 'Nombre d erreurs frontend remontees',
+    help: 'Nombre d’erreurs frontend remontées',
     labelNames: ['type'] as const,
     registers: [this.registry],
   });
 
   private readonly frontendVitals = new Gauge({
     name: 'c2p_frontend_web_vital',
-    help: 'Derniere valeur connue des Core Web Vitals',
+    help: 'Dernière valeur connue des Core Web Vitals',
     labelNames: ['metric_name', 'route'] as const,
     registers: [this.registry],
   });
 
   private readonly uploadsTotal = new Counter({
     name: 'c2p_uploads_total',
-    help: 'Nombre total d uploads acceptes ou refuses',
+    help: 'Nombre total d’uploads acceptés ou refusés',
     labelNames: ['resource_type', 'status', 'reason'] as const,
     registers: [this.registry],
   });
 
   private readonly uploadBytesTotal = new Counter({
     name: 'c2p_upload_bytes_total',
-    help: 'Volume total des fichiers acceptes',
+    help: 'Volume total des fichiers acceptés',
     labelNames: ['resource_type'] as const,
     registers: [this.registry],
   });
 
   private readonly rateLimitBlockedTotal = new Counter({
     name: 'c2p_rate_limit_blocked_total',
-    help: 'Nombre de requetes bloquees par rate limiting',
+    help: 'Nombre de requêtes bloquées par rate limiting',
     labelNames: ['scope', 'route'] as const,
     registers: [this.registry],
   });
 
   private readonly legacyDataApiRequestsTotal = new Counter({
     name: 'c2p_legacy_data_api_requests_total',
-    help: 'Nombre de requetes vers l API legacy /data',
+    help: 'Nombre de requêtes vers l’API legacy /data',
     labelNames: ['operation', 'table', 'mode', 'status'] as const,
     registers: [this.registry],
   });

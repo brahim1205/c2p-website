@@ -30,10 +30,10 @@ export default function RegisterAccountTypeStep({
   return (
     <section className="rounded-[18px] border border-[#eadfce] bg-[#fbf7f1]/45 p-3 shadow-xs backdrop-blur-sm sm:rounded-[22px] sm:p-4">
       <div className="mb-3 text-center">
-        <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#d5b46f]">Votre acces</p>
-        <h2 className="text-lg font-semibold text-[#172033] sm:text-xl">Choisissez votre type de compte</h2>
+        <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#d5b46f]">Votre accès</p>
+        <h1 className="text-lg font-semibold text-[#172033] sm:text-xl">Choisissez votre type de compte</h1>
         <p className="mx-auto mt-1.5 max-w-3xl text-xs leading-5 text-[#5b6778] sm:text-sm">
-          Vous pouvez creer le compte sans payer. Les plans publics concernent surtout les prestataires,
+          Vous pouvez créer le compte sans payer. Les plans publics concernent surtout les prestataires,
           formateurs et porteurs de projet quand ils veulent activer leurs fonctions premium.
         </p>
         <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#b68b3f]">
@@ -127,8 +127,8 @@ function RegisterPlanHint({
             Aucun abonnement mensuel requis
           </p>
           <p className="text-sm leading-7 text-[#5b6778]">
-            Ce role peut entrer sur la plateforme sans plan mensuel public. Si vous voulez comparer les
-            abonnements monetises disponibles, consultez la page tarifs.
+            Ce rôle peut entrer sur la plateforme sans plan mensuel public. Si vous voulez comparer les
+            abonnements monétisés disponibles, consultez la page tarifs.
           </p>
           <Link to="/tarifs" className="c2p-link text-sm font-medium">
             Voir les tarifs C2P

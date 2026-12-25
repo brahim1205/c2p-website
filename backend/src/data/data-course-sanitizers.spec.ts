@@ -19,7 +19,7 @@ describe('sanitizeCourseRecord', () => {
   it('still requires a duration before review', () => {
     assert.throws(
       () => sanitizeCourseRecord({ ...baseDraft, status: 'review', description: 'x', thumbnail: 'https://c2p.sn/a.webp' }, formateur),
-      /une duree/,
+      /une durée/,
     );
   });
 
@@ -38,6 +38,6 @@ describe('sanitizeCourseRecord', () => {
   it('bounds the subtitle and list sizes', () => {
     assert.throws(() => sanitizeCourseRecord({ ...baseDraft, subtitle: 'x'.repeat(121) }, formateur), /sous-titre/);
     assert.throws(() => sanitizeCourseRecord({ ...baseDraft, objectives: Array(21).fill('ok') }, formateur), /au plus 20/);
-    assert.throws(() => sanitizeCourseRecord({ ...baseDraft, objectives: ['x'.repeat(201)] }, formateur), /200 caracteres/);
+    assert.throws(() => sanitizeCourseRecord({ ...baseDraft, objectives: ['x'.repeat(201)] }, formateur), /200 caractères/);
   });
 });

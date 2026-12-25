@@ -12,6 +12,7 @@ import {
   type InvoiceTypeFilter,
   type InvoiceUrlContext,
 } from './facturesModel';
+import { statusLabel } from '@/lib/statusLabels';
 
 import { plural } from '@/lib/formatters';
 export { default as InvoiceDetailModal } from './InvoiceDetailModal';
@@ -165,7 +166,7 @@ export function InvoicesTable({ invoices, getInvoiceContext, getInvoiceState, on
                     <p className="text-xs text-gray-500">{invoice.recipient.name}</p>
                     {(invoice.financial_operation_id || invoice.source_id) && (
                       <p className="mt-1 text-xs text-teal-700">
-                        {invoice.source_type || invoice.type} · {String(invoice.source_id || invoice.financial_operation_id)}
+                        {invoice.source_type || statusLabel(invoice.type)} · {String(invoice.source_id || invoice.financial_operation_id)}
                       </p>
                     )}
                   </td>
@@ -196,7 +197,7 @@ export function InvoicesTable({ invoices, getInvoiceContext, getInvoiceState, on
 function IconButton({ icon, label, onClick, tone = 'gray' }: { icon: string; label: string; onClick: () => void; tone?: 'gray' | 'teal' }) {
   const classes = tone === 'teal' ? 'text-teal-600 hover:bg-teal-50' : 'text-gray-600 hover:bg-gray-100';
   return (
-    <button onClick={onClick} className={`rounded-lg p-2 transition-colors ${classes}`} title={label}>
+    <button aria-label={label} onClick={onClick} className={`rounded-lg p-2 transition-colors ${classes}`} title={label}>
       <div className="flex h-4 w-4 items-center justify-center"><i className={`${icon} text-base`} /></div>
     </button>
   );

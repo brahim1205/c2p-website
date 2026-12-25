@@ -220,7 +220,7 @@ function LearnerRow({ student, onMessage, onOpenDetail }: { student: Enrollment;
 function TableActionButton({ icon, label, onClick, tone = 'gray' }: { icon: string; label: string; onClick: () => void; tone?: 'gray' | 'teal' }) {
   const classes = tone === 'teal' ? 'hover:bg-teal-50 text-teal-600' : 'hover:bg-gray-100 text-gray-600';
   return (
-    <button onClick={onClick} className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${classes}`} title={label}>
+    <button aria-label={label} onClick={onClick} className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${classes}`} title={label}>
       <i className={`${icon} text-sm`} />
     </button>
   );

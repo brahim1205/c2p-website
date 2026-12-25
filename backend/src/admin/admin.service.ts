@@ -238,7 +238,7 @@ export class AdminService {
     await syncAppStoreFromDatabase(this.prisma);
     const booking = (store.bookings ?? []).find((row) => String(row.id) === String(bookingId));
     if (!booking) {
-      throw new NotFoundException('Reservation introuvable.');
+      throw new NotFoundException('Réservation introuvable.');
     }
     const provider = (store.providers ?? []).find((row) => String(row.id) === String(providerId));
     if (!provider) {

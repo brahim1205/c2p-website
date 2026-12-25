@@ -5,8 +5,8 @@ export const communicationsSeed: Store = {
       {
         id: 5001,
         user_id: 'usr-client',
-        title: 'Reservation confirmee',
-        message: 'Votre demande Plomberie residentielle a ete confirmee.',
+        title: 'Réservation confirmée',
+        message: 'Votre demande Plomberie résidentielle a été confirmée.',
         type: 'booking',
         is_read: false,
         link: '/dashboard/client/reservations',
@@ -17,7 +17,7 @@ export const communicationsSeed: Store = {
         id: 5002,
         user_id: 'usr-prestataire',
         title: 'Nouvelle demande de prestation',
-        message: 'Jean Mbarga demande une intervention Plomberie residentielle.',
+        message: 'Jean Mbarga demande une intervention Plomberie résidentielle.',
         type: 'prestation',
         is_read: false,
         link: '/dashboard/prestataire/demandes',
@@ -39,7 +39,7 @@ export const communicationsSeed: Store = {
         id: 5004,
         user_id: 'usr-apprenant',
         title: 'Classe en direct ce soir',
-        message: 'Marketing digital avance - session live a 18:00.',
+        message: 'Marketing digital avancé - session live à 18:00.',
         type: 'formation',
         is_read: false,
         link: '/espace-numerique/classe-virtuelle/6002',
@@ -49,8 +49,8 @@ export const communicationsSeed: Store = {
       {
         id: 5005,
         user_id: 'usr-porteur',
-        title: 'Comite valide',
-        message: 'Votre dossier AgroLink passe en phase d incubation.',
+        title: 'Comité validé',
+        message: 'Votre dossier AgroLink passe en phase d’incubation.',
         type: 'projet',
         is_read: false,
         link: '/dashboard/porteur',
@@ -60,7 +60,7 @@ export const communicationsSeed: Store = {
       {
         id: 5006,
         user_id: 'usr-partenaire',
-        title: 'Nouvelle opportunite projet',
+        title: 'Nouvelle opportunité projet',
         message: 'AgroLink recherche un partenaire logistique.',
         type: 'collaboration',
         is_read: true,
@@ -135,7 +135,7 @@ export const communicationsSeed: Store = {
       {
         id: 1201,
         conversation_id: 1101,
-        content: 'Bonjour, votre demande AlloPresta est bien recue.',
+        content: 'Bonjour, votre demande AlloPresta est bien reçue.',
         sender_id: 'usr-admin',
         sender_name: 'Support C2P',
         sender_avatar: null,
@@ -146,7 +146,7 @@ export const communicationsSeed: Store = {
       {
         id: 1202,
         conversation_id: 1101,
-        content: 'Merci, je reste disponible pour preciser le besoin.',
+        content: 'Merci, je reste disponible pour préciser le besoin.',
         sender_id: 'usr-client',
         sender_name: 'Awa Ndiaye',
         sender_avatar: '/images/brand/images9.jpeg',
@@ -157,7 +157,7 @@ export const communicationsSeed: Store = {
       {
         id: 1203,
         conversation_id: 1102,
-        content: 'Votre copie du quiz acquisition est bien recue.',
+        content: 'Votre copie du quiz acquisition est bien reçue.',
         sender_id: 'usr-formateur',
         sender_name: 'Aminata Diop',
         sender_avatar: '/images/brand/image5.jpeg',
@@ -179,7 +179,7 @@ export const communicationsSeed: Store = {
       {
         id: 1205,
         conversation_id: 1103,
-        content: 'Bonjour, votre projet AgroLink est bien pris en compte par l equipe C2P.',
+        content: 'Bonjour, votre projet AgroLink est bien pris en compte par l’équipe C2P.',
         sender_id: 'usr-admin',
         sender_name: 'Support C2P',
         sender_avatar: null,
@@ -190,7 +190,7 @@ export const communicationsSeed: Store = {
       {
         id: 1206,
         conversation_id: 1103,
-        content: 'Parfait, je peux partager le dossier detaille cet apres-midi.',
+        content: 'Parfait, je peux partager le dossier détaillé cet après-midi.',
         sender_id: 'usr-porteur',
         sender_name: 'Cheikh Ba',
         sender_avatar: '/images/brand/image3.jpeg',
@@ -201,7 +201,7 @@ export const communicationsSeed: Store = {
       {
         id: 1207,
         conversation_id: 1104,
-        content: 'Votre classe virtuelle de vendredi est validee.',
+        content: 'Votre classe virtuelle de vendredi est validée.',
         sender_id: 'usr-admin',
         sender_name: 'Support C2P',
         sender_avatar: null,
@@ -212,7 +212,7 @@ export const communicationsSeed: Store = {
       {
         id: 1208,
         conversation_id: 1105,
-        content: 'Bonjour, nous avons bien recu votre question sur l attribution des missions.',
+        content: 'Bonjour, nous avons bien reçu votre question sur l’attribution des missions.',
         sender_id: 'usr-admin',
         sender_name: 'Support C2P',
         sender_avatar: null,

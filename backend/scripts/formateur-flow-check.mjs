@@ -201,7 +201,7 @@ async function main() {
     await step('workflow: soumission en revision (ou refus motive si incomplet)', async () => {
       const result = await call(formateur, 'PATCH', `${base}/workflow`, { status: 'review' });
       expect(result.ok || result.status === 400, `review -> ${result.status} ${JSON.stringify(result.body)}`);
-      state.reviewResult = result.ok ? 'acceptee' : `refusee: ${result.body?.message}`;
+      state.reviewResult = result.ok ? 'acceptée' : `refusee: ${result.body?.message}`;
       if (result.ok) expectOk(await call(formateur, 'PATCH', `${base}/workflow`, { status: 'draft' }), 'retour brouillon');
     });
 

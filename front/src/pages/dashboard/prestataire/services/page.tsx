@@ -61,7 +61,7 @@ export default function PrestataireServicesPage() {
 
   useEffect(() => {
     if (servicesQuery.data && !servicesQuery.data.providerId) {
-      error('Prestataire introuvable', 'Votre compte prestataire n’est pas encore relie à une fiche service.');
+      error('Prestataire introuvable', 'Votre compte prestataire n’est pas encore relié à une fiche service.');
     }
   }, [error, servicesQuery.data]);
 

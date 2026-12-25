@@ -85,7 +85,7 @@ export default function ProfileHeader({
           <span key={skill} className="inline-flex items-center gap-1 bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs">
             {skill}
             {isEditing && (
-              <button onClick={() => onRemoveSkill(skill)} className="w-4 h-4 flex items-center justify-center hover:text-red-500 cursor-pointer">
+              <button aria-label={`Retirer ${skill}`} onClick={() => onRemoveSkill(skill)} className="w-4 h-4 flex items-center justify-center hover:text-red-500 cursor-pointer">
                 <i className="ri-close-line"></i>
               </button>
             )}
@@ -101,7 +101,7 @@ export default function ProfileHeader({
               placeholder="Ajouter..."
               className="px-3 py-1 border border-gray-300 rounded-full text-xs w-28 outline-hidden focus:border-teal-500"
             />
-            <button onClick={onAddSkill} className="w-6 h-6 flex items-center justify-center bg-teal-500 text-white rounded-full hover:bg-teal-600 cursor-pointer">
+            <button aria-label="Ajouter la compétence" onClick={onAddSkill} className="w-6 h-6 flex items-center justify-center bg-teal-500 text-white rounded-full hover:bg-teal-600 cursor-pointer">
               <i className="ri-add-line text-xs"></i>
             </button>
           </div>
@@ -116,7 +116,7 @@ export default function ProfileHeader({
           <span key={lang} className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full text-xs">
             {lang}
             {isEditing && (
-              <button onClick={() => onRemoveLanguage(lang)} className="w-3 h-3 flex items-center justify-center hover:text-red-500 cursor-pointer">
+              <button aria-label={`Retirer ${lang}`} onClick={() => onRemoveLanguage(lang)} className="w-3 h-3 flex items-center justify-center hover:text-red-500 cursor-pointer">
                 <i className="ri-close-line text-[10px]"></i>
               </button>
             )}
@@ -132,7 +132,7 @@ export default function ProfileHeader({
               placeholder="Ajouter..."
               className="px-2 py-0.5 border border-gray-300 rounded-full text-xs w-24 outline-hidden focus:border-teal-500"
             />
-            <button onClick={onAddLanguage} className="w-5 h-5 flex items-center justify-center bg-blue-500 text-white rounded-full hover:bg-blue-600 cursor-pointer">
+            <button aria-label="Ajouter la langue" onClick={onAddLanguage} className="w-5 h-5 flex items-center justify-center bg-blue-500 text-white rounded-full hover:bg-blue-600 cursor-pointer">
               <i className="ri-add-line text-[10px]"></i>
             </button>
           </div>

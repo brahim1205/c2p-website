@@ -33,7 +33,7 @@ export function buildQrSvgMarkup(value: string, options: { className?: string; t
     })
     .join('');
 
-  return `<svg ${options.className ? `class="${options.className}" ` : ''}xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewBoxSize} ${viewBoxSize}" role="img" aria-label="${options.title || 'QR code de verification'}"><rect width="${viewBoxSize}" height="${viewBoxSize}" fill="#fff" /><g fill="#111827">${cells}</g></svg>`;
+  return `<svg ${options.className ? `class="${options.className}" ` : ''}xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewBoxSize} ${viewBoxSize}" role="img" aria-label="${options.title || 'QR code de vérification'}"><rect width="${viewBoxSize}" height="${viewBoxSize}" fill="#fff" /><g fill="#111827">${cells}</g></svg>`;
 }
 
 export function buildQrPdfRectCommands(value: string, input: { x: number; y: number; size: number }) {

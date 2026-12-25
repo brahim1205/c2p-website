@@ -1,4 +1,5 @@
 import type { ProviderServiceItemRecord } from '@/lib/providerApi';
+import { statusLabel } from '@/lib/statusLabels';
 import type { ProviderDetailRecord } from './providerDetailTypes';
 
 export default function AlloPrestaProviderServices({
@@ -66,7 +67,7 @@ export default function AlloPrestaProviderServices({
                 {service.status ? (
                   <span className="inline-flex items-center gap-1.5">
                     <i className="ri-information-line"></i>
-                    {service.status}
+                    {statusLabel(service.status)}
                   </span>
                 ) : null}
               </div>

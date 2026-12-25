@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { dateLabel } from '@/lib/formatters';
+import { statusLabel } from '@/lib/statusLabels';
 import type { PublicProject } from '@/lib/projectCenterApi';
 import type { ProjectDocument, ProjectHistoryItem, ProjectMilestone, ProjectPartnership } from '@/lib/projectApi';
 import {
@@ -173,7 +175,7 @@ function ProjectPartnershipCard({ partnership }: { partnership: ProjectPartnersh
           ))}
         </div>
       ) : null}
-      <p className="mt-4 text-xs text-[#5fa6f3]">Dernière activité : {partnership.last_activity || 'Non renseignée'}</p>
+      <p className="mt-4 text-xs text-[#5fa6f3]">Dernière activité : {dateLabel(partnership.last_activity) || 'Non renseignée'}</p>
     </article>
   );
 }
@@ -189,7 +191,7 @@ export function ProjectUpdatesPanel({ history }: { history: ProjectHistoryItem[]
               <p className="mt-1 text-sm text-[#27346b]">{item.user}</p>
             </div>
             <div className="sm:text-right">
-              <p className="text-sm font-semibold text-[#27346b]">{item.type}</p>
+              <p className="text-sm font-semibold text-[#27346b]">{statusLabel(item.type)}</p>
               <p className="mt-1 text-xs text-[#5fa6f3]">{formatDate(item.date)}</p>
             </div>
           </div>

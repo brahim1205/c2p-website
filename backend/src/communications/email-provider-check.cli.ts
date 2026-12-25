@@ -62,7 +62,7 @@ async function runBrevoProviderContract() {
 
     const result = await service.send({
       to: 'USER@C2P.SN',
-      subject: 'Verification Brevo',
+      subject: 'Vérification Brevo',
       text: 'Message de validation production.',
       html: '<p>Message de validation production.</p>',
       purpose: 'provider-check',

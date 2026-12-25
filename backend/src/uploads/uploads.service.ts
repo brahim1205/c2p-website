@@ -161,7 +161,7 @@ export class UploadsService {
     }
     if (file.size > policy.maxBytes) {
       throw new BadRequestException(
-        `Le fichier depasse la limite autorisee pour les ${policy.label} (${Math.round(policy.maxBytes / (1024 * 1024))} Mo).`,
+        `Le fichier dépasse la limite autorisée pour les ${policy.label} (${Math.round(policy.maxBytes / (1024 * 1024))} Mo).`,
       );
     }
   }

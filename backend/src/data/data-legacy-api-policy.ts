@@ -23,13 +23,13 @@ export function assertLegacyDataApiAllowed(
 
   if (mode === 'disabled') {
     throw new ForbiddenException(
-      `L'API legacy /data est desactivee. Utilisez l'endpoint metier dedie pour ${table}.`,
+      `L'API legacy /data est désactivée. Utilisez l'endpoint métier dédié pour ${table}.`,
     );
   }
 
   if (mode === 'read-only' && operation !== 'GET') {
     throw new ForbiddenException(
-      `Les mutations legacy /data sont desactivees. Utilisez l'endpoint metier dedie pour ${table}.`,
+      `Les mutations legacy /data sont désactivées. Utilisez l'endpoint métier dédié pour ${table}.`,
     );
   }
 }

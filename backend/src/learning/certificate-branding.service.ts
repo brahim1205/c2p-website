@@ -14,7 +14,7 @@ export function sanitizeAssetUrl(value: unknown, label: string) {
   const text = trimText(value);
   if (!text) return null;
   if (text.startsWith('/uploads/') || isValidAbsoluteUrl(text)) return text;
-  throw new BadRequestException(`${label} : lien d image invalide.`);
+  throw new BadRequestException(`${label} : lien d’image invalide.`);
 }
 
 /**
@@ -40,7 +40,7 @@ export class CertificateBrandingService {
   }
 
   async update(payload: unknown, user: AuthUser | null) {
-    if (!user || !isAdminRole(user)) throw new ForbiddenException('Reserve aux administrateurs.');
+    if (!user || !isAdminRole(user)) throw new ForbiddenException('Réservé aux administrateurs.');
     const input = (payload && typeof payload === 'object' ? payload : {}) as Row;
     const changes: Row = {};
     for (const field of FIELDS) {
@@ -48,7 +48,7 @@ export class CertificateBrandingService {
       if (field.endsWith('_url')) changes[field] = sanitizeAssetUrl(input[field], field === 'stamp_url' ? 'Cachet' : 'Signature');
       else {
         const text = trimText(input[field]);
-        if (text && text.length > 80) throw new BadRequestException('80 caracteres maximum.');
+        if (text && text.length > 80) throw new BadRequestException('80 caractères maximum.');
         changes[field] = text;
       }
     }

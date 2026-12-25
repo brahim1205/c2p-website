@@ -25,7 +25,7 @@ function firstMatchingLabel(value: string, entries: Array<[RegExp, string]>, fal
 
 export function normalizeIp(ip?: string | null) {
   const value = String(ip ?? '').trim();
-  if (!value) return 'Adresse masquee';
+  if (!value) return 'Adresse masquée';
   if (LOCAL_ADDRESSES.has(value)) {
     return 'Environnement local';
   }

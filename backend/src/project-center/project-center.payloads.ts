@@ -145,10 +145,10 @@ export function parseOwnerFundingRoundCreatePayload(payload: unknown): OwnerFund
   const deadline = trimText(row.deadline);
   const description = trimText(row.description);
   if (projectId === undefined || projectId === null || !type || !deadline || !description) {
-    throw new BadRequestException('Projet, type, montant, echeance et description sont obligatoires.');
+    throw new BadRequestException('Projet, type, montant, échéance et description sont obligatoires.');
   }
   if (targetAmount <= 0) {
-    throw new BadRequestException('Le montant cible doit etre positif.');
+    throw new BadRequestException('Le montant cible doit être positif.');
   }
   return { projectId, type, targetAmount, deadline, description };
 }
@@ -196,7 +196,7 @@ export function parsePartnerCollaborationPatchPayload(payload: unknown): Partner
   if ('meetings' in row) {
     const meetings = Number(row.meetings);
     if (!Number.isFinite(meetings) || meetings < 0) {
-      throw new BadRequestException('Nombre de reunions invalide.');
+      throw new BadRequestException('Nombre de réunions invalide.');
     }
     patch.meetings = Math.round(meetings);
   }

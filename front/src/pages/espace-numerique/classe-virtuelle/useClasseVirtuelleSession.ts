@@ -26,7 +26,8 @@ export function useClasseVirtuelleSession() {
   const [error, setError] = useState<string | null>(null);
   const [currentLesson, setCurrentLesson] = useState<Lesson | null>(null);
   const [showNotes, setShowNotes] = useState(false);
-  const [notes, setNotes] = useState('');
+  const notesKey = `c2p:class-notes:${user?.id ?? 'visiteur'}:${id ?? ''}`;
+  const [notes, setNotes] = useStoredText(notesKey);
   const [commentInput, setCommentInput] = useState('');
   const [commentSubmitting, setCommentSubmitting] = useState(false);
   const [progressSaving, setProgressSaving] = useState(false);
@@ -46,12 +47,9 @@ export function useClasseVirtuelleSession() {
   }, [lessonProgressRecords]);
 
   const courseModules = useMemo<Module[]>(() => {
-    if (!course) {
-      return [];
-    }
+    if (!course) return [];
 
-    if (sections.length > 0) {
-      return sections.map((section, sectionIndex) => ({
+    return sections.map((section, sectionIndex) => ({
         id: String(section.id),
         title: section.title || `Module ${sectionIndex + 1}`,
         lessons: lessons
@@ -67,9 +65,6 @@ export function useClasseVirtuelleSession() {
             progress: Number(progressByLesson.get(String(lesson.id))?.progress ?? 0),
           })),
       }));
-    }
-
-    return buildFallbackModules(course);
   }, [course, lessons, progressByLesson, sections]);
 
   useEffect(() => {
@@ -202,6 +197,11 @@ export function useClasseVirtuelleSession() {
     }
   };
 
+  const allLessons = courseModules.flatMap((module) => module.lessons);
+  const lessonIndex = allLessons.findIndex((lesson) => lesson.id === currentLesson?.id);
+  const previousLesson = lessonIndex > 0 ? allLessons[lessonIndex - 1] : null;
+  const nextLesson = lessonIndex >= 0 ? allLessons[lessonIndex + 1] ?? null : null;
+
   const isLive = vclass?.status === 'live';
   const isEnded = vclass?.status === 'ended';
   const isScheduled = vclass?.status === 'scheduled';
@@ -226,7 +226,9 @@ export function useClasseVirtuelleSession() {
     isScheduled,
     loading,
     loadingComments,
+    nextLesson,
     notes,
+    previousLesson,
     progress,
     progressSaving,
     setCommentInput,
@@ -241,37 +243,22 @@ export function useClasseVirtuelleSession() {
   };
 }
 
-function buildFallbackModules(course: Course): Module[] {
-  return [
-    {
-      id: '1',
-      title: `Module 1: Introduction ${course.title}`,
-      lessons: [
-        { id: '1-1', title: 'Introduction à la formation', duration: '45 min', type: 'video', completed: true, locked: false },
-        { id: '1-2', title: 'Concepts fondamentaux', duration: '1h 20min', type: 'video', completed: true, locked: false },
-        { id: '1-3', title: 'Pratique guidée', duration: '1h 30min', type: 'video', completed: true, locked: false },
-        { id: '1-4', title: 'Récapitulatif', duration: '1h 15min', type: 'video', completed: false, locked: false },
-        { id: '1-5', title: 'Quiz Module 1', duration: '20 min', type: 'quiz', completed: false, locked: true },
-      ],
-    },
-    {
-      id: '2',
-      title: 'Module 2: Approfondissement',
-      lessons: [
-        { id: '2-1', title: 'Techniques avancées', duration: '50 min', type: 'video', completed: false, locked: true },
-        { id: '2-2', title: 'Études de cas', duration: '1h 10min', type: 'video', completed: false, locked: true },
-        { id: '2-3', title: 'Exercices pratiques', duration: '1h 25min', type: 'exercise', completed: false, locked: true },
-        { id: '2-4', title: 'Quiz Module 2', duration: '30 min', type: 'quiz', completed: false, locked: true },
-      ],
-    },
-    {
-      id: '3',
-      title: 'Module 3: Expertise',
-      lessons: [
-        { id: '3-1', title: 'Maîtrise avancée', duration: '1h', type: 'video', completed: false, locked: true },
-        { id: '3-2', title: 'Projet final', duration: '2h', type: 'exercise', completed: false, locked: true },
-        { id: '3-3', title: 'Évaluation finale', duration: '1h', type: 'quiz', completed: false, locked: true },
-      ],
-    },
-  ];
+function useStoredText(key: string) {
+  const [value, setValue] = useState('');
+  useEffect(() => {
+    try {
+      setValue(window.localStorage.getItem(key) ?? '');
+    } catch {
+      setValue('');
+    }
+  }, [key]);
+  const save = (next: string) => {
+    setValue(next);
+    try {
+      window.localStorage.setItem(key, next);
+    } catch {
+      // Private browsing: the note simply stays in memory.
+    }
+  };
+  return [value, save] as const;
 }

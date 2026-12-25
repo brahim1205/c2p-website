@@ -34,7 +34,7 @@ export default class AppErrorBoundary extends Component<Props, State> {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.32em] text-[#d5b46f]">Incident</p>
             <h1 className="text-2xl font-semibold">Une erreur est survenue</h1>
             <p className="mt-3 text-sm leading-7 text-[#5b6778]">
-              L&apos;interface a ete reinitialisee pour proteger votre session. Rechargez la page pour continuer.
+              L&apos;interface a été réinitialisée pour protéger votre session. Rechargez la page pour continuer.
             </p>
             <button
               type="button"

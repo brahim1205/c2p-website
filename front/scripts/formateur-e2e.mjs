@@ -200,7 +200,7 @@ step('correction d’un rendu en retard', async () => {
   if (!project) throw new Error('Aucun projet ouvert pour l’apprenant');
   const sent = await learner.request.post(`${API_URL}/learning/apprenant/exams/${encodeURIComponent(project.id)}/submissions`, {
     headers: { 'x-csrf-token': csrfToken },
-    data: { file_name: 'Reponse texte', file_url: `Rendu E2E ${stamp}` },
+    data: { file_name: 'Réponse texte', file_url: `Rendu E2E ${stamp}` },
   });
   await learner.close();
   if (!sent.ok()) throw new Error(`Rendu apprenant refusé (${sent.status()})`);

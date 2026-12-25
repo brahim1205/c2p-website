@@ -205,11 +205,11 @@ function CertificateRow({
       </td>
       <td className="px-4 py-3">
         <div className="flex items-center justify-end gap-2">
-          <button onClick={() => onPreview(cert)} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100" title="Aperçu">
+          <button aria-label="Aperçu" onClick={() => onPreview(cert)} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100" title="Aperçu">
             <i className="ri-eye-line text-sm text-gray-600"></i>
           </button>
           {cert.status === 'issued' ? (
-            <button onClick={() => onDownload(cert)} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-teal-50" title="Télécharger">
+            <button aria-label="Télécharger" onClick={() => onDownload(cert)} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-teal-50" title="Télécharger">
               <i className="ri-download-line text-sm text-teal-600"></i>
             </button>
           ) : null}

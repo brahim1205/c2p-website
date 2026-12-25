@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { statusLabel } from '@/lib/statusLabels';
 import {
   getPaymentLifecycleLabel,
   getPaymentLifecycleTone,
@@ -57,7 +58,7 @@ export default function TransactionDetailModal({
               <p className="text-xs text-gray-500">{getTypeLabel(transaction.type)}</p>
             </div>
           </div>
-          <button onClick={onClose} className="flex h-8 w-8 items-center justify-center text-gray-400 transition-colors hover:text-gray-600"><i className="ri-close-line text-xl" /></button>
+          <button aria-label="Fermer" onClick={onClose} className="flex h-8 w-8 items-center justify-center text-gray-400 transition-colors hover:text-gray-600"><i className="ri-close-line text-xl" /></button>
         </div>
 
         <div className="mb-6 space-y-4">
@@ -85,14 +86,14 @@ export default function TransactionDetailModal({
                 </div>
                 <div className="rounded-lg bg-gray-50 p-3">
                   <p className="mb-1 text-xs text-gray-500">Statut brut provider</p>
-                  <p className="text-sm font-medium text-gray-900">{transaction.provider_status || 'En attente de confirmation'}</p>
+                  <p className="text-sm font-medium text-gray-900">{statusLabel(transaction.provider_status) || 'En attente de confirmation'}</p>
                 </div>
               </>
             )}
             <div className="rounded-lg bg-gray-50 p-3 sm:col-span-2"><p className="mb-1 text-xs text-gray-500">Description</p><p className="text-sm font-medium text-gray-900">{transaction.description}</p></div>
             <div className="rounded-lg bg-gray-50 p-3"><p className="mb-1 text-xs text-gray-500">Date</p><p className="text-sm font-medium text-gray-900">{formatDate(transaction.date)}</p></div>
             {transaction.payment_account && <div className="rounded-lg bg-gray-50 p-3 sm:col-span-2"><p className="mb-1 text-xs text-gray-500">Instructions de paiement DexPay</p><p className="text-sm font-medium text-gray-900">{transaction.payment_account.accountName} · {transaction.payment_account.accountNumber} · {transaction.payment_account.bankName}</p></div>}
-            {transaction.deposit_address && <div className="rounded-lg bg-gray-50 p-3 sm:col-span-2"><p className="mb-1 text-xs text-gray-500">Adresse de depot DexPay</p><p className="break-all text-sm font-medium text-gray-900">{transaction.deposit_address}</p></div>}
+            {transaction.deposit_address && <div className="rounded-lg bg-gray-50 p-3 sm:col-span-2"><p className="mb-1 text-xs text-gray-500">Adresse de dépôt DexPay</p><p className="break-all text-sm font-medium text-gray-900">{transaction.deposit_address}</p></div>}
           </div>
         </div>
 

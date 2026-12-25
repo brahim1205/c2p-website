@@ -74,7 +74,7 @@ export function useQuizBuilderActions({
     }
     if (!selectedQuizExam) return;
     if (!newQuestionDraft.prompt.trim()) {
-      error('Question invalide', 'L’intitule de la question est obligatoire.');
+      error('Question invalide', 'L’intitulé de la question est obligatoire.');
       return;
     }
 
@@ -107,7 +107,7 @@ export function useQuizBuilderActions({
     if (!selectedQuizExam) return;
     const draft = questionDrafts[String(question.id)];
     if (!draft || !draft.prompt.trim()) {
-      error('Question invalide', 'L’intitule de la question est obligatoire.');
+      error('Question invalide', 'L’intitulé de la question est obligatoire.');
       return;
     }
 
@@ -169,7 +169,7 @@ export function useQuizBuilderActions({
     if (!selectedQuizExam) return;
     const draft = newChoiceDrafts[String(question.id)] ?? makeChoiceDraft();
     if (!draft.label.trim()) {
-      error('Choix invalide', 'Le libelle du choix est obligatoire.');
+      error('Choix invalide', 'Le libellé du choix est obligatoire.');
       return;
     }
 
@@ -212,7 +212,7 @@ export function useQuizBuilderActions({
     if (!selectedQuizExam) return;
     const draft = choiceDrafts[String(choice.id)];
     if (!draft || !draft.label.trim()) {
-      error('Choix invalide', 'Le libelle du choix est obligatoire.');
+      error('Choix invalide', 'Le libellé du choix est obligatoire.');
       return;
     }
 

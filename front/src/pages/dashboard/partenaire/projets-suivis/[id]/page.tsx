@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
 import DashboardLayout from '../../../components/DashboardLayout';
@@ -80,7 +81,7 @@ export default function PartenaireProjetSuiviDetailPage() {
 
   const handleContactOwner = async () => {
     if (!user?.id || !project?.owner_id) {
-      error('Indisponible', 'Le projet ou le referent C2P est introuvable.');
+      error('Indisponible', 'Le projet ou le référent C2P est introuvable.');
       return;
     }
 
@@ -111,14 +112,14 @@ export default function PartenaireProjetSuiviDetailPage() {
         <Breadcrumb items={[{ label: 'Dashboard', path: '/dashboard' }, { label: 'Partenaire', path: '/dashboard/partenaire' }, { label: 'Projets suivis', path: '/dashboard/partenaire/projets-suivis' }, { label: project?.title || 'Detail' }]} />
 
         {loading ? (
-          <p className="text-sm text-gray-500">Chargement du detail...</p>
+          <p className="text-sm text-gray-500">Chargement du détail...</p>
         ) : project && tracked && (
           <>
             <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr] mb-8">
               <section className="bg-white rounded-2xl border border-gray-200 p-6">
                 <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between mb-6">
                   <div>
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusTone}`}>{tracked.status}</span>
+                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusTone}`}>{statusLabel(tracked.status)}</span>
                     <span className="ml-2 px-3 py-1 rounded-full text-xs font-medium bg-teal-50 text-teal-700">
                       Partenaire {getPartnerTypeLabel(tracked.partner_type)}
                     </span>
@@ -148,10 +149,10 @@ export default function PartenaireProjetSuiviDetailPage() {
                   <div className={`h-3 rounded-full ${tracked.status === 'en_risque' ? 'bg-red-500' : 'bg-[#5fa6f3]'}`} style={{ width: `${tracked.progress || 0}%` }}></div>
                 </div>
                 <p className="text-sm text-gray-600">Prochain jalon: {tracked.next_milestone}</p>
-                <p className="text-sm text-gray-600 mt-1">Derniere activite: {formatDate(tracked.last_update)}</p>
+                <p className="text-sm text-gray-600 mt-1">Dernière activité: {formatDate(tracked.last_update)}</p>
                 <div className="mt-5 rounded-xl border border-gray-200 p-4">
                   <p className="text-xs text-gray-500 uppercase mb-1">Impact</p>
-                  <p className="text-sm text-gray-700">{tracked.impact || project.impact || 'Impact non renseigne.'}</p>
+                  <p className="text-sm text-gray-700">{tracked.impact || project.impact || 'Impact non renseigné.'}</p>
                 </div>
               </section>
             </div>
@@ -176,14 +177,14 @@ export default function PartenaireProjetSuiviDetailPage() {
                     <div className="rounded-xl border border-gray-200 p-5">
                       <h3 className="text-lg font-semibold text-gray-900 mb-3">Indicateurs projet</h3>
                       <div className="space-y-2 text-sm text-gray-700">
-                        <p>Equipe: {project.team_size} personnes</p>
+                        <p>Équipe: {project.team_size} personnes</p>
                         <p>Mentors: {project.mentors}</p>
                         <p>Documents: {tracked.documents || documents.length}</p>
                         <p>Localisation: {project.location || '-'}</p>
                       </div>
                     </div>
                     <div className="rounded-xl border border-gray-200 p-5">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-3">Ecosysteme implique</h3>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-3">Écosystème impliqué</h3>
                       <div className="space-y-3">
                         {partnerships.length ? partnerships.slice(0, 3).map((partner) => (
                           <div key={partner.id} className="flex items-center justify-between gap-3 rounded-lg bg-gray-50 px-3 py-3">
@@ -191,10 +192,10 @@ export default function PartenaireProjetSuiviDetailPage() {
                               <p className="truncate text-sm font-medium text-gray-900">{partner.name}</p>
                               <p className="text-xs text-gray-500">{partner.role}</p>
                             </div>
-                            <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">{partner.type}</span>
+                            <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">{statusLabel(partner.type)}</span>
                           </div>
                         )) : (
-                          <p className="text-sm text-gray-600">Aucun partenaire detaille pour le moment.</p>
+                          <p className="text-sm text-gray-600">Aucun partenaire détaillé pour le moment.</p>
                         )}
                       </div>
                     </div>
@@ -208,7 +209,7 @@ export default function PartenaireProjetSuiviDetailPage() {
                         <div className="flex items-center justify-between gap-3 mb-2">
                           <p className="font-medium text-gray-900">{milestone.title}</p>
                           <span className={`px-3 py-1 rounded-full text-xs font-medium ${milestone.status === 'completed' ? 'bg-green-100 text-green-700' : milestone.status === 'in_progress' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}>
-                            {milestone.status}
+                            {statusLabel(milestone.status)}
                           </span>
                         </div>
                         <p className="text-sm text-gray-600 mb-3">{milestone.description}</p>
@@ -226,9 +227,9 @@ export default function PartenaireProjetSuiviDetailPage() {
                     {rounds.length ? rounds.map((round) => (
                       <div key={round.id} className="rounded-xl border border-gray-200 p-4">
                         <div className="mb-2 flex items-center justify-between gap-3">
-                          <p className="font-medium text-gray-900">{round.type}</p>
+                          <p className="font-medium text-gray-900">{statusLabel(round.type)}</p>
                           <span className={`px-3 py-1 rounded-full text-xs font-medium ${round.status === 'termine' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
-                            {round.status}
+                            {statusLabel(round.status)}
                           </span>
                         </div>
                         <p className="text-sm text-gray-600 mb-3">{round.description || 'Tour de financement actif sur ce projet.'}</p>
@@ -238,7 +239,7 @@ export default function PartenaireProjetSuiviDetailPage() {
                             <p className="font-semibold text-gray-900">{formatCurrency(round.target_amount)}</p>
                           </div>
                           <div className="rounded-lg bg-gray-50 p-3">
-                            <p className="text-xs text-gray-500">Leve</p>
+                            <p className="text-xs text-gray-500">Levé</p>
                             <p className="font-semibold text-gray-900">{formatCurrency(round.raised_amount)}</p>
                           </div>
                         </div>
@@ -277,7 +278,7 @@ export default function PartenaireProjetSuiviDetailPage() {
                       </div>
                     )) : (
                       <div className="rounded-xl border border-dashed border-gray-300 p-6 text-sm text-gray-500">
-                        Aucun evenement d’historique n’est disponible pour ce projet.
+                        Aucun événement d’historique n’est disponible pour ce projet.
                       </div>
                     )}
                   </div>

@@ -20,7 +20,7 @@ export default function CertificateViewer({ data, onClose }: Props) {
       <div className="max-h-[94vh] w-full max-w-6xl overflow-y-auto rounded-xl bg-white p-6 shadow-2xl">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-bold text-gray-900">Votre certificat</h3>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 cursor-pointer">
+          <button aria-label="Fermer" onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 cursor-pointer">
             <i className="ri-close-line text-gray-500"></i>
           </button>
         </div>

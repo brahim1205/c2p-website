@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { dateLabel } from '@/lib/formatters';
 import { ORDER_STATUS_META, getPaymentMethodLabel, type OrderStatus } from '@/lib/clientDashboard';
 import type {
   ClientDashboardOrder as Order,
@@ -39,7 +40,7 @@ export function ClientOrderCard({
                 <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${status.color}`}>{status.label}</span>
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
-                <span>{order.date}</span>
+                <span>{dateLabel(order.date)}</span>
                 <span className="font-medium text-gray-700">{formatCurrency(order.total)}</span>
                 <span>{getPaymentMethodLabel(order.payment_method)}</span>
                 {order.tracking ? <span className="font-medium text-teal-600">{order.tracking}</span> : null}

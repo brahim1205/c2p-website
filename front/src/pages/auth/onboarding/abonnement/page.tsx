@@ -115,7 +115,7 @@ export default function OnboardingSubscriptionPage() {
             </div>
           ) : visiblePlans.length === 0 ? (
             <div className="mt-6 rounded-2xl border border-[#d6dbe1] bg-[#f7f8fc] p-8 text-center text-sm text-accent-light">
-              Aucun plan actif n est disponible pour ce rôle pour le moment.
+              Aucun plan actif n’est disponible pour ce rôle pour le moment.
             </div>
           ) : (
             <div className="mt-6 grid gap-3 lg:grid-cols-3">

@@ -1,3 +1,4 @@
+import { withServiceStats } from './provider-service-stats.js';
 import { BadRequestException, ForbiddenException, HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import { isAdminRole, listUsers, type AuthUser } from '../auth/auth.store.js';
 import { PlatformPersistenceService } from '../database/platform-persistence.service.js';
@@ -131,7 +132,7 @@ export class MarketplaceService {
   async cancelClientBooking(bookingId: string, user: AuthUser | null) {
     const actor = this.requireRole(user, 'client');
     await syncAppStoreFromDatabase(this.prisma);
-    const booking = this.findOwnedRow('bookings', bookingId, actor, 'Reservation introuvable.');
+    const booking = this.findOwnedRow('bookings', bookingId, actor, 'Réservation introuvable.');
     assertBookingCancellable(booking);
     const previous = clone(booking);
     const updated = patchAppRows('bookings', (row) => String(row.id) === String(booking.id), {
@@ -155,10 +156,10 @@ export class MarketplaceService {
   async publishClientReview(payload: unknown, user: AuthUser | null) {
     const actor = this.requireRole(user, 'client');
     const input = this.requireObject(payload, 'Avis invalide.');
-    const bookingId = this.requireIdentifier(input.booking_id ?? input.bookingId, 'La reservation est obligatoire.');
+    const bookingId = this.requireIdentifier(input.booking_id ?? input.bookingId, 'La réservation est obligatoire.');
     const rating = normalizeReviewRating(input.rating);
     await syncAppStoreFromDatabase(this.prisma);
-    const booking = this.findOwnedRow('bookings', bookingId, actor, 'Reservation introuvable.');
+    const booking = this.findOwnedRow('bookings', bookingId, actor, 'Réservation introuvable.');
     assertBookingReviewable(booking, store.provider_reviews ?? [], actor.id);
     // The author is the signed-in client, never a name sent by the browser.
     const review = this.insertRow('provider_reviews', {
@@ -193,7 +194,7 @@ export class MarketplaceService {
       client_avatar: actor.avatar ?? null,
       rating,
       comment: this.readString(input.comment) ?? '',
-      service: this.readString(input.service) ?? providerServices[0] ?? provider.title ?? 'Service general',
+      service: this.readString(input.service) ?? providerServices[0] ?? provider.title ?? 'Service général',
       helpful: 0,
       created_at: new Date().toISOString(),
     });
@@ -310,7 +311,7 @@ export class MarketplaceService {
     const providerUserId = provider?.user_id ? String(provider.user_id) : null;
     const providerNotifications = providerUserId ? appendAppRows('notifications', [createAppNotificationRow({
       userId: providerUserId,
-      title: booking.request_type === 'quote' ? 'Nouvelle demande de devis' : 'Nouvelle demande de reservation',
+      title: booking.request_type === 'quote' ? 'Nouvelle demande de devis' : 'Nouvelle demande de réservation',
       message: `${String(booking.client_name ?? 'Un client')} demande "${String(booking.service)}".`,
       type: 'booking',
       link: '/dashboard/prestataire/demandes',
@@ -365,12 +366,12 @@ export class MarketplaceService {
 
   async requestPrestataireVerification(payload: unknown, user: AuthUser | null) {
     const actor = this.requireRole(user, 'prestataire');
-    const input = this.requireObject(payload, 'Demande de verification invalide.');
+    const input = this.requireObject(payload, 'Demande de vérification invalide.');
     await syncAppStoreFromDatabase(this.prisma);
     const providerId = this.requireIdentifier(input.provider_id ?? input.providerId, 'Le prestataire est obligatoire.');
     const provider = this.providerForUser(actor.id);
     if (!provider || String(provider.id) !== String(providerId)) {
-      throw new ForbiddenException('Prestataire non autorise.');
+      throw new ForbiddenException('Prestataire non autorisé.');
     }
     const request = this.insertRow('provider_verification_requests', {
       provider_id: provider.id,
@@ -447,11 +448,11 @@ export class MarketplaceService {
 
   async updatePrestataireBookingStatus(bookingId: string, payload: unknown, user: AuthUser | null) {
     const actor = this.requireRole(user, 'prestataire');
-    const input = this.requireObject(payload, 'Statut reservation invalide.');
+    const input = this.requireObject(payload, 'Statut réservation invalide.');
     const status = this.requireString(input.status, 'Le statut est obligatoire.');
     await syncAppStoreFromDatabase(this.prisma);
     const provider = this.requireProviderForActor(actor);
-    const booking = this.findProviderRow('bookings', bookingId, provider, 'Reservation introuvable.');
+    const booking = this.findProviderRow('bookings', bookingId, provider, 'Réservation introuvable.');
     const previous = clone(booking);
     const updated = patchAppRows('bookings', (row) => String(row.id) === String(booking.id), {
       status,
@@ -474,8 +475,8 @@ export class MarketplaceService {
 
   async replyPrestataireReview(reviewId: string, payload: unknown, user: AuthUser | null) {
     const actor = this.requireRole(user, 'prestataire');
-    const input = this.requireObject(payload, 'Reponse invalide.');
-    const response = this.requireString(input.response ?? input.replyText, 'La reponse est obligatoire.');
+    const input = this.requireObject(payload, 'Réponse invalide.');
+    const response = this.requireString(input.response ?? input.replyText, 'La réponse est obligatoire.');
     await syncAppStoreFromDatabase(this.prisma);
     const provider = this.requireProviderForActor(actor);
     const review = this.findProviderRow('provider_reviews', reviewId, provider, 'Avis introuvable.');
@@ -505,7 +506,11 @@ export class MarketplaceService {
     const prismaServices = provider ? await this.marketplacePrismaReadService.listProviderServices(String(provider.id)) : null;
     return {
       providerId: provider?.id ?? null,
-      services: prismaServices ?? (provider ? this.providerRows('provider_services', provider) : []),
+      services: provider ? withServiceStats(
+        prismaServices ?? this.providerRows('provider_services', provider),
+        this.providerRows('bookings', provider),
+        this.providerRows('provider_reviews', provider),
+      ) : [],
     };
   }
 
@@ -804,7 +809,7 @@ export class MarketplaceService {
   private requireRole(user: AuthUser | null, role: string) {
     if (!user) throw new ForbiddenException('Authentification requise.');
     if (user.role !== role && !isAdminRole(user)) {
-      throw new ForbiddenException('Role non autorise.');
+      throw new ForbiddenException('Rôle non autorisé.');
     }
     return user;
   }

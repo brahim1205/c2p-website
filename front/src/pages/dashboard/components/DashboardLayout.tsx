@@ -64,7 +64,7 @@ export default function DashboardLayout({ children, hideMainScrollbar = false }:
         <div className="flex items-center justify-between w-full">
           {/* Left: Logo + hamburger */}
           <div className="flex items-center space-x-2 lg:space-x-3">
-            <button
+            <button aria-label="Ouvrir le menu"
               className="flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-200 hover:bg-gray-100/80 active:scale-95 lg:hidden"
               onClick={() => setSidebarOpen(!sidebarOpen)}
             >

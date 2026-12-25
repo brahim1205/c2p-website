@@ -1,4 +1,5 @@
 import type { PublicProject } from '@/lib/projectCenterApi';
+import { statusLabel } from '@/lib/statusLabels';
 import type { ProjectDocument, ProjectPartnership } from '@/lib/projectApi';
 import { formatCompactCurrency, getStatusMeta } from './projectDetailModel';
 
@@ -30,7 +31,7 @@ export default function ProjectDetailHero({ documents, fundingPercent, partnersh
               {project.sector || project.category}
             </span>
             <span className="inline-flex rounded-full border border-[#80bfdf] bg-white px-3 py-1 text-xs font-medium text-[#27346b]">
-              Phase : {project.phase || 'Non renseignée'}
+              Phase : {statusLabel(project.phase) || 'Non renseignée'}
             </span>
           </div>
 
@@ -56,7 +57,7 @@ export default function ProjectDetailHero({ documents, fundingPercent, partnersh
               <p className="mt-1 text-sm text-[#27346b]">{formatCompactCurrency(project.funding)} levé sur {formatCompactCurrency(project.funding_goal)}</p>
             </div>
             <div className="rounded-[22px] border border-[#80bfdf] bg-white/90 px-4 py-4 shadow-[0_18px_45px_rgba(39,52,107,0.08)] sm:px-5 sm:py-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5fa6f3]">Equipe</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5fa6f3]">Équipe</p>
               <p className="mt-2 text-2xl font-semibold text-[#06053a]">{project.team_size || 1}</p>
               <p className="mt-1 text-sm text-[#27346b]">membres déclarés sur le projet</p>
             </div>

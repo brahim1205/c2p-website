@@ -89,7 +89,7 @@ export async function notifyInstructorEnrollment(instructorUserId: string, cours
   await createNotification(
     instructorUserId,
     'Nouvelle inscription',
-    `Un apprenant s'est inscrit a "${courseTitle}"`,
+    `Un apprenant s'est inscrit à "${courseTitle}"`,
     'formation',
     '/dashboard/formateur/apprenants',
   );
@@ -126,7 +126,7 @@ export async function notifyProviderReviewPublished(
   await createNotification(
     providerUserId,
     'Nouvel avis client',
-    `${clientName} a laisse un avis ${rating}/5 sur "${service}".`,
+    `${clientName} a laissé un avis ${rating}/5 sur "${service}".`,
     'review',
     '/dashboard/prestataire/avis',
     avatar,
@@ -196,8 +196,8 @@ export async function notifyClientBookingAssignedByC2P(
 ) {
   await createNotification(
     clientUserId,
-    'Prestataire assigne par C2P',
-    `C2P a attribue votre demande "${service || 'Mission'}" a ${providerName}.`,
+    'Prestataire assigné par C2P',
+    `C2P a attribué votre demande "${service || 'Mission'}" a ${providerName}.`,
     'booking',
     '/dashboard/client/reservations',
   );

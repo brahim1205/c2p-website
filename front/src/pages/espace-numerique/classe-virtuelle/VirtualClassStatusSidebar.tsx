@@ -1,3 +1,4 @@
+import { ROLE_LABELS } from '@/lib/roles';
 import type { LessonComment } from './classeVirtuelleTypes';
 
 interface VirtualClassStatusSidebarProps {
@@ -33,32 +34,23 @@ export default function VirtualClassStatusSidebar({
           isLive ? 'bg-red-600/20 text-red-400' : isScheduled ? 'bg-teal-600/20 text-teal-300' : 'bg-gray-700 text-gray-300'
         }`}>
           <span className={`w-1.5 h-1.5 rounded-full ${isLive ? 'bg-red-500 animate-pulse' : isScheduled ? 'bg-teal-400' : 'bg-gray-400'}`}></span>
-          {isLive ? 'Live' : isScheduled ? 'Planifie' : isEnded ? 'Replay' : 'Viewer'}
+          {isLive ? 'En direct' : isScheduled ? 'Programmée' : isEnded ? 'Terminée' : 'Classe'}
         </span>
       </div>
 
       <div className="flex-1 overflow-y-auto p-4">
         <div className="rounded-xl border border-gray-700 bg-gray-900/70 p-4">
-          <h4 className="text-sm font-semibold text-white">Ce qui est branché</h4>
+          <h4 className="text-sm font-semibold text-white">Comment participer</h4>
           <ul className="mt-3 space-y-2 text-sm text-gray-300">
-            <li className="flex items-start gap-2"><i className="ri-check-line mt-0.5 text-teal-400"></i><span>Acces a la salle live quand le lien est publie.</span></li>
-            <li className="flex items-start gap-2"><i className="ri-check-line mt-0.5 text-teal-400"></i><span>Replay quand l enregistrement est pret.</span></li>
-            <li className="flex items-start gap-2"><i className="ri-check-line mt-0.5 text-teal-400"></i><span>Programme et lecons relies au cours.</span></li>
-          </ul>
-        </div>
-
-        <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/10 p-4">
-          <h4 className="text-sm font-semibold text-white">Ce qui reste a brancher</h4>
-          <ul className="mt-3 space-y-2 text-sm text-gray-300">
-            <li className="flex items-start gap-2"><i className="ri-subtract-line mt-0.5 text-amber-300"></i><span>Chat temps reel partagé.</span></li>
-            <li className="flex items-start gap-2"><i className="ri-subtract-line mt-0.5 text-amber-300"></i><span>Presence live et participation synchronisee.</span></li>
-            <li className="flex items-start gap-2"><i className="ri-subtract-line mt-0.5 text-amber-300"></i><span>Notes personnelles synchronisees cote serveur.</span></li>
+            <li className="flex items-start gap-2"><i className="ri-video-line mt-0.5 text-teal-400"></i><span>Rejoignez la salle avec le bouton « Rejoindre » : discussion, micro et caméra s’y trouvent.</span></li>
+            <li className="flex items-start gap-2"><i className="ri-question-line mt-0.5 text-teal-400"></i><span>Posez vos questions ci-dessous, avant ou après le direct.</span></li>
+            <li className="flex items-start gap-2"><i className="ri-play-circle-line mt-0.5 text-teal-400"></i><span>L’enregistrement apparaît ici lorsque le formateur le publie.</span></li>
           </ul>
         </div>
 
         <div className="mt-4 rounded-xl border border-gray-700 bg-gray-900/70 p-4">
           <div className="flex items-center justify-between gap-3">
-            <h4 className="text-sm font-semibold text-white">Questions sur la lecon</h4>
+            <h4 className="text-sm font-semibold text-white">Questions sur la leçon</h4>
             <span className="text-xs text-gray-400">{comments.length} message{comments.length > 1 ? 's' : ''}</span>
           </div>
           {userId ? (
@@ -79,14 +71,14 @@ export default function VirtualClassStatusSidebar({
               </button>
             </div>
           ) : (
-            <p className="mt-3 text-sm text-gray-400">Connectez-vous pour poser une question sur cette lecon.</p>
+            <p className="mt-3 text-sm text-gray-400">Connectez-vous pour poser une question sur cette leçon.</p>
           )}
 
           <div className="mt-4 space-y-3">
             {loadingComments ? (
               <p className="text-sm text-gray-400">Chargement des questions...</p>
             ) : comments.length === 0 ? (
-              <p className="text-sm text-gray-400">Aucun message pour cette lecon pour le moment.</p>
+              <p className="text-sm text-gray-400">Aucun message pour cette leçon pour le moment.</p>
             ) : (
               comments.map((comment) => (
                 <div key={comment.id} className="rounded-lg border border-gray-700 bg-gray-800 px-3 py-3">
@@ -94,10 +86,10 @@ export default function VirtualClassStatusSidebar({
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-medium text-white">{comment.user_name}</p>
                       <span className="rounded-full bg-gray-700 px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-gray-300">
-                        {comment.user_role}
+                        {ROLE_LABELS[comment.user_role as keyof typeof ROLE_LABELS] ?? comment.user_role}
                       </span>
                       {comment.pinned ? (
-                        <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-amber-200">Epingle</span>
+                        <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-amber-200">Épinglé</span>
                       ) : null}
                     </div>
                     <span className="text-[11px] text-gray-500">{new Date(comment.created_at).toLocaleDateString('fr-FR')}</span>

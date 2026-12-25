@@ -46,7 +46,7 @@ export function buildInitialForm(user?: AuthUser | null): ProfileFormState {
     bio: user?.bio ?? '',
     publicTitle: user?.publicTitle ?? '',
     website: user?.website ?? '',
-    preferredLanguage: user?.preferredLanguage ?? 'Francais',
+    preferredLanguage: user?.preferredLanguage ?? 'Français',
     languages: user?.languages ?? [],
     skills: user?.skills ?? [],
     introVideo: user?.introVideo ?? '',

@@ -21,6 +21,7 @@ const adminNavItems = [
   { label: 'Statistiques', icon: 'ri-bar-chart-line', path: '/admin/analytics' },
   { label: 'Communications', icon: 'ri-mail-send-line', path: '/admin/communications' },
   { label: 'Messages', icon: 'ri-message-3-line', path: '/admin/messages' },
+  { label: 'Paramètres', icon: 'ri-settings-3-line', path: '/admin/settings' },
 ];
 
 const superAdminNavItems = [
@@ -87,7 +88,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       <nav className="fixed top-0 left-0 right-0 z-40 h-16 border-b border-gray-200 bg-white/95 backdrop-blur-sm">
         <div className="flex h-full items-center justify-between gap-4 px-4 lg:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <button
+            <button aria-label="Ouvrir le menu"
               className="lg:hidden flex h-9 w-9 items-center justify-center rounded-xl hover:bg-gray-100 transition-colors"
               onClick={() => setSidebarOpen(!sidebarOpen)}
             >

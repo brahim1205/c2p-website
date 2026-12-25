@@ -140,7 +140,7 @@ export default function AdminSettingsPage() {
         ...snapshot,
         integrations: snapshot.integrations.map((item) => item.id === integration.id ? updated : item),
       }));
-      success(updated.status === 'connected' ? 'Integration connectee' : 'Integration deconnectee', updated.name);
+      success(updated.status === 'connected' ? 'Intégration connectée' : 'Intégration déconnectée', updated.name);
     } catch (err) {
       console.error(err);
       error('Erreur', 'Mise à jour intégration impossible.');
@@ -181,11 +181,11 @@ export default function AdminSettingsPage() {
   return (
     <AdminLayout>
       <div className="max-w-7xl mx-auto">
-        <Breadcrumb items={[{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Parametrage' }]} />
+        <Breadcrumb items={[{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Paramétrage' }]} />
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">Parametrage de la plateforme</h1>
-            <p className="text-gray-600 text-sm mt-1">Configurer les categories, regles et integrations</p>
+            <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">Paramétrage de la plateforme</h1>
+            <p className="text-gray-600 text-sm mt-1">Configurer les catégories, règles et intégrations</p>
           </div>
           <button type="button" onClick={handleExportConfig} aria-label="Exporter config de la plateforme" className="px-6 py-3 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors font-medium whitespace-nowrap flex items-center gap-2">
             <i className="ri-download-line"></i>

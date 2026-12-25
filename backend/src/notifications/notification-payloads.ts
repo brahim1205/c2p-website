@@ -78,16 +78,16 @@ export function createVirtualClassNotifications(input: {
       notificationMessage: `Le live "${title}" est programme le ${scheduleLabel}.`,
     },
     'live-updated': {
-      notificationTitle: 'Live mis a jour',
-      notificationMessage: `Le live "${title}" a ete mis a jour. Verifiez l horaire et le lien de connexion.`,
+      notificationTitle: 'Live mis à jour',
+      notificationMessage: `Le live "${title}" a été mis à jour. Vérifiez l’horaire et le lien de connexion.`,
     },
     'live-started': {
       notificationTitle: 'Live en cours',
-      notificationMessage: `Le live "${title}" vient de demarrer. Rejoignez la session maintenant.`,
+      notificationMessage: `Le live "${title}" vient de démarrer. Rejoignez la session maintenant.`,
     },
     'live-ended': {
-      notificationTitle: 'Replay en preparation',
-      notificationMessage: `Le live "${title}" est termine. Le replay est en cours de preparation.`,
+      notificationTitle: 'Replay en préparation',
+      notificationMessage: `Le live "${title}" est terminé. Le replay est en cours de préparation.`,
     },
     'replay-ready': {
       notificationTitle: 'Replay disponible',
@@ -95,11 +95,11 @@ export function createVirtualClassNotifications(input: {
     },
     'live-cancelled': {
       notificationTitle: 'Live annule',
-      notificationMessage: `Le live "${title}" prevu le ${scheduleLabel} est annule.`,
+      notificationMessage: `Le live "${title}" prévu le ${scheduleLabel} est annulé.`,
     },
     'live-reminder': {
-      notificationTitle: 'Rappel : live bientot',
-      notificationMessage: `Rappel : le live "${title}" commence le ${scheduleLabel}. Ajoutez-le a votre agenda et rejoignez la salle a l heure.`,
+      notificationTitle: 'Rappel : live bientôt',
+      notificationMessage: `Rappel : le live "${title}" commence le ${scheduleLabel}. Ajoutez-le à votre agenda et rejoignez la salle à l’heure.`,
     },
   }[eventType];
 

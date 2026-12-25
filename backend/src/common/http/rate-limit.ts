@@ -123,7 +123,7 @@ export function createRateLimitMiddleware(config: ConfigService, monitoring: Mon
       const retryAfterSeconds = Math.ceil((entry.resetAt - now) / 1000);
       monitoring.recordRateLimitBlocked(classification.scope, req.path);
       res.setHeader('Retry-After', String(retryAfterSeconds));
-      res.status(429).json({ message: 'Trop de requetes. Reessayez plus tard.' });
+      res.status(429).json({ message: 'Trop de requêtes. Réessayez plus tard.' });
       return undefined;
     }
 

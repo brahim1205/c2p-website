@@ -24,7 +24,7 @@ export function LearningStatsCards({ stats }: { stats: {
       {[
         { label: 'Inscriptions', value: stats.totalCourses, icon: 'ri-book-open-line', tone: 'bg-slate-100 text-slate-700' },
         { label: 'En cours', value: stats.inProgress, icon: 'ri-loader-4-line', tone: 'bg-teal-50 text-teal-700' },
-        { label: 'Terminees', value: stats.completed, icon: 'ri-checkbox-circle-line', tone: 'bg-green-50 text-green-700' },
+        { label: 'Terminées', value: stats.completed, icon: 'ri-checkbox-circle-line', tone: 'bg-green-50 text-green-700' },
         { label: 'Certificats émis', value: stats.certificates, icon: 'ri-award-line', tone: 'bg-amber-50 text-amber-700' },
       ].map((stat) => (
         <div key={stat.label} className="rounded-2xl border border-gray-200 bg-white p-4">
@@ -197,7 +197,7 @@ export function LearningCertificatesPanel({ certificates, user }: { certificates
           <h3 className="text-lg font-bold text-gray-900 mb-2">{certificate.course_name || certificate.title}</h3>
           <div className="space-y-2 text-sm text-gray-600">
             <div className="flex items-center justify-between gap-3">
-              <span>Reference</span>
+              <span>Référence</span>
               <span className="font-medium text-gray-900">{certificate.certificate_number || 'A generer'}</span>
             </div>
             <div className="flex items-center justify-between gap-3">
@@ -233,7 +233,7 @@ export function LearningCertificatesPanel({ certificates, user }: { certificates
             <i className="ri-award-line text-2xl text-gray-400"></i>
           </div>
           <h3 className="text-lg font-bold text-gray-900 mb-2">Aucun certificat pour le moment</h3>
-          <p className="text-sm text-gray-600">Terminez vos formations pour voir apparaître vos emissions reelles.</p>
+          <p className="text-sm text-gray-600">Terminez vos formations pour voir apparaître vos émissions réelles.</p>
         </div>
       )}
     </div>

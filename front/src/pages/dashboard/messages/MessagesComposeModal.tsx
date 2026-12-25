@@ -93,7 +93,7 @@ export default function MessagesComposeModal({
           ))}
           {contacts.length === 0 ? (
             <div className="rounded-xl border border-dashed border-gray-200 px-4 py-6 text-center text-sm text-gray-500">
-              Aucun destinataire direct disponible pour ce role.
+              Aucun destinataire direct disponible pour ce rôle.
             </div>
           ) : null}
         </div>

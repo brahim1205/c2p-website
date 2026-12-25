@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { dateLabel } from '@/lib/formatters';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import DashboardLayout from '../../components/DashboardLayout';
 import Breadcrumb from '@/components/base/Breadcrumb';
@@ -170,7 +171,7 @@ export default function PrestataireAvisPage() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                       <div>
                         <h3 className="font-semibold text-gray-900">{review.client_name}</h3>
-                        <p className="text-sm text-gray-500">{review.service} · {review.date}</p>
+                        <p className="text-sm text-gray-500">{review.service} · {dateLabel(review.date)}</p>
                       </div>
                       <div className="flex items-center gap-1">
                         {Array.from({ length: 5 }).map((_, i) => (

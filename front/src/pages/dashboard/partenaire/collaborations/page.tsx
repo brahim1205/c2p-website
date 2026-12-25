@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { dateLabel } from '@/lib/formatters';
+import { statusLabel } from '@/lib/statusLabels';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import DashboardLayout from '../../components/DashboardLayout';
@@ -67,13 +69,13 @@ export default function PartenaireCollaborationsPage() {
 
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Mes collaborations</h1>
-          <p className="text-gray-600">Suivi des accords actifs, des negociations ouvertes et des livrables attendus.</p>
+          <p className="text-gray-600">Suivi des accords actifs, des négociations ouvertes et des livrables attendus.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-gray-900">{collaborations.length}</p><p className="text-sm text-gray-600">Collaborations</p></div>
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-blue-600">{collaborations.filter((item) => item.status === 'actif').length}</p><p className="text-sm text-gray-600">Actives</p></div>
-          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-orange-600">{collaborations.filter((item) => item.status === 'en_negociation').length}</p><p className="text-sm text-gray-600">En negociation</p></div>
+          <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-orange-600">{collaborations.filter((item) => item.status === 'en_negociation').length}</p><p className="text-sm text-gray-600">En négociation</p></div>
           <div className="bg-white rounded-xl border border-gray-200 p-5"><p className="text-2xl font-bold text-green-600">{formatCurrency(engagedAmount)}</p><p className="text-sm text-gray-600">Engagement total</p></div>
         </div>
 
@@ -83,7 +85,7 @@ export default function PartenaireCollaborationsPage() {
             <div className="flex gap-2">
               {['tous', 'actif', 'en_negociation', 'termine'].map((status) => (
                 <button key={status} onClick={() => setStatusFilter(status)} className={`px-3 py-2 rounded-lg text-sm font-medium ${statusFilter === status ? 'bg-[#5fa6f3] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
-                  {status === 'tous' ? 'Tous' : status}
+                  {status === 'tous' ? 'Tous' : statusLabel(status)}
                 </button>
               ))}
             </div>
@@ -104,19 +106,19 @@ export default function PartenaireCollaborationsPage() {
                 </div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${collaboration.type === 'financement' ? 'bg-green-100 text-green-700' : collaboration.type === 'mentorat' ? 'bg-blue-100 text-blue-700' : collaboration.type === 'technique' ? 'bg-[#5fa6f3]/10 text-[#5fa6f3]' : 'bg-yellow-100 text-yellow-700'}`}>
-                    {collaboration.type}
+                    {statusLabel(collaboration.type)}
                   </span>
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${collaboration.status === 'actif' ? 'bg-blue-100 text-blue-700' : collaboration.status === 'en_negociation' ? 'bg-orange-100 text-orange-700' : 'bg-green-100 text-green-700'}`}>
-                    {collaboration.status}
+                    {statusLabel(collaboration.status)}
                   </span>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
                 <div><p className="text-xs text-gray-500">Valeur</p><p className="font-semibold text-gray-900">{formatCurrency(collaboration.value)}</p></div>
-                <div><p className="text-xs text-gray-500">Debut</p><p className="font-semibold text-gray-900">{collaboration.start_date}</p></div>
-                <div><p className="text-xs text-gray-500">Reunions</p><p className="font-semibold text-gray-900">{collaboration.meetings}</p></div>
-                <div><p className="text-xs text-gray-500">Fin</p><p className="font-semibold text-gray-900">{collaboration.end_date || 'En cours'}</p></div>
+                <div><p className="text-xs text-gray-500">Début</p><p className="font-semibold text-gray-900">{dateLabel(collaboration.start_date)}</p></div>
+                <div><p className="text-xs text-gray-500">Réunions</p><p className="font-semibold text-gray-900">{collaboration.meetings}</p></div>
+                <div><p className="text-xs text-gray-500">Fin</p><p className="font-semibold text-gray-900">{dateLabel(collaboration.end_date) || 'En cours'}</p></div>
               </div>
 
               <div className="flex flex-wrap gap-2 mb-4">
@@ -134,11 +136,11 @@ export default function PartenaireCollaborationsPage() {
                   disabled={!canSchedulePoint(collaboration)}
                   className="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Programmer un point
+                  Enregistrer une réunion
                 </button>
                 {canCloseCollaboration(collaboration) && (
                   <button onClick={() => updateCollaboration(collaboration, { status: 'termine', end_date: new Date().toISOString().slice(0, 10) })} className="px-4 py-2 rounded-lg bg-[#5fa6f3] text-white text-sm font-medium hover:bg-[#27346b]">
-                    Marquer terminee
+                    Marquer terminée
                   </button>
                 )}
               </div>

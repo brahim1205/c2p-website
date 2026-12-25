@@ -46,10 +46,10 @@ describe('accueil client', () => {
   it('affiche les demandes et commandes en cours, pas les commandes livrées', () => {
     render(
       <MemoryRouter>
-        <ClientActionsPanel loading={false} activeReservations={[booking({ service: 'Installation electrique' })]} activeOrders={[order(4903, 'processing')]} />
+        <ClientActionsPanel loading={false} activeReservations={[booking({ service: 'Installation électrique' })]} activeOrders={[order(4903, 'processing')]} />
       </MemoryRouter>,
     );
-    expect(screen.getByText('Installation electrique')).toBeTruthy();
+    expect(screen.getByText('Installation électrique')).toBeTruthy();
     expect(screen.getByText('Commande #4903')).toBeTruthy();
     expect(screen.getByText('1 en cours')).toBeTruthy();
   });
