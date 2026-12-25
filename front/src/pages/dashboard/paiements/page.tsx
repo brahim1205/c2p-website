@@ -6,9 +6,10 @@ import PaymentMethodsPanel from './PaymentMethodsPanel';
 import PaymentTabs from './PaymentTabs';
 import TransactionDetailModal from './TransactionDetailModal';
 import TransactionsPanel from './TransactionsPanel';
-import { RechargeWalletModal, WithdrawWalletModal } from './WalletActionModals';
+import { RechargeWalletModal } from './WalletActionModals';
 import WalletBalanceCard from './WalletBalanceCard';
 import WalletTabPanel from './WalletTabPanel';
+import WithdrawWalletModal from './WithdrawWalletModal';
 import { usePaiementsSession } from './usePaiementsSession';
 
 export default function PaiementsPage() {
@@ -136,12 +137,12 @@ export default function PaiementsPage() {
 
       {actions.showWithdrawModal ? (
         <WithdrawWalletModal
-          amount={actions.withdrawAmount}
+          accounts={session.payoutAccounts}
           availableBalance={session.availableWalletBalance}
           currency={session.walletDetails?.currency ?? 'XAF'}
-          onAmountChange={actions.setWithdrawAmount}
-          onClose={actions.closeWithdrawModal}
-          onSubmit={actions.handleWithdraw}
+          holderName={`${session.user?.firstName ?? ''} ${session.user?.lastName ?? ''}`.trim()}
+          onClose={() => actions.setShowWithdrawModal(false)}
+          onRequested={actions.handleWithdrawRequested}
         />
       ) : null}
 

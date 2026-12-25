@@ -4,7 +4,7 @@ import { PlatformPersistenceService } from '../database/platform-persistence.ser
 import { PrismaService } from '../database/prisma.service.js';
 import { WalletService } from '../database/wallet.service.js';
 import { applyBookingCreateSideEffects, applyBookingUpdateSideEffects } from '../data/data-finance-runtime.js';
-import { getWalletAccountRow } from '../data/data-finance-helpers.js';
+import { getSpendableBalance } from '../data/data-finance-helpers.js';
 import type { OutboxEventInput } from '../outbox/outbox.types.js';
 import {
   appendAppRows,
@@ -271,8 +271,7 @@ export class MarketplaceService {
     const claimedTransactionId = this.readString(input.payment_transaction_id ?? input.paymentTransactionId) ?? null;
     const paymentTransactionId = price !== null && price > 0 ? claimedTransactionId : null;
     if (price !== null && price > 0 && paymentMethod === 'wallet' && !paymentTransactionId) {
-      const balance = Number(getWalletAccountRow(actor.id)?.balance ?? 0);
-      if (balance < price) {
+      if (getSpendableBalance(actor.id) < price) {
         throw new HttpException('Solde du portefeuille insuffisant pour cette demande.', HttpStatus.PAYMENT_REQUIRED);
       }
     }

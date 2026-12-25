@@ -3,18 +3,15 @@ import { useState } from 'react';
 import type { AuthUser } from '@/lib/roles';
 import {
   createDexPayCheckout,
-  createPayoutRequest,
   purchaseProviderVisibility,
   syncDexPayOrder,
   requestWalletTopup,
-  withdrawWallet,
 } from '@/lib/paymentsApi';
 import {
   getPaymentLifecycleLabel,
   resolvePaymentLifecycleStatus,
 } from '@/lib/paymentStatus';
 import type {
-  PayoutAccount,
   ProviderVisibilityProduct,
 } from '@/lib/saasApi';
 import type { DexPayCheckoutForm } from './DexPayCheckoutModal';
@@ -23,9 +20,6 @@ type ToastFn = (title: string, message?: string) => void;
 interface UsePaymentActionsParams {
   user: AuthUser | null;
   walletId: string | number | null;
-  availableWalletBalance: number;
-  monetizedRole: boolean;
-  defaultPayoutAccount: PayoutAccount | null;
   dexPayAvailable: boolean;
   refreshPayments: () => Promise<void>;
   success: ToastFn;
@@ -41,9 +35,6 @@ const normalizeTransaction = (rawTransaction: unknown): Transaction => {
 export function usePaymentActions({
   user,
   walletId,
-  availableWalletBalance,
-  monetizedRole,
-  defaultPayoutAccount,
   dexPayAvailable,
   refreshPayments,
   success,
@@ -54,7 +45,6 @@ export function usePaymentActions({
   const [rechargeAmount, setRechargeAmount] = useState('');
   const [rechargeRequest, setRechargeRequest] = useState<RechargeRequest | null>(null);
   const [rechargeSubmitting, setRechargeSubmitting] = useState(false);
-  const [withdrawAmount, setWithdrawAmount] = useState('');
   const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null);
   const [showDexPayModal, setShowDexPayModal] = useState(false);
   const [dexPaySubmitting, setDexPaySubmitting] = useState(false);
@@ -77,7 +67,6 @@ export function usePaymentActions({
     setRechargeAmount('');
     setRechargeRequest(null);
   };
-  const closeWithdrawModal = () => { setShowWithdrawModal(false); setWithdrawAmount(''); };
   const updateDexPayForm = (patch: Partial<DexPayCheckoutForm>) => setDexPayForm((current) => ({ ...current, ...patch }));
 
   const handleRecharge = () => {
@@ -105,57 +94,10 @@ export function usePaymentActions({
     })();
   };
 
-  const handleWithdraw = () => {
-    if (!walletId) {
-      error('Portefeuille indisponible', 'Votre portefeuille C2P n’est pas encore prêt.');
-      return;
-    }
-    const amount = parseInt(withdrawAmount.replace(/\s/g, ''), 10);
-    if (Number.isNaN(amount) || amount <= 0) {
-      error('Montant invalide', 'Veuillez entrer un montant valide.');
-      return;
-    }
-    if (amount > availableWalletBalance) {
-      error('Solde insuffisant', 'Le montant demandé dépasse votre solde disponible.');
-      return;
-    }
-    if (monetizedRole) {
-      if (!defaultPayoutAccount) {
-        error('Compte de retrait manquant', 'Ajoutez d’abord un compte de retrait pour recevoir vos virements C2P.');
-        return;
-      }
-
-      void (async () => {
-        try {
-          await createPayoutRequest({
-            amount,
-            account_id: defaultPayoutAccount.id,
-            note: 'Demande initiée depuis le dashboard',
-          });
-          await refreshPayments();
-          success('Demande envoyée', 'C2P a bien reçu votre demande de retrait.');
-          closeWithdrawModal();
-        } catch (requestError) {
-          error('Erreur', getRequestErrorMessage(requestError, 'La demande de retrait n’a pas pu être enregistrée.'));
-        }
-      })();
-      return;
-    }
-
-    void (async () => {
-      try {
-        await withdrawWallet({
-          amount,
-          method: 'wallet',
-          description: 'Retrait portefeuille C2P',
-        });
-        await refreshPayments();
-        success('Retrait effectué', `${amount.toLocaleString('fr-FR')} XAF ont été retirés de votre portefeuille.`);
-        closeWithdrawModal();
-      } catch (requestError) {
-        error('Erreur', getRequestErrorMessage(requestError, 'Le retrait n’a pas pu être enregistré.'));
-      }
-    })();
+  const handleWithdrawRequested = (amount: number) => {
+    setShowWithdrawModal(false);
+    success('Demande envoyée', `Votre demande de retrait de ${amount.toLocaleString('fr-FR')} FCFA est en attente de validation par C2P.`);
+    void refreshPayments();
   };
 
   const handleStartDexPayCheckout = async () => {
@@ -238,7 +180,6 @@ export function usePaymentActions({
 
   return {
     closeRechargeModal,
-    closeWithdrawModal,
     dexPayForm,
     dexPaySubmitting,
     handlePurchaseVisibilityProduct,
@@ -246,7 +187,7 @@ export function usePaymentActions({
     handleStartDexPayCheckout,
     handleSyncDexPay,
     handleSyncDexPayTransaction,
-    handleWithdraw,
+    handleWithdrawRequested,
     purchasingVisibilityProductId,
     rechargeAmount,
     rechargeRequest,
@@ -257,12 +198,10 @@ export function usePaymentActions({
     setShowDexPayModal,
     setShowRechargeModal,
     setShowWithdrawModal,
-    setWithdrawAmount,
     showDexPayModal,
     showRechargeModal,
     showWithdrawModal,
     syncingDexPay,
     updateDexPayForm,
-    withdrawAmount,
   };
 }

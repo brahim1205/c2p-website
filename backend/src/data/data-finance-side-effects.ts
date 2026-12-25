@@ -1,4 +1,5 @@
 import { isEscrowFunded } from './data-escrow-funding.js';
+import { getSpendableBalance } from './data-finance-helpers.js';
 import { BadRequestException } from '@nestjs/common';
 import { findUserById } from '../auth/auth.store.js';
 import { WalletService } from '../database/wallet.service.js';
@@ -237,8 +238,7 @@ async function applyBookingCreateSideEffectsInternal(
       }
     } else if (amountTotal > 0 && String(booking.payment_method) === 'wallet') {
       const wallet = ctx.ensureWalletAccount(String(booking.client_id), rowsToPersist);
-      const balance = ctx.requireNumberOrFallback(wallet.balance, 0);
-      if (balance >= amountTotal) {
+      if (getSpendableBalance(String(booking.client_id)) >= amountTotal) {
         const operation = await walletService.holdFunds({
           wallet,
           userId: String(booking.client_id),
@@ -509,6 +509,13 @@ export async function applyPayoutRequestUpdateSideEffects(
   for (const request of updatedRows) {
     const previous = previousById.get(String(request.id));
     if (!previous) continue;
+    if (String(request.status) === 'rejected' && String(previous.status) !== 'rejected') {
+      const refusedAmount = ctx.requireNumberOrFallback(request.amount, 0).toLocaleString('fr-FR');
+      appendFinanceNotificationRows(ctx, outboxEvents, [
+        buildNotificationRow(ctx, String(request.user_id), 'Retrait refusé', `Votre demande de retrait de ${refusedAmount} FCFA a été refusée. Ce montant est de nouveau disponible dans votre portefeuille.`, '/dashboard/paiements', 'finance'),
+      ], 'payout.rejected', String(request.id), null, actorId ?? null);
+      continue;
+    }
     if (String(request.status) !== 'paid' || String(previous.status) === 'paid') continue;
 
     const wallet = ctx.ensureWalletAccount(String(request.user_id), rowsToPersist);
@@ -531,7 +538,7 @@ export async function applyPayoutRequestUpdateSideEffects(
     });
     request.financial_operation_id = operation.financialOperationId;
     appendFinanceNotificationRows(ctx, outboxEvents, [
-      buildNotificationRow(ctx, String(request.user_id), 'Retrait traite', 'Votre retrait a ete marque comme paye par C2P.', '/dashboard/paiements', 'finance'),
+      buildNotificationRow(ctx, String(request.user_id), 'Retrait payé', `C2P a envoyé votre retrait de ${amount.toLocaleString('fr-FR')} FCFA vers ${String(request.account_label ?? request.method ?? 'votre compte')}.`, '/dashboard/paiements', 'finance'),
     ], 'payout.completed', String(request.id), operation.financialOperationId, actorId ?? null);
   }
 }
@@ -565,8 +572,7 @@ export async function applySubscriptionMutationSideEffects(
 
     const wallet = ctx.ensureWalletAccount(String(subscription.user_id), rowsToPersist);
     const amount = ctx.requireNumberOrFallback(subscription.amount, 0);
-    const balance = ctx.requireNumberOrFallback(wallet.balance, 0);
-    if (balance < amount) {
+    if (getSpendableBalance(String(subscription.user_id)) < amount) {
       throw new BadRequestException('Solde insuffisant pour facturer cet abonnement.');
     }
 

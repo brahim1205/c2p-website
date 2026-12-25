@@ -62,6 +62,12 @@ export function getPendingPayoutReservations(userId: string) {
     .reduce((sum, request) => sum + Math.max(0, Number(request.amount ?? 0) || 0), 0);
 }
 
+/** What the user can still spend: money reserved by an open withdrawal request is not available. */
+export function getSpendableBalance(userId: string) {
+  const balance = Number(getWalletAccountRow(userId)?.balance ?? 0) || 0;
+  return Math.max(0, balance - getPendingPayoutReservations(userId));
+}
+
 export function findEscrowByBookingId(bookingId: unknown) {
   return (store.escrow_cases ?? []).find((escrow) => String(escrow.booking_id) === String(bookingId)) ?? null;
 }

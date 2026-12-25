@@ -96,6 +96,7 @@ export function sanitizePayoutRequestRecord(row: Row, user: AuthUser) {
   normalized.method = String(account.method);
   normalized.account_label = account.label ?? null;
   normalized.account_identifier = account.account_identifier ?? null;
+  normalized.account_name = account.account_name ?? null;
   normalized.amount = requireNumberInRange(normalized.amount, 1000, 1000000000, 'Le montant du retrait est invalide.');
   if (!existing && !isAdminRole(user) && requireNumberOrFallback(normalized.amount, 0) > getWalletAvailableBalance(targetUserId)) {
     throw new BadRequestException('Le montant demande depasse le solde disponible pour retrait.');

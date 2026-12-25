@@ -2,6 +2,7 @@ import {
   fetchFinanceSnapshot,
   fetchPayoutAccounts,
   fetchPayoutRequests,
+  fetchWalletAccount,
 } from '@/lib/saasApi';
 import type {
   FormateurDashboardSnapshot,
@@ -39,15 +40,17 @@ export async function fetchFormateurAnalytics(userId: string) {
 }
 
 export async function fetchFormateurRevenueSnapshot(userId: string): Promise<FormateurRevenueSnapshot> {
-  const [courses, accounts, requests] = await Promise.all([
+  const [courses, accounts, requests, wallet] = await Promise.all([
     fetchFormateurCourses(userId),
     fetchPayoutAccounts(userId),
     fetchPayoutRequests(userId),
+    fetchWalletAccount(userId),
   ]);
 
   return {
     courses,
     accounts: accounts || [],
     requests: requests || [],
+    availableBalance: Number(wallet?.available_balance ?? 0),
   };
 }

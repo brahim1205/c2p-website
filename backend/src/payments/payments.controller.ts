@@ -48,7 +48,6 @@ import {
   adminPayoutStatusSchema,
   adminTransactionStatusSchema,
   walletTopupSchema,
-  walletWithdrawSchema,
   type AdminEscrowStatusDto,
   type AdminPayoutStatusDto,
   type AdminTransactionStatusDto,
@@ -58,7 +57,6 @@ import {
   type SubscriptionActivateDto,
   type WaveIntentCreateDto,
   type WalletTopupDto,
-  type WalletWithdrawDto,
 } from './dto/finance-commands.dto.js';
 @ApiTags('payments')
 @Controller('payments')
@@ -376,17 +374,6 @@ export class PaymentsController {
   ) {
     const actor = this.getActor(request);
     return this.paymentCommandsService.requestWalletTopup(actor, payload, request.requestId ?? `req-${Date.now()}`);
-  }
-
-  @Post('wallet/withdraw')
-  @UseGuards(PermissionGuard)
-  @RequirePermission('finance.self_service')
-  async withdrawWallet(
-    @Req() request: AuthenticatedRequest,
-    @Body(new ZodValidationPipe(walletWithdrawSchema)) payload: WalletWithdrawDto,
-  ) {
-    const actor = this.getActor(request);
-    return this.paymentCommandsService.withdrawWallet(actor, payload, request.requestId ?? `req-${Date.now()}`);
   }
 
   @Post('wave/intents')

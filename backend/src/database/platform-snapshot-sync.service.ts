@@ -15,6 +15,7 @@ import {
   type UserSession,
 } from '../auth/auth.store.js';
 import { PrismaService } from './prisma.service.js';
+import { reserveOpenPayouts } from './wallet-payout-reservations.js';
 import { AuditLogService } from './audit-log.service.js';
 import { buildEmptyLearningSummary, buildLearningRows, summarizeLearningRows, syncLearningSnapshot, type LearningSnapshotSyncSummary } from './platform-snapshot-learning-sync.js';
 import { buildEmptyMarketplaceSummary, buildMarketplaceRows, summarizeMarketplaceRows, syncMarketplaceSnapshot, type MarketplaceSnapshotSyncSummary } from './platform-snapshot-marketplace-sync.js';
@@ -166,6 +167,7 @@ export class PlatformSnapshotSyncService implements OnApplicationBootstrap {
         payoutRequests,
         (batch) => tx.payoutRequest.createMany({ data: batch, skipDuplicates: true }),
       );
+      await reserveOpenPayouts(tx);
       await this.createManyInChunks(escrows, (batch) => tx.escrowCase.createMany({ data: batch, skipDuplicates: true }));
       await this.createManyInChunks(missions, (batch) => tx.mission.createMany({ data: batch, skipDuplicates: true }));
       await this.createManyInChunks(invoices, (batch) => tx.invoice.createMany({ data: batch, skipDuplicates: true }));

@@ -22,6 +22,7 @@ import {
   createWalletMutationHooks,
   ensureWalletAccount,
 } from '../data/data-finance-runtime.js';
+import { getSpendableBalance } from '../data/data-finance-helpers.js';
 import { prepareInsert } from '../data/data-runtime.js';
 import { isEscrowFunded } from '../data/data-escrow-funding.js';
 import {
@@ -151,6 +152,7 @@ export class PaymentCommandsService {
     return { transaction: operation.transaction };
   }
 
+  /** Immediate debit for wallet purchases. Not exposed: a user gets money out with a payout request. */
   async withdrawWallet(actor: AuthUser, payload: WalletWithdrawDto, requestId: string) {
     await syncAppStoreFromDatabase(this.prisma);
     const rowsToPersist: Record<string, Row[]> = {};
@@ -306,9 +308,9 @@ export class PaymentCommandsService {
     };
   }
 
+  /** Open to every wallet owner. The money is only reserved here: it leaves when C2P marks it paid. */
   async createPayoutRequest(actor: AuthUser, payload: PayoutRequestCreateDto, requestId: string) {
-    assertMonetizedRole(actor);
-    await syncAppStoreFromDatabase(this.prisma);
+    await syncAppStoreFromDatabase(this.prisma, { force: true });
     const rowsToPersist: Record<string, Row[]> = {};
     const outboxEvents: OutboxEventInput[] = [];
     const requestScopedId = commandScopedId('payoutreq', actor.id, requestId);
@@ -352,7 +354,7 @@ export class PaymentCommandsService {
           id: `notif-payout-${String(sanitized.id)}-admin`,
           userId: 'usr-admin',
           title: 'Nouvelle demande de retrait',
-          message: `${actor.firstName} ${actor.lastName}`.trim() + ' a demande un retrait.',
+          message: `${actor.firstName} ${actor.lastName}`.trim() + ` a demandé un retrait de ${Number(sanitized.amount).toLocaleString('fr-FR')} FCFA.`,
           type: 'finance',
           link: '/admin/payments',
           metadata: {
@@ -402,7 +404,7 @@ export class PaymentCommandsService {
     // Checked before anything is activated. A free plan has nothing to charge.
     const price = Number(candidate.amount ?? 0);
     const paidByWallet = (paymentMethod === 'wallet' && price > 0) || String(candidate.status) === 'trialing';
-    if (paymentMethod === 'wallet' && !payload.trial && Number(getWalletRow(actor.id)?.balance ?? 0) < price) {
+    if (paymentMethod === 'wallet' && !payload.trial && getSpendableBalance(actor.id) < price) {
       throw new BadRequestException('Solde insuffisant pour activer ou renouveler cet abonnement.');
     }
     const confirmedTransaction = !paidByWallet && price > 0
@@ -662,6 +664,7 @@ export class PaymentCommandsService {
     const previous = cloneValue(current);
     patchAppRows('payout_requests', (row) => String(row.id) === String(requestId), {
       status,
+      processed_at: status === 'approved' ? null : new Date().toISOString(),
       updated_at: new Date().toISOString(),
     });
     const updated = listAppRows('payout_requests').find((row) => String(row.id) === String(requestId));
@@ -669,11 +672,18 @@ export class PaymentCommandsService {
       throw new BadRequestException('Demande de retrait introuvable.');
     }
 
-    const rowsToPersist: Record<string, Row[]> = {
-      payout_requests: [cloneValue(updated)],
-    };
+    const rowsToPersist: Record<string, Row[]> = {};
     const outboxEvents: OutboxEventInput[] = [];
-    await applyPayoutRequestUpdateSideEffects([previous], [updated], rowsToPersist, outboxEvents, this.walletService, actor.id);
+    try {
+      await applyPayoutRequestUpdateSideEffects([previous], [updated], rowsToPersist, outboxEvents, this.walletService, actor.id);
+    } catch (error) {
+      patchAppRows('payout_requests', (row) => String(row.id) === String(requestId), previous);
+      throw error;
+    }
+    patchAppRows('payout_requests', (row) => String(row.id) === String(requestId), {
+      financial_operation_id: updated.financial_operation_id ?? null,
+    });
+    mergeRowsToPersist(rowsToPersist, 'payout_requests', collectRowsByIds('payout_requests', [requestId]));
     await this.platformPersistenceService.persistRows(rowsToPersist, {
       actorId: actor.id,
       reason: `admin_payout_${status}_command`,

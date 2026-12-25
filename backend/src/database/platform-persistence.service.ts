@@ -1,8 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, type OnApplicationBootstrap } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from './prisma.service.js';
 import { AuditLogService } from './audit-log.service.js';
+import { reserveOpenPayouts } from './wallet-payout-reservations.js';
 import type { Row } from '../data/mock-store.js';
 import { inLockOrder, retryOnWriteConflict } from './transaction-retry.js';
 import { normalizeOutboxEventInput } from '../outbox/outbox-contract.js';
@@ -42,11 +43,16 @@ type MutationContext = {
 };
 
 @Injectable()
-export class PlatformPersistenceService {
+export class PlatformPersistenceService implements OnApplicationBootstrap {
   constructor(
     private readonly prisma: PrismaService,
     private readonly auditLogService: AuditLogService,
   ) {}
+
+  /** Requests opened before reservations were kept in the wallet columns. */
+  async onApplicationBootstrap() {
+    if (this.prisma.isConnected) await reserveOpenPayouts(this.prisma);
+  }
 
   async persistRows(rowsByTable: Record<string, Row[]>, context: MutationContext = {}) {
     if (!this.prisma.isConnected) {
@@ -274,6 +280,7 @@ export class PlatformPersistenceService {
     await this.persistUserSubscriptions(tx, rowsByTable.user_subscriptions ?? []);
     await this.persistPayoutAccounts(tx, rowsByTable.payout_accounts ?? []);
     await this.persistPayoutRequests(tx, rowsByTable.payout_requests ?? []);
+    await reserveOpenPayouts(tx, (rowsByTable.payout_requests ?? []).map((row) => this.toString(row.user_id)));
     await this.persistEscrows(tx, rowsByTable.escrow_cases ?? []);
     await this.persistInvoices(tx, rowsByTable.invoices ?? []);
     await this.persistCommissionEntries(tx, rowsByTable.commission_ledger ?? []);

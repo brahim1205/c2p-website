@@ -31,6 +31,7 @@ export function hydrateOperationsRow(table: string, hydrated: Row) {
     hydrated.currency = hydrated.currency ?? 'XAF';
     hydrated.account_label = hydrated.account_label ?? account?.label ?? null;
     hydrated.account_identifier = hydrated.account_identifier ?? account?.account_identifier ?? null;
+    hydrated.account_name = hydrated.account_name ?? account?.account_name ?? null;
     hydrated.status = hydrated.status ?? 'pending';
     return hydrated;
   }

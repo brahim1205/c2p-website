@@ -12,6 +12,7 @@ export const OUTBOX_EVENT_CATALOG = {
   'escrow.released': { aggregateType: 'escrow', eventVersion: 1 },
   'payment.refunded': { aggregateType: 'payment_transaction', eventVersion: 1 },
   'payout.completed': { aggregateType: 'payout_request', eventVersion: 1 },
+  'payout.rejected': { aggregateType: 'payout_request', eventVersion: 1 },
   'payout.requested': { aggregateType: 'payout_request', eventVersion: 1 },
   'subscription.activated': { aggregateType: 'subscription', eventVersion: 1 },
   'support.contact_submitted': { aggregateType: 'public_contact_submission', eventVersion: 1 },

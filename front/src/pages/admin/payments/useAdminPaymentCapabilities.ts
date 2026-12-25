@@ -118,7 +118,11 @@ export function useAdminPaymentCapabilities({
   const getTransactionCapabilitySnapshot = (transaction: TransactionRow) => transactionCapabilities[String(transaction.id)] ?? null;
   const getProviderTransactionCapabilitySnapshot = (item: ProviderTransactionRow) => providerTransactionCapabilities[item.providerReference] ?? null;
   const getEscrowCapabilitySnapshot = (escrow: EscrowRow) => escrowCapabilities[String(escrow.id)] ?? null;
-  const getPayoutCapabilitySnapshot = (request: PayoutRow) => payoutCapabilities[String(request.id)] ?? null;
+  // A snapshot loaded before a decision (approval...) no longer describes the request.
+  const getPayoutCapabilitySnapshot = (request: PayoutRow) => {
+    const snapshot = payoutCapabilities[String(request.id)];
+    return snapshot?.currentState === request.status ? snapshot : null;
+  };
 
   const getTransactionCapabilities = (transaction: TransactionRow) => resolvePaymentUiCapabilitiesFromSnapshot(getTransactionCapabilitySnapshot(transaction), {
     status: resolvePaymentLifecycleStatus({
@@ -165,7 +169,7 @@ export function useAdminPaymentCapabilities({
   const canMarkPayoutPaid = (request: PayoutRow) => {
     const snapshot = getPayoutCapabilitySnapshot(request);
     if (snapshot) return hasFinanceCapabilityAction(snapshot, 'mark_payout_paid');
-    return ['pending', 'approved'].includes(request.status);
+    return request.status === 'approved';
   };
 
   return {

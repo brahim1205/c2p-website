@@ -1,4 +1,7 @@
 import { type PayoutAccount, type PayoutRequest } from '@/lib/saasApi';
+import type { SupportedPayoutMethod } from '@/lib/payoutMethods';
+
+export { getMethodLabel, methodLabels, type SupportedPayoutMethod } from '@/lib/payoutMethods';
 
 export interface CourseRevenue {
   id: string | number;
@@ -12,18 +15,9 @@ export interface RevenueSnapshot {
   courses?: CourseRevenue[];
   accounts?: PayoutAccount[];
   requests?: PayoutRequest[];
+  /** What the wallet lets the trainer withdraw now. */
+  availableBalance?: number;
 }
-
-export type SupportedPayoutMethod = 'bank' | 'paypal' | 'orange_money' | 'wave' | 'free_money' | 'mtn_money';
-
-export const methodLabels: Record<SupportedPayoutMethod, string> = {
-  bank: 'Virement bancaire',
-  paypal: 'PayPal',
-  orange_money: 'Orange Money',
-  wave: 'Wave',
-  free_money: 'Free Money',
-  mtn_money: 'MTN Mobile Money',
-};
 
 export const emptyAccountForm = {
   method: 'bank' as SupportedPayoutMethod,
@@ -33,11 +27,7 @@ export const emptyAccountForm = {
   is_default: false,
 };
 
-export function getMethodLabel(method: string) {
-  return methodLabels[method as SupportedPayoutMethod] ?? method;
-}
-
-export function buildRevenueTotals(courses: CourseRevenue[], requests: PayoutRequest[]) {
+export function buildRevenueTotals(courses: CourseRevenue[], requests: PayoutRequest[], availableBalance: number) {
   const grossRevenue = courses.reduce((sum, course) => sum + Number(course.revenue || 0), 0);
   const paidOut = requests.filter((item) => item.status === 'paid').reduce((sum, item) => sum + Number(item.amount || 0), 0);
   const pending = requests
@@ -48,7 +38,7 @@ export function buildRevenueTotals(courses: CourseRevenue[], requests: PayoutReq
     grossRevenue,
     paidOut,
     pending,
-    available: Math.max(grossRevenue - paidOut - pending, 0),
+    available: Math.max(availableBalance, 0),
   };
 }
 

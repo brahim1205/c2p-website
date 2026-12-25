@@ -1,6 +1,7 @@
 import {
   getEscrowStatusLabel,
   getEscrowStatusTone,
+  getPayoutStatusLabel,
 } from '@/lib/paymentStatus';
 import type {
   CommissionEntry,
@@ -144,12 +145,12 @@ export default function WalletTabPanel({
             <div className="w-6 h-6 flex items-center justify-center"><i className="ri-arrow-up-line text-xl text-purple-600"></i></div>
           </div>
           <h3 className="font-medium text-gray-900 mb-2">Retirer des fonds</h3>
-          <p className="text-sm text-gray-600 mb-4">Transférez vos fonds vers vos moyens de paiement</p>
+          <p className="text-sm text-gray-600 mb-4">Recevez votre argent sur Wave, Orange Money ou votre banque, après validation par C2P</p>
           <button
             onClick={onWithdraw}
             className="w-full px-4 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50 transition-colors whitespace-nowrap"
           >
-            {monetizedRole ? 'Demander un retrait' : 'Effectuer un retrait'}
+            Demander un retrait
           </button>
         </div>
       </div>
@@ -223,7 +224,7 @@ export default function WalletTabPanel({
 
         <div className="rounded-2xl border border-gray-200 bg-white p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-gray-900">Retraits et ledger</h3>
+            <h3 className="text-lg font-semibold text-gray-900">Retraits et mouvements</h3>
             <span className="text-sm text-gray-500">{plural(payoutRequests.length, 'demande(s)')}</span>
           </div>
           <div className="space-y-3">
@@ -232,7 +233,7 @@ export default function WalletTabPanel({
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-medium text-gray-900">{request.account_label || request.method}</p>
-                    <p className="mt-1 text-sm text-gray-600">{new Date(request.requested_at).toLocaleDateString('fr-FR')} · {request.status}</p>
+                    <p className="mt-1 text-sm text-gray-600">{new Date(request.requested_at).toLocaleDateString('fr-FR')} · {getPayoutStatusLabel(request.status)}</p>
                   </div>
                   <p className="font-semibold text-gray-900">{formatAmount(request.amount, request.currency)}</p>
                 </div>

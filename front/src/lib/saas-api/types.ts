@@ -215,6 +215,7 @@ export interface PayoutRequest {
   account_id: string;
   account_label?: string | null;
   account_identifier?: string | null;
+  account_name?: string | null;
   status: 'pending' | 'approved' | 'paid' | 'rejected' | 'cancelled';
   requested_at: string;
   processed_at?: string | null;

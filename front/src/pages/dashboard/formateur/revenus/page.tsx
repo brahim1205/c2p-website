@@ -78,7 +78,10 @@ export default function FormateurRevenuePage() {
     await queryClient.invalidateQueries({ queryKey: revenueQueryKey });
   };
 
-  const totals = useMemo(() => buildRevenueTotals(courses, requests), [courses, requests]);
+  const totals = useMemo(
+    () => buildRevenueTotals(courses, requests, Number(revenueSnapshot?.availableBalance ?? 0)),
+    [courses, requests, revenueSnapshot?.availableBalance],
+  );
 
   const payoutBreakdown = useMemo(() => buildPayoutBreakdown(requests), [requests]);
 

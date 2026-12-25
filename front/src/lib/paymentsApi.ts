@@ -153,17 +153,6 @@ export async function requestWalletTopup(amount: number) {
   });
 }
 
-export async function withdrawWallet(payload: WalletCommandPayload) {
-  return apiRequest<{
-    wallet: Record<string, unknown> | null;
-    transaction: Record<string, unknown>;
-    financialOperationId: string;
-  }>('/payments/wallet/withdraw', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
-}
-
 export async function createPayoutAccount(payload: PayoutAccountCommandPayload) {
   return apiRequest<{
     account: Record<string, unknown>;

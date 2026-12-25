@@ -114,4 +114,5 @@ export interface FormateurRevenueSnapshot {
   courses: FormateurCourse[];
   accounts: PayoutAccount[];
   requests: PayoutRequest[];
+  availableBalance: number;
 }

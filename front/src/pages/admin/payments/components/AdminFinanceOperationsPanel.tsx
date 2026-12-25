@@ -1,5 +1,9 @@
 
-import { plural } from '@/lib/formatters';interface AdminEscrowOperationRow {
+import { plural } from '@/lib/formatters';
+import { getPayoutStatusLabel } from '@/lib/paymentStatus';
+import { getMethodLabel } from '@/lib/payoutMethods';
+
+interface AdminEscrowOperationRow {
   id: string | number;
   booking_id: string | number;
   booking_title?: string | null;
@@ -15,6 +19,8 @@ interface AdminPayoutOperationRow {
   id: string | number;
   user: string;
   account_label?: string | null;
+  account_name?: string | null;
+  account_identifier?: string | null;
   method?: string | null;
   status: string;
   amount?: number | string | null;
@@ -104,13 +110,16 @@ export default function AdminFinanceOperationsPanel<TEscrow extends AdminEscrowO
           <span className="text-sm text-gray-500">{plural(pendingPayouts.length, 'retrait(s)')}</span>
         </div>
         <div className="space-y-3">
-          {pendingPayouts.slice(0, 4).map((request) => (
+          {pendingPayouts.map((request) => (
             <div key={request.id} className="rounded-2xl border border-gray-200 p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <p className="font-medium text-gray-900">{request.user}</p>
-                  <p className="mt-1 text-sm text-gray-600">{request.account_label || request.method}</p>
-                  <p className="mt-1 text-xs text-gray-500">{request.status}</p>
+                  <p className="mt-1 text-sm text-gray-900">
+                    {getMethodLabel(request.method ?? 'bank')} : <strong>{request.account_identifier || 'compte non renseigné'}</strong>
+                    {request.account_name ? ` (${request.account_name})` : ''}
+                  </p>
+                  <p className="mt-1 text-xs text-gray-500">{getPayoutStatusLabel(request.status)}</p>
                 </div>
                 <p className="font-semibold text-gray-900">{Number(request.amount || 0).toLocaleString('fr-FR')} FCFA</p>
               </div>

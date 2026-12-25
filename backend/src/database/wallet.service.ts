@@ -671,14 +671,16 @@ export class WalletService {
         const wallet = await this.ensurePrismaWallet(tx, params.wallet, params.userId);
         const beforeWallet = mapWalletRow(wallet);
         assertPositiveWalletAmount(params.amount);
-        if (wallet.balance < params.amount || wallet.availableBalance < params.amount) {
+        // The amount was reserved when the request was opened, so it is already out of availableBalance.
+        if (wallet.balance < params.amount) {
           throw new BadRequestException('Solde insuffisant.');
         }
 
+        const stillReserved = Math.max(0, wallet.pendingPayoutAmount - params.amount);
         const updatedWallet = await this.updateWalletWithLock(tx, wallet, {
           balance: wallet.balance - params.amount,
-          availableBalance: Math.max(0, wallet.availableBalance - params.amount),
-          pendingPayoutAmount: Math.max(0, wallet.pendingPayoutAmount - params.amount),
+          availableBalance: Math.max(0, wallet.balance - params.amount - stillReserved),
+          pendingPayoutAmount: stillReserved,
         });
 
         if (params.payoutRequestId) {

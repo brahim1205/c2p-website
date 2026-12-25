@@ -7,6 +7,8 @@ export const SUPPORTED_NOTIFICATION_EVENTS = new Set([
   'communications.notification.dispatch',
   'support.contact_submitted',
   'payout.requested',
+  'payout.completed',
+  'payout.rejected',
   'payment.refunded',
   'booking.requested',
   'booking.assigned',

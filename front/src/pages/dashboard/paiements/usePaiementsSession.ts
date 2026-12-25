@@ -166,9 +166,6 @@ export function usePaiementsSession() {
   const paymentActions = usePaymentActions({
     user,
     walletId,
-    availableWalletBalance: derivedState.availableWalletBalance,
-    monetizedRole: derivedState.monetizedRole,
-    defaultPayoutAccount: derivedState.defaultPayoutAccount,
     dexPayAvailable,
     refreshPayments,
     success,
@@ -283,6 +280,7 @@ export function usePaiementsSession() {
     loadingPayments,
     openRelatedInvoices,
     paymentActions,
+    payoutAccounts,
     payoutRequests,
     providerVisibilityOrders,
     providerVisibilityProducts,
