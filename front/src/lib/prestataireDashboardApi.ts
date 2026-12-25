@@ -1,9 +1,5 @@
 import { apiRequest } from '@/lib/api';
 import { fetchFinanceSnapshot } from '@/lib/saasApi';
-import {
-  notifyBookingStatusChanged,
-  notifyClientReviewReply,
-} from '@/hooks/useCreateNotification';
 
 export interface PrestataireDashboardUser {
   id: string;
@@ -150,7 +146,6 @@ export async function updatePrestataireBookingStatus(booking: PrestataireBooking
     body: JSON.stringify({ status }),
   });
 
-  await notifyBookingStatusChanged(booking.client_id, booking.service, status);
 }
 
 export async function fetchPrestataireBookings(userId: string) {
@@ -207,8 +202,6 @@ export async function replyPrestataireReview(review: PrestataireReview, replyTex
     method: 'PATCH',
     body: JSON.stringify({ response }),
   });
-
-  await notifyClientReviewReply(review.client_id, review.service);
 
   return response;
 }

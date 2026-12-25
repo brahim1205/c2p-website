@@ -150,7 +150,7 @@ export function FeatureFlagsPanel({ busy, flags, onToggle }: { busy: string | nu
                 <p className="font-semibold text-gray-900">{flag.label}</p>
                 <p className="mt-1 text-sm text-gray-500">{flag.description}</p>
               </div>
-              <button aria-label={flag.name} type="button" disabled={busy !== null} onClick={() => onToggle(flag)} className={`relative h-6 w-11 rounded-full transition-colors disabled:opacity-50 ${flag.enabled ? 'bg-teal-500' : 'bg-gray-300'}`} aria-pressed={flag.enabled}>
+              <button aria-label={flag.label} type="button" disabled={busy !== null} onClick={() => onToggle(flag)} className={`relative h-6 w-11 rounded-full transition-colors disabled:opacity-50 ${flag.enabled ? 'bg-teal-500' : 'bg-gray-300'}`} aria-pressed={flag.enabled}>
                 <span className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${flag.enabled ? 'left-6' : 'left-1'}`} />
               </button>
             </div>
@@ -168,7 +168,7 @@ export function FeatureFlagsPanel({ busy, flags, onToggle }: { busy: string | nu
 export function IntegrationsPanel({ busy, integrations, onToggle }: { busy: string | null; integrations: AdminIntegration[]; onToggle: (integration: AdminIntegration) => void }) {
   return (
     <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
-      <h2 className="text-lg font-bold text-gray-900">Providers et intégrations</h2>
+      <h2 className="text-lg font-bold text-gray-900">Services et intégrations</h2>
       <div className="mt-4 space-y-3">
         {integrations.map((integration) => (
           <div key={integration.id} className="flex items-center justify-between gap-3 rounded-2xl border border-gray-200 p-4">

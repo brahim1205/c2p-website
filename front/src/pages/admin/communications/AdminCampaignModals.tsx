@@ -14,7 +14,9 @@ interface CampaignComposeForm {
 interface ComposeCampaignModalProps {
   composeForm: CampaignComposeForm;
   setComposeForm: (form: CampaignComposeForm) => void;
+  saving: boolean;
   onClose: () => void;
+  onSaveDraft: () => void;
   onSend: () => void;
 }
 
@@ -26,7 +28,9 @@ interface PreviewCampaignModalProps {
 export function ComposeCampaignModal({
   composeForm,
   setComposeForm,
+  saving,
   onClose,
+  onSaveDraft,
   onSend,
 }: ComposeCampaignModalProps) {
   return (
@@ -47,11 +51,12 @@ export function ComposeCampaignModal({
             <div>
               <label htmlFor="admin-campaign-channel" className="mb-1 block text-sm font-medium text-gray-700">Canal</label>
               <select id="admin-campaign-channel" value={composeForm.type} onChange={(e) => setComposeForm({ ...composeForm, type: e.target.value as AdminCampaign['type'] })} className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500">
-                <option value="email">Email</option>
+                <option value="push">Notification dans l’application</option>
+                <option value="email">E-mail</option>
                 <option value="sms">SMS</option>
-                <option value="push">Notification push</option>
-                <option value="all">Multi-canal</option>
+                <option value="all">Tous les canaux</option>
               </select>
+              {composeForm.type !== 'push' && <p className="mt-1 text-xs text-gray-500">E-mails et SMS partent après validation du superadmin.</p>}
             </div>
             <div>
               <label htmlFor="admin-campaign-target" className="mb-1 block text-sm font-medium text-gray-700">Audience cible</label>
@@ -64,7 +69,7 @@ export function ComposeCampaignModal({
           </div>
           <div>
             <label htmlFor="admin-campaign-content" className="mb-1 block text-sm font-medium text-gray-700">Contenu du message</label>
-            <textarea id="admin-campaign-content" value={composeForm.content} onChange={(e) => setComposeForm({ ...composeForm, content: e.target.value })} rows={6} maxLength={500} placeholder="Rédigez votre message ici..." className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500 resize-none" />
+            <textarea id="admin-campaign-content" value={composeForm.content} onChange={(e) => setComposeForm({ ...composeForm, content: e.target.value })} rows={6} maxLength={480} placeholder="Rédigez votre message ici..." className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500 resize-none" />
           </div>
           <label htmlFor="admin-campaign-schedule-toggle" className="flex items-center gap-3 text-sm text-gray-700">
             <input id="admin-campaign-schedule-toggle" type="checkbox" checked={composeForm.schedule} onChange={(e) => setComposeForm({ ...composeForm, schedule: e.target.checked })} />
@@ -75,10 +80,11 @@ export function ComposeCampaignModal({
             <input id="admin-campaign-schedule-date" type="datetime-local" value={composeForm.scheduleDate} onChange={(e) => setComposeForm({ ...composeForm, scheduleDate: e.target.value })} className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500" />
           </div>}
         </div>
-        <div className="flex gap-3 mt-6">
+        <div className="flex flex-col gap-3 mt-6 sm:flex-row">
           <button type="button" onClick={onClose} className="flex-1 px-4 py-2.5 border border-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors">Annuler</button>
-          <button type="button" onClick={onSend} disabled={!composeForm.title.trim() || !composeForm.content.trim()} className={`flex-1 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${composeForm.title.trim() && composeForm.content.trim() ? 'bg-teal-600 text-white hover:bg-teal-700' : 'bg-gray-300 text-gray-500 cursor-not-allowed'}`}>
-            {composeForm.schedule ? 'Planifier' : 'Envoyer maintenant'}
+          <button type="button" onClick={onSaveDraft} disabled={saving || !composeForm.title.trim() || !composeForm.content.trim()} className="flex-1 px-4 py-2.5 border border-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors disabled:cursor-not-allowed disabled:opacity-50">Enregistrer le brouillon</button>
+          <button type="button" onClick={onSend} disabled={saving || !composeForm.title.trim() || !composeForm.content.trim()} className={`flex-1 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${composeForm.title.trim() && composeForm.content.trim() ? 'bg-teal-600 text-white hover:bg-teal-700' : 'bg-gray-300 text-gray-500 cursor-not-allowed'}`}>
+            {saving ? 'Enregistrement…' : composeForm.schedule ? 'Planifier' : 'Envoyer maintenant'}
           </button>
         </div>
       </div>

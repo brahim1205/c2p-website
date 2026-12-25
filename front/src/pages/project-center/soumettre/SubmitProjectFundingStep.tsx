@@ -42,7 +42,7 @@ export function FundingStep({ formData, setFormData, togglePartnerNeed }: Fundin
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Type de financement *</label>
-          <select
+          <select aria-label="Type de financement"
             required
             value={formData.fundingType}
             onChange={(event) => setFormData({ ...formData, fundingType: event.target.value })}
@@ -107,7 +107,7 @@ function PartnerNeedsSelector({
 }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 mb-3">Type de partenaire recherche</label>
+      <label className="block text-sm font-medium text-gray-700 mb-3">Type de partenaire recherché</label>
       <div className="grid gap-3 sm:grid-cols-2">
         {PARTNER_NEED_OPTIONS.map((option) => {
           const active = formData.partnerNeeds.includes(option.id);

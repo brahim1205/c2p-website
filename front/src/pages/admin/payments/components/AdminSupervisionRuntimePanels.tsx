@@ -80,24 +80,24 @@ function OutboxRuntimePanel({
     <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-lg font-bold text-gray-900">Supervision outbox</h2>
-          <p className="text-sm text-gray-500">Retries, dead-letter, delivery et health du worker.</p>
+          <h2 className="text-lg font-bold text-gray-900">File d’attente</h2>
+          <p className="text-sm text-gray-500">Nouvelles tentatives, échecs définitifs, envois et état du traitement.</p>
         </div>
         <button onClick={onProcessOutbox} disabled={processingOutbox} className="rounded-2xl border border-teal-200 px-4 py-2 text-sm font-medium text-teal-700 hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-60">
-          {processingOutbox ? 'Traitement...' : 'Relancer le worker'}
+          {processingOutbox ? 'Traitement...' : 'Traiter la file'}
         </button>
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <RuntimeMetric label="Pending" value={outboxMetrics?.counts.pending ?? 0} />
-        <RuntimeMetric label="Failed" value={outboxMetrics?.counts.failed ?? 0} tone="text-orange-600" />
-        <RuntimeMetric label="Dead" value={outboxMetrics?.counts.dead ?? 0} tone="text-red-600" />
-        <RuntimeMetric label="Lag" value={`${outboxMetrics?.oldestDueLagSeconds ?? 0}s`} />
+        <RuntimeMetric label="En attente" value={outboxMetrics?.counts.pending ?? 0} />
+        <RuntimeMetric label="En échec" value={outboxMetrics?.counts.failed ?? 0} tone="text-orange-600" />
+        <RuntimeMetric label="Abandonnés" value={outboxMetrics?.counts.dead ?? 0} tone="text-red-600" />
+        <RuntimeMetric label="Retard" value={`${outboxMetrics?.oldestDueLagSeconds ?? 0}s`} />
       </div>
 
       <div className="mt-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-gray-900">Dead-letter récents</h3>
+          <h3 className="text-sm font-semibold text-gray-900">Échecs définitifs récents</h3>
           <span className="text-xs text-gray-500">{plural(deadLetterRows.length, 'événement(s)')}</span>
         </div>
         {deadLetterRows.slice(0, 4).map((event) => (
@@ -105,7 +105,7 @@ function OutboxRuntimePanel({
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="font-medium text-gray-900">{event.eventType}</p>
-                <p className="mt-1 text-xs text-gray-500">{event.aggregateType || 'aggregate'} · {event.aggregateId || event.id}</p>
+                <p className="mt-1 text-xs text-gray-500">{event.aggregateType || 'événement'} · {event.aggregateId || event.id}</p>
               </div>
               {renderProviderStatusBadge('dead')}
             </div>
@@ -121,7 +121,7 @@ function OutboxRuntimePanel({
             </div>
           </div>
         ))}
-        {deadLetterRows.length === 0 ? <p className="text-sm text-gray-500">Aucun événement dead-letter.</p> : null}
+        {deadLetterRows.length === 0 ? <p className="text-sm text-gray-500">Aucun échec définitif.</p> : null}
       </div>
     </div>
   );
@@ -142,11 +142,11 @@ function ProviderRuntimePanel({
     <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-lg font-bold text-gray-900">Supervision provider</h2>
-          <p className="text-sm text-gray-500">DexPay, receipts webhook et réconciliation opérateur.</p>
+          <h2 className="text-lg font-bold text-gray-900">Supervision des paiements</h2>
+          <p className="text-sm text-gray-500">DexPay, confirmations reçues et rapprochement.</p>
         </div>
         <button onClick={onReconcileProvider} disabled={reconcilingProvider || dexPayStatus?.configured === false} className="rounded-2xl border border-teal-200 px-4 py-2 text-sm font-medium text-teal-700 hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-60">
-          {reconcilingProvider ? 'Réconciliation...' : 'Lancer une réconciliation'}
+          {reconcilingProvider ? 'Rapprochement...' : 'Lancer un rapprochement'}
         </button>
       </div>
 
@@ -154,34 +154,34 @@ function ProviderRuntimePanel({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-sm font-semibold text-gray-900">Runtime provider</p>
+              <p className="text-sm font-semibold text-gray-900">État du service</p>
               <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${providerRuntimeBadge.tone}`}>
                 {providerRuntimeBadge.label}
               </span>
             </div>
             <p className="mt-2 text-sm text-gray-600">
-              Mode {dexPayStatus?.mode === 'live' ? 'live' : 'désactivé'}
+              Mode {dexPayStatus?.mode === 'live' ? 'réel' : 'désactivé'}
               {dexPayStatus?.baseUrlHost ? ` · ${dexPayStatus.baseUrlHost}` : ''}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <ProviderRuntimeState label="API provider" value={dexPayStatus?.configured ? (dexPayStatus.reachable === false ? 'Config OK / ping KO' : 'Config OK') : 'Non configurée'} />
-            <ProviderRuntimeState label="Vérification webhook" value={dexPayStatus?.webhookVerification === 'strict' ? 'Signature stricte' : 'Sans secret'} />
+            <ProviderRuntimeState label="API de paiement" value={dexPayStatus?.configured ? (dexPayStatus.reachable === false ? 'Configurée, sans réponse' : 'Configurée') : 'Non configurée'} />
+            <ProviderRuntimeState label="Vérification des confirmations" value={dexPayStatus?.webhookVerification === 'strict' ? 'Signature stricte' : 'Sans secret'} />
             <ProviderRuntimeState label="Dernier contrôle" value={dexPayStatus?.lastCheckedAt ? new Date(dexPayStatus.lastCheckedAt).toLocaleTimeString('fr-FR') : '-'} />
           </div>
         </div>
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <RuntimeMetric label="Tx pending" value={providerHealth.pendingTransactions} />
-        <RuntimeMetric label="Tx failed" value={providerHealth.failedTransactions} tone="text-red-600" />
-        <RuntimeMetric label="Webhook KO" value={providerHealth.failedReceipts} tone="text-orange-600" />
-        <RuntimeMetric label="Jobs actifs" value={providerHealth.activeJobs} />
+        <RuntimeMetric label="En attente" value={providerHealth.pendingTransactions} />
+        <RuntimeMetric label="En échec" value={providerHealth.failedTransactions} tone="text-red-600" />
+        <RuntimeMetric label="Confirmations en échec" value={providerHealth.failedReceipts} tone="text-orange-600" />
+        <RuntimeMetric label="Traitements en cours" value={providerHealth.activeJobs} />
       </div>
 
       <div className="mt-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-gray-900">Receipts webhook récents</h3>
+          <h3 className="text-sm font-semibold text-gray-900">Confirmations récentes</h3>
           <span className="text-xs text-gray-500">{plural(providerWebhookReceipts.length, 'reçu(s)')}</span>
         </div>
         {providerWebhookReceipts.slice(0, 4).map((receipt) => (
@@ -197,12 +197,12 @@ function ProviderRuntimePanel({
             {receipt.error ? <p className="mt-1 text-sm text-red-600">{receipt.error}</p> : null}
             <div className="mt-3 flex justify-end">
               <button onClick={() => onReprocessWebhookReceipt(receipt.id)} disabled={operatorBusyKey === `receipt-reprocess:${receipt.id}` || dexPayStatus?.configured === false} className="rounded-xl border border-teal-200 px-3 py-1.5 text-xs font-medium text-teal-700 hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-60">
-                {operatorBusyKey === `receipt-reprocess:${receipt.id}` ? 'Reprocess...' : 'Reprocesser'}
+                {operatorBusyKey === `receipt-reprocess:${receipt.id}` ? 'Traitement…' : 'Traiter à nouveau'}
               </button>
             </div>
           </div>
         ))}
-        {providerWebhookReceipts.length === 0 ? <p className="text-sm text-gray-500">Aucun webhook reçu.</p> : null}
+        {providerWebhookReceipts.length === 0 ? <p className="text-sm text-gray-500">Aucune confirmation reçue.</p> : null}
       </div>
     </div>
   );

@@ -367,12 +367,12 @@ export async function applyBookingUpdateSideEffects(
       nextPatch.provider_user_id = assignedProvider.user_id ?? null;
     }
 
-    if (String(booking.status) === 'confirmed') {
-      nextPatch.status = String(escrow.status) === 'awaiting_funding' ? 'awaiting_funding' : 'assigned';
-    } else if (String(booking.status) === 'in_progress') {
-      nextPatch.status = 'in_progress';
-    } else if (String(booking.status) === 'completed') {
-      nextPatch.status = 'delivery_review';
+    // A closed escrow (money already released or refunded) never reopens, and an unpaid one keeps
+    // waiting for its funding whatever the progress of the mission.
+    const closed = new Set(['released', 'refunded', 'cancelled']).has(String(escrow.status));
+    const progress = { confirmed: 'assigned', in_progress: 'in_progress', completed: 'delivery_review' }[String(booking.status)];
+    if (progress) {
+      if (!closed) nextPatch.status = String(escrow.status) === 'awaiting_funding' ? 'awaiting_funding' : progress;
     } else if (String(booking.status) === 'cancelled' || String(booking.status) === 'declined') {
       if (
         !new Set(['released', 'refunded']).has(String(escrow.status))
@@ -395,9 +395,9 @@ export async function applyBookingUpdateSideEffects(
         nextPatch.refund_transaction_id = operation.transaction.id;
         nextPatch.financial_operation_id = operation.financialOperationId;
         appendFinanceNotificationRows(ctx, outboxEvents, [
-          buildNotificationRow(ctx, String(booking.client_id), 'Mission rembousee', 'Le montant de votre mission a été recrédité dans votre wallet C2P.', '/dashboard/paiements', 'finance'),
+          buildNotificationRow(ctx, String(booking.client_id), 'Mission remboursée', 'Le montant de votre mission a été recrédité dans votre wallet C2P.', '/dashboard/paiements', 'finance'),
         ], 'booking.refunded', String(booking.id), operation.financialOperationId, actorId ?? null);
-      } else {
+      } else if (!closed) {
         nextPatch.status = 'cancelled';
       }
     }
@@ -417,7 +417,7 @@ export async function applyBookingUpdateSideEffects(
     if (previous && String(previous.provider_id ?? '') !== String(booking.provider_id ?? '') && booking.provider_id) {
       const providerUserId = ctx.trimText(assignedProvider?.user_id);
       appendFinanceNotificationRows(ctx, outboxEvents, [
-        buildNotificationRow(ctx, String(booking.client_id), 'Prestataire assigne', 'C2P a attribué votre demande à un prestataire et supervise la mission.', '/dashboard/client/reservations', 'booking'),
+        buildNotificationRow(ctx, String(booking.client_id), 'Prestataire assigné', 'C2P a attribué votre demande à un prestataire et supervise la mission.', '/dashboard/client/reservations', 'booking'),
         ...(providerUserId ? [buildNotificationRow(ctx, providerUserId, 'Mission attribuée par C2P', `Une mission "${String(booking.service ?? 'mission')}" vous a été attribuée.`, '/dashboard/prestataire/demandes', 'booking')] : []),
       ], 'booking.assigned', String(booking.id), null, actorId ?? null);
     }

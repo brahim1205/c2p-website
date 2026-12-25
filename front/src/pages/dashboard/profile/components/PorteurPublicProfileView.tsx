@@ -112,7 +112,7 @@ export default function PorteurPublicProfileView({
               <PublicField label="LinkedIn ou site public" value={formData.linkedin || formData.website} onChange={(value) => onFormDataChange({ ...formData, linkedin: value })} />
               <div className="md:col-span-2">
                 <label className="mb-2 block text-sm font-medium text-gray-700">Présentation publique</label>
-                <textarea
+                <textarea aria-label="Présentation publique"
                   value={formData.bio}
                   onChange={(event) => onFormDataChange({ ...formData, bio: event.target.value })}
                   rows={4}
@@ -192,7 +192,7 @@ function PublicField({
   return (
     <div>
       <label className="mb-2 block text-sm font-medium text-gray-700">{label}</label>
-      <input
+      <input aria-label={label}
         value={value}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}

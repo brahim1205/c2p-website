@@ -28,7 +28,7 @@ const superAdminNavItems = [
   { label: 'Cockpit superadmin', icon: 'ri-command-line', path: '/superadmin/dashboard' },
   { label: 'Gouvernance', icon: 'ri-shield-user-line', path: '/superadmin/governance' },
   { label: 'Opérations', icon: 'ri-loop-left-line', path: '/superadmin/operations' },
-  { label: 'Finance provider', icon: 'ri-bank-card-line', path: '/superadmin/finance' },
+  { label: 'Supervision des paiements', icon: 'ri-bank-card-line', path: '/superadmin/finance' },
   { label: 'Sécurité', icon: 'ri-shield-keyhole-line', path: '/admin/security' },
 ];
 

@@ -38,7 +38,7 @@ export async function fetchEmailGatewayStatus() {
   }>('/communications/email/status');
 }
 
-export async function dispatchSmsCampaign(payload: {
+export async function dispatchCampaign(payload: {
   title: string;
   type: 'email' | 'sms' | 'push' | 'all';
   target: CampaignAudience;

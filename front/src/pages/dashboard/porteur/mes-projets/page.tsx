@@ -9,7 +9,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useSubscriptionAccess } from '@/hooks/useSubscriptionAccess';
 import { useToast } from '@/hooks/useToast';
 import { fetchOwnerProjects, type ProjectRecord, updateOwnerProject } from '@/lib/projectApi';
-import { formatCurrency, formatShortCurrency } from '@/lib/formatters';
+import { plural, formatCurrency, formatShortCurrency } from '@/lib/formatters';
 import { queryKeys } from '@/lib/queryKeys';
 
 export default function PorteurMesProjetsPage() {
@@ -96,10 +96,10 @@ export default function PorteurMesProjetsPage() {
       termine: 'bg-gray-100 text-gray-700',
     };
     const labels: Record<string, string> = {
-      'pre-incubation': 'Pre-incubation',
+      'pre-incubation': 'Pré-incubation',
       incubation: 'Incubation',
       acceleration: 'Accélération',
-      termine: 'Termine',
+      termine: 'Terminé',
     };
     return <span className={`px-3 py-1 rounded-full text-xs font-medium ${styles[status] || 'bg-gray-100 text-gray-700'}`}>{labels[status] || statusLabel(status)}</span>;
   };
@@ -164,7 +164,7 @@ export default function PorteurMesProjetsPage() {
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div>
                     <h3 className="font-semibold text-gray-900">{project.title}</h3>
-                    <p className="text-sm text-gray-500">{project.sector || project.category} · {project.team_size} personnes</p>
+                    <p className="text-sm text-gray-500">{project.sector || project.category} · {plural(project.team_size, 'personne(s)')}</p>
                   </div>
                   {getStatusBadge(project.status)}
                 </div>

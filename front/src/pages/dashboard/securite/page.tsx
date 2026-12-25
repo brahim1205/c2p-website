@@ -129,7 +129,7 @@ export default function SecurityPage() {
               <div className="grid gap-4 mt-5 md:grid-cols-2">
                 <div className="md:col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-1">Mot de passe actuel</label>
-                  <input
+                  <input aria-label="Mot de passe actuel"
                     type="password"
                     value={passwordForm.currentPassword}
                     onChange={(e) => setPasswordForm((prev) => ({ ...prev, currentPassword: e.target.value }))}
@@ -138,7 +138,7 @@ export default function SecurityPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Nouveau mot de passe</label>
-                  <input
+                  <input aria-label="Nouveau mot de passe"
                     type="password"
                     value={passwordForm.newPassword}
                     onChange={(e) => setPasswordForm((prev) => ({ ...prev, newPassword: e.target.value }))}
@@ -147,7 +147,7 @@ export default function SecurityPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Confirmer le mot de passe</label>
-                  <input
+                  <input aria-label="Confirmer le mot de passe"
                     type="password"
                     value={passwordForm.confirmPassword}
                     onChange={(e) => setPasswordForm((prev) => ({ ...prev, confirmPassword: e.target.value }))}

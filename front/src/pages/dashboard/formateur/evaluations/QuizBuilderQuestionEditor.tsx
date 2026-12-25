@@ -89,7 +89,7 @@ export function QuizQuestionEditor({
       <div className="space-y-4">
         <div>
           <label className="mb-1 block text-sm font-medium text-gray-700">Intitulé</label>
-          <textarea
+          <textarea aria-label="Intitulé"
             value={questionDraft.prompt}
             onChange={(event) => setQuestionDrafts((current) => ({
               ...current,
@@ -102,7 +102,7 @@ export function QuizQuestionEditor({
         <div className="grid gap-4 md:grid-cols-4">
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-700">Type</label>
-            <select
+            <select aria-label="Type"
               value={questionDraft.type}
               onChange={(event) => setQuestionDrafts((current) => ({
                 ...current,
@@ -118,7 +118,7 @@ export function QuizQuestionEditor({
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-700">Points</label>
-            <input
+            <input aria-label="Points"
               type="number"
               min={1}
               max={100}
@@ -145,7 +145,7 @@ export function QuizQuestionEditor({
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium text-gray-700">Consigne / correction</label>
-          <textarea
+          <textarea aria-label="Consigne / correction"
             value={questionDraft.explanation}
             onChange={(event) => setQuestionDrafts((current) => ({
               ...current,

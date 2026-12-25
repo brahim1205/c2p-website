@@ -220,7 +220,7 @@ export default function PartenaireDashboardPage() {
                     <div className="mb-2 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div>
                         <h3 className="font-semibold text-gray-900">{project.title}</h3>
-                        <p className="text-sm text-gray-600">{project.sector || project.category} · {project.team_size} personnes</p>
+                        <p className="text-sm text-gray-600">{project.sector || project.category} · {plural(project.team_size, 'personne(s)')}</p>
                       </div>
                       <span className="text-sm font-bold text-teal-600">{formatShortCurrency(project.funding_goal)}</span>
                     </div>

@@ -21,7 +21,7 @@ export const RBAC_ROLE_DEFINITIONS: readonly RbacRoleDefinition[] = [
   { id: 'apprenant', label: 'Apprenant', description: 'Suit des formations et interagit avec les contenus.' },
   { id: 'parent', label: 'Parent', description: 'Suit la progression des apprenants rattachés et échange avec C2P.' },
   { id: 'porteur', label: 'Porteur de projet', description: 'Structure et suit des projets avec accompagnement C2P.' },
-  { id: 'partenaire', label: 'Partenaire', description: 'Suit des projets et collaborations valides par C2P.' },
+  { id: 'partenaire', label: 'Partenaire', description: 'Suit des projets et collaborations validés par C2P.' },
   { id: 'operator', label: 'Opérateur', description: 'Rôle futur pour opérations internes C2P.' },
   { id: 'finance_admin', label: 'Finance admin', description: 'Rôle futur pour supervision financière avancée.' },
   { id: 'mentor', label: 'Mentor', description: 'Rôle futur pour accompagnement projet ou formation.' },

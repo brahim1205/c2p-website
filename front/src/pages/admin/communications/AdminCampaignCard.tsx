@@ -1,5 +1,5 @@
 import type { AdminCampaign } from '@/lib/adminApi';
-import { dateLabel } from '@/lib/formatters';
+import { dateLabel, formatDateTime, plural } from '@/lib/formatters';
 import { channelConfig, resolveCampaignAudience, statusConfig } from './adminCommunicationsModel';
 
 interface AdminCampaignCardProps {
@@ -36,7 +36,8 @@ export function AdminCampaignCard({
             </div>
             <p className="text-xs text-gray-500 mb-2">
               Canal : {channel.label} · Cible : {campaign.target} · Créée le {dateLabel(campaign.createdAt)}
-              {campaign.scheduledDate ? ` · Planifiée le ${dateLabel(campaign.scheduledDate)}` : ''}
+              {campaign.status === 'sent' ? ` · ${plural(campaign.sentCount, 'destinataire(s)')}` : ''}
+              {campaign.status === 'scheduled' && campaign.scheduledDate ? ` · Planifiée le ${formatDateTime(campaign.scheduledDate, { dateStyle: 'short', timeStyle: 'short' })}` : ''}
             </p>
             <p className="text-sm text-gray-700 line-clamp-2">{campaign.content}</p>
           </div>

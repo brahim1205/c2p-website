@@ -32,9 +32,15 @@ export function StepNavigation({
       </button>
 
       {currentStep < TOTAL_SUBMIT_PROJECT_STEPS ? (
+        // Distinct keys: without them React turns this very button into the submit button during the
+        // click, and the form is sent before the documents step is shown.
         <button
+          key="next"
           type="button"
-          onClick={onNext}
+          onClick={(event) => {
+            // Chaque étape doit être complète avant de passer à la suivante.
+            if (event.currentTarget.form?.reportValidity() !== false) onNext();
+          }}
           className="w-full rounded-lg bg-teal-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-teal-600 sm:w-auto"
         >
           Suivant
@@ -42,6 +48,7 @@ export function StepNavigation({
         </button>
       ) : (
         <button
+          key="submit"
           type="submit"
           disabled={isSubmitting || !subscriptionAllowed}
           className="w-full rounded-lg bg-linear-to-r from-teal-500 to-blue-600 px-6 py-3 font-semibold leading-tight text-white transition-colors hover:from-teal-600 hover:to-blue-700 disabled:opacity-60 sm:w-auto sm:px-8"
@@ -76,7 +83,7 @@ export function TextInputField({
   return (
     <div>
       <label className="block text-sm font-medium text-gray-700 mb-2">{label}</label>
-      <input
+      <input aria-label={label}
         type={type}
         required={required}
         min={min}
@@ -111,7 +118,7 @@ export function TextAreaField({
   return (
     <div>
       <label className="block text-sm font-medium text-gray-700 mb-2">{label}</label>
-      <textarea
+      <textarea aria-label={label}
         required={required}
         rows={rows}
         maxLength={maxLength}

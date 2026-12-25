@@ -78,7 +78,7 @@ export default function AdminTransactionsTable<TRow extends AdminTransactionTabl
             </button>
           </div>
           <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {wavePendingTransactions.slice(0, 6).map((transaction) => (
+            {wavePendingTransactions.map((transaction) => (
               <article key={transaction.id} className="rounded-2xl bg-white p-4 shadow-xs">
                 <div className="flex items-start justify-between gap-3">
                   <div>

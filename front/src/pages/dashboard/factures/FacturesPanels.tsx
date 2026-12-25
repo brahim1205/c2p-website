@@ -101,7 +101,7 @@ export function InvoiceFiltersPanel({ status, type, onExport, onStatusChange, on
       <div className="flex flex-wrap items-center gap-4">
         <div>
           <label className="mb-2 block text-sm font-medium text-gray-700">Statut</label>
-          <select value={status} onChange={(event) => onStatusChange(event.target.value as InvoiceStatusFilter)} className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-hidden focus:border-transparent focus:ring-2 focus:ring-teal-500">
+          <select aria-label="Statut" value={status} onChange={(event) => onStatusChange(event.target.value as InvoiceStatusFilter)} className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-hidden focus:border-transparent focus:ring-2 focus:ring-teal-500">
             <option value="all">Tous les statuts</option>
             <option value="paid">Payées</option>
             <option value="pending">En attente</option>
@@ -111,7 +111,7 @@ export function InvoiceFiltersPanel({ status, type, onExport, onStatusChange, on
         </div>
         <div>
           <label className="mb-2 block text-sm font-medium text-gray-700">Type</label>
-          <select value={type} onChange={(event) => onTypeChange(event.target.value as InvoiceTypeFilter)} className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-hidden focus:border-transparent focus:ring-2 focus:ring-teal-500">
+          <select aria-label="Type" value={type} onChange={(event) => onTypeChange(event.target.value as InvoiceTypeFilter)} className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-hidden focus:border-transparent focus:ring-2 focus:ring-teal-500">
             <option value="all">Tous les types</option>
             <option value="formation">Formations</option>
             <option value="prestation">Prestations</option>

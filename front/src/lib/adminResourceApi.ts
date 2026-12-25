@@ -64,7 +64,6 @@ export interface AdminCampaign {
   target: string;
   status: 'draft' | 'scheduled' | 'sent' | 'cancelled';
   sentCount: number;
-  openRate?: number | null;
   scheduledDate?: string | null;
   createdAt: string;
   content: string;

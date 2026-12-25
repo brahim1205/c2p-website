@@ -20,7 +20,7 @@ export function ProfileTextField({
   return (
     <div className={className}>
       <label className={`mb-1 block text-sm font-medium text-gray-700 ${labelClassName}`}>{label}</label>
-      <input type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className={getFieldClass()} />
+      <input aria-label={label} type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className={getFieldClass()} />
     </div>
   );
 }
@@ -49,7 +49,7 @@ export function TagEditor({
       <div className="mb-2 flex items-center justify-between">
         <label className="text-sm font-medium text-gray-700">{label}</label>
         <div className="flex gap-2">
-          <input
+          <input aria-label={label}
             type="text"
             value={value}
             onChange={(event) => onInputChange(event.target.value)}

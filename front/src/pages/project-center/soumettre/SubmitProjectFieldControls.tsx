@@ -20,7 +20,7 @@ export function TextInputField({
   return (
     <div>
       <label className="block text-sm font-medium text-gray-700 mb-2">{label}</label>
-      <input
+      <input aria-label={label}
         type={type}
         required={required}
         min={min}
@@ -55,7 +55,7 @@ export function TextAreaField({
   return (
     <div>
       <label className="block text-sm font-medium text-gray-700 mb-2">{label}</label>
-      <textarea
+      <textarea aria-label={label}
         required={required}
         rows={rows}
         maxLength={maxLength}

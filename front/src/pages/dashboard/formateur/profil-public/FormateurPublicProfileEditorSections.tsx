@@ -59,7 +59,7 @@ export function IdentitySection({ session }: { session: FormateurPublicProfileSe
         />
         <div className="md:col-span-2">
           <label className="mb-1 block text-sm font-medium text-gray-700">Bio</label>
-          <textarea
+          <textarea aria-label="Bio"
             rows={5}
             value={form.bio || ''}
             onChange={(event) => session.patchForm('bio', event.target.value)}
@@ -148,7 +148,7 @@ export function SocialVideoSection({ session }: { session: FormateurPublicProfil
         ))}
         <div className="md:col-span-2">
           <label className="mb-1 block text-sm font-medium text-gray-700">Vidéo de présentation</label>
-          <input
+          <input aria-label="Vidéo de présentation"
             type="url"
             value={form.introVideo || ''}
             onChange={(event) => session.patchForm('introVideo', event.target.value)}

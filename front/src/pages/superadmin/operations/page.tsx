@@ -61,11 +61,11 @@ export default function SuperAdminOperationsPage() {
     setBusy(true);
     try {
       await processOutboxNow();
-      success('Worker relancé', 'La file outbox a été traitée.');
+      success('Traitement relancé', 'La file d’attente a été traitée.');
       await load();
     } catch (runError) {
       console.error(runError);
-      error('Erreur', 'Impossible de relancer le worker.');
+      error('Erreur', 'Impossible de traiter la file d’attente.');
     } finally {
       setBusy(false);
     }
@@ -80,24 +80,24 @@ export default function SuperAdminOperationsPage() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-sm font-medium text-rose-600">Supervision technique</p>
-              <h1 className="mt-1 text-3xl font-bold text-gray-900">Opérations outbox et delivery</h1>
+              <h1 className="mt-1 text-3xl font-bold text-gray-900">File d’attente et envois</h1>
               <p className="mt-2 max-w-3xl text-sm text-gray-600">
-                Surveiller les retries, dead-letter, notifications et webhooks externes sans encombrer le cockpit principal.
+                Surveiller les envois en attente, les échecs et les notifications externes.
               </p>
             </div>
             <button type="button" disabled={busy} onClick={() => void runWorker()} className="rounded-2xl bg-teal-600 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60">
-              {busy ? 'Traitement...' : 'Relancer le worker'}
+              {busy ? 'Traitement...' : 'Traiter la file'}
             </button>
           </div>
         </section>
 
         <section className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           {[
-            ['Pending', metrics?.counts.pending ?? 0],
-            ['Processing', metrics?.counts.processing ?? 0],
-            ['Failed', metrics?.counts.failed ?? 0],
-            ['Dead', metrics?.counts.dead ?? 0],
-            ['Lag', `${metrics?.oldestDueLagSeconds ?? 0}s`],
+            ['En attente', metrics?.counts.pending ?? 0],
+            ['En cours', metrics?.counts.processing ?? 0],
+            ['En échec', metrics?.counts.failed ?? 0],
+            ['Abandonnés', metrics?.counts.dead ?? 0],
+            ['Retard', `${metrics?.oldestDueLagSeconds ?? 0}s`],
           ].map(([label, value]) => (
             <div key={label} className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
               <p className="text-xs text-gray-500">{label}</p>
@@ -108,26 +108,26 @@ export default function SuperAdminOperationsPage() {
 
         <section className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
-            <h2 className="text-lg font-bold text-gray-900">Dead-letter récents</h2>
+            <h2 className="text-lg font-bold text-gray-900">Échecs définitifs récents</h2>
             <div className="mt-4 space-y-3">
               {deadLetters.map((event) => (
                 <div key={event.id} className="rounded-2xl border border-gray-200 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="font-medium text-gray-900">{event.eventType}</p>
-                      <p className="mt-1 text-xs text-gray-500">{event.aggregateType || 'aggregate'} · {event.aggregateId || event.id}</p>
+                      <p className="mt-1 text-xs text-gray-500">{event.aggregateType || 'événement'} · {event.aggregateId || event.id}</p>
                     </div>
                     <StatusBadge status="dead" />
                   </div>
                   {event.lastError ? <p className="mt-2 text-sm text-red-600">{event.lastError}</p> : null}
                 </div>
               ))}
-              {deadLetters.length === 0 ? <p className="text-sm text-gray-500">Aucun événement dead-letter.</p> : null}
+              {deadLetters.length === 0 ? <p className="text-sm text-gray-500">Aucun échec définitif.</p> : null}
             </div>
           </div>
 
           <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
-            <h2 className="text-lg font-bold text-gray-900">Delivery logs</h2>
+            <h2 className="text-lg font-bold text-gray-900">Journal des envois</h2>
             <div className="mt-4 space-y-3">
               {deliveries.map((delivery) => (
                 <div key={delivery.id} className="rounded-2xl border border-gray-200 p-4">
@@ -140,13 +140,13 @@ export default function SuperAdminOperationsPage() {
                   </div>
                 </div>
               ))}
-              {deliveries.length === 0 ? <p className="text-sm text-gray-500">Aucun log de delivery.</p> : null}
+              {deliveries.length === 0 ? <p className="text-sm text-gray-500">Aucun envoi enregistré.</p> : null}
             </div>
           </div>
         </section>
 
         <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
-          <h2 className="text-lg font-bold text-gray-900">Dispatch webhooks</h2>
+          <h2 className="text-lg font-bold text-gray-900">Notifications externes</h2>
           <div className="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-2">
             {dispatches.map((item) => (
               <div key={item.id} className="rounded-2xl border border-gray-200 p-4">
@@ -159,7 +159,7 @@ export default function SuperAdminOperationsPage() {
                 </div>
               </div>
             ))}
-            {dispatches.length === 0 ? <p className="text-sm text-gray-500">Aucun dispatch webhook.</p> : null}
+            {dispatches.length === 0 ? <p className="text-sm text-gray-500">Aucune notification externe.</p> : null}
           </div>
         </section>
       </div>

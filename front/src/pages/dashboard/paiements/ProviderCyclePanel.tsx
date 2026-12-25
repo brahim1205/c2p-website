@@ -41,7 +41,7 @@ export default function ProviderCyclePanel({
     <div className="mb-6 rounded-2xl border border-gray-200 bg-white p-6">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-gray-900">Cycle provider</h3>
+          <h3 className="text-lg font-semibold text-gray-900">Suivi du paiement</h3>
           <p className="text-sm text-gray-600">Suivi unifié des opérations externalisées avant confirmation et réconciliation C2P.</p>
         </div>
         <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
@@ -57,7 +57,7 @@ export default function ProviderCyclePanel({
 
       <div className="space-y-3">
         {activeProviderTransactions.length === 0 ? (
-          <p className="text-sm text-gray-500">Aucune opération provider en attente pour le moment.</p>
+          <p className="text-sm text-gray-500">Aucune opération en attente pour le moment.</p>
         ) : activeProviderTransactions.slice(0, 4).map((transaction) => (
           <div key={transaction.id} className="flex flex-col gap-3 rounded-xl border border-gray-200 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>

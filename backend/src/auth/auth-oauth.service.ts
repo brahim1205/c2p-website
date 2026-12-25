@@ -237,7 +237,7 @@ export class AuthOAuthService {
     };
     const email = profile.email?.trim().toLowerCase();
     if (!email || !isBasicEmail(email)) {
-      throw new BadRequestException('Le provider social ne fournit pas d’email vérifié.');
+      throw new BadRequestException('Le service de connexion ne fournit pas d’email vérifié.');
     }
     const fallbackName = String(profile.name ?? email.split('@')[0] ?? 'Utilisateur').trim();
     const firstName = String(profile.given_name ?? profile.first_name ?? fallbackName.split(' ')[0] ?? 'Utilisateur').trim();

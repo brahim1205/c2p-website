@@ -70,8 +70,8 @@ export default function AdminFinanceOperationsPanel<TEscrow extends AdminEscrowO
           </div>
           <span className="text-sm text-gray-500">{plural(pendingEscrows.length, 'dossier(s)')}</span>
         </div>
-        <div className="space-y-3">
-          {pendingEscrows.slice(0, 5).map((escrow) => (
+        <div className="max-h-[720px] space-y-3 overflow-y-auto pr-1">
+          {pendingEscrows.map((escrow) => (
             <div key={escrow.id} className="rounded-2xl border border-gray-200 p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>

@@ -76,11 +76,11 @@ export default function SuperAdminFinancePage() {
     setBusy(true);
     try {
       await reconcileDexPay();
-      success('Réconciliation lancée', 'Le job provider est enregistré.');
+      success('Rapprochement lancée', 'La vérification des paiements est enregistrée.');
       await load();
     } catch (runError) {
       console.error(runError);
-      error('Erreur', 'Impossible de lancer la réconciliation.');
+      error('Erreur', 'Impossible de lancer la rapprochement.');
     } finally {
       setBusy(false);
     }
@@ -95,13 +95,13 @@ export default function SuperAdminFinancePage() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-sm font-medium text-rose-600">Finance sensible</p>
-              <h1 className="mt-1 text-3xl font-bold text-gray-900">Supervision provider</h1>
+              <h1 className="mt-1 text-3xl font-bold text-gray-900">Supervision des paiements</h1>
               <p className="mt-2 max-w-3xl text-sm text-gray-600">
-                Suivre DexPay, les receipts webhook, les transactions provider et la convergence de réconciliation.
+                Suivre DexPay, les confirmations reçues, les transactions et leur rapprochement.
               </p>
             </div>
             <button type="button" disabled={busy || dexPayStatus?.configured === false} onClick={() => void runReconciliation()} className="rounded-2xl bg-teal-600 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60">
-              {busy ? 'Réconciliation...' : 'Lancer une réconciliation'}
+              {busy ? 'Rapprochement...' : 'Lancer un rapprochement'}
             </button>
           </div>
         </section>
@@ -111,20 +111,20 @@ export default function SuperAdminFinancePage() {
         <section className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(360px,0.75fr)]">
           <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-bold text-gray-900">Runtime provider</h2>
+              <h2 className="text-lg font-bold text-gray-900">État du service</h2>
               <StatusBadge status={runtimeLabel} />
             </div>
             <p className="mt-2 text-sm text-gray-600">
-              Mode {dexPayStatus?.mode === 'live' ? 'live' : 'désactivé'}
+              Mode {dexPayStatus?.mode === 'live' ? 'réel' : 'désactivé'}
               {dexPayStatus?.baseUrlHost ? ` · ${dexPayStatus.baseUrlHost}` : ''}
             </p>
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-2xl bg-gray-50 p-4">
-                <p className="text-xs text-gray-500">API provider</p>
+                <p className="text-xs text-gray-500">API de paiement</p>
                 <p className="mt-2 font-semibold text-gray-900">{dexPayStatus?.configured ? 'Configurée' : 'Non configurée'}</p>
               </div>
               <div className="rounded-2xl bg-gray-50 p-4">
-                <p className="text-xs text-gray-500">Vérification webhook</p>
+                <p className="text-xs text-gray-500">Vérification des confirmations</p>
                 <p className="mt-2 font-semibold text-gray-900">{dexPayStatus?.webhookVerification === 'strict' ? 'Signature stricte' : 'Sans secret'}</p>
               </div>
               <div className="rounded-2xl bg-gray-50 p-4">
@@ -136,10 +136,10 @@ export default function SuperAdminFinancePage() {
 
           <div className="grid grid-cols-2 gap-3">
             {[
-              ['Tx pending', health.pending],
-              ['Tx failed', health.failed],
-              ['Webhook KO', health.webhookKo],
-              ['Jobs actifs', health.activeJobs],
+              ['En attente', health.pending],
+              ['En échec', health.failed],
+              ['Confirmations en échec', health.webhookKo],
+              ['Traitements en cours', health.activeJobs],
             ].map(([label, value]) => (
               <div key={label} className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
                 <p className="text-xs text-gray-500">{label}</p>
@@ -151,7 +151,7 @@ export default function SuperAdminFinancePage() {
 
         <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
           <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
-            <h2 className="text-lg font-bold text-gray-900">Receipts webhook</h2>
+            <h2 className="text-lg font-bold text-gray-900">Confirmations reçues</h2>
             <div className="mt-4 space-y-3">
               {receipts.map((receipt) => (
                 <div key={receipt.id} className="rounded-2xl border border-gray-200 p-4">
@@ -164,12 +164,12 @@ export default function SuperAdminFinancePage() {
                   </div>
                 </div>
               ))}
-              {receipts.length === 0 ? <p className="text-sm text-gray-500">Aucun webhook reçu.</p> : null}
+              {receipts.length === 0 ? <p className="text-sm text-gray-500">Aucune confirmation reçue.</p> : null}
             </div>
           </div>
 
           <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
-            <h2 className="text-lg font-bold text-gray-900">Transactions provider</h2>
+            <h2 className="text-lg font-bold text-gray-900">Transactions de paiement</h2>
             <div className="mt-4 space-y-3">
               {transactions.map((transaction) => (
                 <div key={transaction.id} className="rounded-2xl border border-gray-200 p-4">
@@ -182,12 +182,12 @@ export default function SuperAdminFinancePage() {
                   </div>
                 </div>
               ))}
-              {transactions.length === 0 ? <p className="text-sm text-gray-500">Aucune transaction provider.</p> : null}
+              {transactions.length === 0 ? <p className="text-sm text-gray-500">Aucune transaction de paiement.</p> : null}
             </div>
           </div>
 
           <div className="rounded-3xl border border-gray-200 bg-white p-5 shadow-xs">
-            <h2 className="text-lg font-bold text-gray-900">Réconciliation</h2>
+            <h2 className="text-lg font-bold text-gray-900">Rapprochement</h2>
             <div className="mt-4 space-y-3">
               {jobs.map((job) => (
                 <div key={job.id} className="rounded-2xl border border-gray-200 p-4">
@@ -200,7 +200,7 @@ export default function SuperAdminFinancePage() {
                   </div>
                 </div>
               ))}
-              {jobs.length === 0 ? <p className="text-sm text-gray-500">Aucun job de réconciliation.</p> : null}
+              {jobs.length === 0 ? <p className="text-sm text-gray-500">Aucun job de rapprochement.</p> : null}
             </div>
           </div>
         </section>

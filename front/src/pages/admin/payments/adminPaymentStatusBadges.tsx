@@ -7,7 +7,7 @@ import type { TransactionRow } from './useAdminPaymentsData';
 
 export function getTransactionStatusBadge(status: TransactionRow['status']) {
   const styles = { completed: 'bg-green-100 text-green-700', pending: 'bg-orange-100 text-orange-700', failed: 'bg-red-100 text-red-700' };
-  const labels = { completed: 'Complete', pending: 'En attente', failed: 'Echoue' };
+  const labels = { completed: 'Complété', pending: 'En attente', failed: 'Échoué' };
   return <span className={`rounded-full px-3 py-1 text-xs font-medium ${styles[status]}`}>{labels[status]}</span>;
 }
 

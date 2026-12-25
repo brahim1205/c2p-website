@@ -80,12 +80,12 @@ export default function TransactionDetailModal({
             {isProviderBackedTransaction(transaction) && (
               <>
                 <div className="rounded-lg bg-gray-50 p-3">
-                  <p className="mb-1 text-xs text-gray-500">Cycle provider</p>
+                  <p className="mb-1 text-xs text-gray-500">Suivi du paiement</p>
                   <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${getPaymentLifecycleTone(lifecycleState)}`}>{getPaymentLifecycleLabel(lifecycleState)}</span>
                   <p className="mt-2 text-xs text-gray-500">{getCapabilitySummary(transaction)}</p>
                 </div>
                 <div className="rounded-lg bg-gray-50 p-3">
-                  <p className="mb-1 text-xs text-gray-500">Statut brut provider</p>
+                  <p className="mb-1 text-xs text-gray-500">Statut transmis par le service</p>
                   <p className="text-sm font-medium text-gray-900">{statusLabel(transaction.provider_status) || 'En attente de confirmation'}</p>
                 </div>
               </>

@@ -19,8 +19,8 @@ export function ProviderHealthPanel({
     <section className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
       <div className="mb-5 flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-bold text-gray-900">Santé finance / provider</h2>
-          <p className="text-sm text-gray-500">Vision opérateur sur l’état des confirmations provider et de la delivery asynchrone.</p>
+          <h2 className="text-lg font-bold text-gray-900">Santé des paiements</h2>
+          <p className="text-sm text-gray-500">État des confirmations de paiement et des envois en attente.</p>
         </div>
         <Link to="/superadmin/dashboard" className="text-sm font-medium text-teal-600 hover:text-teal-700">Ouvrir la supervision</Link>
       </div>
@@ -28,7 +28,7 @@ export function ProviderHealthPanel({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-sm font-semibold text-gray-900">Runtime provider DexPay</p>
+              <p className="text-sm font-semibold text-gray-900">État du service DexPay</p>
               <span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${providerRuntimeBadge.tone}`}>
                 {providerRuntimeBadge.label}
               </span>

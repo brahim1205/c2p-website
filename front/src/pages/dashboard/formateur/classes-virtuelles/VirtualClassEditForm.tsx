@@ -150,7 +150,7 @@ export default function VirtualClassEditForm({
             <label className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border border-purple-200 px-3 py-1.5 text-xs font-medium text-purple-700 transition-colors hover:bg-purple-50 ${isReplayUploading ? 'pointer-events-none opacity-60' : ''}`}>
               <i className={`${isReplayUploading ? 'ri-loader-4-line animate-spin' : 'ri-upload-cloud-2-line'} text-sm`} />
               {isReplayUploading ? `Import ${replayUploadProgress}%` : 'Importer un replay'}
-              <input
+              <input aria-label="Lien de replay"
                 type="file"
                 accept="video/*"
                 className="hidden"

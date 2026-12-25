@@ -250,7 +250,7 @@ export default function PorteurPartenariatsPage() {
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-xl max-w-lg w-full p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-gray-900">Contacter C2P a propos de {selectedPartner.name}</h3>
+              <h3 className="text-lg font-bold text-gray-900">Contacter C2P à propos de {selectedPartner.name}</h3>
               <button aria-label="Fermer" onClick={() => setShowContactModal(false)} className="w-8 h-8 rounded-lg hover:bg-gray-100">
                 <i className="ri-close-line text-xl text-gray-500"></i>
               </button>

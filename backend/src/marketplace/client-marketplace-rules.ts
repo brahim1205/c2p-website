@@ -18,7 +18,7 @@ export function assertBookingReviewable(booking: Row, existingReviews: Row[], cl
     throw new BadRequestException('Vous pourrez noter la prestation une fois terminée.');
   }
   if (booking.provider_id == null || booking.provider_id === '') {
-    throw new BadRequestException('Aucun prestataire assigne sur cette prestation.');
+    throw new BadRequestException('Aucun prestataire assigné sur cette prestation.');
   }
   const already = existingReviews.some((review) =>
     String(review.booking_id ?? '') === String(booking.id) && String(review.client_id) === String(clientId));
@@ -43,6 +43,25 @@ export function withReviewFlags(bookings: Row[], reviews: Row[], clientId: strin
     .map((review) => String(review.booking_id)));
   return bookings.map((booking) => ({ ...booking, reviewed: reviewed.has(String(booking.id)) }));
 }
+
+const PROVIDER_BOOKING_TRANSITIONS: Record<string, string[]> = {
+  confirmed: ['in_progress', 'declined'],
+  in_progress: ['completed'],
+};
+
+/** A provider starts, refuses or finishes a mission C2P has assigned; nothing else. */
+export function assertProviderBookingTransition(booking: Row, nextStatus: string) {
+  if (!(PROVIDER_BOOKING_TRANSITIONS[String(booking.status)] ?? []).includes(nextStatus)) {
+    throw new ConflictException('Ce changement n’est pas possible pour cette mission.');
+  }
+}
+
+/** What the client reads when the provider moves the mission forward. */
+export const PROVIDER_BOOKING_NOTICES: Record<string, { title: string; message: string }> = {
+  in_progress: { title: 'Mission démarrée', message: 'Le prestataire a commencé votre mission' },
+  completed: { title: 'Mission terminée', message: 'Le prestataire a terminé votre mission. C2P contrôle la prestation avant de libérer le paiement' },
+  declined: { title: 'Mission refusée', message: 'Le prestataire n’est pas disponible pour votre mission. Toute somme bloquée vous est rendue' },
+};
 
 const CLIENT_CANCELLABLE_ORDER_STATUSES = new Set(['pending_payment', 'processing']);
 

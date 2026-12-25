@@ -328,7 +328,7 @@ function FinancingDetail({
       {commitment.status === 'pending_c2p_validation' ? (
         <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
           <h3 className="font-bold text-amber-950">Décision C2P requise</h3>
-          <textarea value={reason} onChange={(event) => onReasonChange(event.target.value)} placeholder="Note ou motif de décision" className="mt-3 w-full rounded-xl border border-amber-200 p-3 text-sm" rows={3} />
+          <textarea aria-label="Motif de décision" value={reason} onChange={(event) => onReasonChange(event.target.value)} placeholder="Note ou motif de décision" className="mt-3 w-full rounded-xl border border-amber-200 p-3 text-sm" rows={3} />
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <button disabled={busy} onClick={() => onReview('reject')} className="rounded-xl border border-red-200 bg-white px-4 py-3 font-semibold text-red-700 disabled:opacity-50">Refuser</button>
             <button disabled={busy} onClick={() => onReview('approve')} className="rounded-xl bg-emerald-600 px-4 py-3 font-semibold text-white disabled:opacity-50">Valider</button>
@@ -340,7 +340,7 @@ function FinancingDetail({
         <div className="mt-5 rounded-2xl border border-blue-200 bg-blue-50 p-4">
           <h3 className="font-bold text-blue-950">Transfert à confirmer</h3>
           <p className="mt-1 text-sm text-blue-900">Le contrat est prêt. Saisissez la référence du transfert vérifié pour activer l’échéancier.</p>
-          <input value={paymentReference} onChange={(event) => onPaymentReferenceChange(event.target.value)} className="mt-3 w-full rounded-xl border border-blue-200 px-4 py-3" placeholder="Ex: BANQUE-2026-000123" />
+          <input aria-label="Référence du transfert" value={paymentReference} onChange={(event) => onPaymentReferenceChange(event.target.value)} className="mt-3 w-full rounded-xl border border-blue-200 px-4 py-3" placeholder="Ex: BANQUE-2026-000123" />
           <button disabled={busy || !paymentReference.trim()} onClick={onActivate} className="mt-3 w-full rounded-xl bg-[#27346b] px-4 py-3 font-semibold text-white disabled:opacity-50">Confirmer et activer</button>
         </div>
       ) : null}

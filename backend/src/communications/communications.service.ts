@@ -35,7 +35,7 @@ export class CommunicationsService {
     private readonly outboxService: OutboxService,
   ) {}
 
-  async dispatchCampaign(actor: AuthUser, payload: CampaignDispatchPayload) {
+  async dispatchCampaign(actor: Pick<AuthUser, 'id' | 'role'>, payload: CampaignDispatchPayload) {
     const users = (await this.authService.listAllUsers()).filter((user) => user.status === 'active');
     const recipients = this.resolveRecipients(payload.target, users);
     const summary = {

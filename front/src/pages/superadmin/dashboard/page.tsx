@@ -29,13 +29,13 @@ const quickLinks = [
   },
   {
     title: 'Opérations',
-    description: 'Outbox, dead-letter, deliveries et dispatch webhooks.',
+    description: 'File d’attente, échecs, envois et notifications externes.',
     path: '/superadmin/operations',
     icon: 'ri-loop-left-line',
   },
   {
     title: 'Finance et tarifs',
-    description: 'Plans, abonnements, DexPay, webhooks et réconciliation.',
+    description: 'Plans, abonnements, DexPay, webhooks et rapprochement.',
     path: '/superadmin/finance',
     icon: 'ri-bank-card-line',
   },
@@ -108,7 +108,7 @@ export default function SuperAdminDashboardPage() {
         state: activeAlerts > 0 ? 'danger' as const : 'ok' as const,
       },
       {
-        label: 'Outbox à traiter',
+        label: 'Événements à traiter',
         value: outboxIssues,
         state: outboxIssues > 0 ? 'warning' as const : 'ok' as const,
       },
@@ -212,7 +212,7 @@ export default function SuperAdminDashboardPage() {
                     <p className="font-semibold text-gray-900">{flag.label}</p>
                     <p className="text-xs text-gray-500">{flag.scope} · {statusLabel(flag.risk)}</p>
                   </div>
-                  <button aria-label={flag.name}
+                  <button aria-label={flag.label}
                     type="button"
                     disabled={busyFlag !== null}
                     onClick={() => void toggleFlag(flag)}

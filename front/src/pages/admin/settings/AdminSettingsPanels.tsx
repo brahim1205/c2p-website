@@ -131,7 +131,7 @@ export function IntegrationsPanel({
               <div className="mb-1 flex items-center gap-2">
                 <h3 className="text-sm font-bold text-gray-900">{integration.name}</h3>
                 <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${integration.status === 'connected' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-600'}`}>
-                  {integration.status === 'connected' ? 'Connecte' : 'Deconnecte'}
+                  {integration.status === 'connected' ? 'Connecté' : 'Déconnecté'}
                 </span>
               </div>
               <p className="text-xs text-gray-500">{integration.description}</p>
@@ -209,7 +209,7 @@ function CategoryCard({ category, onDelete, onToggle }: { category: AdminCategor
     <div className={`rounded-xl border bg-white p-4 transition-all hover:shadow-md ${category.active ? 'border-gray-200' : 'border-gray-200 opacity-60'}`}>
       <div className="mb-3 flex items-start justify-between">
         <span className={`rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${typeInfo.className}`}>{typeInfo.label}</span>
-        <button type="button" onClick={() => onToggle(category.id)} aria-pressed={category.active} aria-label={`${category.active ? 'Desactiver' : 'Activer'} la catégorie ${category.name}`} className="relative inline-flex cursor-pointer items-center">
+        <button type="button" onClick={() => onToggle(category.id)} aria-pressed={category.active} aria-label={`${category.active ? 'Désactiver' : 'Activer'} la catégorie ${category.name}`} className="relative inline-flex cursor-pointer items-center">
           <div className={`h-5 w-9 rounded-full transition-colors ${category.active ? 'bg-teal-500' : 'bg-gray-300'}`}>
             <div className={`ml-0.5 mt-0.5 h-4 w-4 rounded-full bg-white shadow-xs transition-transform ${category.active ? 'translate-x-4' : ''}`} />
           </div>
@@ -218,7 +218,7 @@ function CategoryCard({ category, onDelete, onToggle }: { category: AdminCategor
       <h3 className="mb-1 text-sm font-bold text-gray-900">{category.name}</h3>
       <p className="mb-3 text-xs text-gray-500">{category.count} éléments associés</p>
       <div className="flex items-center justify-between">
-        <span className={`text-[10px] font-medium ${category.active ? 'text-teal-600' : 'text-gray-400'}`}>{category.active ? 'Active' : 'Desactivee'}</span>
+        <span className={`text-[10px] font-medium ${category.active ? 'text-teal-600' : 'text-gray-400'}`}>{category.active ? 'Activé' : 'Désactivée'}</span>
         <button type="button" onClick={() => onDelete(category.id)} aria-label={`Supprimer la catégorie ${category.name}`} className="flex h-7 w-7 items-center justify-center rounded-lg transition-colors hover:bg-red-50" title="Supprimer">
           <i className="ri-delete-bin-line text-sm text-red-400"></i>
         </button>
@@ -256,7 +256,7 @@ function RuleRow({
             <input aria-label={`Valeur pour ${rule.label}`} type={rule.type === 'text' ? 'text' : 'number'} value={editValues[rule.id] !== undefined ? String(editValues[rule.id]) : String(rule.value)} onChange={(event) => onEditValuesChange({ ...editValues, [rule.id]: event.target.value })} className="w-28 rounded-lg border border-gray-200 px-2 py-1.5 text-right text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500" />
           )
         ) : (
-          <span className="text-sm font-bold text-gray-900">{rule.type === 'toggle' ? (rule.value ? 'Active' : 'Desactive') : `${rule.value}${rule.type === 'percent' ? '%' : ''}`}</span>
+          <span className="text-sm font-bold text-gray-900">{rule.type === 'toggle' ? (rule.value ? 'Activé' : 'Désactivé') : `${rule.value}${rule.type === 'percent' ? '%' : ''}`}</span>
         )}
         <button type="button" onClick={() => (editing ? onSaveRule(rule) : onEditRule(rule))} aria-label={editing ? `Enregistrer la règle ${rule.label}` : `Modifier la règle ${rule.label}`} className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-gray-100">
           <i className={`${editing ? 'ri-check-line text-teal-600' : 'ri-edit-line text-gray-500'} text-sm`}></i>

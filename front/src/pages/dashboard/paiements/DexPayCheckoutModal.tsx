@@ -46,7 +46,7 @@ export default function DexPayCheckoutModal({
         <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-700">Direction</label>
-            <select
+            <select aria-label="Direction"
               value={form.direction}
               onChange={(event) => onFormChange({ direction: event.target.value as 'onramp' | 'offramp' })}
               className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
@@ -57,7 +57,7 @@ export default function DexPayCheckoutModal({
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-700">Montant fiat (XAF)</label>
-            <input
+            <input aria-label="Montant fiat (XAF)"
               type="number"
               value={form.fiatAmount}
               onChange={(event) => onFormChange({ fiatAmount: event.target.value })}
@@ -67,7 +67,7 @@ export default function DexPayCheckoutModal({
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-700">Actif</label>
-            <input
+            <input aria-label="Actif"
               type="text"
               value={form.asset}
               onChange={(event) => onFormChange({ asset: event.target.value.toUpperCase() })}
@@ -76,7 +76,7 @@ export default function DexPayCheckoutModal({
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-700">Chain</label>
-            <input
+            <input aria-label="Chain"
               type="text"
               value={form.chain}
               onChange={(event) => onFormChange({ chain: event.target.value.toUpperCase() })}
@@ -86,7 +86,7 @@ export default function DexPayCheckoutModal({
           {form.direction === 'onramp' ? (
             <div className="md:col-span-2">
               <label className="mb-1 block text-sm font-medium text-gray-700">Wallet de destination</label>
-              <input
+              <input aria-label="Wallet de destination"
                 type="text"
                 value={form.recipientWallet}
                 onChange={(event) => onFormChange({ recipientWallet: event.target.value })}
@@ -98,7 +98,7 @@ export default function DexPayCheckoutModal({
             <>
               <div>
                 <label className="mb-1 block text-sm font-medium text-gray-700">Banque</label>
-                <select
+                <select aria-label="Banque"
                   value={form.bankCode}
                   onChange={(event) => onFormChange({ bankCode: event.target.value })}
                   className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
@@ -113,7 +113,7 @@ export default function DexPayCheckoutModal({
               </div>
               <div>
                 <label className="mb-1 block text-sm font-medium text-gray-700">Titulaire</label>
-                <input
+                <input aria-label="Titulaire"
                   type="text"
                   value={form.accountName}
                   onChange={(event) => onFormChange({ accountName: event.target.value })}
@@ -122,7 +122,7 @@ export default function DexPayCheckoutModal({
               </div>
               <div className="md:col-span-2">
                 <label className="mb-1 block text-sm font-medium text-gray-700">Numéro de compte</label>
-                <input
+                <input aria-label="Numéro de compte"
                   type="text"
                   value={form.accountNumber}
                   onChange={(event) => onFormChange({ accountNumber: event.target.value })}

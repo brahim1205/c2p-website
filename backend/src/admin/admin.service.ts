@@ -2,6 +2,9 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import type { AuthUser } from '../auth/auth.store.js';
 import { PlatformPersistenceService } from '../database/platform-persistence.service.js';
 import { PrismaService } from '../database/prisma.service.js';
+import { WalletService } from '../database/wallet.service.js';
+import { applyBookingUpdateSideEffects } from '../data/data-finance-runtime.js';
+import type { OutboxEventInput } from '../outbox/outbox.types.js';
 import { sanitizeAdminContentItemRecord } from '../data/data-course-sanitizers.js';
 import {
   appendAppRows,
@@ -45,6 +48,7 @@ export class AdminService {
     private readonly prisma: PrismaService,
     private readonly platformPersistenceService: PlatformPersistenceService,
     private readonly notificationsService: NotificationsService,
+    private readonly walletService: WalletService,
   ) {}
 
   async listResource(resource: string) {
@@ -256,22 +260,17 @@ export class AdminService {
       assigned_at: now,
       updated_at: now,
     });
-    await this.platformPersistenceService.persistRows({ bookings: updated }, {
+    // The escrow follows the mission (who will be paid) and both parties are notified.
+    const rowsToPersist: Record<string, Row[]> = { bookings: updated };
+    const outboxEvents: OutboxEventInput[] = [];
+    await applyBookingUpdateSideEffects([previous], updated, rowsToPersist, outboxEvents, this.walletService, actor?.id ?? null);
+    await this.platformPersistenceService.persistRows(rowsToPersist, {
       actorId: actor?.id ?? null,
       reason: 'admin:booking:assign-provider',
       beforeRowsByTable: { bookings: [previous] },
-      afterRowsByTable: { bookings: updated },
+      afterRowsByTable: rowsToPersist,
+      outboxEvents,
     });
-    if (actor && booking.client_id) {
-      await this.notificationsService.create(actor, {
-        userId: String(booking.client_id),
-        title: 'Prestataire assigné',
-        message: 'C2P a attribué votre demande à un prestataire.',
-        type: 'booking',
-        link: '/dashboard/client/reservations',
-        metadata: { booking_id: booking.id },
-      });
-    }
 
     return {
       ...(updated[0] ?? previous),

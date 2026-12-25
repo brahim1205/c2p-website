@@ -1,6 +1,6 @@
 import { withServiceStats } from './provider-service-stats.js';
 import { BadRequestException, ForbiddenException, HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
-import { isAdminRole, listUsers, type AuthUser } from '../auth/auth.store.js';
+import { findUserById, isAdminRole, listUsers, type AuthUser } from '../auth/auth.store.js';
 import { PlatformPersistenceService } from '../database/platform-persistence.service.js';
 import { PrismaService } from '../database/prisma.service.js';
 import { WalletService } from '../database/wallet.service.js';
@@ -23,7 +23,7 @@ import type { Row } from '../data/mock-store.js';
 import { createAppNotificationRow } from '../notifications/notification-payloads.js';
 import { consumeExternalPayment } from '../payments/payment-command-helpers.js';
 import { MarketplacePrismaReadService } from './marketplace-prisma-read.service.js';
-import { assertBookingCancellable, assertBookingReviewable, assertClientOrderTransition, normalizeReviewRating, withReviewFlags } from './client-marketplace-rules.js';
+import { assertBookingCancellable, assertBookingReviewable, assertClientOrderTransition, assertProviderBookingTransition, normalizeReviewRating, PROVIDER_BOOKING_NOTICES, withReviewFlags } from './client-marketplace-rules.js';
 
 @Injectable()
 export class MarketplaceService {
@@ -453,6 +453,7 @@ export class MarketplaceService {
     await syncAppStoreFromDatabase(this.prisma);
     const provider = this.requireProviderForActor(actor);
     const booking = this.findProviderRow('bookings', bookingId, provider, 'Réservation introuvable.');
+    assertProviderBookingTransition(booking, status);
     const previous = clone(booking);
     const updated = patchAppRows('bookings', (row) => String(row.id) === String(booking.id), {
       status,
@@ -460,7 +461,20 @@ export class MarketplaceService {
       assignment_status: 'assigned',
       updated_at: new Date().toISOString(),
     });
-    await this.persist('bookings', updated, actor, 'marketplace:prestataire:booking-status:update', [previous]);
+    const notice = PROVIDER_BOOKING_NOTICES[status];
+    const rowsToPersist: Record<string, Row[]> = {
+      bookings: updated,
+      notifications: this.clientNotice(booking.client_id, notice.title, `${notice.message} : « ${String(booking.service)} ».`, 'booking', '/dashboard/client/reservations'),
+    };
+    const outboxEvents: OutboxEventInput[] = [];
+    await applyBookingUpdateSideEffects([previous], updated, rowsToPersist, outboxEvents, this.walletService, actor.id);
+    await this.platformPersistenceService.persistRows(rowsToPersist, {
+      actorId: actor.id,
+      reason: 'marketplace:prestataire:booking-status:update',
+      beforeRowsByTable: { bookings: [previous] },
+      afterRowsByTable: rowsToPersist,
+      outboxEvents,
+    });
     return updated[0] ?? { ...booking, status };
   }
 
@@ -483,6 +497,7 @@ export class MarketplaceService {
     const previous = clone(review);
     const updated = patchAppRows('provider_reviews', (row) => String(row.id) === String(review.id), { response });
     await this.persist('provider_reviews', updated, actor, 'marketplace:prestataire:review:reply', [previous]);
+    await this.persist('notifications', this.clientNotice(review.client_id, 'Réponse à votre avis', `Le prestataire a répondu à votre avis sur « ${String(review.service)} ».`, 'review', '/dashboard/client/prestataires'), actor, 'marketplace:prestataire:review:reply:notify');
     return this.persistedMarketplaceRow('provider_reviews', updated[0] ?? { ...review, response });
   }
 
@@ -733,6 +748,12 @@ export class MarketplaceService {
     }
     appendAppRows(table, [row]);
     return hydrateRow(table, row);
+  }
+
+  /** Some past missions belong to people without an account: nobody to notify then. */
+  private clientNotice(clientId: unknown, title: string, message: string, type: string, link: string): Row[] {
+    if (!findUserById(String(clientId ?? ''))) return [];
+    return appendAppRows('notifications', [createAppNotificationRow({ userId: String(clientId), title, message, type, link })]);
   }
 
   private async persist(table: string, rows: Row[], actor: AuthUser, reason: string, beforeRows: Row[] = []) {

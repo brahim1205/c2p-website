@@ -147,7 +147,7 @@ export default function SuperAdminGovernance() {
         lastSync: new Date().toLocaleString('fr-FR'),
       });
       setIntegrations((previous) => previous.map((entry) => entry.id === integration.id ? updated : entry));
-      success(updated.status === 'connected' ? 'Provider activé' : 'Provider désactivé', updated.name);
+      success(updated.status === 'connected' ? 'Service activé' : 'Service désactivé', updated.name);
     } catch (integrationError) {
       console.error(integrationError);
       error('Erreur', 'Impossible de modifier cette intégration.');

@@ -50,7 +50,7 @@ export default function AdminSupervisionPanels<TProviderTransaction extends Prov
 
       <section className="mb-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs xl:col-span-1">
-          <h2 className="text-lg font-bold text-gray-900">Delivery logs</h2>
+          <h2 className="text-lg font-bold text-gray-900">Journal des envois</h2>
           <p className="mt-1 text-sm text-gray-500">Email, SMS et notifications in-app.</p>
           <div className="mt-4 space-y-3">
             {deliveryRows.slice(0, 6).map((delivery) => (
@@ -66,12 +66,12 @@ export default function AdminSupervisionPanels<TProviderTransaction extends Prov
                 {delivery.error ? <p className="mt-1 text-xs text-red-600">{delivery.error}</p> : null}
               </div>
             ))}
-            {deliveryRows.length === 0 ? <p className="text-sm text-gray-500">Aucun log de delivery.</p> : null}
+            {deliveryRows.length === 0 ? <p className="text-sm text-gray-500">Aucun envoi enregistré.</p> : null}
           </div>
         </div>
 
         <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs xl:col-span-1">
-          <h2 className="text-lg font-bold text-gray-900">Dispatch webhooks</h2>
+          <h2 className="text-lg font-bold text-gray-900">Notifications externes</h2>
           <p className="mt-1 text-sm text-gray-500">Historique de livraison vers les cibles externes.</p>
           <div className="mt-4 space-y-3">
             {webhookDispatchRows.slice(0, 6).map((item) => (
@@ -98,12 +98,12 @@ export default function AdminSupervisionPanels<TProviderTransaction extends Prov
                 ) : null}
               </div>
             ))}
-            {webhookDispatchRows.length === 0 ? <p className="text-sm text-gray-500">Aucun dispatch webhook.</p> : null}
+            {webhookDispatchRows.length === 0 ? <p className="text-sm text-gray-500">Aucune notification externe.</p> : null}
           </div>
         </div>
 
         <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs xl:col-span-1">
-          <h2 className="text-lg font-bold text-gray-900">Réconciliation provider</h2>
+          <h2 className="text-lg font-bold text-gray-900">Rapprochement des paiements</h2>
           <p className="mt-1 text-sm text-gray-500">Jobs récents et état de convergence.</p>
           <div className="mt-4 space-y-3">
             {reconciliationJobs.slice(0, 6).map((job) => (
@@ -121,7 +121,7 @@ export default function AdminSupervisionPanels<TProviderTransaction extends Prov
                 {job.error ? <p className="mt-1 text-xs text-red-600">{job.error}</p> : null}
               </div>
             ))}
-            {reconciliationJobs.length === 0 ? <p className="text-sm text-gray-500">Aucun job de réconciliation.</p> : null}
+            {reconciliationJobs.length === 0 ? <p className="text-sm text-gray-500">Aucun job de rapprochement.</p> : null}
           </div>
         </div>
       </section>

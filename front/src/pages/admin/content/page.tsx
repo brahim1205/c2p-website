@@ -49,7 +49,7 @@ export default function AdminContentPage() {
       rejected: 'bg-red-100 text-red-700',
       archived: 'bg-gray-200 text-gray-700',
     };
-    const labels = { draft: 'Brouillon', published: 'Publie', pending: 'En attente', rejected: 'Rejete', archived: 'Archive' };
+    const labels = { draft: 'Brouillon', published: 'Publié', pending: 'En attente', rejected: 'Rejeté', archived: 'Archivé' };
     return <span className={`px-3 py-1 rounded-full text-xs font-medium ${styles[status]}`}>{labels[status]}</span>;
   };
 

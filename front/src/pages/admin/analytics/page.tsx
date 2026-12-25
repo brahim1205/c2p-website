@@ -7,13 +7,15 @@ import { fetchAdminAnalytics, type AdminAnalyticsSnapshot } from '@/lib/adminApi
 import { downloadCsvFile } from '@/lib/downloads';
 import { queryKeys } from '@/lib/queryKeys';
 
+const changeColor = (change: string) => (change.startsWith('−') ? 'text-red-600' : change === 'Stable' ? 'text-gray-500' : 'text-green-600');
+
 export default function AdminAnalyticsPage() {
   const { success, error } = useToast();
-  const [timeRange, setTimeRange] = useState('7');
+  const [timeRange, setTimeRange] = useState('365');
 
   const analyticsQuery = useQuery({
     queryKey: queryKeys.admin.analytics(timeRange),
-    queryFn: fetchAdminAnalytics,
+    queryFn: () => fetchAdminAnalytics(Number(timeRange)),
   });
 
   useEffect(() => {
@@ -53,7 +55,7 @@ export default function AdminAnalyticsPage() {
         revenue: item.revenue,
       })),
     ]);
-    success('Rapport exporté', 'Le rapport analytics a été téléchargé.');
+    success('Rapport exporté', 'Le rapport de statistiques a été téléchargé.');
   };
 
   return (
@@ -61,9 +63,10 @@ export default function AdminAnalyticsPage() {
       <div className="max-w-7xl mx-auto">
         <Breadcrumb items={[{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Statistiques' }]} />
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
-          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">Statistiques et Analytics</h1>
+          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">Statistiques</h1>
           <div className="flex items-center space-x-3">
             <select
+              aria-label="Période"
               value={timeRange}
               onChange={(e) => setTimeRange(e.target.value)}
               className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#5fa6f3] focus:border-transparent text-sm"
@@ -89,7 +92,7 @@ export default function AdminAnalyticsPage() {
                 <div className={`w-12 h-12 ${stat.color} rounded-lg flex items-center justify-center`}>
                   <i className={`${stat.icon} text-xl text-white`}></i>
                 </div>
-                <span className="text-sm font-medium text-green-600">{stat.change}</span>
+                <span className={`text-sm font-medium ${changeColor(stat.change)}`}>{stat.change}</span>
               </div>
               <p className="text-2xl font-bold text-gray-900 mb-1">{loading ? '...' : stat.value}</p>
               <p className="text-sm text-gray-600">{stat.label}</p>
@@ -120,7 +123,7 @@ export default function AdminAnalyticsPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-600">Croissance</span>
-                    <span className="text-sm font-bold text-green-600">{module.growth}</span>
+                    <span className={`text-sm font-bold ${changeColor(module.growth)}`}>{module.growth}</span>
                   </div>
                 </div>
               </div>

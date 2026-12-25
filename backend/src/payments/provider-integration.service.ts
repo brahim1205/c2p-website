@@ -363,7 +363,7 @@ export class ProviderIntegrationService {
         },
         error: 'provider_reference_missing',
       });
-      throw new BadRequestException('Référence provider absente.');
+      throw new BadRequestException('Référence de paiement absente.');
     }
 
     try {
@@ -558,7 +558,7 @@ export class ProviderIntegrationService {
     const providerReference = extractDexPayProviderReference(rawPayload ?? {})
       ?? readProviderString(readProviderRecord(receipt.metadata)?.providerReference);
     if (!providerReference) {
-      throw new BadRequestException('Référence provider absente sur ce webhook receipt.');
+      throw new BadRequestException('Référence de paiement absente sur cette confirmation.');
     }
 
     try {
@@ -651,7 +651,7 @@ export class ProviderIntegrationService {
       },
     });
     if (!providerTransaction) {
-      throw new NotFoundException('Transaction provider DexPay introuvable.');
+      throw new NotFoundException('Transaction DexPay introuvable.');
     }
 
     const result = await this.syncDexPayOrderForActor({

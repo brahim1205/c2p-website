@@ -314,7 +314,7 @@ export default function AdminOperationsPage() {
 
           {pendingAssignments.length > 0 ? (
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {pendingAssignments.slice(0, 9).map((booking) => (
+              {pendingAssignments.map((booking) => (
                 <article key={`booking-${booking.id}`} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-xs">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -334,6 +334,7 @@ export default function AdminOperationsPage() {
 
                   <div className="mt-4 space-y-3">
                     <select
+                      aria-label={`Prestataire pour ${booking.service || 'la mission'}`}
                       value={getSuggestedProviderId(booking.id)}
                       onChange={(event) => setSelectedProviderByBooking((current) => ({ ...current, [booking.id]: event.target.value }))}
                       className="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-3 text-sm text-gray-700 focus:border-cyan-500 focus:outline-hidden"
@@ -367,7 +368,7 @@ export default function AdminOperationsPage() {
             </div>
           ) : null}
 
-          {pendingContents.slice(0, 8).map((content) => {
+          {pendingContents.map((content) => {
             const isService = String(content.source_table).includes('provider_services') || String(content.type).toLowerCase().includes('service');
             return (
               <OperationCard
@@ -400,7 +401,7 @@ export default function AdminOperationsPage() {
             );
           })}
 
-          {pendingAccreditations.slice(0, 6).map((item) => (
+          {pendingAccreditations.map((item) => (
             <OperationCard
               key={`accreditation-${item.id}`}
               badge="Accréditation"
@@ -418,7 +419,7 @@ export default function AdminOperationsPage() {
             />
           ))}
 
-          {pendingReports.slice(0, 6).map((report) => (
+          {pendingReports.map((report) => (
             <OperationCard
               key={`report-${report.id}`}
               badge="Signalement"
@@ -436,7 +437,7 @@ export default function AdminOperationsPage() {
             />
           ))}
 
-          {pendingUsers.slice(0, 6).map((user) => (
+          {pendingUsers.map((user) => (
             <OperationCard
               key={`user-${user.id}`}
               badge={user.status === 'suspended' ? 'Compte suspendu' : 'Compte à valider'}

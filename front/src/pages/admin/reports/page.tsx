@@ -41,7 +41,7 @@ export default function AdminReportsPage() {
 
   const getStatusBadge = (status: AdminReport['status']) => {
     const styles = { pending: 'bg-orange-100 text-orange-700', resolved: 'bg-green-100 text-green-700', dismissed: 'bg-gray-100 text-gray-700' };
-    const labels = { pending: 'En attente', resolved: 'Resolu', dismissed: 'Rejete' };
+    const labels = { pending: 'En attente', resolved: 'Résolu', dismissed: 'Rejeté' };
     return <span className={`px-3 py-1 rounded-full text-xs font-medium ${styles[status]}`}>{labels[status]}</span>;
   };
 
@@ -128,8 +128,8 @@ export default function AdminReportsPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                  <div><p className="text-xs text-gray-500 mb-1">Signale par</p><p className="text-sm font-medium text-gray-900">{report.reporter}</p></div>
-                  <div><p className="text-xs text-gray-500 mb-1">Utilisateur signale</p><p className="text-sm font-medium text-gray-900">{report.reported}</p></div>
+                  <div><p className="text-xs text-gray-500 mb-1">Signalé par</p><p className="text-sm font-medium text-gray-900">{report.reporter}</p></div>
+                  <div><p className="text-xs text-gray-500 mb-1">Utilisateur signalé</p><p className="text-sm font-medium text-gray-900">{report.reported}</p></div>
                   <div><p className="text-xs text-gray-500 mb-1">Type</p><p className="text-sm font-medium text-gray-900">{statusLabel(report.type)}</p></div>
                   <div><p className="text-xs text-gray-500 mb-1">Raison</p><p className="text-sm font-medium text-gray-900">{report.reason}</p></div>
                 </div>

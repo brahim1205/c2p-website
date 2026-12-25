@@ -53,7 +53,7 @@ export default function AdminProviderPaymentSignalsPanel<TProviderTransaction ex
       <div className="rounded-3xl border border-gray-200 bg-white px-5 py-5 shadow-xs">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-gray-900">Provider transactions</h2>
+            <h2 className="text-lg font-bold text-gray-900">Transactions de paiement</h2>
             <p className="text-sm text-gray-500">Vue DexPay normalisée côté plateforme.</p>
           </div>
           <span className="text-sm text-gray-500">{plural(providerTransactions.length, 'élément(s)')}</span>
@@ -90,7 +90,7 @@ export default function AdminProviderPaymentSignalsPanel<TProviderTransaction ex
               </div>
             );
           })}
-          {providerTransactions.length === 0 && <p className="text-sm text-gray-500">Aucune transaction provider.</p>}
+          {providerTransactions.length === 0 && <p className="text-sm text-gray-500">Aucune transaction de paiement.</p>}
         </div>
       </div>
 
@@ -98,7 +98,7 @@ export default function AdminProviderPaymentSignalsPanel<TProviderTransaction ex
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h2 className="text-lg font-bold text-gray-900">Payment intents</h2>
-            <p className="text-sm text-gray-500">Intentions de paiement internes avant confirmation provider.</p>
+            <p className="text-sm text-gray-500">Intentions de paiement internes avant confirmation du service de paiement.</p>
           </div>
           <span className="text-sm text-gray-500">{plural(paymentIntents.length, 'élément(s)')}</span>
         </div>

@@ -28,7 +28,7 @@ export default function LegalPageTemplate({
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.34em] text-[#d5b46f]">{eyebrow}</p>
             <h1 className="text-4xl font-semibold leading-tight sm:text-5xl sm:leading-none">{title}</h1>
             <p className="mt-5 max-w-3xl text-base leading-7 text-[#5b6778] sm:text-lg">{intro}</p>
-            <p className="mt-6 text-sm text-[#7c8698]">Dernière mise à jour : {updatedAt}</p>
+            <p className="mt-6 text-sm text-gray-500">Dernière mise à jour : {updatedAt}</p>
           </div>
         </div>
       </section>

@@ -336,6 +336,10 @@ jobs:
         working-directory: front
         run: npm run e2e:client
 
+      - name: Platform end-to-end test
+        working-directory: front
+        run: npm run e2e:platform
+
       - name: Print service logs on failure
         if: failure()
         run: |

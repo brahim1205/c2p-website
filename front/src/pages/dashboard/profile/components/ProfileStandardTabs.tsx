@@ -36,7 +36,7 @@ export function ProfilePersonalTab({
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Prénom</label>
-          <input
+          <input aria-label="Prénom"
             type="text"
             value={formData.firstName}
             onChange={(event) => onFormDataChange({ ...formData, firstName: event.target.value })}
@@ -46,7 +46,7 @@ export function ProfilePersonalTab({
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Nom</label>
-          <input
+          <input aria-label="Nom"
             type="text"
             value={formData.lastName}
             onChange={(event) => onFormDataChange({ ...formData, lastName: event.target.value })}
@@ -56,7 +56,7 @@ export function ProfilePersonalTab({
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
-          <input
+          <input aria-label="Email"
             type="email"
             value={formData.email}
             onChange={(event) => onFormDataChange({ ...formData, email: event.target.value })}
@@ -66,7 +66,7 @@ export function ProfilePersonalTab({
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
-          <input
+          <input aria-label="Téléphone"
             type="tel"
             value={formData.phone}
             onChange={(event) => onFormDataChange({ ...formData, phone: event.target.value })}
@@ -76,7 +76,7 @@ export function ProfilePersonalTab({
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Localisation</label>
-          <input
+          <input aria-label="Localisation"
             type="text"
             value={formData.location}
             onChange={(event) => onFormDataChange({ ...formData, location: event.target.value })}
@@ -86,7 +86,7 @@ export function ProfilePersonalTab({
         </div>
         <div className="md:col-span-2 xl:col-span-3">
           <label className="block text-sm font-medium text-gray-700 mb-2">Biographie</label>
-          <textarea
+          <textarea aria-label="Biographie"
             value={formData.bio}
             onChange={(event) => onFormDataChange({ ...formData, bio: event.target.value })}
             disabled={!isEditing}
@@ -117,7 +117,7 @@ export function ProfileProfessionalTab({
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Profession / Titre</label>
-          <input
+          <input aria-label="Profession / Titre"
             type="text"
             value={formData.profession}
             onChange={(event) => onFormDataChange({ ...formData, profession: event.target.value })}
@@ -127,7 +127,7 @@ export function ProfileProfessionalTab({
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Site web</label>
-          <input
+          <input aria-label="Site web"
             type="url"
             value={formData.website}
             onChange={(event) => onFormDataChange({ ...formData, website: event.target.value })}
@@ -137,7 +137,7 @@ export function ProfileProfessionalTab({
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">LinkedIn</label>
-          <input
+          <input aria-label="LinkedIn"
             type="url"
             value={formData.linkedin}
             onChange={(event) => onFormDataChange({ ...formData, linkedin: event.target.value })}
@@ -147,7 +147,7 @@ export function ProfileProfessionalTab({
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Twitter / X</label>
-          <input
+          <input aria-label="Twitter / X"
             type="url"
             value={formData.twitter}
             onChange={(event) => onFormDataChange({ ...formData, twitter: event.target.value })}
@@ -177,7 +177,7 @@ export function ProfileSecurityTab({
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Mot de passe actuel</label>
-            <input
+            <input aria-label="Mot de passe actuel"
               type="password"
               value={passwordData.currentPassword}
               onChange={(event) => onPasswordDataChange({ ...passwordData, currentPassword: event.target.value })}
@@ -186,7 +186,7 @@ export function ProfileSecurityTab({
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Nouveau mot de passe</label>
-            <input
+            <input aria-label="Nouveau mot de passe"
               type="password"
               value={passwordData.newPassword}
               onChange={(event) => onPasswordDataChange({ ...passwordData, newPassword: event.target.value })}
@@ -196,7 +196,7 @@ export function ProfileSecurityTab({
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Confirmer le nouveau mot de passe</label>
-            <input
+            <input aria-label="Confirmer le nouveau mot de passe"
               type="password"
               value={passwordData.confirmPassword}
               onChange={(event) => onPasswordDataChange({ ...passwordData, confirmPassword: event.target.value })}

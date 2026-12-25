@@ -2,10 +2,10 @@ import type { AdminCampaign } from '@/lib/adminApi';
 import type { CampaignAudience } from '@/lib/communicationsApi';
 
 export const channelConfig = {
-  email: { icon: 'ri-mail-line', label: 'Email', color: 'bg-teal-500' },
+  email: { icon: 'ri-mail-line', label: 'E-mail', color: 'bg-teal-500' },
   sms: { icon: 'ri-message-2-line', label: 'SMS', color: 'bg-orange-500' },
-  push: { icon: 'ri-notification-3-line', label: 'Push', color: 'bg-teal-500' },
-  all: { icon: 'ri-broadcast-line', label: 'Multi-canal', color: 'bg-teal-600' },
+  push: { icon: 'ri-notification-3-line', label: 'Application', color: 'bg-teal-500' },
+  all: { icon: 'ri-broadcast-line', label: 'Tous les canaux', color: 'bg-teal-600' },
 } satisfies Record<AdminCampaign['type'], { icon: string; label: string; color: string }>;
 
 export const statusConfig = {

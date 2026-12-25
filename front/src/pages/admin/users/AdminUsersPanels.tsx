@@ -236,6 +236,7 @@ function UserRow({
       <td className="px-6 py-4">
         <input
           type="checkbox"
+          aria-label={`Sélectionner ${user.firstName} ${user.lastName}`}
           checked={selected}
           onChange={() => onToggleUser(user.id)}
           className="h-4 w-4 rounded-sm border-gray-300 text-[#5fa6f3] focus:ring-[#5fa6f3]"

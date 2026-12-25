@@ -48,7 +48,7 @@ export default function TransactionsPanel({
       <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-[220px_220px_1fr]">
         <div>
           <label className="mb-2 block text-sm font-medium text-gray-700">Type</label>
-          <select
+          <select aria-label="Type"
             value={filterType}
             onChange={(event) => onFilterTypeChange(event.target.value as TransactionType | 'all')}
             className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-hidden focus:border-transparent focus:ring-2 focus:ring-teal-500"
@@ -62,7 +62,7 @@ export default function TransactionsPanel({
         </div>
         <div>
           <label className="mb-2 block text-sm font-medium text-gray-700">Statut</label>
-          <select
+          <select aria-label="Statut"
             value={filterStatus}
             onChange={(event) => onFilterStatusChange(event.target.value as TransactionStatus | 'all')}
             className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-hidden focus:border-transparent focus:ring-2 focus:ring-teal-500"
@@ -90,7 +90,7 @@ export default function TransactionsPanel({
       <div className="space-y-4">
         {hasFinanceContext && transactions.length === 0 ? (
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-            Aucun flux direct ne correspond au contexte demandé. Vérifiez le cycle provider ou les objets liés du portefeuille.
+            Aucun flux direct ne correspond au contexte demandé. Vérifiez le suivi du paiement ou les objets liés du portefeuille.
           </div>
         ) : null}
 

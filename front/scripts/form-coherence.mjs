@@ -59,14 +59,14 @@ async function testAdminCategory(page) {
   await page.getByRole('button', { name: /Ajouter une catégorie/i }).click();
   await page.locator('#admin-category-name').fill(categoryName);
   await page.locator('#admin-category-type').selectOption('formation');
-  await page.getByRole('button', { name: /^Creer$/i }).click();
+  await page.getByRole('button', { name: /^Cr[ée]er$/i }).click();
 
   await expectVisible(page.getByRole('heading', { name: categoryName, exact: true }), 'created-category-visible');
   await expectVisible(page.getByText('Formation', { exact: true }).first(), 'created-category-type-visible');
 
   const card = page.getByRole('heading', { name: categoryName, exact: true }).locator('xpath=ancestor::div[contains(@class,"rounded-xl")][1]');
   await card.getByRole('button', { name: new RegExp(`Désactiver la catégorie ${categoryName}`) }).click();
-  await expectVisible(card.getByText('Desactivee', { exact: true }), 'category-toggle-displayed');
+  await expectVisible(card.getByText('Désactivée', { exact: true }), 'category-toggle-displayed');
   await card.getByRole('button', { name: new RegExp(`Supprimer la catégorie ${categoryName}`) }).click();
   await page.waitForTimeout(1500);
 
@@ -92,10 +92,10 @@ async function testAdminCampaign(page) {
   await page.getByRole('button', { name: /^Planifier$/i }).click();
 
   await expectVisible(page.getByText(title, { exact: true }), 'scheduled-campaign-visible');
-  await expectVisible(page.getByText(/Planifi[ée]e le 2026-12-31T09:30/i), 'scheduled-date-visible');
+  await expectVisible(page.getByText(/Planifi[ée]e le 31\/12\/2026/i), 'scheduled-date-visible');
 
   const card = page.getByRole('heading', { name: title, exact: true }).locator('xpath=ancestor::div[contains(@class,"rounded-xl")][1]');
-  await card.getByRole('button', { name: /^Apercu$/i }).click();
+  await card.getByRole('button', { name: /^Aper[çc]u$/i }).click();
   const previewDialog = page.getByRole('dialog', { name: /Aperçu de la campagne/i });
   await expectVisible(previewDialog.getByText(content, { exact: true }), 'campaign-preview-content-visible');
   await page.getByRole('button', { name: /^Fermer$/i }).click();

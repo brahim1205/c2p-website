@@ -246,6 +246,55 @@ async function checkWithdrawal(admin, email) {
   return firstRefund.payload.financialOperationId;
 }
 
+/** Mission paid from the wallet: refused -> refunded; delivered -> checked by C2P -> provider paid. */
+async function checkMissionEscrow(admin) {
+  const [client, provider] = await Promise.all([loginAs('client@c2p.sn'), loginAs('prestataire@c2p.sn')]);
+  const stamp = Date.now();
+  const send = (method, session, path, body = {}) => readJson(path, {
+    method,
+    headers: { 'Content-Type': 'application/json', Cookie: session.cookieJar, 'X-CSRF-Token': session.csrfToken, 'X-Request-Id': `mission-${stamp}-${Math.random()}` },
+    body: JSON.stringify(body),
+  });
+  const balance = async (session) => toAmount((await readWallet(session.cookieJar)).balance);
+  const move = (id, status) => send('PATCH', provider, `/marketplace/prestataire/bookings/${id}/status`, { status });
+  const escrowOf = async (id) => (await readJson('/payments/admin/overview', { headers: { Cookie: admin.cookieJar } }))
+    .payload.escrowCases.find((row) => String(row.booking_id) === String(id));
+  const assigned = async (day) => {
+    const booking = await send('POST', client, '/marketplace/client/bookings', {
+      service: 'Controle mission', booking_date: new Date(stamp + day * 86_400_000).toISOString().slice(0, 10), booking_time: '09:00',
+      requested_provider_id: 5, price: 4000, payment_method: 'wallet', address: 'Dakar', description: 'Controle',
+    });
+    assert(booking.response.ok, `expected a paid booking, got ${booking.response.status} ${JSON.stringify(booking.payload)}`);
+    const result = await send('PATCH', admin, `/admin/bookings/${booking.payload.id}/assign`, { provider_id: 1 });
+    assert(result.response.ok, `expected the mission to be assigned, got ${result.response.status}`);
+    const escrow = await escrowOf(booking.payload.id);
+    assert(escrow?.status === 'assigned' && escrow.provider_user_id === 'usr-prestataire', `assigned escrow must name the provider to pay: ${JSON.stringify(escrow)}`);
+    return booking.payload.id;
+  };
+
+  const funding = await topup({ ...client, requestId: `mission-fund-${stamp}`, amount: 8000 });
+  await setTransactionStatus({ ...admin, transactionId: funding.payload.transaction.id, status: 'completed' });
+  const clientStart = await balance(client);
+  const refused = await assigned(43);
+  assert(await balance(client) === clientStart - 4000, 'the mission price must be held');
+  assert((await move(refused, 'completed')).response.status === 409, 'a mission must be started before being finished');
+  assert((await move(refused, 'declined')).response.ok, 'the provider must be able to refuse');
+  assert(await balance(client) === clientStart, 'a refused mission must give the client their money back');
+  assert((await escrowOf(refused)).status === 'refunded', 'the escrow of a refused mission must be refunded');
+  assert((await move(refused, 'in_progress')).response.status === 409, 'a refused mission must stay closed');
+
+  const providerStart = await balance(provider);
+  const done = await assigned(44);
+  assert((await move(done, 'in_progress')).response.ok && (await move(done, 'completed')).response.ok, 'the provider must be able to deliver');
+  const escrow = await escrowOf(done);
+  assert(escrow.status === 'delivery_review', `a finished mission must wait for C2P, got ${escrow.status}`);
+  assert(await balance(provider) === providerStart, 'the provider is only paid once C2P has checked');
+  const released = await send('POST', admin, `/payments/admin/escrows/${encodeURIComponent(escrow.id)}/status`, { status: 'released' });
+  assert(released.response.ok, `expected the escrow to be released, got ${released.response.status}`);
+  assert(await balance(provider) === providerStart + toAmount(escrow.provider_amount) && toAmount(escrow.provider_amount) > 0, 'the provider must receive their share');
+  return [];
+}
+
 async function main() {
   const { cookieJar, csrfToken } = await loginAs('formateur@c2p.sn');
   assert(csrfToken, 'missing csrf cookie for finance flow');
@@ -326,6 +375,7 @@ async function main() {
   assert(typeof reconciliation.payload?.summary?.ledgerEntries === 'number', 'ledger reconciliation must return a count');
 
   await checkWavePurchase(admin);
+  await checkMissionEscrow(admin);
 
   console.log('finance-flow-check: ok');
 }

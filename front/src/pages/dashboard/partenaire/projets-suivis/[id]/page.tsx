@@ -11,7 +11,7 @@ import {
   openPartnerOwnerConversation,
   type ProjectDocument,
 } from '@/lib/projectApi';
-import { formatCurrency, formatDate } from '@/lib/formatters';
+import { plural, formatCurrency, formatDate } from '@/lib/formatters';
 import { openHtmlPreview } from '@/lib/downloads';
 import { queryKeys } from '@/lib/queryKeys';
 import { TrackedProjectUnavailableState } from './TrackedProjectUnavailableState';
@@ -177,7 +177,7 @@ export default function PartenaireProjetSuiviDetailPage() {
                     <div className="rounded-xl border border-gray-200 p-5">
                       <h3 className="text-lg font-semibold text-gray-900 mb-3">Indicateurs projet</h3>
                       <div className="space-y-2 text-sm text-gray-700">
-                        <p>Équipe: {project.team_size} personnes</p>
+                        <p>Équipe : {plural(project.team_size, 'personne(s)')}</p>
                         <p>Mentors: {project.mentors}</p>
                         <p>Documents: {tracked.documents || documents.length}</p>
                         <p>Localisation: {project.location || '-'}</p>

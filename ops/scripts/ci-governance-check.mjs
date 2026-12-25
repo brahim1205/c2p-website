@@ -326,7 +326,7 @@ function main() {
     assertContains(dataAccessPolicy, 'backend/src/data/data-access-policy.ts', `'${commandOnlyTable}'`, failures);
     assertContains(dataAccessCheck, 'backend/scripts/data-access-check.mjs', `'${commandOnlyTable}'`, failures);
   }
-  assertContains(dataTableAccess, 'backend/src/data/data-table-access.ts', 'se modifie via un endpoint metier dedie', failures);
+  assertContains(dataTableAccess, 'backend/src/data/data-table-access.ts', 'se modifie via un endpoint métier dédié', failures);
   assertContains(dataRowAccess, 'backend/src/data/data-row-access.ts', 'default:', failures);
   assertContains(dataRowAccess, 'backend/src/data/data-row-access.ts', 'return [];', failures);
   if (/default:\s*(?:if\s*\([^)]*\)\s*return\s*\[\];\s*)?return\s+rows\s*;/m.test(dataRowAccess)) {

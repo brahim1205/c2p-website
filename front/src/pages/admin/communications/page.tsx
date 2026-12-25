@@ -4,7 +4,8 @@ import AdminLayout from '@/components/feature/AdminLayout';
 import Breadcrumb from '@/components/base/Breadcrumb';
 import { useToast } from '@/hooks/useToast';
 import { createAdminCampaign, deleteAdminCampaign, fetchAdminCampaigns, updateAdminCampaign, type AdminCampaign } from '@/lib/adminApi';
-import { dispatchSmsCampaign, fetchEmailGatewayStatus, fetchSmsGatewayStatus, type CampaignAudience } from '@/lib/communicationsApi';
+import { dispatchCampaign, fetchEmailGatewayStatus, fetchSmsGatewayStatus, type CampaignAudience } from '@/lib/communicationsApi';
+import { plural } from '@/lib/formatters';
 import { queryKeys } from '@/lib/queryKeys';
 import { AdminCampaignCard } from './AdminCampaignCard';
 import {
@@ -18,6 +19,8 @@ export default function AdminCommunicationsPage() {
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<'all' | 'draft' | 'scheduled' | 'sent'>('all');
   const [showCompose, setShowCompose] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [saving, setSaving] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [previewCampaign, setPreviewCampaign] = useState<AdminCampaign | null>(null);
   const [composeForm, setComposeForm] = useState({
@@ -62,59 +65,63 @@ export default function AdminCommunicationsPage() {
   };
 
   const filtered = activeTab === 'all' ? campaigns : campaigns.filter((campaign) => campaign.status === activeTab);
-  const averageOpenRate = useMemo(() => {
-    const sent = campaigns.filter((campaign) => campaign.openRate !== null && campaign.openRate !== undefined);
-    if (!sent.length) return '0%';
-    return `${Math.round(sent.reduce((sum, campaign) => sum + Number(campaign.openRate || 0), 0) / sent.length)}%`;
-  }, [campaigns]);
+  const reached = campaigns.filter((campaign) => campaign.status === 'sent').reduce((total, campaign) => total + Number(campaign.sentCount || 0), 0);
 
   const resetCompose = () => {
-    setComposeForm({ title: '', type: 'email', target: 'all_users', content: '', schedule: false, scheduleDate: '' });
+    setComposeForm({ title: '', type: 'push', target: 'all_users', content: '', schedule: false, scheduleDate: '' });
+    setEditingId(null);
   };
 
-  const handleSendNow = async () => {
-    if (!composeForm.title.trim() || !composeForm.content.trim()) return;
+  const closeCompose = () => {
+    setShowCompose(false);
+    resetCompose();
+  };
+
+  const saveCampaign = async (status: 'draft' | 'scheduled' | 'sent') => {
+    const title = composeForm.title.trim();
+    const content = composeForm.content.trim();
+    if (title.length < 3 || content.length < 3) {
+      error('Message incomplet', 'Le titre et le contenu doivent contenir au moins 3 caractères.');
+      return;
+    }
+    const scheduledAt = new Date(composeForm.scheduleDate);
+    if (status === 'scheduled' && !(scheduledAt.getTime() > Date.now())) {
+      error('Date d’envoi', 'Choisissez une date et une heure à venir.');
+      return;
+    }
+    setSaving(true);
     try {
-      const created = await createAdminCampaign({
-        title: composeForm.title,
+      const dispatched = status === 'sent'
+        ? await dispatchCampaign({ title, type: composeForm.type, target: composeForm.target, content })
+        : null;
+      const payload = {
+        title,
         type: composeForm.type,
         target: getCampaignAudienceLabel(composeForm.target),
-        status: composeForm.schedule ? 'scheduled' : 'sent',
-        sentCount: composeForm.schedule ? 0 : 2847,
-        openRate: composeForm.schedule ? null : 72,
-        scheduledDate: composeForm.schedule ? composeForm.scheduleDate : null,
-        createdAt: new Date().toISOString().split('T')[0],
-        content: composeForm.content,
-      });
-
-      let smsDispatchSummary = '';
-      if (!composeForm.schedule) {
-        const result = await dispatchSmsCampaign({
-          title: composeForm.title,
-          type: composeForm.type,
-          target: composeForm.target,
-          content: composeForm.content,
-        });
-        const parts = [];
-        if (composeForm.type === 'email' || composeForm.type === 'all') {
-          parts.push(`${result.channels.email.delivered}/${result.channels.email.attempted} email`);
-        }
-        if (composeForm.type === 'sms' || composeForm.type === 'all') {
-          parts.push(`${result.channels.sms.delivered}/${result.channels.sms.attempted} SMS`);
-        }
-        if (composeForm.type === 'push' || composeForm.type === 'all') {
-          parts.push(`${result.channels.push.delivered}/${result.channels.push.attempted} notification`);
-        }
-        smsDispatchSummary = parts.length > 0 ? ` ${parts.join(' · ')}.` : '';
+        status,
+        sentCount: dispatched?.recipients ?? 0,
+        scheduledDate: status === 'scheduled' ? scheduledAt.toISOString() : null,
+        content,
+      };
+      if (editingId !== null) {
+        const updated = await updateAdminCampaign(editingId, payload);
+        updateCampaignsCache((prev) => prev.map((item) => (item.id === editingId ? updated : item)));
+      } else {
+        const created = await createAdminCampaign({ ...payload, createdAt: new Date().toISOString().split('T')[0] });
+        updateCampaignsCache((prev) => [created, ...prev]);
       }
-
-      updateCampaignsCache((prev) => [created, ...prev]);
-      setShowCompose(false);
-      resetCompose();
-      success(composeForm.schedule ? 'Campagne planifiée' : 'Campagne envoyée', `${created.title}.${smsDispatchSummary}`);
+      closeCompose();
+      if (status === 'draft') success('Brouillon enregistré', title);
+      else if (status === 'scheduled') success('Campagne planifiée', `${title} partira automatiquement à la date choisie.`);
+      else {
+        const queued = composeForm.type === 'push' ? '' : ' Les e-mails et SMS partent après validation du superadmin (Opérations, Traiter la file).';
+        success('Campagne enregistrée', `${title} : ${plural(dispatched?.recipients, 'destinataire(s)')}.${queued}`);
+      }
     } catch (err) {
       console.error(err);
-      error('Erreur', 'La campagne n’a pas pu être enregistrée.');
+      error('Erreur', err instanceof Error && err.message ? err.message : 'La campagne n’a pas pu être enregistrée.');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -136,7 +143,6 @@ export default function AdminCommunicationsPage() {
         title: `${campaign.title} (copie)`,
         status: 'draft',
         sentCount: 0,
-        openRate: null,
         scheduledDate: null,
         createdAt: new Date().toISOString().split('T')[0],
       });
@@ -172,14 +178,14 @@ export default function AdminCommunicationsPage() {
               <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs text-gray-600">
                 <span className={`h-2 w-2 rounded-full ${smsGatewayStatus.configured ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
                 <span>SMS {smsGatewayStatus.provider}</span>
-                <span>{smsGatewayStatus.configured ? 'configure' : 'configuration requise'}</span>
+                <span>{smsGatewayStatus.configured ? 'configuré' : 'configuration requise'}</span>
               </div>
             )}
             {emailGatewayStatus && (
               <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs text-gray-600">
                 <span className={`h-2 w-2 rounded-full ${emailGatewayStatus.configured ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
                 <span>Email {emailGatewayStatus.provider}</span>
-                <span>{emailGatewayStatus.configured ? 'configure' : 'configuration requise'}</span>
+                <span>{emailGatewayStatus.configured ? 'configuré' : 'configuration requise'}</span>
               </div>
             )}
             </div>
@@ -195,7 +201,7 @@ export default function AdminCommunicationsPage() {
             { label: 'Campagnes envoyées', value: campaigns.filter((campaign) => campaign.status === 'sent').length, icon: 'ri-send-plane-line', color: 'bg-teal-500' },
             { label: 'En brouillon', value: campaigns.filter((campaign) => campaign.status === 'draft').length, icon: 'ri-draft-line', color: 'bg-gray-500' },
             { label: 'Planifiées', value: campaigns.filter((campaign) => campaign.status === 'scheduled').length, icon: 'ri-calendar-schedule-line', color: 'bg-amber-500' },
-            { label: 'Taux moyen d’ouverture', value: averageOpenRate, icon: 'ri-eye-line', color: 'bg-teal-500' },
+            { label: 'Destinataires touchés', value: reached, icon: 'ri-group-line', color: 'bg-teal-500' },
           ].map((stat) => (
             <div key={stat.label} className="bg-white rounded-xl shadow-xs border border-gray-200 p-5">
               <div className="flex items-center gap-3">
@@ -235,6 +241,9 @@ export default function AdminCommunicationsPage() {
           </div>
 
           <div className="p-6 space-y-4" role="tabpanel" id={`admin-communications-panel-${activeTab}`} aria-labelledby={`admin-communications-tab-${activeTab}`}>
+            {!campaignsQuery.isLoading && filtered.length === 0 && (
+              <p className="py-8 text-center text-sm text-gray-500">Aucune campagne dans cette liste.</p>
+            )}
             {filtered.map((campaign) => (
               <AdminCampaignCard
                 key={campaign.id}
@@ -243,6 +252,7 @@ export default function AdminCommunicationsPage() {
                 onDelete={handleDeleteCampaign}
                 onDuplicate={handleDuplicateCampaign}
                 onEditDraft={(draft) => {
+                  setEditingId(draft.id);
                   setComposeForm({
                     title: draft.title,
                     type: draft.type,
@@ -263,8 +273,10 @@ export default function AdminCommunicationsPage() {
           <ComposeCampaignModal
             composeForm={composeForm}
             setComposeForm={setComposeForm}
-            onClose={() => setShowCompose(false)}
-            onSend={handleSendNow}
+            saving={saving}
+            onClose={closeCompose}
+            onSaveDraft={() => void saveCampaign('draft')}
+            onSend={() => void saveCampaign(composeForm.schedule ? 'scheduled' : 'sent')}
           />
         )}
 

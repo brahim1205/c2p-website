@@ -2,13 +2,17 @@ export function formatCurrency(value: number | null | undefined) {
   return `${Number(value ?? 0).toLocaleString('fr-FR')} FCFA`;
 }
 
+function shortNumber(value: number, rounded: boolean) {
+  return value.toLocaleString('fr-FR', { maximumFractionDigits: rounded ? 0 : 1 });
+}
+
 export function formatShortCurrency(value: number | null | undefined) {
   const amount = Number(value ?? 0);
   if (amount >= 1000000) {
-    return `${(amount / 1000000).toFixed(amount >= 10000000 ? 0 : 1)}M FCFA`;
+    return `${shortNumber(amount / 1000000, amount >= 10000000)} M FCFA`;
   }
   if (amount >= 1000) {
-    return `${(amount / 1000).toFixed(amount >= 100000 ? 0 : 1)}K FCFA`;
+    return `${shortNumber(amount / 1000, amount >= 100000)} k FCFA`;
   }
   return formatCurrency(amount);
 }

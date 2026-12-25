@@ -45,7 +45,7 @@ export default function FinanceContextBanner({
           <div className="mt-2 flex flex-wrap gap-2">
             {invoiceNumber ? <ContextChip label={`Facture ${invoiceNumber}`} /> : null}
             {financialOperationId ? <ContextChip label={`Opération ${financialOperationId}`} /> : null}
-            {providerReference ? <ContextChip label={`Provider ${providerReference}`} /> : null}
+            {providerReference ? <ContextChip label={`Référence ${providerReference}`} /> : null}
             {transactionId ? <ContextChip label={`Transaction ${transactionId}`} /> : null}
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">

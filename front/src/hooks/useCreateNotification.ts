@@ -53,27 +53,6 @@ export async function notifyBookingCreated(clientId: string, providerId: number,
   );
 }
 
-export async function notifyBookingStatusChanged(
-  clientId: string,
-  service: string,
-  status: string
-) {
-  const labels: Record<string, string> = {
-    confirmed: 'acceptée',
-    declined: 'refusée',
-    in_progress: 'démarrée',
-    completed: 'terminée',
-    cancelled: 'annulée',
-  };
-  await createNotification(
-    clientId,
-    `Réservation ${labels[status] || 'mise à jour'}`,
-    `Votre demande pour "${service}" est maintenant ${labels[status] || status}.`,
-    'booking',
-    '/dashboard/client/reservations'
-  );
-}
-
 // Review notification
 export async function notifyNewReview(providerUserId: string, clientName: string, rating: number) {
   await createNotification(
@@ -130,16 +109,6 @@ export async function notifyProviderReviewPublished(
     'review',
     '/dashboard/prestataire/avis',
     avatar,
-  );
-}
-
-export async function notifyClientReviewReply(clientUserId: string, service: string) {
-  await createNotification(
-    clientUserId,
-    'Réponse à votre avis',
-    `Le prestataire a répondu à votre avis sur "${service}".`,
-    'review',
-    '/dashboard/client/prestataires',
   );
 }
 

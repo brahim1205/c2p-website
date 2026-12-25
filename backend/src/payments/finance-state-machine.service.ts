@@ -115,14 +115,14 @@ export class FinanceStateMachineService {
   async getProviderTransactionCapabilities(actor: FinanceActor, providerReference: string) {
     this.assertAdminLike(actor);
     if (!this.prisma.isConnected) {
-      throw new NotFoundException('Capabilities provider indisponibles sans Prisma.');
+      throw new NotFoundException('Service de paiement indisponible.');
     }
 
     const row = await this.prisma.providerTransaction.findFirst({
       where: { providerReference },
     });
     if (!row) {
-      throw new NotFoundException('Transaction provider introuvable.');
+      throw new NotFoundException('Transaction introuvable.');
     }
 
     return this.buildProviderTransactionSnapshot(actor, row);

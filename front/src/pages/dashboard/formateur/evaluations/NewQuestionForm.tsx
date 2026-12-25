@@ -19,7 +19,7 @@ export function NewQuestionForm({ draft, onDraftChange, onCreateQuestion }: NewQ
       <div className="space-y-4">
         <div>
           <label className="mb-1 block text-sm font-medium text-gray-700">Intitulé</label>
-          <textarea
+          <textarea aria-label="Intitulé"
             value={draft.prompt}
             onChange={(event) => onDraftChange((current) => ({ ...current, prompt: event.target.value }))}
             rows={3}
@@ -30,7 +30,7 @@ export function NewQuestionForm({ draft, onDraftChange, onCreateQuestion }: NewQ
         <div className="grid gap-4 md:grid-cols-4">
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-700">Type</label>
-            <select
+            <select aria-label="Type"
               value={draft.type}
               onChange={(event) => onDraftChange((current) => ({ ...current, type: event.target.value as QuestionType }))}
               className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-hidden"
@@ -43,7 +43,7 @@ export function NewQuestionForm({ draft, onDraftChange, onCreateQuestion }: NewQ
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium text-gray-700">Points</label>
-            <input
+            <input aria-label="Points"
               type="number"
               min={1}
               max={100}
@@ -64,7 +64,7 @@ export function NewQuestionForm({ draft, onDraftChange, onCreateQuestion }: NewQ
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium text-gray-700">Consigne / correction (facultatif)</label>
-          <textarea
+          <textarea aria-label="Consigne / correction (facultatif)"
             value={draft.explanation}
             onChange={(event) => onDraftChange((current) => ({ ...current, explanation: event.target.value }))}
             rows={2}

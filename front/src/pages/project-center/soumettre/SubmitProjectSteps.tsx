@@ -50,7 +50,7 @@ function BasicInfoStep({ formData, setFormData }: FormStepProps) {
 
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">Nom du projet *</label>
-        <input
+        <input aria-label="Nom du projet"
           type="text"
           required
           value={formData.projectName}
@@ -63,7 +63,7 @@ function BasicInfoStep({ formData, setFormData }: FormStepProps) {
       <div className="grid gap-4 md:grid-cols-2 md:gap-6">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Catégorie *</label>
-          <select
+          <select aria-label="Catégorie"
             required
             value={formData.category}
             onChange={(event) => setFormData({ ...formData, category: event.target.value })}
@@ -78,7 +78,7 @@ function BasicInfoStep({ formData, setFormData }: FormStepProps) {
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Stade du projet *</label>
-          <select
+          <select aria-label="Stade du projet"
             required
             value={formData.stage}
             onChange={(event) => setFormData({ ...formData, stage: event.target.value })}
@@ -96,7 +96,7 @@ function BasicInfoStep({ formData, setFormData }: FormStepProps) {
 
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">Localisation *</label>
-        <input
+        <input aria-label="Localisation"
           type="text"
           required
           value={formData.location}
@@ -213,7 +213,7 @@ function TeamStep({ formData, setFormData }: FormStepProps) {
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Taille de l'équipe *</label>
-          <select
+          <select aria-label="Taille de l'équipe"
             required
             value={formData.teamSize}
             onChange={(event) => setFormData({ ...formData, teamSize: event.target.value })}

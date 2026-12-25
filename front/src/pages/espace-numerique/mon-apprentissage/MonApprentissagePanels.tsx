@@ -132,7 +132,7 @@ export function LearningCoursesPanel({ enrollments }: { enrollments: Enrollment[
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="text-sm text-gray-600">
-                    Statut : <span className="font-medium text-gray-900">{enrollment.progress >= 100 ? 'Termine' : enrollment.progress > 0 ? 'En cours' : 'A demarrer'}</span>
+                    Statut : <span className="font-medium text-gray-900">{enrollment.progress >= 100 ? 'Terminé' : enrollment.progress > 0 ? 'En cours' : 'A demarrer'}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Link

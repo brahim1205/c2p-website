@@ -10,6 +10,7 @@ const srcRoot = path.join(frontRoot, 'src');
 const allowedBrowserStorageFiles = new Map([
   ['src/hooks/useAuth.tsx', 'auth-session-ephemeral'],
   ['src/lib/paymentCheckoutStorage.ts', 'checkout-session-handoff'],
+  ['src/pages/espace-numerique/classe-virtuelle/useClasseVirtuelleSession.ts', 'private-class-notes-on-device'],
 ]);
 
 const migrationBacklog = [
